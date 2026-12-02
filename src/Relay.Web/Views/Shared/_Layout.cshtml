@@ -1,0 +1,104 @@
+@using System.Security.Claims
+@{
+    var title = ViewData["Title"] as string ?? "Workspace";
+    var role = User.FindFirst(ClaimTypes.Role)?.Value;
+    var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
+    var isOffice = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Office", StringComparison.OrdinalIgnoreCase);
+    var isAgents = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Agents", StringComparison.OrdinalIgnoreCase);
+    const string navLink = "mb-[4px] flex flex-row flex-nowrap items-center whitespace-nowrap gap-[12px] rounded-[7px] px-[12px] py-[10px] text-[12.5px] font-medium hover:bg-[#23382b] aria-[current=page]:bg-[var(--lime)] aria-[current=page]:text-[#213629] motion-safe:transition-colors min-[721px]:gap-[9px] min-[721px]:px-[10px] min-[721px]:py-[8px]";
+    var upcomingItems = new (string Label, string Icon)[]
+    {
+        ("Overview", "overview"), ("Work queue", "work"),
+        ("Approvals", "approvals"), ("Engineering memory", "memory"),
+        ("Daily report", "reports"), ("Team directory", "directory")
+    };
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13231d" />
+    <title>@title · Relay</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
+    @if (isAgents)
+    {
+        <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
+    }
+    <script defer src="~/js/layout.js" asp-append-version="true"></script>
+</head>
+<body>
+    <a href="#main" class="skip">Skip to workspace</a>
+    <aside id="sidebar">
+        <a class="brand -translate-y-[6px]" asp-controller="Office" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">OS</span></a>
+        <div id="workspace-heading" class="navlabel">WORKSPACE</div>
+        <nav aria-labelledby="workspace-heading">
+            <a asp-controller="Office" asp-action="Index" class="@navLink" aria-current="@(isOffice ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>Office</span></a>
+            @foreach (var item in upcomingItems)
+            {
+                <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", item.Icon)<span>@item.Label</span></span>
+            }
+        </nav>
+        @if (User.IsInRole("Owner"))
+        {
+            <div class="pt-[12px]">
+                <div id="agent-studio-heading" class="navlabel">AGENT STUDIO</div>
+                <nav aria-labelledby="agent-studio-heading">
+                    <a asp-controller="Agents" asp-action="Index" class="@navLink" aria-current="@(isAgents ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "agents")<span>Agents</span></a>
+                    <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", "tools")<span>Tools</span></span>
+                </nav>
+            </div>
+            <div class="pt-[12px]">
+                <div id="settings-heading" class="navlabel">SETTINGS</div>
+                <nav aria-labelledby="settings-heading">
+                    <a asp-controller="Users" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "users")<span>Users</span></a>
+                </nav>
+            </div>
+        }
+        <div class="sidefoot">
+            <div class="identity">
+                <partial name="_UserAvatar" model="@Relay.Web.ViewModels.AvatarViewModel.FromSession(User)" />
+                <div>
+                    <strong>@sidebarName</strong>
+                    @if (role is not null) { <small>@role</small> }
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="shell">
+        <header>
+            <button type="button" id="menu" class="iconbtn" aria-label="Toggle workspace navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+            <nav class="crumb" aria-label="Breadcrumb">
+                <span>Workspace</span><em aria-hidden="true">/</em>
+                @if (ViewData["ShowAgentsBreadcrumb"] is true)
+                {
+                    <a asp-controller="Agents" asp-action="Index" asp-route-id="">Agents</a><em aria-hidden="true">/</em>
+                }
+                @if (ViewData["AgentProfileBreadcrumb"] is Relay.Application.Agents.Queries.AgentDetails agent)
+                {
+                    <a asp-controller="Agents" asp-action="Profile" asp-route-id="@agent.Id">@agent.Name</a><em aria-hidden="true">/</em>
+                }
+                <b aria-current="page">@title</b>
+            </nav>
+            <div class="headright"><span class="header-date">ENGINEERING HQ</span>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button type="button" id="open-signout" class="btn" aria-haspopup="dialog" aria-controls="signout-dialog">Sign out</button>
+                    <dialog id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-description">
+                        <h2 id="signout-title">Sign out of Relay?</h2>
+                        <p id="signout-description">You’ll return to the sign-in page.</p>
+                        <div class="actions">
+                            <form method="dialog"><button class="btn" autofocus>Cancel</button></form>
+                            <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="btn primary">Sign out</button></form>
+                        </div>
+                    </dialog>
+                }
+                else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
+            </div>
+        </header>
+        <main id="main" class="@(isAgents ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

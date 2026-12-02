@@ -1,0 +1,102 @@
+@model Relay.Application.Agents.Queries.AgentDetails
+@using Relay.Domain.Enums
+@using Relay.Web.ViewModels
+@{
+    ViewData["Title"] = "Agent profile";
+    ViewData["ShowAgentsBreadcrumb"] = true;
+    var published = Model.Versions.SingleOrDefault(version => version.Status == AgentVersionStatus.Active);
+    var draftCount = Model.Versions.Count(version => version.Status == AgentVersionStatus.Draft);
+    var archivedCount = Model.Versions.Count(version => version.Status == AgentVersionStatus.Archived);
+    var disabled = Model.Status == AgentStatus.Disabled;
+}
+<section class="agent-studio studio-profile" aria-labelledby="agent-heading">
+    <partial name="_AgentToast" />
+
+    <div class="panel">
+        <div class="panelhead studio-profile-hero flex-wrap border-0">
+            <partial name="_AgentIdentity" model="Model" />
+            <div class="studio-row-actions">
+                <a class="btn studio-icon-button" asp-action="Edit" asp-route-id="@Model.Id" aria-label="Edit profile" title="Edit profile" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "edit")</a>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="agent-profile-dialog" class="studio-profile-dialog" aria-labelledby="agent-profile-title"></dialog>
+    @if (ViewData["OpenAgentForm"] is AgentForm profile)
+    {
+        <div class="panel studio-profile-fallback" data-agent-profile-fallback><partial name="_ProfileForm" model="profile" /></div>
+    }
+
+    @if (disabled) { <p class="studio-notice studio-warning">This agent is disabled. Enable it before activating a version.</p> }
+
+    <div class="studio-profile-grid">
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="configuration-heading">
+                <div class="studio-profile-panel-heading">
+                    <h2 id="configuration-heading">Agent Configuration</h2>
+                    @if (published is not null) { <span class="studio-pill" data-status="Active">Version @published.VersionNumber</span> }
+                </div>
+                @if (published is null)
+                {
+                    <p>No published version yet. @(draftCount == 0 ? "Create a draft from Version history to define instructions and model settings." : "Review and activate a draft to publish the first version.")</p>
+                }
+                else
+                {
+                    <partial name="_VersionConfiguration" model="published" />
+                }
+                <div class="studio-profile-history">
+                    <span>@draftCount @(draftCount == 1 ? "draft" : "drafts") · @archivedCount archived</span>
+                    <a class="studio-link" asp-action="Versions" asp-route-id="@Model.Id">Version history →</a>
+                </div>
+            </section>
+
+            <section class="panel studio-profile-panel" aria-labelledby="capabilities-heading">
+                <div class="studio-profile-panel-heading"><h2 id="capabilities-heading">Capabilities</h2><span class="studio-pill">Not tracked</span></div>
+                <dl class="studio-capabilities">
+                    <div><dt>Tools</dt><dd>Relay doesn’t track which tools or integrations this agent can access.</dd></div>
+                    <div><dt>Skills</dt><dd>Relay doesn’t track skill assignments or attached playbooks.</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+                <h2 id="about-heading">About</h2>
+                <p class="studio-profile-description">@(Model.Description ?? "No description added.")</p>
+                <dl class="studio-metadata">
+                    <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                    @if (Model.UpdatedAtUtc is { } updated)
+                    {
+                        <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
+                    }
+                </dl>
+            </section>
+
+            <section class="panel studio-profile-panel" aria-labelledby="manage-heading">
+                <h2 id="manage-heading">Manage agent</h2>
+                <div class="studio-profile-management">
+                    <div>
+                        @if (disabled)
+                        {
+                            <p>Allow versions to be activated again. Existing settings and version history are kept.</p>
+                            <a class="btn" asp-action="Enable" asp-route-id="@Model.Id" data-agent-dialog-link>Enable agent</a>
+                        }
+                        else
+                        {
+                            <p>Prevent version activation without removing the agent or its configuration.</p>
+                            <a class="btn" asp-action="Disable" asp-route-id="@Model.Id" data-agent-dialog-link>Disable agent</a>
+                        }
+                    </div>
+                    <div>
+                        <p>Remove the agent from the roster. Its record and version history are retained.</p>
+                        <a class="btn studio-danger-link" asp-action="Delete" asp-route-id="@Model.Id" data-agent-dialog-link>Delete agent</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/agents.js" asp-append-version="true"></script>
+}

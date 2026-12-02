@@ -1,0 +1,17 @@
+@model Relay.Application.Agents.Queries.AgentDetails
+@using Relay.Domain.Enums
+@{
+    var role = Model.Role switch { AgentRole.Qa => "QA", AgentRole.Docs => "Documentation", _ => Model.Role.ToString() };
+    var icon = Model.Role switch
+    {
+        AgentRole.Planner => "agent-planner", AgentRole.Architect => "office", AgentRole.Coder => "agent-coder",
+        AgentRole.Reviewer => "agent-reviewer", _ => "agents"
+    };
+}
+<div class="studio-profile-identity">
+    <span class="studio-icon" data-role="@Model.Role" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", icon)</span>
+    <div>
+        <h1 id="agent-heading">@Model.Name</h1>
+        <div class="studio-profile-labels"><span>@role</span><span class="studio-pill" data-status="@Model.Status">@(Model.Status == AgentStatus.Disabled ? "Disabled" : "Enabled")</span></div>
+    </div>
+</div>

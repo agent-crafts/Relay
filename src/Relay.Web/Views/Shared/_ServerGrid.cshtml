@@ -1,0 +1,62 @@
+@model Relay.Web.ViewModels.GridViewModel
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse text-left" aria-labelledby="@Model.HeadingId">
+        <thead class="bg-[#f3f6ef] text-[11px] uppercase tracking-wide text-[#526559]">
+            <tr>
+                @foreach (var column in Model.Columns)
+                {
+                    var selected = Model.Sort == column.SortKey;
+                    <th scope="col" class="px-[10px] py-[12px] sm:px-[20px]" aria-sort="@(selected ? (Model.Descending ? "descending" : "ascending") : null)">
+                        @if (column.SortKey is null)
+                        {
+                            @column.Label
+                        }
+                        else
+                        {
+                        <form action="@Model.Url" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="search" value="@Model.Search" />
+                            <input type="hidden" name="direction" value="@(selected && !Model.Descending ? "desc" : "asc")" />
+                            <button type="submit" name="sort" value="@column.SortKey" class="inline-flex items-center gap-[5px] border-0 bg-transparent p-0 uppercase tracking-wide hover:underline">@column.Label<span aria-hidden="true">@(selected ? (Model.Descending ? "↓" : "↑") : "↕")</span></button>
+                        </form>
+                        }
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Total == 0) { <tr><td colspan="@Model.Columns.Count" class="padded text-center">@(Model.Search.Length == 0 ? "No records yet." : "No records match your search.")</td></tr> }
+            else { @await Html.PartialAsync(Model.RowsPartial, Model.Rows) }
+        </tbody>
+    </table>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-[10px] bg-[#fafbf7] px-[16px] py-[12px]">
+    <small>Showing @Model.FirstRow–@Model.LastRow of @Model.Total · Page @Model.Page of @Model.LastPage</small>
+    @if (Model.LastPage > 1)
+    {
+        <nav class="flex gap-[8px]" aria-label="Pagination">
+            <form action="@Model.Url" method="post" class="flex flex-wrap items-center gap-[4px]">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="search" value="@Model.Search" />
+                <input type="hidden" name="sort" value="@Model.Sort" />
+                <input type="hidden" name="direction" value="@(Model.Descending ? "desc" : "asc")" />
+                @if (Model.Page > 1) { <button class="btn grid-page-button" type="submit" name="page" value="@(Model.Page - 1)">Previous</button> }
+                @{ var previous = 0; }
+                @foreach (var pageNumber in Model.VisiblePages())
+                {
+                    if (previous > 0 && pageNumber - previous > 1) { <span aria-hidden="true">…</span> }
+                    if (pageNumber == Model.Page)
+                    {
+                        <span class="btn primary grid-page-button" aria-current="page" aria-label="Page @pageNumber">@pageNumber</span>
+                    }
+                    else
+                    {
+                        <button class="btn grid-page-button" type="submit" name="page" value="@pageNumber" aria-label="Go to page @pageNumber">@pageNumber</button>
+                    }
+                    previous = pageNumber;
+                }
+                @if (Model.Page < Model.LastPage) { <button class="btn grid-page-button" type="submit" name="page" value="@(Model.Page + 1)">Next</button> }
+            </form>
+        </nav>
+    }
+</div>

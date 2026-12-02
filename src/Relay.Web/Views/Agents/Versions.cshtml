@@ -1,0 +1,52 @@
+@model Relay.Application.Agents.Queries.AgentDetails
+@using Relay.Domain.Enums
+@{
+    ViewData["Title"] = "Agent versions";
+    ViewData["ShowAgentsBreadcrumb"] = true;
+    ViewData["AgentProfileBreadcrumb"] = Model;
+}
+<section class="agent-studio" aria-labelledby="agent-heading">
+    <partial name="_AgentToast" />
+    <dialog id="agent-profile-dialog" class="studio-profile-dialog" aria-labelledby="agent-profile-title"></dialog>
+    @if (ViewData["OpenDraftForm"] is Relay.Web.ViewModels.DraftForm draft)
+    {
+        <div class="panel studio-profile-fallback" data-agent-profile-fallback><partial name="_DraftForm" model="draft" /></div>
+    }
+    <div class="panel">
+        <div class="panelhead studio-profile-hero flex-wrap border-0">
+            <partial name="_AgentIdentity" model="Model" />
+            <div class="studio-row-actions">
+                <a class="btn primary studio-icon-button" asp-route="AgentDraftNew" asp-route-id="@Model.Id" aria-label="New draft" title="New draft" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus")</a>
+            </div>
+        </div>
+    </div>
+    @if (Model.Status == AgentStatus.Disabled) { <p class="studio-notice studio-warning">Enable this agent before activating a version.</p> }
+    @if (Model.Versions.Count == 0) { <p class="panel studio-empty">No versions yet. Create a draft to get started.</p> }
+    <div class="studio-history">
+        @foreach (var version in Model.Versions)
+        {
+            <article class="panel studio-profile-panel studio-version" data-status="@version.Status">
+                <div class="studio-profile-panel-heading">
+                    <h2>Version @version.VersionNumber</h2>
+                    <span class="studio-pill" data-status="@version.Status">@version.Status</span>
+                </div>
+                <partial name="_VersionConfiguration" model="version" />
+                <div class="studio-version-actions">
+                    @if (version.Status == AgentVersionStatus.Draft)
+                    {
+                        <a class="btn" asp-route="AgentDraftEdit" asp-route-id="@Model.Id" asp-route-versionId="@version.Id" data-agent-dialog-link>Edit draft</a>
+                    }
+                    <a class="btn" asp-route="AgentDraftNew" asp-route-id="@Model.Id" asp-route-sourceVersionId="@version.Id" data-agent-dialog-link>Copy to new draft</a>
+                    @if (version.CanActivate)
+                    {
+                        <a class="btn primary" asp-action="Activate" asp-route-id="@Model.Id" asp-route-versionId="@version.Id" data-agent-dialog-link>Activate version @version.VersionNumber</a>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/agents.js" asp-append-version="true"></script>
+}

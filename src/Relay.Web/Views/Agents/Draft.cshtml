@@ -1,0 +1,11 @@
+@model Relay.Web.ViewModels.DraftForm
+@{
+    var id = ViewData["AgentId"];
+    var versionId = ViewData["VersionId"];
+    var source = ViewData["SourceVersionNumber"] as int?;
+    ViewData["Title"] = source is int number ? $"New draft from version {number}" : versionId is null ? "New draft" : "Edit draft";
+}
+<section class="agent-studio" aria-labelledby="agent-profile-title">
+    <a class="studio-back" asp-action="Versions" asp-route-id="@id">← Back to versions</a>
+    <div class="panel"><partial name="_DraftForm" model="Model" /></div>
+</section>

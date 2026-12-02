@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Relay.Domain/Relay.Domain.csproj" />
+    <Project Path="src/Relay.Application/Relay.Application.csproj" />
+    <Project Path="src/Relay.Infrastructure/Relay.Infrastructure.csproj" />
+    <Project Path="src/Relay.Web/Relay.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Relay.Domain.Tests/Relay.Domain.Tests.csproj" />
+    <Project Path="tests/Relay.Application.Tests/Relay.Application.Tests.csproj" />
+    <Project Path="tests/Relay.IntegrationTests/Relay.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

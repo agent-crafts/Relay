@@ -1,0 +1,111 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Relay.Domain.Entities;
+using Relay.Domain.Enums;
+using Relay.Application.Agents.Commands;
+using Relay.Domain.Repositories;
+using Relay.Infrastructure;
+using Relay.Infrastructure.Persistence;
+
+namespace Relay.IntegrationTests.Repositories;
+
+public class AgentRepositoryTests
+{
+    [PostgreSqlFact]
+    public async Task Agents_are_persisted_and_soft_deleted_records_are_filtered()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+        }).Build();
+        await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var agent = Agent.Create($"Mira {Guid.NewGuid():N}", AgentRole.Planner, "Draft a plan.");
+        agent.AddDraft("Draft a plan.", "test-model", 0.20m);
+
+        Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(agent, default));
+        var duplicate = Agent.Create(agent.Name.ToUpperInvariant(), AgentRole.Planner, null);
+        Assert.Equal(AgentSaveResult.DuplicateName, await repository.AddAsync(duplicate, default));
+        db.ChangeTracker.Clear();
+        var draftSummary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
+        Assert.Null(draftSummary.ActiveVersionNumber);
+        Assert.Null(draftSummary.ActiveModel);
+        var loaded = Assert.IsType<Agent>(await repository.GetAsync(agent.Id, default));
+        loaded.Update(loaded.Name, AgentRole.Planner, "Review the plan.", AgentStatus.Disabled);
+        Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
+        db.ChangeTracker.Clear();
+        loaded = Assert.IsType<Agent>(await repository.GetAsync(agent.Id, default));
+        Assert.Equal(AgentStatus.Disabled, loaded.Status);
+        Assert.Equal(AgentRole.Planner, loaded.Role);
+        Assert.Equal("Review the plan.", loaded.Description);
+        Assert.Equal("Draft a plan.", Assert.Single(loaded.Versions).Instructions);
+        Assert.Equal(7, Assert.Single(await db.Database.SqlQuery<int>($"SELECT role FROM agents WHERE id = {agent.Id}").ToListAsync()));
+        Assert.Equal(1, Assert.Single(await db.Database.SqlQuery<int>($"SELECT status FROM agents WHERE id = {agent.Id}").ToListAsync()));
+        Assert.Equal(0, Assert.Single(await db.Database.SqlQuery<int>($"SELECT status FROM agent_versions WHERE agent_id = {agent.Id}").ToListAsync()));
+
+        loaded.SoftDelete();
+        Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
+        db.ChangeTracker.Clear();
+        Assert.Null(await repository.GetAsync(agent.Id, default));
+        Assert.DoesNotContain(await repository.ListAsync(default), a => a.Id == agent.Id);
+        var retained = await db.Agents.IgnoreQueryFilters().SingleAsync(a => a.Id == agent.Id);
+        Assert.NotNull(retained.DeletedAtUtc);
+        Assert.Null(await db.AgentVersions.SingleOrDefaultAsync(v => v.AgentId == agent.Id));
+        Assert.NotNull(await db.AgentVersions.IgnoreQueryFilters().SingleOrDefaultAsync(v => v.AgentId == agent.Id));
+        Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(Agent.Create(agent.Name, AgentRole.Planner, null), default));
+        await transaction.RollbackAsync();
+    }
+
+    [PostgreSqlFact]
+    public async Task Activating_a_second_version_archives_the_first_atomically()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+        }).Build();
+        await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
+        var activate = new ActivateAgentVersionHandler(repository);
+        var addDraft = new AddAgentDraftHandler(repository);
+        var agent = Agent.Create($"Activation {Guid.NewGuid():N}", AgentRole.Planner, null);
+        var first = agent.AddDraft("First", "test-model", 0.20m);
+        try
+        {
+            Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(agent, default));
+            db.ChangeTracker.Clear();
+            Assert.Equal(AgentSaveResult.Saved, await activate.HandleAsync(new(agent.Id, first.Id, agent.Name)));
+            db.ChangeTracker.Clear();
+            Assert.Equal(AgentSaveResult.Saved, await addDraft.HandleAsync(new(agent.Id, "Second", "replacement-model", 0.25m)));
+            db.ChangeTracker.Clear();
+            var second = await db.AgentVersions.SingleAsync(v => v.AgentId == agent.Id && v.VersionNumber == 2);
+            Assert.Equal(AgentSaveResult.Saved, await activate.HandleAsync(new(agent.Id, second.Id, agent.Name)));
+            db.ChangeTracker.Clear();
+            var versions = await db.AgentVersions.Where(v => v.AgentId == agent.Id).OrderBy(v => v.VersionNumber).ToListAsync();
+            Assert.Collection(versions, v => Assert.Equal(AgentVersionStatus.Archived, v.Status), v => Assert.Equal(AgentVersionStatus.Active, v.Status));
+            Assert.Equal(new[] { 2, 1 }, await db.Database.SqlQuery<int>($"SELECT status FROM agent_versions WHERE agent_id = {agent.Id} ORDER BY version_number").ToListAsync());
+            var summary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
+            Assert.Equal(2, summary.ActiveVersionNumber);
+            Assert.Equal("replacement-model", summary.ActiveModel);
+
+            var firstPublishedAt = versions[0].ActivatedAtUtc;
+            db.ChangeTracker.Clear();
+            Assert.Equal(AgentSaveResult.Saved, await activate.HandleAsync(new(agent.Id, first.Id, agent.Name)));
+            db.ChangeTracker.Clear();
+            var restored = await db.AgentVersions.Where(v => v.AgentId == agent.Id).OrderBy(v => v.VersionNumber).ToListAsync();
+            Assert.Collection(restored, v => Assert.Equal(AgentVersionStatus.Active, v.Status), v => Assert.Equal(AgentVersionStatus.Archived, v.Status));
+            Assert.Equal(firstPublishedAt, restored[0].ActivatedAtUtc);
+            Assert.Equal(1, Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id).ActiveVersionNumber);
+        }
+        finally
+        {
+            await db.AgentVersions.IgnoreQueryFilters().Where(v => v.AgentId == agent.Id).ExecuteDeleteAsync();
+            await db.Agents.IgnoreQueryFilters().Where(a => a.Id == agent.Id).ExecuteDeleteAsync();
+        }
+    }
+}

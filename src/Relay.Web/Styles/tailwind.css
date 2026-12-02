@@ -1,0 +1,4 @@
+/* No Preflight: the rest of the MVC layout still uses site.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "../Views";

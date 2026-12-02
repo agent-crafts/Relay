@@ -1,0 +1,7 @@
+@if (TempData["AgentNotice"] is string notice)
+{
+    <div id="toast" role="status" data-agent-toast>
+        <span>@notice</span>
+        <button type="button" class="toast-close" aria-label="Dismiss notification" data-dismiss-toast>×</button>
+    </div>
+}

@@ -1,0 +1,103 @@
+@model IReadOnlyList<Relay.Domain.Repositories.AgentSummary>
+@using Relay.Domain.Enums
+@using Relay.Web.ViewModels
+@{
+    ViewData["Title"] = "Agents";
+    var activeCount = Model.Count(agent => agent.Status == AgentStatus.Active);
+    static string RoleLabel(AgentRole role) => role switch
+    {
+        AgentRole.Qa => "QA",
+        AgentRole.Docs => "Documentation",
+        _ => role.ToString()
+    };
+    static string RoleIcon(AgentRole role) => role switch
+    {
+        AgentRole.Planner => "agent-planner",
+        AgentRole.Architect => "office",
+        AgentRole.Coder => "agent-coder",
+        AgentRole.Reviewer => "agent-reviewer",
+        _ => "agents"
+    };
+    var roles = Model.Select(agent => agent.Role).Distinct().OrderBy(RoleLabel, StringComparer.CurrentCultureIgnoreCase);
+    var agents = Model.OrderBy(agent => RoleLabel(agent.Role), StringComparer.CurrentCultureIgnoreCase)
+        .ThenBy(agent => agent.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(agent => agent.Id);
+}
+<section class="agent-studio" aria-labelledby="agents-heading">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
+                <div>
+                    <h1 id="agents-heading" class="m-0 text-[18px] tracking-tight">Agents</h1>
+                    <p class="studio-roster-description">Manage Relay OS agents.</p>
+                </div>
+            </div>
+            <a class="btn primary studio-add-agent" asp-action="Create" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add agent</a>
+        </div>
+    </div>
+    <partial name="_AgentToast" />
+    <dialog id="agent-profile-dialog" class="studio-profile-dialog" aria-labelledby="agent-profile-title"></dialog>
+    @if (ViewData["OpenAgentForm"] is AgentForm profile)
+    {
+        <div class="panel studio-profile-fallback" data-agent-profile-fallback>
+            <partial name="_ProfileForm" model="profile" />
+        </div>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="panel studio-empty">
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
+            <h2>No agents yet</h2>
+            <p>Add an agent to define its role, then open its profile to create the first draft.</p>
+        </div>
+    }
+    else
+    {
+        <section class="studio-roster" aria-labelledby="roster-heading">
+            <div class="studio-group-heading">
+                <h2 id="roster-heading">Workspace roster</h2>
+                <div class="studio-roster-controls">
+                    <span role="status" data-agent-roster-count>@activeCount active · @(Model.Count - activeCount) disabled</span>
+                    <select class="studio-role-filter" aria-label="Filter agents by role" aria-controls="studio-card-grid" data-agent-role-filter hidden>
+                        <option value="">All roles</option>
+                        @foreach (var role in roles)
+                        {
+                            <option value="@role">@RoleLabel(role)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <ul id="studio-card-grid" class="studio-card-grid" role="list">
+                @foreach (var agent in agents)
+                {
+                    var versionLabel = agent.ActiveVersionNumber is int number ? $"Published version {number}" : "No published version";
+                    <li class="panel studio-agent-card" data-agent-role="@agent.Role" data-agent-status="@agent.Status">
+                        <div class="studio-person">
+                            <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", RoleIcon(agent.Role))</span>
+                            <div>
+                                <h3><a asp-action="Profile" asp-route-id="@agent.Id">@agent.Name</a></h3>
+                                <p class="studio-card-role">@RoleLabel(agent.Role)</p>
+                            </div>
+                        </div>
+                        <span class="studio-pill" data-status="@agent.Status">@agent.Status</span>
+                        <div class="studio-card-footer">
+                            <span class="studio-model-badge">@(agent.ActiveModel is { } model ? $"Model: {model}" : "No model")</span>
+                            <div class="studio-card-actions">
+                                <a class="btn studio-version-button" asp-action="Versions" asp-route-id="@agent.Id" aria-label="Versions for @agent.Name: @versionLabel" title="@versionLabel">
+                                    @await Html.PartialAsync("_SidebarIcon", "versions")
+                                    <span>@(agent.ActiveVersionNumber is int version ? $"v{version}" : "—")</span>
+                                </a>
+                                <a class="btn studio-icon-button" asp-action="Edit" asp-route-id="@agent.Id" aria-label="Edit @agent.Name" title="Edit agent" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "edit")</a>
+                                <a class="btn studio-icon-button studio-danger-link" asp-action="Delete" asp-route-id="@agent.Id" aria-label="Delete @agent.Name" title="Delete agent" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "trash")</a>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</section>
+
+@section Scripts {
+    <script defer src="~/js/agents.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,14 @@
+@using System.Globalization
+@model Relay.Web.ViewModels.AvatarViewModel
+@{
+    var words = (Model.Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = words.Length == 0 ? "U" : StringInfo.GetNextTextElement(words[0]) + (words.Length > 1 ? StringInfo.GetNextTextElement(words[^1]) : "");
+    var picture = Model.PictureUrl;
+}
+<span class="avatar user-avatar" aria-hidden="true">
+    @initials.ToUpperInvariant()
+    @if (!string.IsNullOrEmpty(picture))
+    {
+        <img src="@picture" alt="" width="34" height="34" referrerpolicy="no-referrer" />
+    }
+</span>

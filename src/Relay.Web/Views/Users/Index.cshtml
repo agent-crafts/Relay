@@ -1,0 +1,27 @@
+@using Relay.Web.ViewModels
+@model Relay.Application.Users.Queries.UserPage
+@{
+    ViewData["Title"] = "Users";
+    var grid = new GridViewModel(Url.Action("Index", "Users")!, "accounts-heading", Model.Search, "Search all columns",
+        Model.Sort.ToString().ToLowerInvariant(), Model.Descending, Model.Results.Pagination,
+        [new("Account", "account"), new("Email", "email"), new("Role", "role"), new("Status", "status"), new("Actions")],
+        "~/Views/Users/_UserRows.cshtml", Model.Results.Items);
+}
+<section class="panel" aria-labelledby="accounts-heading">
+    <div class="panelhead flex-wrap border-0">
+        <div class="flex items-center gap-[12px]">
+            <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "users")</span>
+            <h1 id="accounts-heading" class="m-0 text-[18px] tracking-tight">Workspace accounts</h1>
+        </div>
+        <partial name="_ServerGridSearch" model="grid" />
+    </div>
+    @if (TempData["AccessNotice"] is string notice)
+    {
+        var error = TempData["AccessNoticeError"] is true;
+        <div id="toast" class="@(error ? "toast-error" : null)" role="@(error ? "alert" : "status")" data-access-toast>
+            <span>@notice</span>
+            <button type="button" class="toast-close" aria-label="Dismiss notification" data-dismiss-toast>×</button>
+        </div>
+    }
+    <partial name="_ServerGrid" model="grid" />
+</section>

@@ -1,0 +1,22 @@
+@model Relay.Application.Agents.Queries.AgentVersionDetails
+<dl class="studio-metadata studio-published-stats">
+    <div>
+        <dt>Model</dt>
+        <dd>
+            @if (Model.HasConfiguredModel)
+            {
+                <code>@Model.Model</code>
+            }
+            else
+            {
+                <span>Model not configured</span>
+            }
+        </dd>
+    </div>
+    <div><dt>Temperature</dt><dd>@Model.Temperature</dd></div>
+    @if (Model.ActivatedAtUtc is { } activated)
+    {
+        <div><dt>Published</dt><dd><time datetime="@activated.ToString("O")">@activated.ToString("MMM d, yyyy")</time></dd></div>
+    }
+</dl>
+<details class="studio-instructions"><summary>Instructions</summary><pre>@Model.Instructions</pre></details>

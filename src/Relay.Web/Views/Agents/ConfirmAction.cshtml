@@ -1,0 +1,7 @@
+@model Relay.Web.ViewModels.AgentConfirmationViewModel
+@{
+    ViewData["Title"] = Model.ActionLabel;
+}
+<section class="agent-studio" aria-labelledby="agent-profile-title">
+    <div class="panel studio-profile-fallback"><partial name="_AgentConfirmation" model="Model" /></div>
+</section>

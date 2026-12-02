@@ -1,0 +1,7 @@
+@model Relay.Web.ViewModels.DraftForm
+@using Relay.Domain.Entities
+<div class="studio-fields">
+    <div class="studio-field"><label asp-for="Model">Model</label><input asp-for="Model" maxlength="@AgentVersion.ModelLimit" required autofocus /><span asp-validation-for="Model"></span></div>
+    <div class="studio-field"><label asp-for="Temperature">Temperature <span>(0–1)</span></label><input asp-for="Temperature" type="number" min="0" max="1" step="0.01" required /><span asp-validation-for="Temperature"></span></div>
+    <div class="studio-field studio-wide"><label asp-for="Instructions"></label><textarea asp-for="Instructions" rows="12" maxlength="@AgentVersion.InstructionsLimit" required></textarea><span asp-validation-for="Instructions"></span></div>
+</div>

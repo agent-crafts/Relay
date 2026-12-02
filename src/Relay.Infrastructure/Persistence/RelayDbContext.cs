@@ -1,0 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+using Relay.Domain.Entities;
+using Relay.Infrastructure.Persistence.Configurations;
+
+namespace Relay.Infrastructure.Persistence;
+
+public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options) : DbContext(options)
+{
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Agent> Agents => Set<Agent>();
+    public DbSet<AgentVersion> AgentVersions => Set<AgentVersion>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new AgentConfiguration());
+        modelBuilder.ApplyConfiguration(new AgentVersionConfiguration());
+    }
+}

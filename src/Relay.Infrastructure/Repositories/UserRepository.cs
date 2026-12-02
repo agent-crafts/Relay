@@ -1,0 +1,90 @@
+using System.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using Npgsql;
+using Relay.Domain.Entities;
+using Relay.Domain.Enums;
+using Relay.Domain.Queries;
+using Relay.Domain.Repositories;
+using Relay.Infrastructure.Persistence;
+
+namespace Relay.Infrastructure.Repositories;
+
+internal sealed class UserRepository : GenericRepository<User>, IUserRepository
+{
+    private readonly RelayDbContext context;
+
+    public UserRepository(RelayDbContext context) : base(context) => this.context = context;
+
+    public async Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken cancellationToken = default)
+    {
+        if (ownerId == userId || !Enum.IsDefined(role) || (role == UserRole.Owner && !active)) return false;
+
+        var current = context.Database.CurrentTransaction;
+        if (current is not null && current.GetDbTransaction().IsolationLevel != IsolationLevel.Serializable)
+            throw new InvalidOperationException("Updating user access requires a serializable transaction.");
+
+        // Prevent concurrent owners from demoting each other based on the same snapshot.
+        await using var transaction = current is null
+            ? await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
+            : null;
+        try
+        {
+            var now = DateTimeOffset.UtcNow;
+            var updated = await context.Users
+                .Where(user => user.Id == userId && context.Users.Any(owner =>
+                    owner.Id == ownerId && owner.Role == UserRole.Owner && owner.IsActive))
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(user => user.Role, role)
+                    .SetProperty(user => user.IsActive, active)
+                    .SetProperty(user => user.UpdatedAtUtc, now), cancellationToken);
+            if (transaction is not null) await transaction.CommitAsync(cancellationToken);
+            return updated == 1;
+        }
+        catch (PostgresException ex) when (transaction is not null && ex.SqlState == PostgresErrorCodes.SerializationFailure)
+        {
+            return false;
+        }
+    }
+
+    public async Task<PagedResult<User>> SearchAsync(UserDirectoryQuery request, CancellationToken cancellationToken = default)
+    {
+        var query = context.Users.AsNoTracking();
+        if (request.Search.Length > 0)
+        {
+            var term = request.Search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
+            var pattern = $"%{term}%";
+            var owner = nameof(UserRole.Owner).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var member = nameof(UserRole.Member).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            // A complete status label wins over a substring match ("Active" is part of "Inactive").
+            var active = "Active".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var inactive = !request.Search.Equals("Active", StringComparison.OrdinalIgnoreCase) &&
+                "Inactive".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
+                (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.Member) ||
+                (active && u.IsActive) || (inactive && !u.IsActive));
+        }
+
+        var total = await query.CountAsync(cancellationToken);
+        var page = new PageInfo(request.Page, request.PageSize, total);
+        var sorted = (request.Sort, request.Descending) switch
+        {
+            (UserSort.Email, false) => query.OrderBy(u => u.Email.ToLower()),
+            (UserSort.Email, true) => query.OrderByDescending(u => u.Email.ToLower()),
+            (UserSort.Role, false) => query.OrderBy(u => u.Role),
+            (UserSort.Role, true) => query.OrderByDescending(u => u.Role),
+            (UserSort.Status, false) => query.OrderByDescending(u => u.IsActive),
+            (UserSort.Status, true) => query.OrderBy(u => u.IsActive),
+            (_, true) => query.OrderByDescending(u => u.DisplayName.ToLower()),
+            _ => query.OrderBy(u => u.DisplayName.ToLower())
+        };
+        var rows = await sorted.ThenBy(u => u.Id).Skip(page.Offset).Take(page.PageSize).ToListAsync(cancellationToken);
+        return new(rows, page);
+    }
+
+    public Task<User?> GetByGoogleSubjectAsync(string googleSubject, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(googleSubject);
+        return SingleOrDefaultAsync(user => user.GoogleSubject == googleSubject, cancellationToken);
+    }
+}

@@ -1,0 +1,44 @@
+@using Relay.Domain.Enums
+@using System.Security.Claims
+@using Relay.Web.ViewModels
+@model IReadOnlyList<Relay.Application.Users.Queries.UserSummary>
+@{
+    Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var sessionUserId);
+    const string cell = "px-[10px] py-[12px] sm:px-[20px]";
+    const string pill = "inline-flex items-center gap-[5px] whitespace-nowrap rounded-full px-[8px] py-[3px] text-[12px] font-medium";
+}
+@foreach (var user in Model)
+{
+    var avatar = user.Id == sessionUserId ? AvatarViewModel.FromSession(User) : new AvatarViewModel(user.DisplayName, user.PictureUrl);
+    var roleColor = user.Role == UserRole.Owner ? "bg-[#eee8f5] text-[#624578]" : "bg-[#eaf0f5] text-[#3e6077]";
+    var statusColor = user.IsActive ? "bg-[#e6f2e1] text-[#315f3c]" : "bg-[#edf0ed] text-[#56615a]";
+    var formId = $"access-{user.Id:N}";
+    <tr class="hover:bg-[#fafbf7]">
+        <th scope="row" class="@cell font-normal"><div class="flex items-center gap-[12px]"><partial name="_UserAvatar" model="avatar" /><strong class="block [overflow-wrap:anywhere]">@AccountName.ForDisplay(user.DisplayName)</strong></div></th>
+        <td class="@cell text-[12px] text-[#56695e] [overflow-wrap:anywhere]">@user.Email</td>
+        @if (user.Id == sessionUserId)
+        {
+            <td class="@cell"><span class="@pill @roleColor">@user.Role</span></td>
+            <td class="@cell"><span class="@pill @statusColor">@(user.IsActive ? "Active" : "Inactive")</span></td>
+            <td class="@cell"><small>Your account</small></td>
+        }
+        else
+        {
+            <td class="@cell"><select class="access-select" form="@formId" name="role" aria-label="Role for @user.DisplayName">
+                <option value="Member" selected="@(user.Role == UserRole.Member)">Member</option>
+                <option value="Owner" selected="@(user.Role == UserRole.Owner)">Owner</option>
+            </select></td>
+            <td class="@cell"><select class="access-select" form="@formId" name="active" aria-label="Status for @user.DisplayName">
+                <option value="true" selected="@user.IsActive">Active</option>
+                <option value="false" selected="@(!user.IsActive)">Inactive</option>
+            </select></td>
+            <td class="@cell">
+                <form id="@formId" asp-action="UpdateAccess" asp-route-id="@user.Id" method="post" data-access-save>
+                    <button type="submit" class="btn primary" aria-label="Save access for @user.DisplayName" title="Save changes">
+                        <partial name="_SaveButtonIndicator" />
+                    </button>
+                </form>
+            </td>
+        }
+    </tr>
+}

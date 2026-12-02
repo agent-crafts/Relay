@@ -1,0 +1,26 @@
+@model string
+@{
+    var path = Model switch
+    {
+        "office" => "M3 9l9-5 9 5v8l-9 5-9-5z M3 9l9 5 9-5m-9 5v8",
+        "directory" => "M3 4h18v16H3z M6 9h4m-4 5h4m4-6h4m-4 4h4m-4 4h4",
+        "overview" => "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+        "work" => "M4 5h16v15H4z M8 3v4m8-4v4 M8 11h8m-8 4h5",
+        "agents" => "M5 7h14v12H5z M12 3v4m-4 5h1m6 0h1m-7 4h6 M2 11v4m20-4v4",
+        "agent-planner" => "M2 20 9 6l7 14H2Zm10-7 4-7 6 14h-6",
+        "agent-coder" => "m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",
+        "agent-reviewer" => "m12 2 10 10-10 10L2 12 12 2Zm-4 10 3 3 5-6",
+        "tools" => "M21 7a5 5 0 0 1-6.7 4.7l-8.1 8.1a2.1 2.1 0 0 1-3-3l8.1-8.1A5 5 0 0 1 17.7 2.4L14 6l4 4 3-3z",
+        "approvals" => "M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M8 12l3 3 5-6",
+        "memory" => "M3 5q5-3 9 1 4-4 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14",
+        "reports" => "M4 3v17h17 M8 16v-4m5 4V8m5 8V5",
+        "users" => "M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M5 20v-2a7 7 0 0 1 14 0v2 M18 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5",
+        "plus" => "M12 5v14M5 12h14",
+        "check" => "m5 12 4 4L19 6",
+        "edit" => "m14 5 5 5M4 20l5-1L20 8l-4-4L5 15z",
+        "versions" => "m12 3 9 5-9 5-9-5 9-5z M3 12l9 5 9-5M3 16l9 5 9-5",
+        "trash" => "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7",
+        _ => throw new ArgumentOutOfRangeException(nameof(Model))
+    };
+}
+<svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="@path" /></svg>

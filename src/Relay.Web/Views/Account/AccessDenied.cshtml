@@ -1,0 +1,20 @@
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Access denied";
+    ViewData["SkipTarget"] = "access-denied";
+}
+<main id="access-denied" class="entry denial" tabindex="-1" aria-labelledby="denial-heading">
+    <section class="access">
+        <span class="eyebrow">Relay / Error 403</span>
+        <h1 id="denial-heading">Access denied</h1>
+        <p class="lead">Your account doesn’t have permission to open this page. If you think you should have access, contact your workspace owner.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="google" asp-controller="Office" asp-action="Index">Back to company office</a>
+        }
+        else
+        {
+            <a class="google" asp-controller="Account" asp-action="Login">Go to sign in</a>
+        }
+    </section>
+</main>

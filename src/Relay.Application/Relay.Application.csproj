@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Abstractions\**" />
+    <Compile Remove="Conversations\**" />
+    <Compile Remove="Office\**" />
+    <Compile Remove="Reporting\**" />
+    <Compile Remove="Work\**" />
+    <EmbeddedResource Remove="Abstractions\**" />
+    <EmbeddedResource Remove="Conversations\**" />
+    <EmbeddedResource Remove="Office\**" />
+    <EmbeddedResource Remove="Reporting\**" />
+    <EmbeddedResource Remove="Work\**" />
+    <None Remove="Abstractions\**" />
+    <None Remove="Conversations\**" />
+    <None Remove="Office\**" />
+    <None Remove="Reporting\**" />
+    <None Remove="Work\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Users/Queries/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <ProjectReference Include="../Relay.Domain/Relay.Domain.csproj" />
+  </ItemGroup>
+</Project>

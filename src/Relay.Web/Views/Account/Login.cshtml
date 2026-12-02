@@ -1,0 +1,41 @@
+@model Relay.Web.ViewModels.LoginViewModel
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Sign in";
+}
+<main class="entry">
+    <section class="studio" aria-label="Relay engineering workspace">
+        <a class="brand" asp-controller="Office" asp-action="Index" aria-label="Relay home"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M2 22 9 6h5L7 22zm8 3L20 2h5L15 25zm10-4 6-14h4l-6 14z"/></svg> Relay <small>OS</small></a>
+        <div class="studio-copy"><span class="eyebrow">01 &nbsp;/&nbsp; Engineering HQ</span><h2>Your engineering<br />team, in one place.</h2><p>Plan the work, meet your agents, and keep a record of what ships.</p></div>
+        <svg class="floorplan" viewBox="0 0 400 156" aria-hidden="true" focusable="false" fill="none">
+            <g transform="translate(192 13) matrix(1 .42 -1 .42 0 0)" stroke="currentColor" stroke-width="1.7">
+                <path fill="#244438" d="M0 0h170v130H0z"/><path d="M0 48h55m18 0h97M65 0v48m25 0v35m0 15v32M0 90h66"/>
+                <g fill="#52745a"><path d="M12 10h30v15H12zM81 10h24v15H81zM119 10h24v15h-24zM16 59h28v14H16zM103 66h18v25h-18zM136 66h18v25h-18z"/></g>
+                <path stroke="#c6eb96" stroke-dasharray="4 4" d="M25 110h52V38h75"/>
+            </g>
+        </svg>
+        <span class="plate">RELAY STUDIO &nbsp; / &nbsp; FLOOR PLAN 01</span>
+    </section>
+    <section id="sign-in" class="access" tabindex="-1" aria-labelledby="access-heading">
+        <div class="access-inner"><span class="eyebrow">Workspace access</span><h1 id="access-heading">Sign in to Relay</h1>
+            <p class="lead">Use your Google account to enter your engineering workspace.</p>
+            @if (Model.Failed)
+            {
+                <p class="notice error" role="alert"><strong>Sign-in could not be completed.</strong> Try again or contact the workspace owner.</p>
+            }
+            @if (Model.GoogleEnabled)
+            {
+                <form asp-action="Google" method="post"><input type="hidden" name="returnUrl" value="@Model.ReturnUrl" /><button class="google" type="submit">Continue with Google <span aria-hidden="true">→</span></button></form>
+                <p class="hint">New here? Your first sign-in creates a member account.</p>
+            }
+            else
+            {
+                <div class="notice"><strong>Google sign-in is not configured for this workspace yet.</strong> Contact the workspace owner to enable access.</div>
+            }
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="office-link" asp-controller="Office" asp-action="Index"><span aria-hidden="true">←</span> Back to company office</a>
+            }
+        </div>
+    </section>
+</main>

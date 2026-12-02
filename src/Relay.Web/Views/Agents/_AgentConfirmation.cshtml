@@ -1,0 +1,41 @@
+@model Relay.Web.ViewModels.AgentConfirmationViewModel
+@using Relay.Domain.Entities
+@using Relay.Domain.Enums
+@using Relay.Web.ViewModels
+@{
+    var delete = Model.Action == AgentConfirmationAction.Delete;
+    var enable = Model.Action == AgentConfirmationAction.Enable;
+    var activate = Model.Action == AgentConfirmationAction.Activate;
+    var action = activate ? "Activate" : delete ? "Delete" : "SetStatus";
+    var verb = Model.Action.ToString();
+    var routes = new Dictionary<string, string> { ["id"] = Model.Agent.Id.ToString() };
+    if (Model.Version is { } version) routes["versionId"] = version.Id.ToString();
+}
+<form class="studio-form" asp-action="@action" asp-all-route-data="routes" method="post" data-agent-save>
+    @if (!delete && !activate)
+    {
+        <input type="hidden" name="status" value="@(enable ? AgentStatus.Active : AgentStatus.Disabled)" />
+    }
+    <div class="studio-dialog-heading"><h2 id="agent-profile-title">@(activate ? $"{Model.ActionLabel}?" : $"{verb} {Model.Agent.Name}?")</h2></div>
+    <div class="@(enable || activate ? "studio-enable-message" : "studio-delete-message")">
+        <p>@Model.Effect</p>
+        <dl class="studio-metadata studio-confirmation-details">
+            <div><dt>Name</dt><dd>@Model.Agent.Name</dd></div>
+            <div><dt>Description</dt><dd class="studio-profile-description">@(Model.Agent.Description ?? "No description added.")</dd></div>
+        </dl>
+    </div>
+    <div class="studio-field studio-confirmation-field">
+        <label for="confirmation-name">Type the agent’s exact name to confirm</label>
+        <input id="confirmation-name" name="confirmationName" maxlength="@Agent.NameLimit" required autocomplete="off" spellcheck="false"
+               data-expected-name="@Model.Agent.Name" aria-invalid="@(Model.NameMismatch ? "true" : null)"
+               aria-describedby="@(Model.NameMismatch ? "confirmation-name-error" : null)" autofocus />
+        @if (Model.NameMismatch)
+        {
+            <span id="confirmation-name-error" class="field-validation-error" role="alert">The name must match the agent’s current name exactly.</span>
+        }
+    </div>
+    <div class="studio-footer">
+        <a class="btn" asp-action="@(activate ? "Versions" : "Profile")" asp-route-id="@Model.Agent.Id" asp-route-versionId="" data-close-agent-dialog>Cancel</a>
+        <button class="btn @(enable || activate ? "primary" : "studio-danger")" type="submit"><partial name="_SaveButtonIndicator" /> @(activate ? "Confirm activation" : $"Confirm {verb.ToLowerInvariant()}")</button>
+    </div>
+</form>

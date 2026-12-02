@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173529" />
+    <title>@ViewData["Title"] · Relay</title>
+    <link rel="stylesheet" href="~/css/sign-in.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip" href="#@(ViewData["SkipTarget"] ?? "sign-in")">Skip to content</a>
+    @RenderBody()
+</body>
+</html>
