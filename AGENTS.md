@@ -1,0 +1,63 @@
+# AGENTS.md
+
+## Product and scope
+
+Relay is an AI engineering workspace intended to organize specialized agents into a human-supervised engineering team. Preserve the distinction between configuring agents (Agent Studio) and operating the team (Office and Team Directory).
+
+The files in `static/` are product and interaction prototypes, not production services or approved specifications. Their sample identities, assignments, chat replies, and browser-local state are demo data. Do not present simulated execution as real execution. Confirm business rules with the owner before implementing behavior that is not established by the application or an approved requirement, including department membership, duty status, orchestration, tool permissions, and approval policies.
+
+## Repository and architecture
+
+- Use .NET 10 and the root solution `Relay.slnx`.
+- `src/Relay.Domain`: entities, enums, domain invariants, repository contracts and shared query models. Keep independent of persistence and web frameworks.
+- `src/Relay.Application`: feature-oriented commands and queries, application use cases and dependency registration. Depend on Domain, not Web or Infrastructure.
+- `src/Relay.Infrastructure`: EF Core, Npgsql/PostgreSQL, repository implementations, persistence configurations and migrations.
+- `src/Relay.Web`: ASP.NET Core MVC, Razor views, view models, authentication, authorization, composition root and browser assets. Keep controllers focused on HTTP concerns and delegate business operations to application use cases.
+- `tests/`: existing xUnit domain, application and integration test projects.
+
+Follow existing feature conventions, dependency injection, nullable reference types and async patterns. Keep changes focused; reuse existing abstractions and UI components before introducing new ones. Do not add frameworks, speculative modules or broad refactors without an agreed need.
+
+## Business and data invariants
+
+- Preserve Agent Studio's existing agent identity, role, status, soft deletion and version lifecycle. Only drafts are editable; activation must preserve the single-active-version invariant and existing transactional safeguards.
+- Keep agent configuration status, team duty status and assignment execution status conceptually distinct. Do not invent mappings or add persistence for new concepts until their requirements are agreed.
+- Preserve Google subject as the user identity key, verified identity handling, explicit Owner provisioning and active-account checks. Never trust a browser-supplied identity or role.
+- Enforce authorization server-side, preserve antiforgery protection for mutations, and validate inputs. Hiding UI controls is not authorization.
+- Keep existing persisted enum values stable. Review data compatibility whenever changing a domain entity, enum or persistence mapping.
+
+## UI
+
+Use the existing Razor layout, navigation, view models, CSS and JavaScript conventions. Maintain mobile-first responsive behavior, keyboard accessibility, clear labels and visible focus. Reuse the existing visual language rather than redesigning unrelated pages. Keep prototype assets separate from production assets; use server-backed data for implemented functionality.
+
+Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted. Follow [the styles guide](src/Relay.Web/Styles/README.md). When changing Tailwind inputs or scanned utility classes, run `npm ci` and `npm run css:build` in `src/Relay.Web` and include the updated generated utilities CSS when changed. Do not require Node.js for normal .NET builds or publishing.
+
+## Configuration and persistence
+
+- Follow [PostgreSQL migration guidance](docs/postgresql.md) and [Google sign-in guidance](docs/google-sign-in.md); verify current configuration and code rather than assuming documentation is up to date.
+- Never commit credentials, OAuth secrets, real user data or sensitive logs. Use .NET user secrets or environment/deployment configuration. Do not copy existing exposed credentials into new files, output or examples; report exposure to the owner.
+- Restore local EF tools with `dotnet tool restore` when needed. Include reviewed EF migrations and the model snapshot with schema changes. Never rewrite applied migrations.
+- Review migration SQL and confirm the target database before applying migrations. Do not automatically migrate on startup or modify remote/shared databases without authorization. Use synthetic fixtures and disposable development databases for local validation.
+
+## Validation
+
+From the repository root, use the .NET 10 SDK:
+
+```sh
+dotnet restore Relay.slnx
+dotnet build Relay.slnx --no-restore
+dotnet test Relay.slnx --no-build
+```
+
+For code changes, run the build and relevant existing tests; use the full solution test command when practical. Add focused regression tests for changed business rules, authorization, persistence or workflows. Verify affected UI behavior at mobile and desktop widths when applicable. Do not introduce arbitrary coverage targets or unrelated test suites.
+
+For documentation-only changes, review accuracy, links and the diff; a runtime build is not required. Report actual checks, failures and environmental limitations. Never claim unrun checks passed.
+
+## Delivery workflow
+
+1. Read the current task, relevant repository files, documentation and any scoped AGENTS.md before editing. Clarify material business decisions with the owner.
+2. Start a focused branch from the agreed target (currently `main` unless directed otherwise). Implement only the approved scope.
+3. Keep related changes in one atomic commit with a concise Conventional Commit message. Do not rewrite published history without explicit authorization.
+4. Open a PR describing the outcome, scope, validation evidence and limitations. Address review feedback on the same branch. Do not merge or deploy without authorization.
+5. Update relevant authoritative documentation when behavior or decisions change. Do not duplicate requirements in multiple documents or create tracking issues/boards without an agreed workflow.
+
+Write repository documentation, code-facing content and PRs in English. Distinguish implemented behavior, proposed requirements, and prototype behavior. A merged PR is not proof of deployment or release.
