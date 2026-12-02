@@ -27,6 +27,8 @@ Follow existing feature conventions, dependency injection, nullable reference ty
 
 ## UI
 
+For every UI or UX change, use the `ui-ux-pro-max` skill before designing or implementing the change, and apply its guidance within Relay's existing design system. If the skill is unavailable, report the blocker before proceeding.
+
 Use the existing Razor layout, navigation, view models, CSS and JavaScript conventions. Maintain mobile-first responsive behavior, keyboard accessibility, clear labels and visible focus. Reuse the existing visual language rather than redesigning unrelated pages. Keep prototype assets separate from production assets; use server-backed data for implemented functionality.
 
 Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted. Follow [the styles guide](src/Relay.Web/Styles/README.md). When changing Tailwind inputs or scanned utility classes, run `npm ci` and `npm run css:build` in `src/Relay.Web` and include the updated generated utilities CSS when changed. Do not require Node.js for normal .NET builds or publishing.
