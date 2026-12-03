@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.TeamDirectory.Commands;
+using Relay.Application.Departments.Commands;
 using Relay.Application.TeamDirectory.Queries;
 using Relay.Domain.Repositories;
 using Relay.Web.Authentication;

@@ -1,6 +1,6 @@
 using Relay.Domain.Repositories;
 
-namespace Relay.Application.TeamDirectory.Commands;
+namespace Relay.Application.Departments.Commands;
 
 public sealed record DeleteDepartmentCommand(Guid DepartmentId);
 

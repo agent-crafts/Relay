@@ -3,6 +3,7 @@ using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;
 using Relay.Application.TeamDirectory.Queries;
 using Relay.Application.TeamDirectory.Commands;
+using Relay.Application.Departments.Commands;
 using Relay.Application.Users.Commands;
 using Relay.Application.Users.Queries;
 

@@ -1,7 +1,7 @@
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 
-namespace Relay.Application.TeamDirectory.Commands;
+namespace Relay.Application.Departments.Commands;
 
 public sealed record SaveDepartmentCommand(Guid? DepartmentId, string Name);
 
