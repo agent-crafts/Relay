@@ -1,4 +1,5 @@
 @model Relay.Web.ViewModels.TeamDirectoryPage
+@{ ViewData["Title"] = "Team directory"; }
 <section class="td-page" aria-labelledby="td-title">
     <div class="panel td-page-header">
         <div class="panelhead td-page-heading">
@@ -16,6 +17,14 @@
         </div>
     </div>
     
+    @if (TempData["DirectoryError"] is string error)
+    {
+        <p role="alert">@error</p>
+    }
+    @if (Model.Directory.Departments.Count == 0)
+    {
+        <p>No departments yet. @(Model.CanManage ? "Add a department to get started." : "")</p>
+    }
     <section class="panel" aria-labelledby="td-chart-title">
         <div class="panelhead td-toolbar">
             <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">@Model.Directory.Members.Count members · @Model.Directory.Departments.Count departments</p></div>

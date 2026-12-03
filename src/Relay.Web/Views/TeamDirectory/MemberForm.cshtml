@@ -5,6 +5,7 @@
 <section class="panel">
     <div class="panelhead"><h1>@ViewData["Title"]</h1></div>
     <form asp-action="@(Model.Id.HasValue ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="All" role="alert"></div>
         <div><label for="Name">Name</label><input id="Name" name="Name" value="@Model.Form.Name" required maxlength="100" /></div>
         <div><label for="Icon">Icon</label><input id="Icon" name="Icon" value="@Model.Form.Icon" required maxlength="100" /></div>
         <div><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
