@@ -4,7 +4,7 @@
 .td-footer { justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); }
 .td-canvas { overflow: auto; height: max(580px, calc(100dvh - 290px)); max-height: none; min-height: 580px; background: radial-gradient(#d2ded0 1px, transparent 1px) 0 0 / 18px 18px, #fbfcf9; }
 .td-canvas:focus-visible { outline: 3px solid #dfab36; outline-offset: -3px; }
-.td-tree { zoom: 0.8; --connector: #9aaf9c; width: max-content; min-width: 100%; padding: 24px; display: flex; flex-direction: column; align-items: center; }
+.td-tree { zoom: 1; --connector: #9aaf9c; width: max-content; min-width: 100%; padding: 24px; display: flex; flex-direction: column; align-items: center; }
 .td-node { display: flex; align-items: center; gap: 10px; width: 192px; min-height: 60px; padding: 10px; background: white; border: 1px solid #d1dcd0; border-radius: 9px; }
 .td-node strong, .td-node small { display: block; overflow-wrap: anywhere; }
 .td-avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; background: #e5efdf; color: #41694c; font-weight: 700; font-size: 12px; }
