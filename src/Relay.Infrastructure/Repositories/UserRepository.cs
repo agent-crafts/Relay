@@ -2,6 +2,7 @@ using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
+using Z.EntityFramework.Plus;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Queries;
@@ -65,8 +66,6 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
                 (active && u.IsActive) || (inactive && !u.IsActive));
         }
 
-        var total = await query.CountAsync(cancellationToken);
-        var page = new PageInfo(request.Page, request.PageSize, total);
         var sorted = (request.Sort, request.Descending) switch
         {
             (UserSort.Email, false) => query.OrderBy(u => u.Email.ToLower()),
@@ -78,7 +77,17 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
             (_, true) => query.OrderByDescending(u => u.DisplayName.ToLower()),
             _ => query.OrderBy(u => u.DisplayName.ToLower())
         };
-        var rows = await sorted.ThenBy(u => u.Id).Skip(page.Offset).Take(page.PageSize).ToListAsync(cancellationToken);
+        var ordered = sorted.ThenBy(u => u.Id);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.Page);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(request.PageSize);
+        var requestedOffset = (long)(request.Page - 1) * request.PageSize;
+        var futureTotal = query.DeferredCount().FutureValue();
+        var futureRows = ordered.Skip((int)Math.Min(requestedOffset, int.MaxValue)).Take(request.PageSize).Future();
+        var rows = await futureRows.ToListAsync(cancellationToken);
+        var page = new PageInfo(request.Page, request.PageSize, futureTotal.Value);
+        // Preserve last-page clamping when the requested page no longer exists.
+        if (page.Page != request.Page && page.Total > 0)
+            rows = await ordered.Skip(page.Offset).Take(page.PageSize).ToListAsync(cancellationToken);
         return new(rows, page);
     }
 
