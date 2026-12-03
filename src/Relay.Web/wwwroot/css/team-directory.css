@@ -38,3 +38,5 @@
 .td-page-identity { display: flex; align-items: center; gap: 12px; }
 .td-page-identity h1 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
 .td-page-identity p { margin: 2px 0 0; color: var(--muted); }
+
+.td-add-member { margin-inline-start: auto; }
