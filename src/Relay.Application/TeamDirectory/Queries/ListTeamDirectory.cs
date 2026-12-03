@@ -4,5 +4,5 @@ namespace Relay.Application.TeamDirectory.Queries;
 
 public sealed class ListTeamDirectoryHandler(ITeamDirectoryRepository directory)
 {
-    public Task<TeamDirectorySnapshot> HandleAsync(CancellationToken token = default) => directory.ListAsync(token);
+    public Task<TeamDirectoryResult> HandleAsync(CancellationToken token = default) => directory.ListAsync(token);
 }
