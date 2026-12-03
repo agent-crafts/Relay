@@ -35,8 +35,23 @@ public sealed class TeamMember : Base
     public static TeamMember Create(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description = null, string? additionalInstructions = null)
         => new(name, icon, jobTitle, agentId, departmentId, description, additionalInstructions);
 
+    public void Update(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
+    {
+        if (!IsActive) throw new InvalidOperationException("An inactive team member cannot be updated.");
+        var validated = Create(name, icon, jobTitle, agentId, departmentId, description, additionalInstructions);
+        Name = validated.Name;
+        Icon = validated.Icon;
+        JobTitle = validated.JobTitle;
+        AgentId = validated.AgentId;
+        DepartmentId = validated.DepartmentId;
+        Description = validated.Description;
+        AdditionalInstructions = validated.AdditionalInstructions;
+        MarkUpdated();
+    }
+
     public void SetReportingLine(Guid? reportsToId, IReadOnlyDictionary<Guid, Guid?> reportingLines)
     {
+        if (!IsActive) throw new InvalidOperationException("An inactive team member cannot change reporting lines.");
         var visited = new HashSet<Guid> { Id };
         var current = reportsToId;
         while (current is Guid id)
