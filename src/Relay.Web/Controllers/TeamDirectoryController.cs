@@ -45,6 +45,39 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory) 
         [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
 
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public Task<IActionResult> CreateDepartment([FromForm] DepartmentForm form,
+        [FromServices] SaveDepartmentHandler handler, CancellationToken token) =>
+        SaveDepartmentAsync(null, form, handler, token);
+
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public Task<IActionResult> EditDepartment([FromRoute] Guid id, [FromForm] DepartmentForm form,
+        [FromServices] SaveDepartmentHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(id, form, handler, token);
+
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public async Task<IActionResult> DeleteDepartment([FromRoute] Guid id,
+        [FromServices] DeleteDepartmentHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id), token));
+
+    private async Task<IActionResult> SaveDepartmentAsync(Guid? id, DepartmentForm form, SaveDepartmentHandler handler, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest(ModelState);
+        try { return DepartmentResult(await handler.HandleAsync(new(id, form.Name), token)); }
+        catch (ArgumentException) { return BadRequest("Invalid department name."); }
+    }
+
+    private IActionResult DepartmentResult(DepartmentSaveResult result) => result switch
+    {
+        DepartmentSaveResult.Saved => RedirectToAction(nameof(Index)),
+        DepartmentSaveResult.NotFound => NotFound(),
+        DepartmentSaveResult.HasMembers => Conflict("A department with current or historical members cannot be deleted."),
+        _ => Conflict("The department changed. Reload and try again.")
+    };
+
     private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, SaveTeamMemberHandler handler, CancellationToken token)
     {
         if (!ModelState.IsValid || form.AgentId == Guid.Empty || form.DepartmentId == Guid.Empty)
