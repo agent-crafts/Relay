@@ -29,7 +29,8 @@ public sealed class TeamMember : Base
     public Guid AgentId { get; private set; }
     public Guid DepartmentId { get; private set; }
     public Guid? ReportsToId { get; private set; }
-    public TeamMemberStatus Status { get; private set; } = TeamMemberStatus.Active;
+    public TeamMemberStatus Status { get; private set; } = TeamMemberStatus.Offline;
+    public bool IsActive { get; private set; } = true;
 
     public static TeamMember Create(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description = null, string? additionalInstructions = null)
         => new(name, icon, jobTitle, agentId, departmentId, description, additionalInstructions);
@@ -44,6 +45,22 @@ public sealed class TeamMember : Base
             if (!reportingLines.TryGetValue(id, out current)) throw new ArgumentException("Reporting member does not exist.", nameof(reportsToId));
         }
         ReportsToId = reportsToId;
+        MarkUpdated();
+    }
+
+    public void SetStatus(TeamMemberStatus status)
+    {
+        if (!Enum.IsDefined(status)) throw new ArgumentOutOfRangeException(nameof(status));
+        if (!IsActive) throw new InvalidOperationException("An inactive team member cannot change operational status.");
+        Status = status;
+        MarkUpdated();
+    }
+
+    public void SoftDelete()
+    {
+        if (!IsActive) return;
+        IsActive = false;
+        Status = TeamMemberStatus.Offline;
         MarkUpdated();
     }
 

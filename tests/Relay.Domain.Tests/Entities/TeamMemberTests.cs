@@ -13,8 +13,20 @@ public sealed class TeamMemberTests
     {
         var member = Create();
         Assert.Equal("Focus on backend.", member.AdditionalInstructions);
-        Assert.Equal(TeamMemberStatus.Active, member.Status);
+        Assert.Equal(TeamMemberStatus.Offline, member.Status);
+        Assert.True(member.IsActive);
         Assert.Null(member.ReportsToId);
+    }
+
+    [Fact]
+    public void SoftDelete_SetsInactiveAndOffline()
+    {
+        var member = Create();
+        member.SetStatus(TeamMemberStatus.Working);
+        member.SoftDelete();
+        Assert.False(member.IsActive);
+        Assert.Equal(TeamMemberStatus.Offline, member.Status);
+        Assert.Throws<InvalidOperationException>(() => member.SetStatus(TeamMemberStatus.Idle));
     }
 
     [Fact]
