@@ -74,7 +74,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory) 
     {
         DepartmentSaveResult.Saved => RedirectToAction(nameof(Index)),
         DepartmentSaveResult.NotFound => NotFound(),
-        DepartmentSaveResult.HasMembers => Conflict("A department with current or historical members cannot be deleted."),
+        DepartmentSaveResult.HasMembers => Conflict("Reassign active members before deleting this department."),
         _ => Conflict("The department changed. Reload and try again.")
     };
 

@@ -16,7 +16,8 @@ public partial class AddTeamDirectory : Migration
                     id = table.Column<Guid>(type: "uuid", nullable: false),
                     created_at_utc = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     updated_at_utc = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
-                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false)
+                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    is_active = table.Column<bool>(type: "boolean", nullable: false)
             },
             constraints: table => table.PrimaryKey("pk_departments", x => x.id));
 

@@ -67,11 +67,11 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
         WriteDepartmentAsync(async () =>
         {
             var departments = context.Departments.Where(d => d.Id == id).Future();
-            var members = context.TeamMembers.IgnoreQueryFilters().Where(m => m.DepartmentId == id).DeferredAny().FutureValue();
+            var members = context.TeamMembers.Where(m => m.DepartmentId == id).DeferredAny().FutureValue();
             var department = (await departments.ToListAsync(token)).SingleOrDefault();
             if (department is null) return DepartmentSaveResult.NotFound;
             if (members.Value) return DepartmentSaveResult.HasMembers;
-            context.Departments.Remove(department);
+            department.SoftDelete();
             return DepartmentSaveResult.Saved;
         }, token);
 

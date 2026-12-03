@@ -175,6 +175,10 @@ namespace Relay.Infrastructure.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
                     b.HasKey("Id").HasName("pk_departments");
 
                     b.ToTable("departments");
