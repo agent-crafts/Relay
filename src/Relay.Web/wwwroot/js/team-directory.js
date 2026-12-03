@@ -5,7 +5,7 @@
     const tree = page.querySelector('.td-tree');
     const output = page.querySelector('.td-zoom');
     const branches = [...page.querySelectorAll('.td-department')];
-    let zoom = 1;
+    let zoom = 0.8;
     function setExpanded(button, expanded) {
         button.setAttribute('aria-expanded', String(expanded));
         document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
