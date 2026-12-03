@@ -31,3 +31,10 @@
 .td-members[hidden] { display: none; }
 .td-zoom { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .td-controls .btn, .td-department { min-height: 44px; } }
+
+/* Match the Agents roster header without loading Agent Studio-specific styles. */
+.td-page-header { margin-block-end: 16px; }
+.td-page-heading { flex-wrap: wrap; border: 0; }
+.td-page-identity { display: flex; align-items: center; gap: 12px; }
+.td-page-identity h1 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
+.td-page-identity p { margin: 2px 0 0; color: var(--muted); }

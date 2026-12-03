@@ -8,8 +8,16 @@
     };
 }
 <section class="td-page" aria-labelledby="td-title">
-    <div class="intro">
-        <div><div class="kicker">ORGANIZATION</div><h1 id="td-title">Team Directory</h1><p class="sub">Explore your engineering team and reporting structure.</p></div>
+    <div class="panel td-page-header">
+        <div class="panelhead td-page-heading">
+            <div class="td-page-identity">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "directory")</span>
+                <div>
+                    <h1 id="td-title">Team Directory</h1>
+                    <p>Manage your engineering team.</p>
+                </div>
+            </div>
+        </div>
     </div>
     <p class="td-preview">Design preview · All members and reporting relationships are fictional.</p>
     <section class="panel" aria-labelledby="td-chart-title">
