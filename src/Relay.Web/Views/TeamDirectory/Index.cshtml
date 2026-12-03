@@ -1,12 +1,4 @@
-@{
-    ViewData["Title"] = "Team directory";
-    var departments = new[]
-    {
-        new { Name = "Engineering", Members = new[] { ("Theo Park", "Architect", "TP"), ("Imani Cole", "Coding agent", "IC"), ("Alex Morgan", "Coding agent", "AM"), ("Noah Wilson", "DevOps", "NW") } },
-        new { Name = "Quality & review", Members = new[] { ("Leo Silva", "QA engineer", "LS"), ("Ava Brooks", "Code reviewer", "AB"), ("Liam Scott", "QA engineer", "LS") } },
-        new { Name = "Research lab", Members = new[] { ("Sam Reed", "Researcher", "SR") } }
-    };
-}
+@model Relay.Web.ViewModels.TeamDirectoryPage
 <section class="td-page" aria-labelledby="td-title">
     <div class="panel td-page-header">
         <div class="panelhead td-page-heading">
@@ -17,32 +9,40 @@
                     <p>Manage your engineering team.</p>
                 </div>
             </div>
-            <button type="button" class="btn primary td-add-member" disabled title="Member creation is not available in this preview">@await Html.PartialAsync("_SidebarIcon", "plus") Add member</button>
+            @if (Model.CanManage)
+            {
+                <a class="btn primary td-add-member" asp-action="MemberForm">Add member</a>
+            }
         </div>
     </div>
-    <p class="td-preview">Design preview · All members and reporting relationships are fictional.</p>
+    
     <section class="panel" aria-labelledby="td-chart-title">
         <div class="panelhead td-toolbar">
-            <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">9 sample agents · 4 departments</p></div>
+            <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">@Model.Directory.Members.Count members · @Model.Directory.Departments.Count departments</p></div>
             <div class="td-controls"><button type="button" class="btn" data-td-action="expand">Expand all</button><button type="button" class="btn" data-td-action="collapse">Collapse all</button></div>
         </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
             <div class="td-tree">
                 <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>Principal Engineer</strong><small>Human · Owner</small></span></div>
                 <div class="td-stem" aria-hidden="true"></div>
-                <div class="td-node td-chief"><span class="td-avatar" aria-hidden="true">MC</span><span><strong>Mira Chen</strong><small>Chief of Staff · Executive office</small></span></div>
-                <div class="td-stem" aria-hidden="true"></div>
                 <ul class="td-branches">
-                    @for (var i = 0; i < departments.Length; i++)
+                    @for (var i = 0; i < Model.Directory.Departments.Count; i++)
                     {
-                        var department = departments[i];
+                        var department = Model.Directory.Departments[i];
+                        var members = Model.Directory.Members.Where(m => m.DepartmentId == department.Id).ToList();
                         var branchId = $"td-branch-{i}";
                         <li class="td-branch">
-                            <button type="button" class="td-department" aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@department.Members.Length <span aria-hidden="true">⌄</span></span></button>
+                            <button type="button" class="td-department" aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@members.Count <span aria-hidden="true">⌄</span></span></button>
                             <ul class="td-members" id="@branchId">
-                                @foreach (var member in department.Members)
+                                @foreach (var member in members)
                                 {
-                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@member.Item3</span><span><strong>@member.Item1</strong><small>@member.Item2</small></span></div></li>
+                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@member.Icon</span><span><strong>@member.Name</strong><small>@member.JobTitle · @member.Status</small><small>Reports to: @(Model.Directory.Members.FirstOrDefault(m => m.Id == member.ReportsToId)?.Name ?? "Principal Engineer")</small></span></div>
+                                    @if (Model.CanManage)
+                                    {
+                                        <a class="btn" asp-action="MemberForm" asp-route-id="@member.Id">Edit @member.Name</a>
+                                        <form asp-action="Delete" asp-route-id="@member.Id" method="post"><button class="btn" type="submit">Delete @member.Name</button></form>
+                                    }
+                                    </li>
                                 }
                             </ul>
                         </li>
@@ -52,6 +52,26 @@
         </div>
         <div class="td-footer"><div class="td-controls"><button type="button" class="btn" data-td-action="out" aria-label="Zoom out">−</button><output class="td-zoom" aria-live="polite">100%</output><button type="button" class="btn" data-td-action="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-td-action="fit">Fit tree</button></div><small>Scroll to explore the chart.</small></div>
     </section>
+    @if (Model.CanManage)
+    {
+        <section class="panel" aria-labelledby="departments-title">
+            <div class="panelhead"><h2 id="departments-title">Departments</h2></div>
+            <form asp-action="CreateDepartment" method="post">
+                <label for="new-department">Department name</label>
+                <input id="new-department" name="Name" required maxlength="100" />
+                <button class="btn primary" type="submit">Add department</button>
+            </form>
+            @foreach (var department in Model.Directory.Departments)
+            {
+                <form asp-action="EditDepartment" asp-route-id="@department.Id" method="post">
+                    <label for="department-@department.Id">Department name</label>
+                    <input id="department-@department.Id" name="Name" value="@department.Name" required maxlength="100" />
+                    <button class="btn" type="submit">Rename</button>
+                </form>
+                <form asp-action="DeleteDepartment" asp-route-id="@department.Id" method="post"><button class="btn" type="submit">Delete @department.Name</button></form>
+            }
+        </section>
+    }
 </section>
 @section Scripts {
     <script defer src="~/js/team-directory.js" asp-append-version="true"></script>

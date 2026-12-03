@@ -5,6 +5,7 @@ namespace Relay.Domain.Repositories;
 
 public interface ITeamDirectoryRepository
 {
+    Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
     Task<TeamDirectoryResult> ListAsync(CancellationToken token);
     Task<DepartmentSaveResult> SaveDepartmentAsync(Department department, Guid? existingId, CancellationToken token);
     Task<DepartmentSaveResult> DeleteDepartmentAsync(Guid id, CancellationToken token);

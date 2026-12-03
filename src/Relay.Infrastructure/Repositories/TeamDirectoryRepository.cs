@@ -10,6 +10,9 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDirectoryRepository
 {
+    public Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token) =>
+        context.TeamMembers.AsNoTracking().Where(m => m.Id == id).Select(m => m.AdditionalInstructions).SingleOrDefaultAsync(token);
+
     public async Task<TeamDirectoryResult> ListAsync(CancellationToken token)
     {
         var departments = context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Relay.Application.Agents.Queries;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.TeamDirectory.Commands;
 using Relay.Application.Departments.Commands;
@@ -14,7 +15,31 @@ namespace Relay.Web.Controllers;
 public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory) : Controller
 {
     [HttpGet]
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index([FromServices] IAuthorizationService authorization,
+        [FromServices] ListAgentsHandler agents, CancellationToken token)
+    {
+        var canManage = (await authorization.AuthorizeAsync(User, RelayAuthentication.OwnerPolicy)).Succeeded;
+        var result = await directory.HandleAsync(token);
+        var choices = canManage ? await agents.HandleAsync(token) : Array.Empty<AgentSummary>();
+        return View(new TeamDirectoryPage(result, choices, canManage));
+    }
+
+    [HttpGet]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public async Task<IActionResult> MemberForm(Guid? id, [FromServices] ListAgentsHandler agents, CancellationToken token)
+    {
+        var result = await directory.HandleAsync(token);
+        var form = new TeamMemberForm();
+        if (id is Guid memberId)
+        {
+            var member = result.Members.SingleOrDefault(m => m.Id == memberId);
+            if (member is null) return NotFound();
+            form = new TeamMemberForm { Name = member.Name, Icon = member.Icon, JobTitle = member.JobTitle,
+                AgentId = member.AgentId, DepartmentId = member.DepartmentId, ReportsToId = member.ReportsToId,
+                Description = member.Description, AdditionalInstructions = await directory.GetAdditionalInstructionsAsync(memberId, token) };
+        }
+        return View(new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token)));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Data(CancellationToken token) =>
@@ -36,13 +61,13 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory) 
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public Task<IActionResult> Edit([FromRoute] Guid id, [FromForm] TeamMemberForm form,
+    public Task<IActionResult> Edit(Guid id, [FromForm] TeamMemberForm form,
         [FromServices] SaveTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveAsync(id, form, handler, token);
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> Delete([FromRoute] Guid id,
+    public async Task<IActionResult> Delete(Guid id,
         [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
 
@@ -54,13 +79,13 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory) 
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public Task<IActionResult> EditDepartment([FromRoute] Guid id, [FromForm] DepartmentForm form,
+    public Task<IActionResult> EditDepartment(Guid id, [FromForm] DepartmentForm form,
         [FromServices] SaveDepartmentHandler handler, CancellationToken token) =>
         id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(id, form, handler, token);
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> DeleteDepartment([FromRoute] Guid id,
+    public async Task<IActionResult> DeleteDepartment(Guid id,
         [FromServices] DeleteDepartmentHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id), token));
 
