@@ -99,3 +99,21 @@
 .td-member-card .td-node { min-height: 60px; height: auto; }
 .td-member-card .td-member-title { white-space: normal; overflow-wrap: anywhere; }
 .td-member-card .td-member-status { margin-top: 3px; }
+
+/* Compact chart dimensions at native 100% zoom. */
+.td-tree { padding: 18px; }
+.td-root { width: 190px; min-height: 50px; padding: 8px; }
+.td-member-card { min-width: 190px; max-width: 300px; padding: 3px; }
+.td-member-card .td-node { min-height: 48px; padding: 7px; gap: 8px; }
+.td-member-card .td-avatar { width: 36px; height: 36px; }
+.td-member-card .td-node strong { font-size: 13px; }
+.td-member-card .td-node small { font-size: 11px; }
+.td-org-department { min-width: 190px; min-height: 36px; padding: 6px 8px; font-size: 12px; }
+.td-org-children { padding-top: 20px; }
+.td-org-children::before { height: 10px; }
+.td-org-branch { padding: 10px 8px 0; }
+.td-org-branch::after { height: 10px; }
+.td-org-members { gap: 12px; padding-top: 12px; padding-left: 16px; }
+.td-org-members::before { left: 6px; }
+.td-org-member::before { top: 26px; left: -10px; width: 10px; }
+.td-org-member:last-child::after { top: 27px; left: -11px; }
