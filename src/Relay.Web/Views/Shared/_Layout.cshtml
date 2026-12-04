@@ -5,6 +5,7 @@
     var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
     var isOffice = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Office", StringComparison.OrdinalIgnoreCase);
     var isAgents = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Agents", StringComparison.OrdinalIgnoreCase);
+    var isDepartments = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Departments", StringComparison.OrdinalIgnoreCase);
     var isTeamDirectory = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "TeamDirectory", StringComparison.OrdinalIgnoreCase);
     const string navLink = "mb-[4px] flex flex-row flex-nowrap items-center whitespace-nowrap gap-[12px] rounded-[7px] px-[12px] py-[10px] text-[12.5px] font-medium hover:bg-[#23382b] aria-[current=page]:bg-[var(--lime)] aria-[current=page]:text-[#213629] motion-safe:transition-colors min-[721px]:gap-[9px] min-[721px]:px-[10px] min-[721px]:py-[8px]";
     var upcomingItems = new (string Label, string Icon)[]
@@ -23,7 +24,7 @@
     <title>@title · Relay</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
-    @if (isAgents)
+    @if (isAgents || isDepartments)
     {
         <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
     }
@@ -104,7 +105,7 @@
                 else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
             </div>
         </header>
-        <main id="main" class="@(isAgents ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+        <main id="main" class="@(isAgents || isDepartments ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
     </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
