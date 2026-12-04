@@ -17,6 +17,6 @@ public static class DependencyInjection
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()
-            .AddScoped<SaveTeamMemberHandler>().AddScoped<DeleteTeamMemberHandler>()
+            .AddScoped<CreateTeamMemberHandler>().AddScoped<UpdateTeamMemberHandler>().AddScoped<DeleteTeamMemberHandler>()
             .AddScoped<CreateDepartmentHandler>().AddScoped<UpdateDepartmentHandler>().AddScoped<DeleteDepartmentHandler>();
 }

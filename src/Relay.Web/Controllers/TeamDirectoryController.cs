@@ -55,14 +55,17 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public Task<IActionResult> Create([FromForm] TeamMemberForm form,
-        [FromServices] SaveTeamMemberHandler handler, CancellationToken token) =>
-        SaveAsync(null, form, handler, token);
+        [FromServices] CreateTeamMemberHandler handler, CancellationToken token) =>
+        SaveAsync(null, form, () => handler.HandleAsync(new(form.Name, form.Icon, form.JobTitle,
+            form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public Task<IActionResult> Edit(Guid id, [FromForm] TeamMemberForm form,
-        [FromServices] SaveTeamMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveAsync(id, form, handler, token);
+        [FromServices] UpdateTeamMemberHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) :
+            SaveAsync(id, form, () => handler.HandleAsync(new(id, form.Name, form.Icon, form.JobTitle,
+                form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
@@ -103,15 +106,14 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
         _ => DirectoryError("The department changed. Reload and try again.")
     };
 
-    private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, SaveTeamMemberHandler handler, CancellationToken token)
+    private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
     {
         if (form.AgentId == Guid.Empty) ModelState.AddModelError(nameof(form.AgentId), "Select an agent.");
         if (form.DepartmentId == Guid.Empty) ModelState.AddModelError(nameof(form.DepartmentId), "Select a department.");
         if (!ModelState.IsValid) return await InvalidMemberFormAsync(id, form, token);
         try
         {
-            var result = await handler.HandleAsync(new(id, form.Name, form.Icon, form.JobTitle,
-                form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token);
+            var result = await save();
             if (result == TeamMemberSaveResult.Saved) return RedirectToAction(nameof(Index));
             ModelState.AddModelError(string.Empty, MemberError(result));
         }
