@@ -12,7 +12,7 @@ Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG
 
 ## Operational insights
 
-The approved footer replaces the Team, Meetings, Work and Attention dock with Issues Raised, Tasks Completed, Decisions Made and Recommendations. The intended reporting window is since the founder's last visit; activity tracking and visit checkpoints are not implemented. Counts are explicitly unavailable and each card opens an explanatory placeholder rather than fictional events. The Team header control was removed; character selection and the separate Team Directory remain available. Pending Approvals remains a separate panel.
+The approved footer replaces the Team, Meetings, Work and Attention dock with Issues Raised, Tasks Completed, Decisions Made and Recommendations. The intended reporting window is since the founder's last visit; activity tracking and visit checkpoints are not implemented. Counts display zero placeholders while activity tracking is disconnected; these are not measured totals. Each card opens an explanatory placeholder rather than fictional events. The Team header control was removed; character selection and the separate Team Directory remain available. Pending Approvals remains a separate panel.
 
 ## Camera interaction
 
