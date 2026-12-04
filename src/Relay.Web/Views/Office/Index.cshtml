@@ -1,7 +1,7 @@
 @model Relay.Domain.Repositories.TeamDirectoryResult
 @using Relay.Domain.Enums
 @{
-    ViewData["Title"] = "Office";
+    ViewData["Title"] = "Headquarters";
     var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).ToArray();
     var statuses = new[] { TeamMemberStatus.Working, TeamMemberStatus.Idle, TeamMemberStatus.Waiting, TeamMemberStatus.Blocked, TeamMemberStatus.Error, TeamMemberStatus.Offline };
     var counts = Model.Members.ToLookup(m => m.Status);
@@ -12,7 +12,7 @@
             <div class="flex items-center gap-[12px]">
                 <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "office")</span>
                 <div>
-                    <h1 id="office-title" class="m-0 text-[18px] tracking-tight">Office</h1>
+                    <h1 id="office-title" class="m-0 text-[18px] tracking-tight">Headquarters</h1>
                     <p class="studio-roster-description">A shared workspace for your engineering team.</p>
                 </div>
             </div>
@@ -30,7 +30,7 @@
     </ul>
     <div class="office-workspace">
         <section class="office-floor-panel" id="office-living-panel" aria-labelledby="floor-title">
-            <div class="office-panel-heading office-living-heading"><div><h3 id="floor-title">Living Office</h3><small>Select a teammate to inspect their directory details.</small></div>
+            <div class="office-panel-heading office-living-heading"><div><h3 id="floor-title">Virtual HQ</h3><small>Select a teammate to inspect their directory details.</small></div>
                 <div class="office-header-tools">
                     <details class="office-camera-menu">
                         <summary class="btn" aria-label="Camera controls" title="Camera controls"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h16"/></svg></summary>
@@ -53,8 +53,8 @@
                 </button>
                 </div>
             </div>
-            <div class="office-3d" id="office-3d" aria-label="Interactive three-dimensional office">
-                <p id="office-scene-message" role="status">Loading 3D office…</p>
+            <div class="office-3d" id="office-3d" aria-label="Interactive three-dimensional headquarters">
+                <p id="office-scene-message" role="status">Loading Virtual HQ…</p>
                 <div id="office-scene" aria-hidden="true"></div>
                 <p id="office-fullscreen-message" role="status" hidden></p>
             </div>
@@ -95,7 +95,7 @@
             <div class="office-approvals-footer"><button type="button" class="btn" disabled>View all approvals</button></div>
         </aside>
         <dialog class="office-person-dialog office-context" id="office-context" aria-labelledby="office-context-title">
-            <div class="office-context-heading"><h2 id="office-context-title">Office</h2><form method="dialog"><button class="btn" autofocus>Close</button></form></div>
+            <div class="office-context-heading"><h2 id="office-context-title">Headquarters</h2><form method="dialog"><button class="btn" autofocus>Close</button></form></div>
             <p class="sub">Directory snapshot · No live execution</p>
             <section data-context="issues"><p>Issues Raised will appear here when activity tracking is connected. No activity count is available yet.</p></section>
             <section data-context="completed"><p>Tasks Completed will appear here when activity tracking is connected. No activity count is available yet.</p></section>

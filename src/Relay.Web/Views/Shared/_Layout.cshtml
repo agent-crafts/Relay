@@ -48,7 +48,7 @@
         <a class="brand -translate-y-[6px]" asp-controller="Office" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">OS</span></a>
         <div id="workspace-heading" class="navlabel">WORKSPACE</div>
         <nav aria-labelledby="workspace-heading">
-            <a asp-controller="Office" asp-action="Index" class="@navLink" aria-current="@(isOffice ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>Office</span></a>
+            <a asp-controller="Office" asp-action="Index" class="@navLink" aria-current="@(isOffice ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
             @foreach (var item in upcomingItems)
             {
                 <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", item.Icon)<span>@item.Label</span></span>

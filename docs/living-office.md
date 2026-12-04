@@ -1,6 +1,6 @@
-# Living Office
+# Headquarters (HQ)
 
-Approved visual direction: a virtual company operating workspace, with a premium stylized isometric office as the primary surface. The Founder receives a Chief of Staff briefing and can inspect team, meetings, work and attention context on demand. The current preview uses synthetic data only. Future operational visualization may represent active assignments, collaboration, approvals, availability, offline desks and blockers; these are proposed visual metaphors, not approved execution rules or persisted state mappings. Premium licensed 3D assets and real orchestration remain outside the current implementation.
+Approved visual direction: a virtual company operating workspace, with a premium stylized isometric office as the primary surface. The Founder receives a Chief of Staff briefing and can inspect team, meetings, work and attention context on demand. The initial preview used synthetic data; the current view reads the team directory. Future operational visualization may represent active assignments, collaboration, approvals, availability, offline desks and blockers; these are proposed visual metaphors, not approved execution rules or persisted state mappings. Premium licensed 3D assets and real orchestration remain outside the current implementation.
 
 The owner subsequently selected a realistic corporate architectural direction over the stylized game-like look. The current scene is a procedural approximation with neutral finishes, perimeter glazing and corporate furnishings, not a photorealistic deliverable. Licensed human and furniture GLB assets and environment lighting are still required for the target quality.
 
@@ -18,8 +18,12 @@ The approved footer replaces the Team, Meetings, Work and Attention dock with Is
 
 The office supports mouse orbit, right/middle-button or Shift-drag pan, wheel zoom, one-finger orbit and two-finger pan/pinch. Explicit camera buttons provide rotation, tilt, pan, zoom and reset. A stationary primary click selects a character; dragging does not. Camera elevation and zoom are bounded to keep navigation usable. Touch gestures are captured only on the office canvas.
 
-Camera controls are grouped in the Living Office header next to fullscreen, with a collapsible menu on narrower headers. The canvas remains unobstructed.
+Camera controls are grouped in the Virtual HQ header next to fullscreen, with a collapsible menu on narrower headers. The canvas remains unobstructed.
 
 ## Desk animation
 
 Procedural articulated upper-body, head and arm groups preserve the selected avatar profile. Working members illustrate typing and periodic mouse use; Idle and Waiting use relaxed poses and distinct head movement. Blocked and Error retain non-working poses and existing colored status labels. Offline desks remain empty. Animation respects reduced motion and pauses rendering when the document is hidden. These visual poses are status illustrations, not execution telemetry. Walking, meetings and collaboration await activity integration; licensed rigged assets are not included.
+
+## Product naming
+
+The navigation label is HQ, the page title is Headquarters, and the 3D scene is Virtual HQ. The preferred route is `/hq`; the existing Office controller, view paths, internal identifiers and conventional routes remain compatible.
