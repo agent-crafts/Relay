@@ -118,7 +118,7 @@
                         <div class="office-summary-identity">
                             <h4>@person.Name</h4>
                             <small>@person.JobTitle</small>
-                            <small>@(department?.Name ?? "Unassigned department")</small>
+                            <span class="office-summary-department">@(department?.Name ?? "Unassigned department")</span>
                         </div>
                         <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>
                     </header>
