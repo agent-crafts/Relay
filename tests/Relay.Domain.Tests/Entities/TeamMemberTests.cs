@@ -6,7 +6,13 @@ namespace Relay.Domain.Tests.Entities;
 
 public sealed class TeamMemberTests
 {
-    private static TeamMember Create() => TeamMember.Create("Developer", "code", "Engineer", Guid.NewGuid(), Guid.NewGuid(), additionalInstructions: "Focus on backend.");
+    private static TeamMember Create() => TeamMember.Create("Developer", "avatar-01", "Engineer", Guid.NewGuid(), Guid.NewGuid(), additionalInstructions: "Focus on backend.");
+
+    [Fact]
+    public void Create_RejectsUnknownAvatar()
+    {
+        Assert.Throws<ArgumentException>(() => TeamMember.Create("Developer", "unknown", "Engineer", Guid.NewGuid(), Guid.NewGuid()));
+    }
 
     [Fact]
     public void Create_PreservesMemberInstructions()

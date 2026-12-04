@@ -4,7 +4,18 @@
         <div asp-validation-summary="All" role="alert"></div>
         <div class="studio-fields">
         <div class="studio-field"><label for="Name">Name</label><input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" /></div>
-        <div class="studio-field"><label for="Icon">Icon</label><input id="Icon" name="Icon" value="@Model.Form.Icon" required maxlength="100" /></div>
+        <fieldset class="studio-field studio-wide td-avatar-picker">
+            <legend>Avatar</legend>
+            <div class="td-avatar-options">
+                @foreach (var avatar in Relay.Domain.Entities.TeamMemberAvatars.All)
+                {
+                    <label class="td-avatar-option">
+                        <input type="radio" name="Icon" value="@avatar" checked="@(Model.Form.Icon == avatar)" required aria-label="@avatar" />
+                        <img src="@Url.Content("~/images/avatars/" + avatar + ".svg")" alt="" width="44" height="44" />
+                    </label>
+                }
+            </div>
+        </fieldset>
         <div class="studio-field"><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
         <div class="studio-field"><label for="AgentId">Agent</label><select id="AgentId" name="AgentId" required>
             <option value="">Select agent</option>

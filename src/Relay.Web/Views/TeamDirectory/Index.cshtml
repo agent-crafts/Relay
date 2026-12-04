@@ -46,7 +46,7 @@
                             <ul class="td-members" id="@branchId">
                                 @foreach (var member in members)
                                 {
-                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@member.Icon</span><span><strong>@member.Name</strong><small>@member.JobTitle · @member.Status</small><small>Reports to: @(Model.Directory.Members.FirstOrDefault(m => m.Id == member.ReportsToId)?.Name ?? "Principal Engineer")</small></span></div>
+                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@if (Relay.Domain.Entities.TeamMemberAvatars.IsValid(member.Icon)) { <img src="@Url.Content("~/images/avatars/" + member.Icon + ".svg")" alt="" width="32" height="32" /> } else { <span>@(member.Name.Length > 0 ? member.Name.Substring(0, 1) : "?")</span> }</span><span><strong>@member.Name</strong><small>@member.JobTitle · @member.Status</small><small>Reports to: @(Model.Directory.Members.FirstOrDefault(m => m.Id == member.ReportsToId)?.Name ?? "Principal Engineer")</small></span></div>
                                     @if (Model.CanManage)
                                     {
                                         <a class="btn studio-icon-button" asp-action="MemberForm" asp-route-id="@member.Id" data-member-dialog-link aria-label="Edit @member.Name" title="Edit member">@await Html.PartialAsync("_SidebarIcon", "edit")</a>
