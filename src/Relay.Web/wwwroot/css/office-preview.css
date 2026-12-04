@@ -49,3 +49,12 @@
 .office-3d-ready + .office-floor .office-seat { width:36px;height:36px; }
 .office-3d-ready + .office-floor .office-seat img { width:30px;height:30px; }
 @media(min-width:1150px){ .office-workspace { grid-template-columns:minmax(0,1fr) 250px; } }
+
+.office-heading-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.office-heading-actions .btn,.office-activity-heading .btn { min-height:44px; }
+.office-workspace { display:block; position:relative; }
+.office-3d { height:clamp(440px,72vh,850px); background:#e7e9e3; }
+.office-activity { position:absolute; z-index:3; top:0; right:0; width:min(340px,100%); max-height:100%; overflow:auto; box-shadow:0 12px 36px #19292326; }
+.office-activity[hidden] { display:none; }
+.office-activity-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+@media(max-width:560px){ .office-3d { height:440px; } }

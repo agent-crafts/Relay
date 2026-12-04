@@ -5,11 +5,13 @@ const roster = [...document.querySelectorAll('[data-office-person]')];
 async function initialize() {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     const scene = new T.Scene();
-    scene.background = new T.Color(0xdce5df);
+    scene.background = new T.Color(0xe7e9e3);
     const camera = new T.PerspectiveCamera(42, 1, .1, 150);
     const renderer = new T.WebGLRenderer({ antialias:true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     host.append(renderer.domElement);
     scene.add(new T.HemisphereLight(0xffffff,0x82917c,2.1));
@@ -19,7 +21,7 @@ async function initialize() {
     Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:.5,far:50});
     sun.shadow.bias=-.0005; scene.add(sun);
     const material = (color, extra={}) => new T.MeshStandardMaterial({color,roughness:.75,...extra});
-    const wood=material(0xb68e61), wall=material(0xf5f4ed), frame=material(0x405b50), metal=material(0x46534f), screen=material(0x172f37,{emissive:0x173c48,emissiveIntensity:.5});
+    const wood=material(0xc49b70), wall=material(0xf5f4ed), frame=material(0x405b50), metal=material(0x46534f), screen=material(0x172f37,{emissive:0x173c48,emissiveIntensity:.5});
     const glass=material(0xadd4d4,{transparent:true,opacity:.23,depthWrite:false});
     function mesh(geometry,mat,x,y,z,parent=scene) {
         const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
@@ -28,11 +30,16 @@ async function initialize() {
     const sphere=(r,mat,x,y,z,parent)=>mesh(new T.SphereGeometry(r,20,12),mat,x,y,z,parent);
     const cylinder=(r,h,mat,x,y,z,parent)=>mesh(new T.CylinderGeometry(r,r,h,16),mat,x,y,z,parent);
     box(22,.35,16,frame,0,-.2,0);
-    box(21.7,.12,15.7,material(0xd4c9b6),0,0,0);
+    const floorCanvas=document.createElement('canvas');floorCanvas.width=512;floorCanvas.height=512;
+    const fc=floorCanvas.getContext('2d');const tones=['#c6a57e','#d4b58e','#cfae86','#dfc29b'];
+    for(let row=0;row<16;row++){for(let col=-1;col<4;col++){const x=col*160+(row%2)*80;fc.fillStyle=tones[((row*3+col)%4+4)%4];fc.fillRect(x,row*32,159,31);fc.strokeStyle='#9e795b35';for(let k=0;k<3;k++){fc.beginPath();fc.moveTo(x+8,row*32+7+k*7);fc.lineTo(x+150,row*32+9+k*7);fc.stroke();}}}
+    const floorTexture=new T.CanvasTexture(floorCanvas);floorTexture.colorSpace=T.SRGBColorSpace;floorTexture.wrapS=floorTexture.wrapT=T.RepeatWrapping;floorTexture.repeat.set(4,3);
+    box(21.7,.12,15.7,material(0xffffff,{map:floorTexture}),0,0,0);
     const rooms=[[-6,-4,9,6,0xded6c4],[5,-4,10,6,0xcbd9cd],[-6,3.5,9,6,0xcbd8dc],[5,3.5,10,6,0xd9d1df]];
     for(const [x,z,w,d,color] of rooms){
-        box(w,.06,d,material(color),x,.09,z);
+        box(w*.84,.025,d*.76,material(color),x,.075,z);
         box(w,1.65,.13,wall,x,.88,z-d/2);
+        box(w,.12,.19,wood,x,.18,z-d/2);
         box(.13,1.65,d,wall,x-w/2,.88,z);
         box(w,.13,.13,frame,x,1.76,z-d/2);
         // Glass frontage with an open doorway.
@@ -46,13 +53,14 @@ async function initialize() {
     }
     for(const [x,z] of [[-10,-7],[9,-7],[-10,6],[9,6],[0,-7]])plant(x,z);
     const people=[];
+    const moving=[];
     function workstation(x,z,index){
         const g=new T.Group();g.position.set(x,0,z);scene.add(g);
         box(2.05,.13,.95,wood,0,1.02,0,g);
         for(const a of [-.86,.86])for(const b of [-.34,.34])box(.08,.95,.08,metal,a,.53,b,g);
         box(.8,.48,.09,metal,0,1.43,-.27,g);box(.73,.41,.025,screen,0,1.43,-.213,g);
         box(.07,.18,.07,metal,0,1.16,-.27,g);box(.32,.04,.23,metal,0,1.1,-.27,g);
-        box(.58,.035,.2,wall,0,1.105,.22,g);cylinder(.09,.15,wall,.78,1.16,.12,g);
+        box(.58,.035,.2,wall,0,1.105,.22,g);for(let i=0;i<9;i++)box(.045,.012,.12,metal,-.24+i*.06,1.129,.22,g);box(.12,.04,.2,metal,.45,1.12,.22,g);box(.25,.035,.32,material(0xe6e5d6),-.72,1.11,.1,g);cylinder(.09,.15,wall,.78,1.16,.12,g);
         box(.7,.13,.7,metal,0,.64,1.05,g);box(.7,.66,.13,metal,0,.99,1.38,g);cylinder(.08,.52,metal,0,.33,1.05,g);
         const person=new T.Group();person.position.set(0,0,.95);g.add(person);
         const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index]);
@@ -60,8 +68,13 @@ async function initialize() {
         const pants=material(0x34434a), hair=material(0x382b25);
         const torso=mesh(new T.CapsuleGeometry(.23,.38,5,12),shirt,0,1.03,0,person);torso.scale.set(1,1,.7);
         cylinder(.09,.15,skin,0,1.39,0,person);
-        const head=sphere(.21,skin,0,1.58,0,person);head.scale.set(.88,1.12,.92);
-        const cap=sphere(.215,hair,0,1.67,.035,person);cap.scale.set(.94,.65,.95);
+        const head=sphere(.24,skin,0,1.58,0,person);head.scale.set(.88,1.12,.92);
+        const cap=sphere(.245,hair,0,1.69,.035,person);cap.scale.set(.94,.65,.95);
+        const eyes=material(0x332a26);
+        for(const side of [-1,1]){sphere(.025,eyes,side*.078,1.60,-.211,person);sphere(.052,skin,side*.21,1.57,0,person);}
+        sphere(.04,skin,0,1.55,-.23,person);
+        if(index===0||index===2||index===5){const back=sphere(.18,hair,0,1.52,.13,person);back.scale.set(1,1.6,.65);}
+        moving.push({person,head,index});
         for(const side of [-1,1]){
             const arm=mesh(new T.CapsuleGeometry(.085,.29,4,8),shirt,side*.27,1.06,-.13,person);arm.rotation.x=-.9;
             sphere(.085,skin,side*.27,.98,-.38,person);
@@ -78,12 +91,27 @@ async function initialize() {
     box(2.6,.12,2.4,wood,0,.94,0);
     for(const x of [-.9,.9])box(.12,.88,1.7,metal,x,.48,0);
     for(const z of [-1.65,1.65])for(const x of [-.65,.65]){box(.6,.12,.6,metal,x,.56,z);box(.6,.6,.1,metal,x,.88,z+Math.sign(z)*.27);cylinder(.07,.46,metal,x,.3,z);}
-    let angle=.72, distance=29;
+    // Lounge and storage furniture give the connected floor a lived-in character.
+    const upholstery=material(0x789486),cream=material(0xf2e9d9);
+    box(3,.25,.95,upholstery,-7,.43,6);box(3,.65,.2,upholstery,-7,.78,6.4);
+    for(const x of [-8.4,-5.6])box(.2,.45,.95,upholstery,x,.65,6);
+    for(const x of [-7.7,-6.3]){const cushion=box(.42,.35,.16,cream,x,.8,6.22);cushion.rotation.z=.15;}
+    cylinder(.65,.12,wood,-7,.52,4.85);cylinder(.12,.44,metal,-7,.27,4.85);
+    for(const [x,z] of [[-9,-6],[9,-6],[9,5]]){box(1.5,.9,.42,wood,x,.52,z);for(let i=0;i<3;i++)box(.42,.035,.04,metal,x-.5+i*.5,.65,z+.23);}
+    let angle=.72, distance=25;
     function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const r=distance*Math.max(1,.95/camera.aspect);camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
-    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=29;break;}render();}));
+    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=25;break;}render();}));
     const ray=new T.Raycaster();
     renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();});
     new ResizeObserver(render).observe(host);render();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let last=0;
+    renderer.setAnimationLoop(time=>{
+        if(reduced.matches||document.hidden||time-last<50)return;
+        last=time;
+        for(const {person,index} of moving){if(roster[index].dataset.status==='Working')person.rotation.y=Math.sin(time*.0015+index)*.045;}
+        renderer.render(scene,camera);
+    });
     document.getElementById('office-3d').classList.add('office-3d-ready');
     message.textContent='3D preview · Rotate or zoom using the controls. Select a character for details.';
 }

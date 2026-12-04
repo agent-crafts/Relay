@@ -10,7 +10,7 @@
 <section class="office-preview" aria-labelledby="office-title">
     <div class="office-heading">
         <div><div class="kicker">ENGINEERING HQ</div><h2 id="office-title">Office</h2><p class="sub">A shared workspace for your engineering team.</p></div>
-        <span class="office-demo">Static preview · Demo data</span>
+        <div class="office-heading-actions"><span class="office-demo">Static preview · Demo data</span><button type="button" class="btn" id="office-activity-toggle" aria-controls="office-activity" aria-expanded="false">Activity</button></div>
     </div>
     <div class="office-summary" aria-label="Sample team status">
         <span><strong>6</strong> Employees</span><span><strong>4</strong> Working</span><span><strong>1</strong> Idle</span><span><strong>1</strong> Waiting</span>
@@ -53,8 +53,8 @@
                 </section>
             </div>
         </section>
-        <aside class="office-activity" aria-labelledby="activity-title">
-            <div class="office-panel-heading"><h3 id="activity-title">Activity</h3><small>Sample timeline · Not live</small></div>
+        <aside class="office-activity" id="office-activity" aria-labelledby="activity-title" hidden>
+            <div class="office-panel-heading office-activity-heading"><div><h3 id="activity-title">Activity</h3><small>Sample timeline · Not live</small></div><button type="button" class="btn" id="office-activity-close">Close</button></div>
             <ol class="office-events">
                 <li><span class="office-event-dot"></span><div><small>09:42 · Engineering</small><strong>Imani Cole</strong><p>Started implementing API endpoints.</p></div></li>
                 <li><span class="office-event-dot"></span><div><small>09:35 · Quality &amp; Review</small><strong>Ava Brooks</strong><p>Reviewing the architecture proposal.</p></div></li>
