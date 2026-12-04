@@ -13,3 +13,7 @@ Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG
 ## Operational insights
 
 The approved footer replaces the Team, Meetings, Work and Attention dock with Issues Raised, Tasks Completed, Decisions Made and Recommendations. The intended reporting window is since the founder's last visit; activity tracking and visit checkpoints are not implemented. Counts are explicitly unavailable and each card opens an explanatory placeholder rather than fictional events. Team inspection remains available through a header control. Pending Approvals remains a separate panel.
+
+## Camera interaction
+
+The office supports mouse orbit, right/middle-button or Shift-drag pan, wheel zoom, one-finger orbit and two-finger pan/pinch. Explicit camera buttons provide rotation, tilt, pan, zoom and reset. A stationary primary click selects a character; dragging does not. Camera elevation and zoom are bounded to keep navigation usable. Touch gestures are captured only on the office canvas.

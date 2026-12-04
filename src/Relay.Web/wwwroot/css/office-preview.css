@@ -111,3 +111,7 @@
 .office-insights .office-dock span { font-size:12px; overflow-wrap:anywhere; }
 .office-living-heading > div { flex:1; min-width:0; }
 #office-living-panel:fullscreen .office-insights { flex:none; }
+
+#office-scene canvas { touch-action:none; cursor:grab; }
+#office-scene canvas.office-camera-dragging { cursor:grabbing; }
+.office-camera-controls { right:auto; max-width:calc(100% - 20px); }

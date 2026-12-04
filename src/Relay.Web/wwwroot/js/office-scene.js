@@ -117,11 +117,77 @@ async function initialize() {
     }
     for(const {x,z,w,d,indices} of rooms)indices.forEach((index,i)=>workstation(x-w/2+2+(i%4)*3,z-d/2+1.4+Math.floor(i/4)*3.5,index));
     const defaultDistance=Math.max(10,extent*1.05);
-    let angle=.72, distance=defaultDistance;
-    function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=extent*1.8;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
-    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(5,distance*.85);break;case 'out':distance=Math.min(defaultDistance*3,distance/ .85);break;case 'reset':angle=.72;distance=defaultDistance;break;}render();}));
-    const ray=new T.Raycaster();
-    renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();});
+    const defaultElevation=Math.atan(.78);
+    let angle=.72,elevation=defaultElevation,distance=defaultDistance;
+    const target=new T.Vector3();
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    function render(){
+        const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+        renderer.setSize(w,h,false);
+        const aspect=w/h,half=distance*.43*Math.max(1,1.35/aspect);
+        camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
+        const r=extent*1.8/Math.cos(defaultElevation);
+        camera.position.set(Math.sin(angle)*Math.cos(elevation)*r,Math.sin(elevation)*r,Math.cos(angle)*Math.cos(elevation)*r).add(target);
+        camera.lookAt(target);camera.updateMatrixWorld();renderer.render(scene,camera);
+    }
+    function orbit(dx,dy){angle-=dx*.008;elevation=clamp(elevation+dy*.008,.08,Math.PI/2-.025);}
+    function pan(dx,dy){
+        const scale=(camera.top-camera.bottom)/Math.max(1,host.clientHeight);
+        target.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0),-dx*scale);
+        target.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld,1),dy*scale);
+    }
+    function zoom(factor){distance=clamp(distance*factor,Math.min(5,defaultDistance*.25),defaultDistance*3);}
+    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{
+        switch(b.dataset.camera){
+            case 'left':angle-=.35;break;case 'right':angle+=.35;break;
+            case 'up':elevation=clamp(elevation+.18,.08,Math.PI/2-.025);break;
+            case 'down':elevation=clamp(elevation-.18,.08,Math.PI/2-.025);break;
+            case 'pan-left':pan(-60,0);break;case 'pan-right':pan(60,0);break;
+            case 'pan-up':pan(0,-60);break;case 'pan-down':pan(0,60);break;
+            case 'in':zoom(.85);break;case 'out':zoom(1/.85);break;
+            case 'reset':angle=.72;elevation=defaultElevation;distance=defaultDistance;target.set(0,0,0);break;
+        }render();
+    }));
+    const canvas=renderer.domElement,ray=new T.Raycaster(),pointers=new Map();
+    let dragged=false,origin=null;
+    function selectPerson(e){
+        const r=canvas.getBoundingClientRect();
+        ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
+        const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();
+    }
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+    canvas.addEventListener('wheel',e=>{e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?host.clientHeight:1);zoom(Math.exp(clamp(delta,-500,500)*.0015));render();},{passive:false});
+    canvas.addEventListener('pointerdown',e=>{
+        if(e.pointerType==='mouse'&&![0,1,2].includes(e.button))return;
+        if(!pointers.size){dragged=false;origin={x:e.clientX,y:e.clientY};}
+        else dragged=true;
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button!==0||e.shiftKey});
+        canvas.setPointerCapture(e.pointerId);canvas.classList.add('office-camera-dragging');
+    });
+    canvas.addEventListener('pointermove',e=>{
+        const old=pointers.get(e.pointerId);if(!old)return;
+        const next={...old,x:e.clientX,y:e.clientY};
+        const dx=next.x-old.x,dy=next.y-old.y;
+        if(origin&&Math.hypot(next.x-origin.x,next.y-origin.y)>4)dragged=true;
+        if(pointers.size===2){
+            const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+            const before=Math.hypot(old.x-other.x,old.y-other.y),after=Math.hypot(next.x-other.x,next.y-other.y);
+            if(before>1&&after>1)zoom(before/after);
+            pan(dx/2,dy/2);dragged=true;
+        }else if(pointers.size===1&&dragged){if(old.pan||e.shiftKey)pan(dx,dy);else orbit(dx,dy);}
+        pointers.set(e.pointerId,next);if(dragged)render();
+    });
+    function finish(e,select){
+        if(!pointers.has(e.pointerId))return;
+        const click=select&&!dragged&&pointers.size===1&&e.button===0;
+        pointers.delete(e.pointerId);
+        if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+        if(!pointers.size){canvas.classList.remove('office-camera-dragging');origin=null;}
+        if(click)selectPerson(e);
+    }
+    canvas.addEventListener('pointerup',e=>finish(e,true));
+    canvas.addEventListener('pointercancel',e=>finish(e,false));
+    canvas.addEventListener('lostpointercapture',e=>finish(e,false));
     new ResizeObserver(render).observe(host);render();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let last=0;
