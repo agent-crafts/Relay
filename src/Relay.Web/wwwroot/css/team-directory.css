@@ -126,3 +126,14 @@
 .td-department-chevron { display: block; flex: none; width: 12px; height: 12px; align-self: center; transform-box: view-box; transform-origin: 50% 50%; transition: transform 160ms ease; }
 .td-department[aria-expanded="false"] .td-department-chevron { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) { .td-department-chevron { transition: none; } }
+
+/* Anchor each reporting subtree to its manager, not the subtree width. */
+.td-org-member { align-items: center; width: max-content; min-width: 100%; }
+.td-org-member > .td-org-children { align-self: center; }
+.td-org-member > .td-member-card { align-self: center; }
+.td-org-members { align-items: flex-start; }
+.td-org-member::before { width: calc(50% + 10px); z-index: 0; }
+.td-org-member > .td-member-card { position: relative; z-index: 1; }
+.td-org-member:last-child::after { pointer-events: none; }
+.td-org-children::before { height: 10px; }
+.td-org-children > .td-org-branch::before { top: 0; }
