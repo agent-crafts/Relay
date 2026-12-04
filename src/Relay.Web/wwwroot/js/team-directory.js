@@ -46,11 +46,7 @@
         tree.querySelectorAll('.td-org-children').forEach(group => {
             const parent = group.parentElement;
             const manager = parent.querySelector(':scope > .td-member-card, :scope > .td-root');
-            group.querySelectorAll(':scope > .td-org-branch').forEach(branch => {
-                const department = branch.querySelector(':scope > .td-department');
-                connect(manager, department, 'top');
-                branch.querySelectorAll(':scope > .td-org-members > .td-org-member > .td-member-card').forEach(card => connect(department, card, 'left'));
-            });
+            group.querySelectorAll(':scope > .td-org-member > .td-member-card').forEach(card => connect(manager, card, 'top'));
         });
     }
     const observer = new ResizeObserver(scheduleEdges);

@@ -56,7 +56,12 @@
                 <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>Principal Engineer</strong><small>Human · Owner</small></span></div>
                 @if (roots.Count > 0)
                 {
-                    <partial name="_OrganizationDepartments" model="roots" />
+                    <ul class="td-org-children">
+                        @foreach (var root in roots)
+                        {
+                            <partial name="_OrganizationBranch" model="root" />
+                        }
+                    </ul>
                 }
                 else { <p>No team members yet.</p> }
                 @if (unplaced.Count > 0)
