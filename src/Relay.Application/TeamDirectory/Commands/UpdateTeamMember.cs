@@ -9,7 +9,7 @@ public sealed record UpdateTeamMemberCommand(Guid MemberId, string Name, string 
 public sealed class UpdateTeamMemberHandler(ITeamDirectoryRepository directory)
 {
     public Task<TeamMemberSaveResult> HandleAsync(UpdateTeamMemberCommand command, CancellationToken token = default) =>
-        directory.SaveMemberAsync(TeamMember.Create(command.Name, command.Icon, command.JobTitle,
+        directory.UpdateAsync(command.MemberId, TeamMember.Create(command.Name, command.Icon, command.JobTitle,
             command.AgentId, command.DepartmentId, command.Description, command.AdditionalInstructions),
-            command.MemberId, command.ReportsToId, token);
+            command.ReportsToId, token);
 }

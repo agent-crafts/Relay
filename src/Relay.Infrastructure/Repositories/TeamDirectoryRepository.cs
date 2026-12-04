@@ -22,7 +22,13 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
                 m.AgentId, m.DepartmentId, m.ReportsToId, m.Status)).Future();
         return new TeamDirectoryResult(await departments.ToListAsync(token), await members.ToListAsync(token));
     }
-    public Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token) =>
+    public Task<TeamMemberSaveResult> CreateAsync(TeamMember member, Guid? reportsToId, CancellationToken token) =>
+        SaveMemberAsync(member, null, reportsToId, token);
+
+    public Task<TeamMemberSaveResult> UpdateAsync(Guid id, TeamMember member, Guid? reportsToId, CancellationToken token) =>
+        SaveMemberAsync(member, id, reportsToId, token);
+
+    private Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token) =>
         WriteAsync(async () =>
         {
             var agents = context.Agents.Where(a => a.Id == member.AgentId).Select(a => a.Id).Future();
@@ -41,7 +47,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
             return TeamMemberSaveResult.Saved;
         }, token);
 
-    public Task<TeamMemberSaveResult> DeleteMemberAsync(Guid id, CancellationToken token) =>
+    public Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
         WriteAsync(async () =>
         {
             var members = context.TeamMembers.Where(m => m.Id == id).Future();

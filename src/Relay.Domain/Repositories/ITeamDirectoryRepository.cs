@@ -7,8 +7,9 @@ public interface ITeamDirectoryRepository
 {
     Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
     Task<TeamDirectoryResult> ListAsync(CancellationToken token);
-    Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token);
-    Task<TeamMemberSaveResult> DeleteMemberAsync(Guid id, CancellationToken token);
+    Task<TeamMemberSaveResult> CreateAsync(TeamMember member, Guid? reportsToId, CancellationToken token);
+    Task<TeamMemberSaveResult> UpdateAsync(Guid id, TeamMember member, Guid? reportsToId, CancellationToken token);
+    Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token);
 }
 
 public sealed record DepartmentSummary(Guid Id, string Name);

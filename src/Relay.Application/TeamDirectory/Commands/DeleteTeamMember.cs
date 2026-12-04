@@ -7,5 +7,5 @@ public sealed record DeleteTeamMemberCommand(Guid MemberId);
 public sealed class DeleteTeamMemberHandler(ITeamDirectoryRepository directory)
 {
     public Task<TeamMemberSaveResult> HandleAsync(DeleteTeamMemberCommand command, CancellationToken token = default) =>
-        directory.DeleteMemberAsync(command.MemberId, token);
+        directory.DeleteAsync(command.MemberId, token);
 }
