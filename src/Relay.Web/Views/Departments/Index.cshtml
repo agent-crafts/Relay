@@ -51,7 +51,6 @@
             </ul>
         </section>
     }
-</section>
 <dialog class="studio-profile-dialog" id="department-create" aria-labelledby="department-create-title">
     <form class="studio-form" asp-action="Create" method="post" data-agent-save>
         <div class="studio-dialog-heading"><h2 id="department-create-title">Add department</h2></div>
@@ -85,10 +84,10 @@
     <dialog class="studio-profile-dialog" id="department-delete-@department.Id" aria-labelledby="department-delete-title-@department.Id">
         <form class="studio-form" asp-action="Delete" asp-route-id="@department.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="department-delete-title-@department.Id">Delete department?</h2></div>
-            <div class="studio-fields"><div class="studio-field studio-wide"><p>Delete @department.Name? Departments with active members cannot be deleted.</p></div></div>
+            <div class="studio-delete-message"><p>Delete @department.Name? Departments with active members cannot be deleted.</p></div>
             <div class="studio-footer">
                 <button type="button" class="btn" data-close-department-dialog autofocus>Cancel</button>
-                <button type="submit" class="btn primary">
+                <button type="submit" class="btn studio-danger">
                     <partial name="_SaveButtonIndicator" />
                     Delete department
                 </button>
@@ -96,6 +95,7 @@
         </form>
     </dialog>
 }
+</section>
 @section Scripts {
     <script defer src="~/js/departments.js" asp-append-version="true"></script>
 }
