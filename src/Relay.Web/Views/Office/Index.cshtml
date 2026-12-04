@@ -31,7 +31,7 @@
     </ul>
     <div class="office-workspace">
         <section class="office-floor-panel" aria-labelledby="floor-title">
-            <div class="office-panel-heading"><h3 id="floor-title">Office floor</h3><small>Select a teammate to inspect their directory details.</small></div>
+            <div class="office-panel-heading"><h3 id="floor-title">Living Office</h3><small>Select a teammate to inspect their directory details.</small></div>
             <div class="office-3d" id="office-3d" aria-label="Interactive three-dimensional office">
                 <div class="office-camera-controls" aria-label="Camera controls">
                     <button class="btn" type="button" data-camera="left" aria-label="Rotate left">↶</button>
@@ -64,6 +64,13 @@
                 @if (rooms.Length == 0) { <p>Create a department in Settings to begin building your office.</p> }
             </div>
         </section>
+        <aside class="office-approvals panel" aria-labelledby="office-approvals-title">
+            <div class="office-panel-heading"><h3 id="office-approvals-title">Pending Approvals</h3></div>
+            <div class="office-approvals-content">
+                <p class="sub">Approval requests are not connected yet.</p>
+            </div>
+            <div class="office-approvals-footer"><button type="button" class="btn" disabled>View all approvals</button></div>
+        </aside>
         <dialog class="office-person-dialog office-context" id="office-context" aria-labelledby="office-context-title">
             <div class="office-context-heading"><h2 id="office-context-title">Office</h2><form method="dialog"><button class="btn" autofocus>Close</button></form></div>
             <p class="sub">Directory snapshot · No live execution</p>
