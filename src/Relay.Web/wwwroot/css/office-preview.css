@@ -146,9 +146,9 @@
 @media (min-width:800px) { .office-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:1280px) { .office-summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .office-summary-card { display:flex; flex-direction:column; gap:0; padding:0; margin:0; min-width:0; overflow-wrap:anywhere; overflow:hidden; }
-.office-summary-person { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#edf4ef; padding:16px; border-bottom:1px solid var(--line); }
+.office-summary-card > .office-summary-person { position:static; height:auto; min-height:84px; flex:none; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#edf4ef; padding:14px 16px; border-bottom:1px solid var(--line); }
 .office-summary-person img { flex:none; border-radius:50%; }
-.office-summary-identity { flex:1; min-width:100px; }
+.office-summary-identity { flex:1; min-width:100px; line-height:1.4; }
 .office-summary-identity h4 { margin:0; font-size:14px; }
 .office-summary-identity small { display:block; color:var(--muted); font-size:12px; }
 .office-summary-status { display:flex; align-items:center; gap:6px; font-size:12px; }
