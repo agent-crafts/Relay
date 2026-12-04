@@ -1,15 +1,64 @@
 @{
     ViewData["Title"] = "Office";
+    var rooms = new[] {
+        (Name: "Executive Office", Tone: "executive", People: new[] { (Name: "Mira Chen", Role: "Chief of Staff", Avatar: "avatar-01", Status: "Working", Task: "Preparing delivery plan") }),
+        (Name: "Engineering", Tone: "engineering", People: new[] { (Name: "Theo Park", Role: "Architect", Avatar: "avatar-02", Status: "Working", Task: "Designing API contracts"), (Name: "Imani Cole", Role: "Engineer", Avatar: "avatar-03", Status: "Working", Task: "Implementing API endpoints") }),
+        (Name: "Research Lab", Tone: "research", People: new[] { (Name: "Sam Reed", Role: "Researcher", Avatar: "avatar-04", Status: "Idle", Task: "Available for research") }),
+        (Name: "Quality & Review", Tone: "quality", People: new[] { (Name: "Leo Silva", Role: "QA Engineer", Avatar: "avatar-05", Status: "Waiting", Task: "Waiting for build"), (Name: "Ava Brooks", Role: "Reviewer", Avatar: "avatar-06", Status: "Working", Task: "Reviewing architecture") })
+    };
 }
-<section class="hero" aria-labelledby="hq-title">
-    <div><div class="micro">HEADQUARTERS · 01</div><h2 id="hq-title">Engineering HQ</h2><p>Planning starts in the executive office. Engineering, research, and quality turn those plans into reviewed work.</p></div>
-</section>
-<section id="departments" tabindex="-1" aria-labelledby="departments-title">
-    <div class="section-heading"><div class="kicker">ORGANIZATION</div><h2 id="departments-title">Departments</h2></div>
-    <div class="grid">
-        <article class="panel padded"><span class="tag">01 / EXECUTIVE</span><h3>Executive office</h3><p>Set priorities, coordinate assignments, and resolve decisions that need human review.</p></article>
-        <article class="panel padded"><span class="tag">02 / DELIVERY</span><h3>Engineering</h3><p>Design systems and implement approved changes.</p></article>
-        <article class="panel padded"><span class="tag">03 / DISCOVERY</span><h3>Research lab</h3><p>Compare alternatives and document the evidence behind recommendations.</p></article>
-        <article class="panel padded"><span class="tag">04 / VALIDATION</span><h3>Quality &amp; review</h3><p>Test deliverables and review changes against their acceptance criteria.</p></article>
+<section class="office-preview" aria-labelledby="office-title">
+    <div class="office-heading">
+        <div><div class="kicker">ENGINEERING HQ</div><h2 id="office-title">Office</h2><p class="sub">A shared workspace for your engineering team.</p></div>
+        <span class="office-demo">Static preview · Demo data</span>
     </div>
+    <div class="office-summary" aria-label="Sample team status">
+        <span><strong>6</strong> Employees</span><span><strong>4</strong> Working</span><span><strong>1</strong> Idle</span><span><strong>1</strong> Waiting</span>
+    </div>
+    <div class="office-workspace">
+        <section class="office-floor-panel" aria-labelledby="floor-title">
+            <div class="office-panel-heading"><h3 id="floor-title">Office floor</h3><small>Select a teammate to inspect their sample activity.</small></div>
+            <div class="office-floor">
+                @foreach (var room in rooms)
+                {
+                    <section class="office-room office-room--@room.Tone" aria-label="@room.Name">
+                        <div class="office-room-heading"><h3>@room.Name</h3><small>@room.People.Length desks</small></div>
+                        <div class="office-desks">
+                            @foreach (var person in room.People)
+                            {
+                                <button type="button" class="office-person" data-office-person data-name="@person.Name" data-role="@person.Role" data-department="@room.Name" data-status="@person.Status" data-task="@person.Task" aria-haspopup="dialog" aria-controls="office-person-dialog">
+                                    <span class="office-desk" aria-hidden="true"><span class="office-monitor"></span><span class="office-keyboard"></span><span class="office-mug"></span></span>
+                                    <span class="office-seat"><img src="@Url.Content("~/images/avatars/" + person.Avatar + ".svg")" alt="" width="48" height="48" /><span class="office-led office-led--@person.Status.ToLowerInvariant()" aria-hidden="true"></span></span>
+                                    <strong>@person.Name</strong><small>@person.Role</small><span class="office-person-status">@person.Status</span>
+                                </button>
+                            }
+                        </div>
+                    </section>
+                }
+                <section class="office-meeting" aria-labelledby="meeting-title">
+                    <div><h3 id="meeting-title">Meeting room</h3><small>Architecture sync · Sample agenda</small></div>
+                    <div class="office-meeting-table" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <small>Shared collaboration space</small>
+                </section>
+            </div>
+        </section>
+        <aside class="office-activity" aria-labelledby="activity-title">
+            <div class="office-panel-heading"><h3 id="activity-title">Activity</h3><small>Sample timeline · Not live</small></div>
+            <ol class="office-events">
+                <li><span class="office-event-dot"></span><div><small>09:42 · Engineering</small><strong>Imani Cole</strong><p>Started implementing API endpoints.</p></div></li>
+                <li><span class="office-event-dot"></span><div><small>09:35 · Quality &amp; Review</small><strong>Ava Brooks</strong><p>Reviewing the architecture proposal.</p></div></li>
+                <li><span class="office-event-dot"></span><div><small>09:20 · Executive Office</small><strong>Mira Chen</strong><p>Prepared the delivery plan.</p></div></li>
+                <li><span class="office-event-dot"></span><div><small>09:10 · Quality &amp; Review</small><strong>Leo Silva</strong><p>Waiting for the next build.</p></div></li>
+            </ol>
+            <div class="office-discussion"><div class="kicker">SAMPLE DISCUSSION</div><h3>Architecture sync</h3><p><strong>Theo:</strong> Let's agree on the API boundary before implementation.</p><p><strong>Ava:</strong> I'll review the proposed contracts.</p></div>
+        </aside>
+    </div>
+    <dialog id="office-person-dialog" class="office-person-dialog" aria-labelledby="office-person-name">
+        <h2 id="office-person-name"></h2><p id="office-person-role" class="sub"></p>
+        <dl><dt>Department</dt><dd id="office-person-department"></dd><dt>Sample status</dt><dd id="office-person-status"></dd><dt>Sample assignment</dt><dd id="office-person-task"></dd></dl>
+        <form method="dialog"><button class="btn" autofocus>Close</button></form>
+    </dialog>
 </section>
+@section Scripts {
+    <script defer src="~/js/office-preview.js" asp-append-version="true"></script>
+}
