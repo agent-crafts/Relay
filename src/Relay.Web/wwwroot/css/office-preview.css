@@ -125,7 +125,9 @@
 .office-camera-menu summary { display:grid; place-items:center; width:44px; min-height:44px; list-style:none; cursor:pointer; }
 .office-camera-menu summary::-webkit-details-marker { display:none; }
 .office-camera-menu .office-camera-controls { position:absolute; top:calc(100% + 6px); left:auto; right:0; max-width:none; width: min(240px, 70vw); padding:8px; border:1px solid var(--line); border-radius:9px; background:white; box-shadow:0 8px 24px #19292326; z-index:5; }
-.office-camera-menu .office-camera-controls .btn, .office-header-tools .office-fullscreen-toggle { display:grid; place-items:center; padding:4px; min-width:36px; min-height:36px; }
+.office-camera-menu .office-camera-controls .btn, .office-header-tools .office-fullscreen-toggle { display:grid; place-items:center; padding:4px; min-width:32px; min-height:32px; }
+.office-camera-menu .office-camera-controls .btn svg, .office-header-tools .office-fullscreen-toggle svg { width:16px; height:16px; }
+@media (pointer:coarse) { .office-camera-menu .office-camera-controls .btn, .office-header-tools .office-fullscreen-toggle { min-width:44px; min-height:44px; } }
 .office-header-tools .office-fullscreen-toggle[hidden] { display:none; }
 @container (min-width:720px) { .office-camera-menu summary { display:none; } .office-camera-menu:not([open]) > .office-camera-controls, .office-camera-menu > .office-camera-controls { display:flex; position:static; width:auto; padding:0; border:0; box-shadow:none; gap:3px; content-visibility:visible; } }
 
