@@ -4,7 +4,6 @@
         <div asp-validation-summary="All" role="alert"></div>
         <div class="studio-fields">
         <div class="studio-field studio-wide">
-            <label for="Name">Name</label>
             <div class="td-name-row">
                 <details class="td-avatar-dropdown" data-avatar-picker>
                     <summary class="td-avatar-trigger" aria-label="Choose member avatar" title="Choose member avatar">
@@ -24,7 +23,10 @@
                         </div>
                     </div>
                 </details>
-                <input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" />
+                <div class="studio-field td-name-field">
+                    <label for="Name">Name</label>
+                    <input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" />
+                </div>
             </div>
         </div>
         <div class="studio-field"><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
