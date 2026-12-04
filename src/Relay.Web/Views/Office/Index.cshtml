@@ -18,7 +18,18 @@
     <div class="office-workspace">
         <section class="office-floor-panel" aria-labelledby="floor-title">
             <div class="office-panel-heading"><h3 id="floor-title">Office floor</h3><small>Select a teammate to inspect their sample activity.</small></div>
-            <div class="office-floor">
+            <div class="office-3d" id="office-3d" aria-label="Interactive three-dimensional sample office">
+                <div class="office-camera-controls" aria-label="Camera controls">
+                    <button class="btn" type="button" data-camera="left" aria-label="Rotate left">↶</button>
+                    <button class="btn" type="button" data-camera="right" aria-label="Rotate right">↷</button>
+                    <button class="btn" type="button" data-camera="in" aria-label="Zoom in">+</button>
+                    <button class="btn" type="button" data-camera="out" aria-label="Zoom out">−</button>
+                    <button class="btn" type="button" data-camera="reset">Reset</button>
+                </div>
+                <p id="office-scene-message" role="status">Loading 3D office…</p>
+                <div id="office-scene" aria-hidden="true"></div>
+            </div>
+            <div class="office-floor" id="office-roster">
                 @foreach (var room in rooms)
                 {
                     <section class="office-room office-room--@room.Tone" aria-label="@room.Name">
@@ -61,4 +72,5 @@
 </section>
 @section Scripts {
     <script defer src="~/js/office-preview.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/office-scene.js" asp-append-version="true"></script>
 }

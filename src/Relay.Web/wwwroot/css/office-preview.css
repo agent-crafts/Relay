@@ -34,3 +34,18 @@
 .office-person-dialog { width:min(420px,calc(100% - 24px)); border:1px solid var(--line); border-radius:12px; padding:22px; color:var(--ink); }.office-person-dialog::backdrop { background:#13231d88; }.office-person-dialog dt { color:var(--muted); font-size:12px; }.office-person-dialog dd { margin:0 0 12px; overflow-wrap:anywhere; }.office-person-dialog form { display:flex; justify-content:flex-end; }.office-person-dialog button { min-height:44px; }
 @media (min-width:560px) { .office-floor { grid-template-columns:repeat(2,minmax(0,1fr)); }.office-meeting { grid-column:1/-1; } }
 @media (min-width:1150px) { .office-workspace { grid-template-columns:minmax(0,1fr) minmax(250px,290px); } }
+
+.office-3d { position:relative; background:#dce5df; min-height:380px; height:clamp(380px,65vh,760px); overflow:hidden; }
+#office-scene { position:absolute; inset:0; }
+#office-scene canvas { display:block; width:100%; height:100%; touch-action:pan-y; }
+.office-camera-controls { position:absolute; z-index:2; top:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:5px; }
+.office-camera-controls .btn { min-width:44px; min-height:44px; padding:6px 10px; }
+#office-scene-message { position:absolute; z-index:1; left:12px; bottom:12px; right:12px; background:#ffffffeb; padding:8px; border-radius:6px; font-size:12px; }
+.office-3d-ready + .office-floor { display:flex; flex-wrap:wrap; gap:8px; background:#fff; }
+.office-3d-ready + .office-floor .office-room { flex:1 1 130px; padding:6px; background:#fff; border:1px solid var(--line); }
+.office-3d-ready + .office-floor .office-room-heading small,.office-3d-ready + .office-floor .office-desk,.office-3d-ready + .office-floor .office-meeting { display:none; }
+.office-3d-ready + .office-floor .office-desks { padding:4px 0; gap:4px; }
+.office-3d-ready + .office-floor .office-person { min-width:70px; }
+.office-3d-ready + .office-floor .office-seat { width:36px;height:36px; }
+.office-3d-ready + .office-floor .office-seat img { width:30px;height:30px; }
+@media(min-width:1150px){ .office-workspace { grid-template-columns:minmax(0,1fr) 250px; } }
