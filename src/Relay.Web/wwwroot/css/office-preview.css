@@ -118,3 +118,12 @@
 
 .office-insights .office-dock button { grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:8px; }
 .office-insights .office-dock span { grid-column:1/-1; }
+
+.office-living-heading { flex-wrap:wrap; container-type:inline-size; }
+.office-living-heading > .office-header-tools { flex:0 1 auto; display:flex; align-items:center; gap:6px; margin-inline-start:auto; }
+.office-camera-menu { position:relative; }
+.office-camera-menu summary { display:grid; place-items:center; width:44px; min-height:44px; list-style:none; cursor:pointer; }
+.office-camera-menu summary::-webkit-details-marker { display:none; }
+.office-camera-menu .office-camera-controls { position:absolute; top:calc(100% + 6px); left:auto; right:0; max-width:none; width: min(240px, 70vw); padding:8px; border:1px solid var(--line); border-radius:9px; background:white; box-shadow:0 8px 24px #19292326; z-index:5; }
+.office-camera-menu .office-camera-controls .btn { display:grid; place-items:center; padding:4px; min-width:36px; min-height:36px; }
+@container (min-width:720px) { .office-camera-menu summary { display:none; } .office-camera-menu:not([open]) > .office-camera-controls, .office-camera-menu > .office-camera-controls { display:flex; position:static; width:auto; padding:0; border:0; box-shadow:none; gap:3px; content-visibility:visible; } }
