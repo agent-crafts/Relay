@@ -5,6 +5,10 @@
         <div class="studio-fields">
         <div class="studio-field studio-wide">
             <div class="td-name-row">
+                <div class="studio-field td-name-field">
+                    <label for="Name">Name</label>
+                    <input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" />
+                </div>
                 <details class="td-avatar-dropdown" data-avatar-picker>
                     <summary class="td-avatar-trigger" aria-label="Choose member avatar" title="Choose member avatar">
                         <img data-avatar-preview src="@(Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon) ? Url.Content("~/images/avatars/" + Model.Form.Icon + ".svg") : Url.Content("~/images/avatars/avatar-01.svg"))" alt="" width="32" height="32" hidden="@(!Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon))" />
@@ -23,10 +27,6 @@
                         </div>
                     </div>
                 </details>
-                <div class="studio-field td-name-field">
-                    <label for="Name">Name</label>
-                    <input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" />
-                </div>
             </div>
         </div>
         <div class="studio-field"><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
