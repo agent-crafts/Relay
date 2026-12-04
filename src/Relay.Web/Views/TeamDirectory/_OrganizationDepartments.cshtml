@@ -1,0 +1,18 @@
+@model IReadOnlyList<Relay.Web.ViewModels.TeamDirectoryBranch>
+<ul class="td-org-children">
+    @foreach (var department in Model.GroupBy(branch => branch.Card.Member.DepartmentId))
+    {
+        var groupId = $"org-dept-{department.First().Card.Member.Id}";
+        <li class="td-org-branch">
+            <button type="button" class="td-department td-org-department" data-td-branch aria-expanded="true" aria-controls="@groupId">
+                <span>@department.First().Card.DepartmentName</span><span>@department.Count() <span aria-hidden="true">⌄</span></span>
+            </button>
+            <ul class="td-org-members" id="@groupId">
+                @foreach (var branch in department)
+                {
+                    <partial name="_OrganizationBranch" model="branch" />
+                }
+            </ul>
+        </li>
+    }
+</ul>

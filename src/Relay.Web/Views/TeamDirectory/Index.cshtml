@@ -51,21 +51,12 @@
             <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">@Model.Directory.Members.Count members · @Model.Directory.Departments.Count departments</p></div>
             <div class="td-controls"><button type="button" class="btn" data-td-action="expand">Expand all</button><button type="button" class="btn" data-td-action="collapse">Collapse all</button></div>
         </div>
-        <div class="td-view-switch" role="group" aria-label="Directory view">
-            <button type="button" class="btn" data-td-view="organization" aria-pressed="true">Organization</button>
-            <button type="button" class="btn" data-td-view="departments" aria-pressed="false">Departments</button>
-        </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
-            <div class="td-tree" data-td-panel="organization">
+            <div class="td-tree">
                 <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>Principal Engineer</strong><small>Human · Owner</small></span></div>
                 @if (roots.Count > 0)
                 {
-                    <ul class="td-org-children td-org-roots">
-                        @foreach (var root in roots)
-                        {
-                            <partial name="_OrganizationBranch" model="root" />
-                        }
-                    </ul>
+                    <partial name="_OrganizationDepartments" model="roots" />
                 }
                 else { <p>No team members yet.</p> }
                 @if (unplaced.Count > 0)
@@ -74,21 +65,6 @@
                         @foreach (var member in unplaced) { <partial name="_MemberCard" model="MakeCard(member)" /> }
                     </section>
                 }
-            </div>
-            <div class="td-tree" data-td-panel="departments" hidden>
-                <ul class="td-branches td-department-roots">
-                    @foreach (var department in Model.Directory.Departments)
-                    {
-                        var members = Model.Directory.Members.Where(m => m.DepartmentId == department.Id).ToList();
-                        var branchId = $"td-branch-{department.Id}";
-                        <li class="td-branch">
-                            <button type="button" class="td-department" data-td-branch aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@members.Count <span aria-hidden="true">⌄</span></span></button>
-                            <ul class="td-members" id="@branchId">
-                                @foreach (var member in members) { <li><partial name="_MemberCard" model="MakeCard(member)" /></li> }
-                            </ul>
-                        </li>
-                    }
-                </ul>
             </div>
         </div>
         <div class="td-footer"><div class="td-controls"><button type="button" class="btn" data-td-action="out" aria-label="Zoom out">−</button><output class="td-zoom" aria-live="polite">100%</output><button type="button" class="btn" data-td-action="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-td-action="fit">Fit tree</button></div><small>Scroll to explore the chart.</small></div>

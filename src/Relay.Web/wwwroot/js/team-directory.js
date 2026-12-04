@@ -2,7 +2,7 @@
     const page = document.querySelector('.td-page');
     if (!page) return;
     const canvas = page.querySelector('.td-canvas');
-    let tree = page.querySelector('[data-td-panel="organization"]');
+    const tree = page.querySelector('.td-tree');
     const output = page.querySelector('.td-zoom');
     const branches = [...page.querySelectorAll('[data-td-branch]')];
     const activeBranches = () => branches.filter(button => tree.contains(button));
@@ -16,16 +16,6 @@
         tree.style.zoom = String(zoom);
         output.textContent = Math.round(zoom * 100) + '%';
     }
-    page.querySelectorAll('[data-td-view]').forEach(button => button.addEventListener('click', () => {
-        const view = button.dataset.tdView;
-        page.querySelectorAll('[data-td-view]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-        page.querySelectorAll('[data-td-panel]').forEach(panel => { panel.hidden = panel.dataset.tdPanel !== view; });
-        tree = page.querySelector('[data-td-panel="' + view + '"]');
-        page.querySelector('#td-chart-title').textContent = view === 'organization' ? 'Organization chart' : 'Departments';
-        setZoom(1);
-        canvas.scrollLeft = 0;
-        canvas.scrollTop = 0;
-    }));
     branches.forEach(button => button.addEventListener('click', () => {
         setExpanded(button, button.getAttribute('aria-expanded') !== 'true');
     }));

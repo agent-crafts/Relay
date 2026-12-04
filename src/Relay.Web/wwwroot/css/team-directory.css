@@ -80,3 +80,12 @@
 .td-department-roots > .td-branch { padding-top: 0; width: 260px; }
 .td-department-roots > .td-branch::before, .td-department-roots > .td-branch::after { display: none; }
 .td-unplaced { margin-top: 24px; padding: 12px; border: 1px solid var(--line); }
+
+.td-org-department { min-width: 220px; width: 100%; }
+.td-org-members { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 16px; list-style: none; margin: 0; padding: 16px 0 0 20px; }
+.td-org-members[hidden] { display: none; }
+.td-org-members::before { content: ''; position: absolute; top: 0; bottom: 0; left: 8px; border-left: 1px solid var(--connector); }
+.td-org-member { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.td-org-member::before { content: ''; position: absolute; top: 32px; left: -12px; width: 12px; border-top: 1px solid var(--connector); }
+.td-org-member:last-child::after { content: ''; position: absolute; top: 33px; bottom: 0; left: -13px; width: 2px; background: #fbfcf9; }
+.td-org-member > .td-org-children { align-self: flex-start; }
