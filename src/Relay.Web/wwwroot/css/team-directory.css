@@ -121,3 +121,8 @@
 .td-member-card { position: relative; }
 .td-member-card .td-node { padding-inline-end: 28px; }
 .td-member-card > .relay-status { position: absolute; top: 5px; right: 5px; }
+
+.td-department-meta { display: inline-flex; align-items: center; gap: 6px; flex: none; line-height: 1; }
+.td-department-chevron { display: block; flex: none; transition: transform 160ms ease; }
+.td-department[aria-expanded="false"] .td-department-chevron { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .td-department-chevron { transition: none; } }
