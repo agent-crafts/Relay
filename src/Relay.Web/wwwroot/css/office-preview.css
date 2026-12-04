@@ -128,3 +128,11 @@
 .office-camera-menu .office-camera-controls .btn, .office-header-tools .office-fullscreen-toggle { display:grid; place-items:center; padding:4px; min-width:36px; min-height:36px; }
 .office-header-tools .office-fullscreen-toggle[hidden] { display:none; }
 @container (min-width:720px) { .office-camera-menu summary { display:none; } .office-camera-menu:not([open]) > .office-camera-controls, .office-camera-menu > .office-camera-controls { display:flex; position:static; width:auto; padding:0; border:0; box-shadow:none; gap:3px; content-visibility:visible; } }
+
+/* Let Virtual HQ determine the desktop row height, not the approvals list. */
+.office-approvals { display:flex; flex-direction:column; }
+.office-approvals-content { flex:1 1 auto; min-height:0; overflow-y:auto; }
+.office-approvals > .office-panel-heading, .office-approvals-footer { flex:none; }
+@media (min-width:1100px) {
+    .office-preview .office-approvals { align-self:stretch; min-height:0; margin-block-end:0; contain:size; }
+}
