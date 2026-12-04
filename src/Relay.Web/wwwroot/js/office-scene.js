@@ -169,7 +169,7 @@ async function initialize() {
     }));
     const canvas=renderer.domElement,ray=new T.Raycaster(),pointers=new Map();
     canvas.tabIndex=0;
-    canvas.setAttribute('aria-label','Virtual HQ camera. Use arrow keys to move the view.');
+    canvas.setAttribute('aria-label','Virtual HQ camera. Use arrow keys to navigate.');
     const arrowKeys=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']);
     const heldKeys=new Set();
     let keyboardFrame=0,previousFrame=0;
