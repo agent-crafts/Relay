@@ -6,7 +6,8 @@
     const output = page.querySelector('.td-zoom');
     const branches = [...page.querySelectorAll('[data-td-branch]')];
     const activeBranches = () => branches.filter(button => tree.contains(button));
-    let zoom = 0.8;
+    const baseScale = 0.88;
+    let zoom = 1;
     const ns = 'http://www.w3.org/2000/svg';
     const edges = document.createElementNS(ns, 'svg');
     edges.classList.add('td-edges');
@@ -20,7 +21,7 @@
     function drawEdges() {
         frame = 0;
         const bounds = tree.getBoundingClientRect();
-        const scale = bounds.width / tree.offsetWidth || zoom;
+        const scale = bounds.width / tree.offsetWidth || zoom * baseScale;
         edges.setAttribute('width', String(tree.offsetWidth));
         edges.setAttribute('height', String(tree.offsetHeight));
         edges.setAttribute('viewBox', '0 0 ' + tree.offsetWidth + ' ' + tree.offsetHeight);
@@ -63,7 +64,7 @@
     }
     function setZoom(value) {
         zoom = Math.min(1.5, Math.max(0.35, value));
-        tree.style.zoom = String(zoom);
+        tree.style.zoom = String(zoom * baseScale);
         output.textContent = Math.round(zoom * 100) + '%';
         scheduleEdges();
     }
@@ -78,7 +79,7 @@
             case 'out': setZoom(zoom - 0.1); break;
             case 'fit':
                 setZoom(1);
-                setZoom(Math.min(1, canvas.clientWidth / tree.scrollWidth));
+                setZoom(Math.min(1, canvas.clientWidth / (tree.scrollWidth * baseScale)));
                 canvas.scrollLeft = 0;
                 canvas.scrollTop = 0;
                 break;
