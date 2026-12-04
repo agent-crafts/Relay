@@ -94,3 +94,8 @@
 .td-member-card .td-node { align-items: flex-start; gap: 10px; }
 .td-member-card .td-avatar { width: 44px; height: 44px; border-radius: 8px; }
 .td-member-card .td-node > span:last-child { min-width: 0; padding-top: 2px; }
+
+.td-member-card { width: max-content; min-width: 220px; max-width: 340px; }
+.td-member-card .td-node { min-height: 60px; height: auto; }
+.td-member-card .td-member-title { white-space: normal; overflow-wrap: anywhere; }
+.td-member-card .td-member-status { margin-top: 3px; }
