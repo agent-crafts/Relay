@@ -4,10 +4,18 @@
     var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).ToArray();
     var working = Model.Members.Count(m => m.Status.ToString() == "Working");
 }
-<section class="office-preview" aria-labelledby="office-title">
-    <div class="office-heading">
-        <div><div class="kicker">ENGINEERING HQ</div><h2 id="office-title">Office</h2><p class="sub">A shared workspace for your engineering team.</p></div>
-        <span class="office-demo">Living Office · Directory snapshot</span>
+<section class="office-preview agent-studio" aria-labelledby="office-title">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "office")</span>
+                <div>
+                    <h1 id="office-title" class="m-0 text-[18px] tracking-tight">Office</h1>
+                    <p class="studio-roster-description">A shared workspace for your engineering team.</p>
+                </div>
+            </div>
+            <span class="office-demo">Directory snapshot</span>
+        </div>
     </div>
     <div class="office-brief"><div><strong>Welcome back, Founder</strong><p>Your workspace reflects the current team directory. Live briefings are not connected yet.</p></div></div>
     <div class="office-summary" aria-label="Team status">
