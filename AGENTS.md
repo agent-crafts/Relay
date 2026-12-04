@@ -35,6 +35,8 @@ Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted
 
 ## Configuration and persistence
 
+- Use EF Plus Query Future in Infrastructure repositories to batch independent reads within a use case into one database round trip. Register all futures before materializing any result, preserve async execution and cancellation, and keep single queries and dependent reads or transactional writes on normal EF Core APIs. Verify batching against PostgreSQL.
+
 - Follow [PostgreSQL migration guidance](docs/postgresql.md) and [Google sign-in guidance](docs/google-sign-in.md); verify current configuration and code rather than assuming documentation is up to date.
 - Never commit credentials, OAuth secrets, real user data or sensitive logs. Use .NET user secrets or environment/deployment configuration. Do not copy existing exposed credentials into new files, output or examples; report exposure to the owner.
 - Restore local EF tools with `dotnet tool restore` when needed. Include reviewed EF migrations and the model snapshot with schema changes. Never rewrite applied migrations.

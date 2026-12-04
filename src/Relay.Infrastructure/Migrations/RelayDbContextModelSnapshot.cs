@@ -154,6 +154,111 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Relay.Domain.Entities.Department", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.HasKey("Id").HasName("pk_departments");
+
+                    b.ToTable("departments");
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Icon")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("icon");
+
+                    b.Property<string>("JobTitle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("job_title");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("AdditionalInstructions")
+                        .HasMaxLength(20000)
+                        .HasColumnType("character varying(20000)")
+                        .HasColumnName("additional_instructions");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("department_id");
+
+                    b.Property<Guid?>("ReportsToId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reports_to_id");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.HasKey("Id").HasName("pk_team_members");
+                    b.HasIndex("AgentId");
+                    b.HasIndex("DepartmentId");
+                    b.HasIndex("ReportsToId");
+                    b.ToTable("team_members", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_team_members_status", "status IN (0,1,2,3,4,5)");
+                            t.HasCheckConstraint("ck_team_members_reporting", "reports_to_id <> id");
+                            t.HasCheckConstraint("ck_team_members_inactive", "is_active OR status = 0");
+                        });
+                });
+
             modelBuilder.Entity("Relay.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -218,6 +323,13 @@ namespace Relay.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Agent");
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("Relay.Domain.Entities.Department", null).WithMany().HasForeignKey("DepartmentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("Relay.Domain.Entities.TeamMember", null).WithMany().HasForeignKey("ReportsToId").OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>

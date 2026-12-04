@@ -59,7 +59,7 @@ window.addEventListener('pageshow', () => {
     });
 });
 
-document.querySelectorAll('[data-access-toast], [data-agent-toast]').forEach(toast => {
+document.querySelectorAll('[data-toast], [data-access-toast], [data-agent-toast]').forEach(toast => {
     toast.querySelector('[data-dismiss-toast]').addEventListener('click', () => toast.remove());
     if (!toast.classList.contains('toast-error')) window.setTimeout(() => {
         if (!toast.contains(document.activeElement)) toast.remove();

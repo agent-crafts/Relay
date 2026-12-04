@@ -1,0 +1,7 @@
+@model Relay.Web.ViewModels.TeamMemberEditPage
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit member" : "Add member"; }
+<section class="agent-studio"><div class="panel"><partial name="_MemberForm" model="Model" /></div></section>
+
+@section Scripts {
+    <script defer src="~/js/member-dialogs.js" asp-append-version="true"></script>
+}

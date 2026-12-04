@@ -1,11 +1,120 @@
 using Microsoft.AspNetCore.Authorization;
+using Relay.Application.Agents.Queries;
 using Microsoft.AspNetCore.Mvc;
+using Relay.Application.TeamDirectory.Commands;
+using Relay.Application.TeamDirectory.Queries;
+using Relay.Domain.Repositories;
+using Relay.Web.Authentication;
+using Relay.Web.ViewModels;
 
 namespace Relay.Web.Controllers;
 
 [Authorize]
-public sealed class TeamDirectoryController : Controller
+[AutoValidateAntiforgeryToken]
+public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, ListAgentsHandler agents) : Controller
 {
     [HttpGet]
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index([FromServices] IAuthorizationService authorization,
+        CancellationToken token)
+    {
+        var canManage = (await authorization.AuthorizeAsync(User, RelayAuthentication.OwnerPolicy)).Succeeded;
+        var result = await directory.HandleAsync(token);
+        return View(new TeamDirectoryPage(result, canManage));
+    }
+
+    [HttpGet]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public async Task<IActionResult> MemberForm(Guid? id, CancellationToken token)
+    {
+        var result = await directory.HandleAsync(token);
+        var form = new TeamMemberForm();
+        if (id is Guid memberId)
+        {
+            var member = result.Members.SingleOrDefault(m => m.Id == memberId);
+            if (member is null) return NotFound();
+            form = new TeamMemberForm { Name = member.Name, Icon = member.Icon, JobTitle = member.JobTitle,
+                AgentId = member.AgentId, DepartmentId = member.DepartmentId, ReportsToId = member.ReportsToId,
+                Description = member.Description, AdditionalInstructions = await directory.GetAdditionalInstructionsAsync(memberId, token) };
+        }
+        var page = new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token));
+        return Request.Headers["X-Relay-Member-Dialog"] == "1" ? PartialView("_MemberForm", page) : View(page);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Data(CancellationToken token) =>
+        Json(await directory.HandleAsync(token));
+
+    [HttpGet]
+    public async Task<IActionResult> Details(Guid id, CancellationToken token)
+    {
+        var result = await directory.HandleAsync(token);
+        var member = result.Members.SingleOrDefault(m => m.Id == id);
+        return member is null ? NotFound() : Json(member);
+    }
+
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public Task<IActionResult> Create([FromForm] TeamMemberForm form,
+        [FromServices] CreateTeamMemberHandler handler, CancellationToken token) =>
+        SaveAsync(null, form, () => handler.HandleAsync(new(form.Name, form.Icon, form.JobTitle,
+            form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
+
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public Task<IActionResult> Edit(Guid id, [FromForm] TeamMemberForm form,
+        [FromServices] UpdateTeamMemberHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) :
+            SaveAsync(id, form, () => handler.HandleAsync(new(id, form.Name, form.Icon, form.JobTitle,
+                form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
+
+    [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    public async Task<IActionResult> Delete(Guid id,
+        [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
+
+    private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
+    {
+        if (!Relay.Domain.Entities.TeamMemberAvatars.IsValid(form.Icon)) ModelState.AddModelError(nameof(form.Icon), "Select an avatar.");
+        if (form.AgentId == Guid.Empty) ModelState.AddModelError(nameof(form.AgentId), "Select an agent.");
+        if (form.DepartmentId == Guid.Empty) ModelState.AddModelError(nameof(form.DepartmentId), "Select a department.");
+        if (!ModelState.IsValid) return await InvalidMemberFormAsync(id, form, token);
+        try
+        {
+            var result = await save();
+            if (result == TeamMemberSaveResult.Saved) return Notice(id.HasValue ? "Team member updated successfully." : "Team member created successfully.", false);
+            ModelState.AddModelError(string.Empty, MemberError(result));
+        }
+        catch (ArgumentException) { ModelState.AddModelError(string.Empty, "Invalid team member data."); }
+        return await InvalidMemberFormAsync(id, form, token);
+    }
+
+    private async Task<IActionResult> InvalidMemberFormAsync(Guid? id, TeamMemberForm form, CancellationToken token)
+    {
+        var result = await directory.HandleAsync(token);
+        ViewData["OpenMemberForm"] = new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token));
+        return View(nameof(Index), new TeamDirectoryPage(result, true));
+    }
+
+    private IActionResult DirectoryError(string message) => Notice(message, true);
+
+    private IActionResult Notice(string message, bool error)
+    {
+        TempData["DirectoryNotice"] = message;
+        TempData["DirectoryNoticeError"] = error;
+        return RedirectToAction(nameof(Index));
+    }
+
+    private IActionResult Result(TeamMemberSaveResult result) =>
+        result == TeamMemberSaveResult.Saved ? Notice("Team member deleted successfully.", false) : DirectoryError(MemberError(result));
+
+    private static string MemberError(TeamMemberSaveResult result) => result switch
+    {
+        TeamMemberSaveResult.NotFound => "Team member not found.",
+        TeamMemberSaveResult.InvalidAgent => "Select an available agent.",
+        TeamMemberSaveResult.InvalidDepartment => "Select an active department.",
+        TeamMemberSaveResult.InvalidReportingLine => "Select a valid reporting member.",
+        TeamMemberSaveResult.HasReports => "Reassign reporting members before deleting this member.",
+        _ => "The team directory changed. Reload and try again."
+    };
 }

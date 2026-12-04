@@ -1,58 +1,105 @@
+@model Relay.Web.ViewModels.TeamDirectoryPage
+@using Relay.Domain.Repositories
+@using Relay.Web.ViewModels
 @{
     ViewData["Title"] = "Team directory";
-    var departments = new[]
+    var byId = Model.Directory.Members.ToDictionary(m => m.Id);
+    var byDepartment = Model.Directory.Departments.ToDictionary(d => d.Id);
+    var reports = Model.Directory.Members.Where(m => m.ReportsToId.HasValue).ToLookup(m => m.ReportsToId!.Value);
+    var visited = new HashSet<Guid>();
+    TeamDirectoryMemberCard MakeCard(TeamMemberSummary member) => new(member,
+        byDepartment.TryGetValue(member.DepartmentId, out var department) ? department.Name : "Unknown department",
+        member.ReportsToId is Guid managerId ? (byId.TryGetValue(managerId, out var manager) ? manager.Name : "Unknown manager") : "Founder",
+        Model.CanManage);
+    TeamDirectoryBranch BuildBranch(TeamMemberSummary member)
     {
-        new { Name = "Engineering", Members = new[] { ("Theo Park", "Architect", "TP"), ("Imani Cole", "Coding agent", "IC"), ("Alex Morgan", "Coding agent", "AM"), ("Noah Wilson", "DevOps", "NW") } },
-        new { Name = "Quality & review", Members = new[] { ("Leo Silva", "QA engineer", "LS"), ("Ava Brooks", "Code reviewer", "AB"), ("Liam Scott", "QA engineer", "LS") } },
-        new { Name = "Research lab", Members = new[] { ("Sam Reed", "Researcher", "SR") } }
-    };
+        visited.Add(member.Id);
+        var children = reports[member.Id].Where(m => !visited.Contains(m.Id)).Select(BuildBranch).ToList();
+        return new(MakeCard(member), children);
+    }
+    var roots = Model.Directory.Members.Where(m => !m.ReportsToId.HasValue).Select(BuildBranch).ToList();
+    var unplaced = Model.Directory.Members.Where(m => !visited.Contains(m.Id)).ToList();
 }
-<section class="td-page" aria-labelledby="td-title">
-    <div class="panel td-page-header">
-        <div class="panelhead td-page-heading">
-            <div class="td-page-identity">
+<section class="td-page agent-studio" aria-labelledby="td-title">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
                 <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "directory")</span>
                 <div>
-                    <h1 id="td-title">Team Directory</h1>
-                    <p>Manage your engineering team.</p>
+                    <h1 id="td-title" class="m-0 text-[18px] tracking-tight">Team Directory</h1>
+                    <p class="studio-roster-description">Manage your engineering team.</p>
                 </div>
             </div>
-            <button type="button" class="btn primary td-add-member" disabled title="Member creation is not available in this preview">@await Html.PartialAsync("_SidebarIcon", "plus") Add member</button>
+            @if (Model.CanManage)
+            {
+                <a class="btn primary studio-add-agent" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add member</a>
+            }
         </div>
     </div>
-    <p class="td-preview">Design preview · All members and reporting relationships are fictional.</p>
+    
+    @if (TempData["DirectoryNotice"] is string notice)
+    {
+        var error = TempData["DirectoryNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
+    }
+    @if (Model.Directory.Departments.Count == 0)
+    {
+        <p>No departments yet. @if (Model.CanManage) { <a asp-controller="Departments" asp-action="Index">Manage departments in Settings.</a> }</p>
+    }
     <section class="panel" aria-labelledby="td-chart-title">
         <div class="panelhead td-toolbar">
-            <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">9 sample agents · 4 departments</p></div>
+            <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">@Model.Directory.Members.Count members · @Model.Directory.Departments.Count departments</p></div>
             <div class="td-controls"><button type="button" class="btn" data-td-action="expand">Expand all</button><button type="button" class="btn" data-td-action="collapse">Collapse all</button></div>
         </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
             <div class="td-tree">
-                <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>Principal Engineer</strong><small>Human · Owner</small></span></div>
-                <div class="td-stem" aria-hidden="true"></div>
-                <div class="td-node td-chief"><span class="td-avatar" aria-hidden="true">MC</span><span><strong>Mira Chen</strong><small>Chief of Staff · Executive office</small></span></div>
-                <div class="td-stem" aria-hidden="true"></div>
-                <ul class="td-branches">
-                    @for (var i = 0; i < departments.Length; i++)
-                    {
-                        var department = departments[i];
-                        var branchId = $"td-branch-{i}";
-                        <li class="td-branch">
-                            <button type="button" class="td-department" aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@department.Members.Length <span aria-hidden="true">⌄</span></span></button>
-                            <ul class="td-members" id="@branchId">
-                                @foreach (var member in department.Members)
-                                {
-                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@member.Item3</span><span><strong>@member.Item1</strong><small>@member.Item2</small></span></div></li>
-                                }
-                            </ul>
-                        </li>
-                    }
-                </ul>
+                <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">F</span><span><strong>Founder</strong><small>Human · Owner</small></span></div>
+                @if (roots.Count > 0)
+                {
+                    <ul class="td-org-children">
+                        @foreach (var root in roots)
+                        {
+                            <partial name="_OrganizationBranch" model="root" />
+                        }
+                    </ul>
+                }
+                else { <p>No team members yet.</p> }
+                @if (unplaced.Count > 0)
+                {
+                    <section class="td-unplaced"><h3>Unresolved reporting lines</h3><p>Review these members' manager assignments.</p>
+                        @foreach (var member in unplaced) { <partial name="_MemberCard" model="MakeCard(member)" /> }
+                    </section>
+                }
             </div>
         </div>
         <div class="td-footer"><div class="td-controls"><button type="button" class="btn" data-td-action="out" aria-label="Zoom out">−</button><output class="td-zoom" aria-live="polite">100%</output><button type="button" class="btn" data-td-action="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-td-action="fit">Fit tree</button></div><small>Scroll to explore the chart.</small></div>
     </section>
+
+    @if (Model.CanManage)
+    {
+        <dialog id="member-profile-dialog" class="studio-profile-dialog" aria-labelledby="member-profile-title"></dialog>
+        @if (ViewData["OpenMemberForm"] is Relay.Web.ViewModels.TeamMemberEditPage editPage)
+        {
+            <div class="panel studio-profile-fallback" data-member-profile-fallback>
+                <partial name="_MemberForm" model="editPage" />
+            </div>
+        }
+        @foreach (var member in Model.Directory.Members)
+        {
+            <dialog id="member-delete-@member.Id" class="studio-profile-dialog" aria-labelledby="member-delete-title-@member.Id">
+                <form class="studio-form" asp-action="Delete" asp-route-id="@member.Id" method="post" data-agent-save>
+                    <div class="studio-dialog-heading"><h2 id="member-delete-title-@member.Id">Delete member?</h2></div>
+                    <div class="studio-delete-message"><p>Delete @member.Name? Members with active reports cannot be deleted.</p></div>
+                    <div class="studio-footer">
+                        <button type="button" class="btn" data-close-member-dialog autofocus>Cancel</button>
+                        <button type="submit" class="btn studio-danger"><partial name="_SaveButtonIndicator" /> Delete member</button>
+                    </div>
+                </form>
+            </dialog>
+        }
+    }
 </section>
 @section Scripts {
+    <script defer src="~/js/member-dialogs.js" asp-append-version="true"></script>
     <script defer src="~/js/team-directory.js" asp-append-version="true"></script>
 }

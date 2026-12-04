@@ -1,0 +1,5 @@
+@model (string Message, bool IsError)
+<div id="toast" class="@(Model.IsError ? "toast-error" : null)" role="@(Model.IsError ? "alert" : "status")" data-toast>
+    <span>@Model.Message</span>
+    <button type="button" class="toast-close" aria-label="Dismiss notification" data-dismiss-toast>×</button>
+</div>

@@ -1,0 +1,21 @@
+using Relay.Domain.Enums;
+using Relay.Domain.Entities;
+
+namespace Relay.Domain.Repositories;
+
+public interface ITeamDirectoryRepository
+{
+    Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
+    Task<TeamDirectoryResult> ListAsync(CancellationToken token);
+    Task<TeamMemberSaveResult> CreateAsync(TeamMember member, Guid? reportsToId, CancellationToken token);
+    Task<TeamMemberSaveResult> UpdateAsync(Guid id, TeamMember member, Guid? reportsToId, CancellationToken token);
+    Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token);
+}
+
+public sealed record DepartmentSummary(Guid Id, string Name);
+public sealed record TeamMemberSummary(Guid Id, string Name, string Icon, string JobTitle, string? Description,
+    Guid AgentId, Guid DepartmentId, Guid? ReportsToId, TeamMemberStatus Status);
+public sealed record TeamDirectoryResult(IReadOnlyList<DepartmentSummary> Departments, IReadOnlyList<TeamMemberSummary> Members);
+
+public enum TeamMemberSaveResult { Saved, NotFound, InvalidAgent, InvalidDepartment, InvalidReportingLine, HasReports, Conflict }
+

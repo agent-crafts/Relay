@@ -1,0 +1,50 @@
+@model Relay.Web.ViewModels.TeamMemberEditPage
+    <form class="studio-form" data-agent-save asp-action="@(Model.Id.HasValue ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <div class="studio-dialog-heading"><h2 id="member-profile-title">@(Model.Id.HasValue ? "Edit member" : "Add member")</h2></div>
+        <div asp-validation-summary="All" role="alert"></div>
+        <div class="studio-fields">
+        <div class="studio-field studio-wide">
+            <div class="td-name-row">
+                <div class="studio-field td-name-field">
+                    <label for="Name">Name</label>
+                    <input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" />
+                </div>
+                <details class="td-avatar-dropdown" data-avatar-picker>
+                    <summary class="td-avatar-trigger" aria-label="Choose member avatar" title="Choose member avatar">
+                        <img data-avatar-preview src="@(Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon) ? Url.Content("~/images/avatars/" + Model.Form.Icon + ".svg") : Url.Content("~/images/avatars/avatar-01.svg"))" alt="" width="32" height="32" hidden="@(!Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon))" />
+                        <span data-avatar-placeholder hidden="@(Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon))" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "users")</span>
+                    </summary>
+                    <div class="td-avatar-popover">
+                        <strong>Choose avatar</strong>
+                        <div class="td-avatar-options" role="group" aria-label="Available avatars">
+                            @foreach (var avatar in Relay.Domain.Entities.TeamMemberAvatars.All)
+                            {
+                                <label class="td-avatar-option">
+                                    <input type="radio" name="Icon" value="@avatar" checked="@(Model.Form.Icon == avatar)" required aria-label="@avatar" />
+                                    <img src="@Url.Content("~/images/avatars/" + avatar + ".svg")" alt="" width="44" height="44" />
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <div class="studio-field"><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
+        <div class="studio-field"><label for="AgentId">Agent</label><select id="AgentId" name="AgentId" required>
+            <option value="">Select agent</option>
+            @foreach (var agent in Model.Agents) { <option value="@agent.Id" selected="@(agent.Id == Model.Form.AgentId)">@agent.Name</option> }
+        </select></div>
+        <div class="studio-field"><label for="DepartmentId">Department</label><select id="DepartmentId" name="DepartmentId" required>
+            <option value="">Select department</option>
+            @foreach (var department in Model.Directory.Departments) { <option value="@department.Id" selected="@(department.Id == Model.Form.DepartmentId)">@department.Name</option> }
+        </select></div>
+        <div class="studio-field"><label for="ReportsToId">Reports to</label><select id="ReportsToId" name="ReportsToId">
+            <option value="">Principal Engineer</option>
+            @foreach (var member in Model.Directory.Members.Where(m => m.Id != Model.Id)) { <option value="@member.Id" selected="@(member.Id == Model.Form.ReportsToId)">@member.Name</option> }
+        </select></div>
+        <div class="studio-field studio-wide"><label for="Description">Description</label><textarea id="Description" name="Description" maxlength="2000">@Model.Form.Description</textarea></div>
+        <div class="studio-field studio-wide"><label for="AdditionalInstructions">Additional instructions</label><textarea id="AdditionalInstructions" name="AdditionalInstructions" maxlength="20000">@Model.Form.AdditionalInstructions</textarea></div>
+        </div>
+        <div class="studio-footer"><a class="btn" asp-action="Index" data-close-member-dialog>Cancel</a>
+        <button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" /> @(Model.Id.HasValue ? "Save changes" : "Add member")</button></div>
+    </form>
