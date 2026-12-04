@@ -6,7 +6,7 @@ async function initialize() {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     const scene = new T.Scene();
     scene.background = new T.Color(0xe7e9e3);
-    const camera = new T.PerspectiveCamera(42, 1, .1, 150);
+    const camera = new T.OrthographicCamera(-15,15,10,-10,.1,150);
     const renderer = new T.WebGLRenderer({ antialias:true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -53,6 +53,7 @@ async function initialize() {
     }
     for(const [x,z] of [[-10,-7],[9,-7],[-10,6],[9,6],[0,-7]])plant(x,z);
     const people=[];
+    const meetingTargets=[];
     const moving=[];
     function workstation(x,z,index){
         const g=new T.Group();g.position.set(x,0,z);scene.add(g);
@@ -88,7 +89,7 @@ async function initialize() {
     }
     [[-6,-4],[3,-4],[7,-4],[-6,3],[3,3],[7,3]].forEach(([x,z],i)=>workstation(x,z,i));
     // Shared meeting table in the central corridor.
-    box(2.6,.12,2.4,wood,0,.94,0);
+    meetingTargets.push(box(2.6,.12,2.4,wood,0,.94,0));
     for(const x of [-.9,.9])box(.12,.88,1.7,metal,x,.48,0);
     for(const z of [-1.65,1.65])for(const x of [-.65,.65]){box(.6,.12,.6,metal,x,.56,z);box(.6,.6,.1,metal,x,.88,z+Math.sign(z)*.27);cylinder(.07,.46,metal,x,.3,z);}
     // Lounge and storage furniture give the connected floor a lived-in character.
@@ -99,10 +100,10 @@ async function initialize() {
     cylinder(.65,.12,wood,-7,.52,4.85);cylinder(.12,.44,metal,-7,.27,4.85);
     for(const [x,z] of [[-9,-6],[9,-6],[9,5]]){box(1.5,.9,.42,wood,x,.52,z);for(let i=0;i<3;i++)box(.42,.035,.04,metal,x-.5+i*.5,.65,z+.23);}
     let angle=.72, distance=25;
-    function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const r=distance*Math.max(1,.95/camera.aspect);camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
+    function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=32;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
     document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=25;break;}render();}));
     const ray=new T.Raycaster();
-    renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();});
+    renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();else if(ray.intersectObjects(meetingTargets,false).length)document.querySelector('[data-office-panel="meetings"]').click();});
     new ResizeObserver(render).observe(host);render();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let last=0;

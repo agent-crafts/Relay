@@ -10,8 +10,9 @@
 <section class="office-preview" aria-labelledby="office-title">
     <div class="office-heading">
         <div><div class="kicker">ENGINEERING HQ</div><h2 id="office-title">Office</h2><p class="sub">A shared workspace for your engineering team.</p></div>
-        <div class="office-heading-actions"><span class="office-demo">Static preview · Demo data</span><button type="button" class="btn" id="office-activity-toggle" aria-controls="office-activity" aria-expanded="false">Activity</button></div>
+        <span class="office-demo">Living Office · Simulated</span>
     </div>
+    <div class="office-brief"><img src="~/images/avatars/avatar-01.svg" alt="" width="48" height="48" /><div><strong>Mira Chen · Chief of Staff</strong><p>Welcome back, Founder. Engineering is progressing. Two sample decisions need your attention.</p></div><button type="button" class="btn" data-office-panel="attention" aria-haspopup="dialog">View decisions</button></div>
     <div class="office-summary" aria-label="Sample team status">
         <span><strong>6</strong> Employees</span><span><strong>4</strong> Working</span><span><strong>1</strong> Idle</span><span><strong>1</strong> Waiting</span>
     </div>
@@ -29,7 +30,8 @@
                 <p id="office-scene-message" role="status">Loading 3D office…</p>
                 <div id="office-scene" aria-hidden="true"></div>
             </div>
-            <div class="office-floor" id="office-roster">
+            <div class="office-dock" aria-label="Office tools"><button type="button" data-office-panel="team" aria-haspopup="dialog">Team <small>6 employees</small></button><button type="button" data-office-panel="meetings" aria-haspopup="dialog">Meetings <small>1 discussion</small></button><button type="button" data-office-panel="work" aria-haspopup="dialog">Work <small>4 working</small></button><button type="button" data-office-panel="attention" aria-haspopup="dialog">Attention <small>2 decisions</small></button></div>
+            <div class="office-floor" id="office-roster" aria-label="Employee selection fallback">
                 @foreach (var room in rooms)
                 {
                     <section class="office-room office-room--@room.Tone" aria-label="@room.Name">
@@ -53,16 +55,14 @@
                 </section>
             </div>
         </section>
-        <aside class="office-activity" id="office-activity" aria-labelledby="activity-title" hidden>
-            <div class="office-panel-heading office-activity-heading"><div><h3 id="activity-title">Activity</h3><small>Sample timeline · Not live</small></div><button type="button" class="btn" id="office-activity-close">Close</button></div>
-            <ol class="office-events">
-                <li><span class="office-event-dot"></span><div><small>09:42 · Engineering</small><strong>Imani Cole</strong><p>Started implementing API endpoints.</p></div></li>
-                <li><span class="office-event-dot"></span><div><small>09:35 · Quality &amp; Review</small><strong>Ava Brooks</strong><p>Reviewing the architecture proposal.</p></div></li>
-                <li><span class="office-event-dot"></span><div><small>09:20 · Executive Office</small><strong>Mira Chen</strong><p>Prepared the delivery plan.</p></div></li>
-                <li><span class="office-event-dot"></span><div><small>09:10 · Quality &amp; Review</small><strong>Leo Silva</strong><p>Waiting for the next build.</p></div></li>
-            </ol>
-            <div class="office-discussion"><div class="kicker">SAMPLE DISCUSSION</div><h3>Architecture sync</h3><p><strong>Theo:</strong> Let's agree on the API boundary before implementation.</p><p><strong>Ava:</strong> I'll review the proposed contracts.</p></div>
-        </aside>
+        <dialog class="office-person-dialog office-context" id="office-context" aria-labelledby="office-context-title">
+            <div class="office-context-heading"><h2 id="office-context-title">Office</h2><form method="dialog"><button class="btn" autofocus>Close</button></form></div>
+            <p class="sub">Simulated information · No live execution</p>
+            <section data-context="team"><div id="office-team-list"></div></section>
+            <section data-context="meetings"><h3>Architecture sync</h3><p>Theo Park · Ava Brooks</p><div class="office-discussion"><p><strong>Theo:</strong> Let's agree on the API boundary before implementation.</p><p><strong>Ava:</strong> I'll review the proposed contracts.</p></div></section>
+            <section data-context="work"><div id="office-work-list"></div></section>
+            <section data-context="attention"><article class="office-context-item"><h3>API contract review</h3><p>Sample decision · Confirm the proposed API boundary.</p></article><article class="office-context-item"><h3>Build readiness</h3><p>Sample decision · Confirm when QA should begin.</p></article><p class="sub">Preview only. No approval action is executed.</p></section>
+        </dialog>
     </div>
     <dialog id="office-person-dialog" class="office-person-dialog" aria-labelledby="office-person-name">
         <h2 id="office-person-name"></h2><p id="office-person-role" class="sub"></p>

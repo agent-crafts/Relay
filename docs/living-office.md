@@ -1,0 +1,3 @@
+# Living Office
+
+Approved visual direction: a virtual company operating workspace, with a premium stylized isometric office as the primary surface. The Founder receives a Chief of Staff briefing and can inspect team, meetings, work and attention context on demand. The current preview uses synthetic data only. Future operational visualization may represent active assignments, collaboration, approvals, availability, offline desks and blockers; these are proposed visual metaphors, not approved execution rules or persisted state mappings. Premium licensed 3D assets and real orchestration remain outside the current implementation.
