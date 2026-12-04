@@ -16,7 +16,7 @@ The approved footer replaces the Team, Meetings, Work and Attention dock with Is
 
 ## Camera interaction
 
-The office supports mouse orbit, right/middle-button or Shift-drag pan, wheel zoom, one-finger orbit and two-finger pan/pinch. Explicit camera buttons provide rotation, tilt, pan, zoom and reset. A stationary primary click selects a character; dragging does not. Camera elevation and zoom are bounded to keep navigation usable. All camera updates constrain the center ray to the floor footprint with a 10% perimeter inset, preventing unbounded panning away from the company. Keyboard focus is indicated in the header hint rather than by a colored canvas outline. Touch gestures are captured only on the office canvas.
+The office supports mouse orbit, right/middle-button or Shift-drag pan, wheel zoom, one-finger orbit and two-finger pan/pinch. Explicit camera buttons provide rotation, tilt, pan, zoom and reset. A stationary primary click selects a character; dragging does not. Camera elevation and zoom are bounded to keep navigation usable. All camera updates constrain the center ray to the floor footprint with a 10% perimeter inset, preventing unbounded panning away from the company. The canvas remains keyboard-focusable without a colored outline or underlined header hint. Touch gestures are captured only on the office canvas.
 
 Camera controls are grouped in the Virtual HQ header next to fullscreen, with a collapsible menu on narrower headers. The canvas remains unobstructed.
 

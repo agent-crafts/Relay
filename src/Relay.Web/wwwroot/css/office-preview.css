@@ -138,4 +138,3 @@
 }
 
 #office-scene canvas:focus { outline:none; box-shadow:none; }
-.office-living-heading:has(~ .office-3d canvas:focus-visible) small { text-decoration:underline; text-underline-offset:3px; }
