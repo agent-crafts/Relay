@@ -31,6 +31,9 @@
     @if (isTeamDirectory)
     {
         <link rel="stylesheet" href="~/css/team-directory.css" asp-append-version="true" />
+    }
+    @if (isTeamDirectory || isOffice)
+    {
         <link rel="stylesheet" href="~/css/operational-status.css" asp-append-version="true" />
     }
     @if (isOffice)

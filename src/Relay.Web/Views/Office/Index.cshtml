@@ -1,8 +1,11 @@
 @model Relay.Domain.Repositories.TeamDirectoryResult
+@using Relay.Domain.Enums
 @{
     ViewData["Title"] = "Office";
     var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).ToArray();
-    var working = Model.Members.Count(m => m.Status.ToString() == "Working");
+    var working = Model.Members.Count(m => m.Status == TeamMemberStatus.Working);
+    var statuses = new[] { TeamMemberStatus.Working, TeamMemberStatus.Idle, TeamMemberStatus.Waiting, TeamMemberStatus.Blocked, TeamMemberStatus.Error, TeamMemberStatus.Offline };
+    var counts = Model.Members.ToLookup(m => m.Status);
 }
 <section class="office-preview agent-studio" aria-labelledby="office-title">
     <div class="panel studio-roster-header">
@@ -17,10 +20,15 @@
             <span class="office-demo">Directory snapshot</span>
         </div>
     </div>
-    <div class="office-brief"><div><strong>Welcome back, Founder</strong><p>Your workspace reflects the current team directory. Live briefings are not connected yet.</p></div></div>
-    <div class="office-summary" aria-label="Team status">
-        <span><strong>@Model.Members.Count</strong> Employees</span><span><strong>@rooms.Length</strong> Departments</span><span><strong>@working</strong> Working</span>
-    </div>
+    <ul class="office-status-overview" aria-label="Operational status counts">
+        @foreach (var status in statuses)
+        {
+            <li class="panel office-status-card relay-status--@status.ToString().ToLowerInvariant()">
+                <span class="office-status-label"><span class="relay-status-dot" aria-hidden="true"></span>@status</span>
+                <strong>@counts[status].Count()</strong>
+            </li>
+        }
+    </ul>
     <div class="office-workspace">
         <section class="office-floor-panel" aria-labelledby="floor-title">
             <div class="office-panel-heading"><h3 id="floor-title">Office floor</h3><small>Select a teammate to inspect their directory details.</small></div>
