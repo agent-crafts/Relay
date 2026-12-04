@@ -13,9 +13,10 @@
             <button class="btn primary studio-add-agent" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus") Add department</button>
         </div>
     </div>
-    @if (TempData["DepartmentError"] is string error)
+    @if (TempData["DepartmentNotice"] is string notice)
     {
-        <div id="toast" class="toast-error" role="alert">@error</div>
+        var error = TempData["DepartmentNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
     }
     @if (Model.Count == 0)
     {

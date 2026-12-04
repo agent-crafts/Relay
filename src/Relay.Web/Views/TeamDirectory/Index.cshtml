@@ -17,9 +17,10 @@
         </div>
     </div>
     
-    @if (TempData["DirectoryError"] is string error)
+    @if (TempData["DirectoryNotice"] is string notice)
     {
-        <p role="alert">@error</p>
+        var error = TempData["DirectoryNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
     }
     @if (Model.Directory.Departments.Count == 0)
     {

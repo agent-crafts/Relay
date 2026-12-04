@@ -18,10 +18,7 @@
     @if (TempData["AccessNotice"] is string notice)
     {
         var error = TempData["AccessNoticeError"] is true;
-        <div id="toast" class="@(error ? "toast-error" : null)" role="@(error ? "alert" : "status")" data-access-toast>
-            <span>@notice</span>
-            <button type="button" class="toast-close" aria-label="Dismiss notification" data-dismiss-toast>×</button>
-        </div>
+        <partial name="_Toast" model="(notice, error)" />
     }
     <partial name="_ServerGrid" model="grid" />
 </section>

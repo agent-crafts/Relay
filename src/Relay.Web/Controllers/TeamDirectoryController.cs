@@ -80,7 +80,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
         try
         {
             var result = await save();
-            if (result == TeamMemberSaveResult.Saved) return RedirectToAction(nameof(Index));
+            if (result == TeamMemberSaveResult.Saved) return Notice(id.HasValue ? "Team member updated successfully." : "Team member created successfully.", false);
             ModelState.AddModelError(string.Empty, MemberError(result));
         }
         catch (ArgumentException) { ModelState.AddModelError(string.Empty, "Invalid team member data."); }
@@ -92,14 +92,17 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
         return View(nameof(MemberForm), new TeamMemberEditPage(id, form, await directory.HandleAsync(token), await agents.HandleAsync(token)));
     }
 
-    private IActionResult DirectoryError(string message)
+    private IActionResult DirectoryError(string message) => Notice(message, true);
+
+    private IActionResult Notice(string message, bool error)
     {
-        TempData["DirectoryError"] = message;
+        TempData["DirectoryNotice"] = message;
+        TempData["DirectoryNoticeError"] = error;
         return RedirectToAction(nameof(Index));
     }
 
     private IActionResult Result(TeamMemberSaveResult result) =>
-        result == TeamMemberSaveResult.Saved ? RedirectToAction(nameof(Index)) : DirectoryError(MemberError(result));
+        result == TeamMemberSaveResult.Saved ? Notice("Team member deleted successfully.", false) : DirectoryError(MemberError(result));
 
     private static string MemberError(TeamMemberSaveResult result) => result switch
     {
