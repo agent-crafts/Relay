@@ -11,6 +11,7 @@
     }
     roster.forEach(button=>button.addEventListener('click',()=>showPerson(button,button.offsetParent?button:document.querySelector('[data-office-panel="team"]'))));
     personDialog.addEventListener('close',()=>opener?.focus());
+    if(!roster.length){for(const type of ['team','work'])document.getElementById('office-'+type+'-list').textContent='No team members yet.';}
     for(const button of roster){
         for(const type of ['team','work']){
             const item=document.createElement('article');item.className='office-context-item';

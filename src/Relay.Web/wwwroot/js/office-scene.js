@@ -1,4 +1,4 @@
-// Static architectural scene. No operational events or user data are transmitted.
+// Directory-backed architectural scene. No operational events are simulated.
 const host = document.getElementById('office-scene');
 const message = document.getElementById('office-scene-message');
 const roster = [...document.querySelectorAll('[data-office-person]')];
@@ -6,7 +6,7 @@ async function initialize() {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     const scene = new T.Scene();
     scene.background = new T.Color(0xe6e8eb);
-    const camera = new T.OrthographicCamera(-15,15,10,-10,.1,150);
+    const camera = new T.OrthographicCamera(-15,15,10,-10,.1,10000);
     const renderer = new T.WebGLRenderer({ antialias:true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -30,14 +30,24 @@ async function initialize() {
     const box=(w,h,d,mat,x,y,z,parent)=>mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent);
     const sphere=(r,mat,x,y,z,parent)=>mesh(new T.SphereGeometry(r,20,12),mat,x,y,z,parent);
     const cylinder=(r,h,mat,x,y,z,parent)=>mesh(new T.CylinderGeometry(r,r,h,16),mat,x,y,z,parent);
-    box(22,.35,16,frame,0,-.2,0);
+    const groups=[...document.querySelectorAll('[data-office-room]')].map(room=>({name:room.dataset.roomName,indices:[...room.querySelectorAll('[data-office-person]')].map(b=>roster.indexOf(b))}));
+    const columns=Math.max(1,Math.ceil(Math.sqrt(groups.length)));
+    const cellWidth=Math.max(8,...groups.map(g=>Math.min(4,Math.max(1,g.indices.length))*3+2));
+    const cellDepth=Math.max(6,...groups.map(g=>Math.ceil(g.indices.length/4)*3.5+2));
+    const width=columns*(cellWidth+1.6)+1.6,depth=Math.max(1,Math.ceil(groups.length/columns))*(cellDepth+1.6)+1.6;
+    const rooms=groups.map((g,i)=>({...g,x:(i%columns-(columns-1)/2)*(cellWidth+1.6),z:(Math.floor(i/columns)-(Math.max(1,Math.ceil(groups.length/columns))-1)/2)*(cellDepth+1.6),w:cellWidth,d:cellDepth}));
+    const extent=Math.max(width,depth);
+    sun.position.set(-extent*.5,extent,extent*.5);
+    Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,far:extent*4});
+    sun.shadow.camera.updateProjectionMatrix();
+    box(width,.35,depth,frame,0,-.2,0);
     const floorCanvas=document.createElement('canvas');floorCanvas.width=512;floorCanvas.height=512;
     const fc=floorCanvas.getContext('2d');const tones=['#c6a57e','#d4b58e','#cfae86','#dfc29b'];
     for(let row=0;row<16;row++){for(let col=-1;col<4;col++){const x=col*160+(row%2)*80;fc.fillStyle=tones[((row*3+col)%4+4)%4];fc.fillRect(x,row*32,159,31);fc.strokeStyle='#9e795b35';for(let k=0;k<3;k++){fc.beginPath();fc.moveTo(x+8,row*32+7+k*7);fc.lineTo(x+150,row*32+9+k*7);fc.stroke();}}}
     const floorTexture=new T.CanvasTexture(floorCanvas);floorTexture.colorSpace=T.SRGBColorSpace;floorTexture.wrapS=floorTexture.wrapT=T.RepeatWrapping;floorTexture.repeat.set(4,3);
-    box(21.7,.12,15.7,material(0xffffff,{map:floorTexture}),0,0,0);
-    const rooms=[[-6,-4,9,6,0xded6c4],[5,-4,10,6,0xcbd9cd],[-6,3.5,9,6,0xcbd8dc],[5,3.5,10,6,0xd9d1df]];
-    for(const [x,z,w,d,color] of rooms){
+    box(width-.3,.12,depth-.3,material(0xffffff,{map:floorTexture}),0,0,0);
+    for(const {x,z,w,d,name} of rooms){
+        const sign=document.createElement('canvas');sign.width=512;sign.height=80;const sc=sign.getContext('2d');sc.fillStyle='#30383d';sc.fillRect(0,0,512,80);sc.fillStyle='white';sc.font='32px sans-serif';sc.textAlign='center';sc.fillText(name,256,51,490);const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(sign)}));label.position.set(x,2.8,z-d/2);label.scale.set(4,.625,1);scene.add(label);
         box(w*.84,.025,d*.76,material(0xb7b9b6),x,.075,z);
         box(w,.65,.13,wall,x,.38,z-d/2);
         box(w,1.85,.055,glass,x,1.63,z-d/2);
@@ -55,7 +65,7 @@ async function initialize() {
         cylinder(.24,.4,material(0xc6aa8e),x,.27,z);
         for(let i=0;i<5;i++){const a=i*2.4;const leaf=sphere(.25,material(0x477b50),x+Math.cos(a)*.19,.65+i*.035,z+Math.sin(a)*.19);leaf.scale.set(.7,1.5,.7);}
     }
-    for(const [x,z] of [[-10,-7],[9,-7],[-10,6],[9,6],[0,-7]])plant(x,z);
+    for(const {x,z,w,d} of rooms)plant(x-w/2+.6,z-d/2+.6);
     const people=[];
     const moving=[];
     function workstation(x,z,index){
@@ -70,9 +80,10 @@ async function initialize() {
         box(.58,.035,.2,wall,0,1.105,.22,g);for(let i=0;i<9;i++)box(.045,.012,.12,metal,-.24+i*.06,1.129,.22,g);box(.12,.04,.2,metal,.45,1.12,.22,g);box(.25,.035,.32,material(0xe6e5d6),-.72,1.11,.1,g);cylinder(.09,.15,wall,.78,1.16,.12,g);
         box(.7,.13,.7,metal,0,.64,1.05,g);box(.7,.66,.13,metal,0,.99,1.38,g);cylinder(.08,.52,metal,0,.33,1.05,g);
         for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const leg=box(.075,.06,.43,metal,Math.sin(a)*.2,.14,1.05+Math.cos(a)*.2,g);leg.rotation.y=a;sphere(.06,metal,Math.sin(a)*.4,.09,1.05+Math.cos(a)*.4,g);}
+        if(roster[index].dataset.status==='Offline') { g.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);}}); return; }
         const person=new T.Group();person.position.set(0,0,.95);g.add(person);
-        const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index]);
-        const shirt=material([0x356c57,0x405e88,0x94684b,0x657b52,0x59617c,0x8c536c][index]);
+        const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index%6]);
+        const shirt=material([0x356c57,0x405e88,0x94684b,0x657b52,0x59617c,0x8c536c][index%6]);
         const pants=material(0x34434a), hair=material(0x382b25);
         const torso=mesh(new T.CapsuleGeometry(.23,.38,5,12),shirt,0,1.03,0,person);torso.scale.set(1,1,.7);
         cylinder(.09,.15,skin,0,1.39,0,person);
@@ -94,23 +105,11 @@ async function initialize() {
         const ctx=canvas.getContext('2d');ctx.fillStyle='#183b2a';ctx.fillRect(0,0,256,64);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(roster[index].dataset.name,128,27);ctx.font='18px sans-serif';ctx.fillText(roster[index].dataset.status,128,51);
         const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),depthTest:false}));label.position.set(x,2.3,z+.95);label.scale.set(2.5,.625,1);scene.add(label);
     }
-    [[-6,-4],[3,-4],[7,-4],[-6,3],[3,3],[7,3]].forEach(([x,z],i)=>workstation(x,z,i));
-    // Keep the central circulation area clear.
-    // Lounge and storage furniture give the connected floor a lived-in character.
-    const upholstery=material(0x789486),cream=material(0xf2e9d9);
-    box(3,.25,.95,upholstery,-7,.43,6);box(3,.65,.2,upholstery,-7,.78,6.4);
-    for(const x of [-8.4,-5.6])box(.2,.45,.95,upholstery,x,.65,6);
-    for(const x of [-7.7,-6.3]){const cushion=box(.42,.35,.16,cream,x,.8,6.22);cushion.rotation.z=.15;}
-    cylinder(.65,.12,wood,-7,.52,4.85);cylinder(.12,.44,metal,-7,.27,4.85);
-    for(const [x,z] of [[-9,-6],[9,-6],[9,5]]){box(1.5,.9,.42,wood,x,.52,z);for(let i=0;i<3;i++)box(.42,.035,.04,metal,x-.5+i*.5,.65,z+.23);}
-    // Architectural shell: reception, signage and perimeter glazing.
-    box(3.1,.98,.75,wood,-3,.55,6.9);box(3.2,.08,.85,wall,-3,1.08,6.9);
-    box(1.6,.06,.8,metal,-3,1.14,6.9);
-    for(let x=-10;x<=10;x+=2){box(.08,2.4,.12,frame,x,1.25,-7.75);if(x<10)box(1.92,2.3,.055,glass,x+1,1.25,-7.75);}
-    box(20,.1,.12,frame,0,2.47,-7.75);
-    let angle=.72, distance=21;
-    function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=32;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
-    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=21;break;}render();}));
+    for(const {x,z,w,d,indices} of rooms)indices.forEach((index,i)=>workstation(x-w/2+2+(i%4)*3,z-d/2+1.4+Math.floor(i/4)*3.5,index));
+    const defaultDistance=Math.max(10,extent*1.05);
+    let angle=.72, distance=defaultDistance;
+    function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=extent*1.8;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
+    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(5,distance*.85);break;case 'out':distance=Math.min(defaultDistance*3,distance/ .85);break;case 'reset':angle=.72;distance=defaultDistance;break;}render();}));
     const ray=new T.Raycaster();
     renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();});
     new ResizeObserver(render).observe(host);render();
