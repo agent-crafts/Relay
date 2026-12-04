@@ -6,7 +6,7 @@
     const output = page.querySelector('.td-zoom');
     const branches = [...page.querySelectorAll('[data-td-branch]')];
     const activeBranches = () => branches.filter(button => tree.contains(button));
-    let zoom = 1;
+    let zoom = 0.8;
     const ns = 'http://www.w3.org/2000/svg';
     const edges = document.createElementNS(ns, 'svg');
     edges.classList.add('td-edges');
@@ -55,7 +55,7 @@
     tree.querySelectorAll('.td-member-card, .td-department, .td-root').forEach(node => observer.observe(node));
     window.addEventListener('resize', scheduleEdges);
     document.fonts?.ready.then(scheduleEdges);
-    scheduleEdges();
+    setZoom(zoom);
     function setExpanded(button, expanded) {
         button.setAttribute('aria-expanded', String(expanded));
         document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
