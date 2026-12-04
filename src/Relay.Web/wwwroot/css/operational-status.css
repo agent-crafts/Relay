@@ -1,5 +1,6 @@
 .relay-status { --status-color: #94a3b8; display: inline-grid; place-items: center; width: 24px; height: 24px; position: relative; cursor: help; }
 .relay-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--status-color); }
+.relay-status--offline { --status-color: #94a3b8; }
 .relay-status--idle { --status-color: #3b82f6; }
 .relay-status--working { --status-color: #22c55e; }
 .relay-status--waiting { --status-color: #f59e0b; }
