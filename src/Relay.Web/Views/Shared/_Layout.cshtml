@@ -3,7 +3,7 @@
     var title = ViewData["Title"] as string ?? "Workspace";
     var role = User.FindFirst(ClaimTypes.Role)?.Value;
     var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
-    var isOffice = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Office", StringComparison.OrdinalIgnoreCase);
+    var isHome = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
     var isAgents = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Agents", StringComparison.OrdinalIgnoreCase);
     var isDepartments = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Departments", StringComparison.OrdinalIgnoreCase);
     var isTeamDirectory = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "TeamDirectory", StringComparison.OrdinalIgnoreCase);
@@ -24,7 +24,7 @@
     <title>@title · Relay</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
-    @if (isAgents || isDepartments || isTeamDirectory || isOffice)
+    @if (isAgents || isDepartments || isTeamDirectory || isHome)
     {
         <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
     }
@@ -32,11 +32,11 @@
     {
         <link rel="stylesheet" href="~/css/team-directory.css" asp-append-version="true" />
     }
-    @if (isTeamDirectory || isOffice)
+    @if (isTeamDirectory || isHome)
     {
         <link rel="stylesheet" href="~/css/operational-status.css" asp-append-version="true" />
     }
-    @if (isOffice)
+    @if (isHome)
     {
         <link rel="stylesheet" href="~/css/office-preview.css" asp-append-version="true" />
     }
@@ -45,10 +45,10 @@
 <body>
     <a href="#main" class="skip">Skip to workspace</a>
     <aside id="sidebar">
-        <a class="brand -translate-y-[6px]" asp-controller="Office" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">OS</span></a>
+        <a class="brand -translate-y-[6px]" asp-controller="Home" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">OS</span></a>
         <div id="workspace-heading" class="navlabel">WORKSPACE</div>
         <nav aria-labelledby="workspace-heading">
-            <a asp-controller="Office" asp-action="Index" class="@navLink" aria-current="@(isOffice ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
+            <a asp-controller="Home" asp-action="Index" class="@navLink" aria-current="@(isHome ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
             @foreach (var item in upcomingItems)
             {
                 <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", item.Icon)<span>@item.Label</span></span>
@@ -113,7 +113,7 @@
                 else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
             </div>
         </header>
-        <main id="main" class="@(isAgents || isDepartments || isTeamDirectory || isOffice ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+        <main id="main" class="@(isAgents || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
     </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
