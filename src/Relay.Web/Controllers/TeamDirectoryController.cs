@@ -73,14 +73,14 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public Task<IActionResult> CreateDepartment([FromForm] DepartmentForm form,
-        [FromServices] SaveDepartmentHandler handler, CancellationToken token) =>
-        SaveDepartmentAsync(null, form, handler, token);
+        [FromServices] CreateDepartmentHandler handler, CancellationToken token) =>
+        SaveDepartmentAsync(() => handler.HandleAsync(new(form.Name), token));
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public Task<IActionResult> EditDepartment(Guid id, [FromForm] DepartmentForm form,
-        [FromServices] SaveDepartmentHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(id, form, handler, token);
+        [FromServices] UpdateDepartmentHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(() => handler.HandleAsync(new(id, form.Name), token));
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
@@ -88,10 +88,10 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
         [FromServices] DeleteDepartmentHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id), token));
 
-    private async Task<IActionResult> SaveDepartmentAsync(Guid? id, DepartmentForm form, SaveDepartmentHandler handler, CancellationToken token)
+    private async Task<IActionResult> SaveDepartmentAsync(Func<Task<DepartmentSaveResult>> save)
     {
         if (!ModelState.IsValid) return DirectoryError("Enter a valid department name.");
-        try { return DepartmentResult(await handler.HandleAsync(new(id, form.Name), token)); }
+        try { return DepartmentResult(await save()); }
         catch (ArgumentException) { return DirectoryError("Invalid department name."); }
     }
 
