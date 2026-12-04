@@ -1,0 +1,16 @@
+.relay-status { --status-color: #94a3b8; display: inline-grid; place-items: center; width: 24px; height: 24px; position: relative; cursor: help; }
+.relay-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--status-color); }
+.relay-status--idle { --status-color: #3b82f6; }
+.relay-status--working { --status-color: #22c55e; }
+.relay-status--waiting { --status-color: #f59e0b; }
+.relay-status--blocked { --status-color: #f97316; }
+.relay-status--error { --status-color: #ef4444; }
+.relay-status:not(.relay-status--offline) .relay-status-dot { box-shadow: 0 0 7px var(--status-color); }
+.relay-status--working .relay-status-dot, .relay-status--waiting .relay-status-dot, .relay-status--error .relay-status-dot { animation: relay-status-pulse 2s ease-in-out infinite; }
+.relay-status--waiting .relay-status-dot { animation-duration: 3s; }
+.relay-status--error .relay-status-dot { animation-duration: 1.5s; }
+@keyframes relay-status-pulse { 50% { box-shadow: 0 0 3px var(--status-color), 0 0 0 4px color-mix(in srgb, var(--status-color) 22%, transparent); } }
+.relay-status-tooltip { position: absolute; z-index: 5; bottom: calc(100% + 4px); right: 0; padding: 4px 8px; border-radius: 5px; background: #193b2a; color: white; font-size: 11px; white-space: nowrap; visibility: hidden; pointer-events: none; }
+.relay-status:hover .relay-status-tooltip, .relay-status:focus .relay-status-tooltip { visibility: visible; }
+.relay-status:focus-visible { outline: 2px solid #dfab36; border-radius: 5px; }
+@media (prefers-reduced-motion: reduce) { .relay-status .relay-status-dot { animation: none; } }

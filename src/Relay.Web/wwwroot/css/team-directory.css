@@ -117,3 +117,7 @@
 .td-org-members::before { left: 6px; }
 .td-org-member::before { top: 26px; left: -10px; width: 10px; }
 .td-org-member:last-child::after { top: 27px; left: -11px; }
+
+.td-member-card { position: relative; }
+.td-member-card .td-node { padding-inline-end: 28px; }
+.td-member-card > .relay-status { position: absolute; top: 5px; right: 5px; }
