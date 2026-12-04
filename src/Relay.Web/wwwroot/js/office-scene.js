@@ -112,9 +112,9 @@ async function initialize() {
     box(1.6,.06,.8,metal,-3,1.14,6.9);
     for(let x=-10;x<=10;x+=2){box(.08,2.4,.12,frame,x,1.25,-7.75);if(x<10)box(1.92,2.3,.055,glass,x+1,1.25,-7.75);}
     box(20,.1,.12,frame,0,2.47,-7.75);
-    let angle=.72, distance=28;
+    let angle=.72, distance=24;
     function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=32;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
-    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=28;break;}render();}));
+    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=24;break;}render();}));
     const ray=new T.Raycaster();
     renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();else if(ray.intersectObjects(meetingTargets,false).length)document.querySelector('[data-office-panel="meetings"]').click();});
     new ResizeObserver(render).observe(host);render();
