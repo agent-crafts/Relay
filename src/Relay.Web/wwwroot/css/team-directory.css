@@ -50,3 +50,12 @@
 .td-avatar-option input:checked + img { border-color: #41694c; background: #e5efdf; }
 .td-avatar-option input:focus-visible + img { outline: 2px solid #dfab36; outline-offset: 2px; }
 .td-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
+.td-avatar-dropdown { position: relative; }
+.td-avatar-trigger { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; list-style: none; }
+.td-avatar-trigger::-webkit-details-marker { display: none; }
+.td-avatar-trigger img { border-radius: 7px; }
+.td-avatar-trigger img[hidden] { display: none; }
+.td-avatar-chevron { margin-inline-start: auto; }
+.td-avatar-dropdown[open] .td-avatar-chevron { transform: rotate(180deg); }
+.td-avatar-dropdown .td-avatar-options { margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; max-height: 230px; overflow-y: auto; }

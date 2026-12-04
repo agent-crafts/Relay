@@ -6,7 +6,13 @@
         <div class="studio-field"><label for="Name">Name</label><input id="Name" name="Name" autofocus value="@Model.Form.Name" required maxlength="100" /></div>
         <fieldset class="studio-field studio-wide td-avatar-picker">
             <legend>Avatar</legend>
-            <div class="td-avatar-options">
+            <details class="td-avatar-dropdown" data-avatar-picker>
+                <summary class="td-avatar-trigger">
+                    <img data-avatar-preview src="@(Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon) ? Url.Content("~/images/avatars/" + Model.Form.Icon + ".svg") : Url.Content("~/images/avatars/avatar-01.svg"))" alt="" width="36" height="36" hidden="@(!Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon))" />
+                    <span data-avatar-label>@(Relay.Domain.Entities.TeamMemberAvatars.IsValid(Model.Form.Icon) ? "Change avatar" : "Select avatar")</span>
+                    <span aria-hidden="true" class="td-avatar-chevron">⌄</span>
+                </summary>
+                <div class="td-avatar-options">
                 @foreach (var avatar in Relay.Domain.Entities.TeamMemberAvatars.All)
                 {
                     <label class="td-avatar-option">
@@ -14,7 +20,8 @@
                         <img src="@Url.Content("~/images/avatars/" + avatar + ".svg")" alt="" width="44" height="44" />
                     </label>
                 }
-            </div>
+                </div>
+            </details>
         </fieldset>
         <div class="studio-field"><label for="JobTitle">Job title</label><input id="JobTitle" name="JobTitle" value="@Model.Form.JobTitle" required maxlength="100" /></div>
         <div class="studio-field"><label for="AgentId">Agent</label><select id="AgentId" name="AgentId" required>

@@ -51,3 +51,24 @@
         if (button.closest('dialog') !== dialog) button.addEventListener('click', () => button.closest('dialog')?.close());
     });
 })();
+
+document.addEventListener('change', event => {
+    const input = event.target;
+    if (!input.matches('[data-avatar-picker] input[type="radio"]')) return;
+    const picker = input.closest('[data-avatar-picker]');
+    const preview = picker.querySelector('[data-avatar-preview]');
+    preview.src = input.nextElementSibling.src;
+    preview.hidden = false;
+    picker.querySelector('[data-avatar-label]').textContent = 'Change avatar';
+    picker.open = false;
+    picker.querySelector('summary').focus();
+});
+document.addEventListener('invalid', event => {
+    const picker = event.target.closest('[data-avatar-picker]');
+    if (picker) picker.open = true;
+}, true);
+document.addEventListener('click', event => {
+    document.querySelectorAll('[data-avatar-picker][open]').forEach(picker => {
+        if (!picker.contains(event.target)) picker.open = false;
+    });
+});
