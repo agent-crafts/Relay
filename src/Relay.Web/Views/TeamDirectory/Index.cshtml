@@ -9,7 +9,7 @@
     var visited = new HashSet<Guid>();
     TeamDirectoryMemberCard MakeCard(TeamMemberSummary member) => new(member,
         byDepartment.TryGetValue(member.DepartmentId, out var department) ? department.Name : "Unknown department",
-        member.ReportsToId is Guid managerId ? (byId.TryGetValue(managerId, out var manager) ? manager.Name : "Unknown manager") : "CEO",
+        member.ReportsToId is Guid managerId ? (byId.TryGetValue(managerId, out var manager) ? manager.Name : "Unknown manager") : "Founder",
         Model.CanManage);
     TeamDirectoryBranch BuildBranch(TeamMemberSummary member)
     {
@@ -53,7 +53,7 @@
         </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
             <div class="td-tree">
-                <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>CEO</strong><small>Human · Owner</small></span></div>
+                <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">F</span><span><strong>Founder</strong><small>Human · Owner</small></span></div>
                 @if (roots.Count > 0)
                 {
                     <ul class="td-org-children">
