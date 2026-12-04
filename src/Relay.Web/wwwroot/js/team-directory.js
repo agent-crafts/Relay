@@ -6,7 +6,7 @@
     const output = page.querySelector('.td-zoom');
     const branches = [...page.querySelectorAll('[data-td-branch]')];
     const activeBranches = () => branches.filter(button => tree.contains(button));
-    const baseScale = 0.88;
+    const baseScale = 1.056;
     let zoom = 1;
     const ns = 'http://www.w3.org/2000/svg';
     const edges = document.createElementNS(ns, 'svg');
