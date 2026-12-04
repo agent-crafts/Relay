@@ -49,8 +49,13 @@ async function initialize() {
     for(const {x,z,w,d,name} of rooms){
         const sign=document.createElement('canvas');sign.width=1024;sign.height=128;const sc=sign.getContext('2d');sc.fillStyle='#30383d';sc.font='bold 72px sans-serif';sc.textAlign='center';sc.textBaseline='middle';sc.fillText(name,512,64,980);
         const signTexture=new T.CanvasTexture(sign);signTexture.colorSpace=T.SRGBColorSpace;
-        const label=new T.Mesh(new T.PlaneGeometry(Math.min(w*.85,5),.65),new T.MeshBasicMaterial({map:signTexture,transparent:true,depthWrite:false}));
-        label.rotation.x=-Math.PI/2;label.position.set(x,.096,z+d*.44);scene.add(label);
+        // Floor lettering follows the right rug edge, starting near the open entrance.
+        const signWidth=Math.min(d*.62,5);
+        const signHeight=Math.min(.48,w*.075);
+        const label=new T.Mesh(new T.PlaneGeometry(signWidth,signHeight),new T.MeshBasicMaterial({map:signTexture,transparent:true,depthWrite:false}));
+        label.rotation.set(-Math.PI/2,0,Math.PI/2);
+        label.position.set(x+w*.46,.066,z+d*.38-signWidth/2);
+        scene.add(label);
         box(w*.84,.025,d*.76,material(0xb7b9b6),x,.075,z);
         box(w,.65,.13,wall,x,.38,z-d/2);
         box(w,1.85,.055,glass,x,1.63,z-d/2);

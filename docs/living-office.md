@@ -8,7 +8,7 @@ The owner subsequently selected a realistic corporate architectural direction ov
 
 The approved layout derives rooms from active departments and desks from active team members. Room dimensions and floor extent adapt to membership; offline members retain their desks but are not rendered as characters. The page reads the existing directory query on navigation, with no new persistence or execution integration. Room ordering follows the directory, with top-level reporting members first within each room; manager proximity, dedicated founder space, meetings, movement and live briefings remain future work. Uniform room cells simplify the initial layout; individual room sizing is not yet implemented.
 
-Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG designs, including colors, hairstyle, glasses and beard. Department labels lie flat on the floor near the rug. Motion is a reduced-motion-aware visual illustration of persisted status, not evidence of execution. Offline characters are not rendered. The profiles approximate the illustrated avatars; exact sculpted likenesses and skinned skeletal animation are not implemented.
+Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG designs, including colors, hairstyle, glasses and beard. Department labels lie flat on the exposed floor strip along the right rug edge, oriented lengthwise toward the open entrance and fixed to the room rather than the camera. Motion is a reduced-motion-aware visual illustration of persisted status, not evidence of execution. Offline characters are not rendered. The profiles approximate the illustrated avatars; exact sculpted likenesses and skinned skeletal animation are not implemented.
 
 ## Operational insights
 
