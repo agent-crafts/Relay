@@ -5,26 +5,27 @@ const roster = [...document.querySelectorAll('[data-office-person]')];
 async function initialize() {
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
     const scene = new T.Scene();
-    scene.background = new T.Color(0xe7e9e3);
+    scene.background = new T.Color(0xe6e8eb);
     const camera = new T.OrthographicCamera(-15,15,10,-10,.1,150);
     const renderer = new T.WebGLRenderer({ antialias:true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     host.append(renderer.domElement);
-    scene.add(new T.HemisphereLight(0xffffff,0x82917c,2.1));
+    scene.add(new T.HemisphereLight(0xeaf3ff,0x9d9386,1.35));
+    const fill=new T.DirectionalLight(0xe5efff,1.1);fill.position.set(12,8,-9);scene.add(fill);
     const sun = new T.DirectionalLight(0xfff2dc,3);
     sun.position.set(-8,18,10); sun.castShadow=true;
     sun.shadow.mapSize.set(2048,2048);
     Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:.5,far:50});
     sun.shadow.bias=-.0005; scene.add(sun);
     const material = (color, extra={}) => new T.MeshStandardMaterial({color,roughness:.75,...extra});
-    const wood=material(0xc49b70), wall=material(0xf5f4ed), frame=material(0x405b50), metal=material(0x46534f), screen=material(0x172f37,{emissive:0x173c48,emissiveIntensity:.5});
-    const glass=material(0xadd4d4,{transparent:true,opacity:.23,depthWrite:false});
+    const wood=material(0x98704e,{roughness:.48}), wall=material(0xf3f2ef), frame=material(0x30383d,{metalness:.35,roughness:.4}), metal=material(0x41484d,{metalness:.25,roughness:.45}), screen=material(0x172f37,{emissive:0x173c48,emissiveIntensity:.5});
+    const glass=new T.MeshPhysicalMaterial({color:0xc5e0e8,transparent:true,opacity:.16,roughness:.12,metalness:.1,depthWrite:false,side:T.DoubleSide});
     function mesh(geometry,mat,x,y,z,parent=scene) {
-        const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+        const m=new T.Mesh(geometry,mat);m.position.set(x,y,z);m.castShadow=!mat.transparent;m.receiveShadow=!mat.transparent;parent.add(m);return m;
     }
     const box=(w,h,d,mat,x,y,z,parent)=>mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent);
     const sphere=(r,mat,x,y,z,parent)=>mesh(new T.SphereGeometry(r,20,12),mat,x,y,z,parent);
@@ -37,11 +38,14 @@ async function initialize() {
     box(21.7,.12,15.7,material(0xffffff,{map:floorTexture}),0,0,0);
     const rooms=[[-6,-4,9,6,0xded6c4],[5,-4,10,6,0xcbd9cd],[-6,3.5,9,6,0xcbd8dc],[5,3.5,10,6,0xd9d1df]];
     for(const [x,z,w,d,color] of rooms){
-        box(w*.84,.025,d*.76,material(color),x,.075,z);
-        box(w,1.65,.13,wall,x,.88,z-d/2);
+        box(w*.84,.025,d*.76,material(0xb7b9b6),x,.075,z);
+        box(w,.65,.13,wall,x,.38,z-d/2);
+        box(w,1.85,.055,glass,x,1.63,z-d/2);
+        for(let j=0;j<=4;j++)box(.065,1.95,.09,frame,x-w/2+j*w/4,1.63,z-d/2);
+        box(w,.08,.1,frame,x,2.59,z-d/2);
         box(w,.12,.19,wood,x,.18,z-d/2);
-        box(.13,1.65,d,wall,x-w/2,.88,z);
-        box(w,.13,.13,frame,x,1.76,z-d/2);
+        box(.12,.72,d,wall,x-w/2,.42,z);
+        box(w,.065,.12,frame,x,.73,z-d/2);
         // Glass frontage with an open doorway.
         box(w*.58,1.6,.06,glass,x-w*.21,.9,z+d/2);
         for(const dx of [-w/2,w*.08]) box(.07,1.7,.09,frame,x+dx,.9,z+d/2);
@@ -57,12 +61,16 @@ async function initialize() {
     const moving=[];
     function workstation(x,z,index){
         const g=new T.Group();g.position.set(x,0,z);scene.add(g);
-        box(2.05,.13,.95,wood,0,1.02,0,g);
+        box(2.05,.075,1.08,wood,0,1.02,0,g);
+        box(.42,.76,.85,wall,-.73,.48,0,g);
+        for(let i=0;i<3;i++)box(.29,.025,.04,metal,-.73,.27+i*.23,.44,g);
         for(const a of [-.86,.86])for(const b of [-.34,.34])box(.08,.95,.08,metal,a,.53,b,g);
-        box(.8,.48,.09,metal,0,1.43,-.27,g);box(.73,.41,.025,screen,0,1.43,-.213,g);
+        box(.8,.48,.045,metal,0,1.43,-.27,g);box(.73,.41,.025,screen,0,1.43,-.213,g);
+        for(let i=0;i<5;i++)box(.22+(i%3)*.1,.012,.006,material(i%2?0x7ca7b5:0xb3c7a4),-.13,1.57-i*.055,-.196,g);
         box(.07,.18,.07,metal,0,1.16,-.27,g);box(.32,.04,.23,metal,0,1.1,-.27,g);
         box(.58,.035,.2,wall,0,1.105,.22,g);for(let i=0;i<9;i++)box(.045,.012,.12,metal,-.24+i*.06,1.129,.22,g);box(.12,.04,.2,metal,.45,1.12,.22,g);box(.25,.035,.32,material(0xe6e5d6),-.72,1.11,.1,g);cylinder(.09,.15,wall,.78,1.16,.12,g);
         box(.7,.13,.7,metal,0,.64,1.05,g);box(.7,.66,.13,metal,0,.99,1.38,g);cylinder(.08,.52,metal,0,.33,1.05,g);
+        for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const leg=box(.075,.06,.43,metal,Math.sin(a)*.2,.14,1.05+Math.cos(a)*.2,g);leg.rotation.y=a;sphere(.06,metal,Math.sin(a)*.4,.09,1.05+Math.cos(a)*.4,g);}
         const person=new T.Group();person.position.set(0,0,.95);g.add(person);
         const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index]);
         const shirt=material([0x356c57,0x405e88,0x94684b,0x657b52,0x59617c,0x8c536c][index]);
@@ -99,9 +107,14 @@ async function initialize() {
     for(const x of [-7.7,-6.3]){const cushion=box(.42,.35,.16,cream,x,.8,6.22);cushion.rotation.z=.15;}
     cylinder(.65,.12,wood,-7,.52,4.85);cylinder(.12,.44,metal,-7,.27,4.85);
     for(const [x,z] of [[-9,-6],[9,-6],[9,5]]){box(1.5,.9,.42,wood,x,.52,z);for(let i=0;i<3;i++)box(.42,.035,.04,metal,x-.5+i*.5,.65,z+.23);}
-    let angle=.72, distance=25;
+    // Architectural shell: reception, signage and perimeter glazing.
+    box(3.1,.98,.75,wood,-3,.55,6.9);box(3.2,.08,.85,wall,-3,1.08,6.9);
+    box(1.6,.06,.8,metal,-3,1.14,6.9);
+    for(let x=-10;x<=10;x+=2){box(.08,2.4,.12,frame,x,1.25,-7.75);if(x<10)box(1.92,2.3,.055,glass,x+1,1.25,-7.75);}
+    box(20,.1,.12,frame,0,2.47,-7.75);
+    let angle=.72, distance=28;
     function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=32;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
-    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=25;break;}render();}));
+    document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=28;break;}render();}));
     const ray=new T.Raycaster();
     renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();else if(ray.intersectObjects(meetingTargets,false).length)document.querySelector('[data-office-panel="meetings"]').click();});
     new ResizeObserver(render).observe(host);render();
