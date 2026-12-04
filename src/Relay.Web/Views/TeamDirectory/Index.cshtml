@@ -1,5 +1,25 @@
 @model Relay.Web.ViewModels.TeamDirectoryPage
-@{ ViewData["Title"] = "Team directory"; }
+@using Relay.Domain.Repositories
+@using Relay.Web.ViewModels
+@{
+    ViewData["Title"] = "Team directory";
+    var byId = Model.Directory.Members.ToDictionary(m => m.Id);
+    var byDepartment = Model.Directory.Departments.ToDictionary(d => d.Id);
+    var reports = Model.Directory.Members.Where(m => m.ReportsToId.HasValue).ToLookup(m => m.ReportsToId!.Value);
+    var visited = new HashSet<Guid>();
+    TeamDirectoryMemberCard MakeCard(TeamMemberSummary member) => new(member,
+        byDepartment.TryGetValue(member.DepartmentId, out var department) ? department.Name : "Unknown department",
+        member.ReportsToId is Guid managerId ? (byId.TryGetValue(managerId, out var manager) ? manager.Name : "Unknown manager") : "Principal Engineer",
+        Model.CanManage);
+    TeamDirectoryBranch BuildBranch(TeamMemberSummary member)
+    {
+        visited.Add(member.Id);
+        var children = reports[member.Id].Where(m => !visited.Contains(m.Id)).Select(BuildBranch).ToList();
+        return new(MakeCard(member), children);
+    }
+    var roots = Model.Directory.Members.Where(m => !m.ReportsToId.HasValue).Select(BuildBranch).ToList();
+    var unplaced = Model.Directory.Members.Where(m => !visited.Contains(m.Id)).ToList();
+}
 <section class="td-page agent-studio" aria-labelledby="td-title">
     <div class="panel studio-roster-header">
         <div class="panelhead flex-wrap border-0">
@@ -31,29 +51,40 @@
             <div><h2 id="td-chart-title">Organization chart</h2><p class="sub">@Model.Directory.Members.Count members · @Model.Directory.Departments.Count departments</p></div>
             <div class="td-controls"><button type="button" class="btn" data-td-action="expand">Expand all</button><button type="button" class="btn" data-td-action="collapse">Collapse all</button></div>
         </div>
+        <div class="td-view-switch" role="group" aria-label="Directory view">
+            <button type="button" class="btn" data-td-view="organization" aria-pressed="true">Organization</button>
+            <button type="button" class="btn" data-td-view="departments" aria-pressed="false">Departments</button>
+        </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
-            <div class="td-tree">
+            <div class="td-tree" data-td-panel="organization">
                 <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">PE</span><span><strong>Principal Engineer</strong><small>Human · Owner</small></span></div>
-                <div class="td-stem" aria-hidden="true"></div>
-                <ul class="td-branches">
-                    @for (var i = 0; i < Model.Directory.Departments.Count; i++)
+                @if (roots.Count > 0)
+                {
+                    <ul class="td-org-children td-org-roots">
+                        @foreach (var root in roots)
+                        {
+                            <partial name="_OrganizationBranch" model="root" />
+                        }
+                    </ul>
+                }
+                else { <p>No team members yet.</p> }
+                @if (unplaced.Count > 0)
+                {
+                    <section class="td-unplaced"><h3>Unresolved reporting lines</h3><p>Review these members' manager assignments.</p>
+                        @foreach (var member in unplaced) { <partial name="_MemberCard" model="MakeCard(member)" /> }
+                    </section>
+                }
+            </div>
+            <div class="td-tree" data-td-panel="departments" hidden>
+                <ul class="td-branches td-department-roots">
+                    @foreach (var department in Model.Directory.Departments)
                     {
-                        var department = Model.Directory.Departments[i];
                         var members = Model.Directory.Members.Where(m => m.DepartmentId == department.Id).ToList();
-                        var branchId = $"td-branch-{i}";
+                        var branchId = $"td-branch-{department.Id}";
                         <li class="td-branch">
-                            <button type="button" class="td-department" aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@members.Count <span aria-hidden="true">⌄</span></span></button>
+                            <button type="button" class="td-department" data-td-branch aria-expanded="true" aria-controls="@branchId"><span>@department.Name</span><span>@members.Count <span aria-hidden="true">⌄</span></span></button>
                             <ul class="td-members" id="@branchId">
-                                @foreach (var member in members)
-                                {
-                                    <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@if (Relay.Domain.Entities.TeamMemberAvatars.IsValid(member.Icon)) { <img src="@Url.Content("~/images/avatars/" + member.Icon + ".svg")" alt="" width="32" height="32" /> } else { <span>@(member.Name.Length > 0 ? member.Name.Substring(0, 1) : "?")</span> }</span><span><strong>@member.Name</strong><small>@member.JobTitle · @member.Status</small><small>Reports to: @(Model.Directory.Members.FirstOrDefault(m => m.Id == member.ReportsToId)?.Name ?? "Principal Engineer")</small></span></div>
-                                    @if (Model.CanManage)
-                                    {
-                                        <a class="btn studio-icon-button" asp-action="MemberForm" asp-route-id="@member.Id" data-member-dialog-link aria-label="Edit @member.Name" title="Edit member">@await Html.PartialAsync("_SidebarIcon", "edit")</a>
-                                        <button class="btn studio-icon-button studio-danger-link" type="button" data-member-delete="member-delete-@member.Id" aria-label="Delete @member.Name" aria-haspopup="dialog" title="Delete member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
-                                    }
-                                    </li>
-                                }
+                                @foreach (var member in members) { <li><partial name="_MemberCard" model="MakeCard(member)" /></li> }
                             </ul>
                         </li>
                     }

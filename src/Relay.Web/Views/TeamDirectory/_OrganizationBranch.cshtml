@@ -1,0 +1,14 @@
+@model Relay.Web.ViewModels.TeamDirectoryBranch
+<li class="td-org-branch">
+    <partial name="_MemberCard" model="Model.Card" />
+    @if (Model.Children.Count > 0)
+    {
+        <button type="button" class="btn td-org-toggle" data-td-branch aria-expanded="true" aria-controls="org-@Model.Card.Member.Id">@Model.Children.Count direct reports <span aria-hidden="true">⌄</span></button>
+        <ul class="td-org-children" id="org-@Model.Card.Member.Id">
+            @foreach (var child in Model.Children)
+            {
+                <partial name="_OrganizationBranch" model="child" />
+            }
+        </ul>
+    }
+</li>
