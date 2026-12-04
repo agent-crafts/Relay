@@ -57,7 +57,6 @@ async function initialize() {
     }
     for(const [x,z] of [[-10,-7],[9,-7],[-10,6],[9,6],[0,-7]])plant(x,z);
     const people=[];
-    const meetingTargets=[];
     const moving=[];
     function workstation(x,z,index){
         const g=new T.Group();g.position.set(x,0,z);scene.add(g);
@@ -96,10 +95,7 @@ async function initialize() {
         const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),depthTest:false}));label.position.set(x,2.3,z+.95);label.scale.set(2.5,.625,1);scene.add(label);
     }
     [[-6,-4],[3,-4],[7,-4],[-6,3],[3,3],[7,3]].forEach(([x,z],i)=>workstation(x,z,i));
-    // Shared meeting table in the central corridor.
-    meetingTargets.push(box(2.6,.12,2.4,wood,0,.94,0));
-    for(const x of [-.9,.9])box(.12,.88,1.7,metal,x,.48,0);
-    for(const z of [-1.65,1.65])for(const x of [-.65,.65]){box(.6,.12,.6,metal,x,.56,z);box(.6,.6,.1,metal,x,.88,z+Math.sign(z)*.27);cylinder(.07,.46,metal,x,.3,z);}
+    // Keep the central circulation area clear.
     // Lounge and storage furniture give the connected floor a lived-in character.
     const upholstery=material(0x789486),cream=material(0xf2e9d9);
     box(3,.25,.95,upholstery,-7,.43,6);box(3,.65,.2,upholstery,-7,.78,6.4);
@@ -116,7 +112,7 @@ async function initialize() {
     function render(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;const half=distance*.43*Math.max(1,1.35/aspect);camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();const r=32;camera.position.set(Math.sin(angle)*r,r*.78,Math.cos(angle)*r);camera.lookAt(0,0,0);renderer.render(scene,camera);}
     document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>{switch(b.dataset.camera){case 'left':angle-=.35;break;case 'right':angle+=.35;break;case 'in':distance=Math.max(12,distance-3);break;case 'out':distance=Math.min(45,distance+3);break;case 'reset':angle=.72;distance=21;break;}render();}));
     const ray=new T.Raycaster();
-    renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();else if(ray.intersectObjects(meetingTargets,false).length)document.querySelector('[data-office-panel="meetings"]').click();});
+    renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(people,false)[0];if(hit)roster[hit.object.userData.person]?.click();});
     new ResizeObserver(render).observe(host);render();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let last=0;
