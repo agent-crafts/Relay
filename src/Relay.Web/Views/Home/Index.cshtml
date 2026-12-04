@@ -114,7 +114,7 @@
                 var department = Model.Departments.FirstOrDefault(d => d.Id == person.DepartmentId);
                 <article class="panel office-summary-card">
                     <header class="office-summary-person">
-                        <img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="44" height="44" loading="lazy" />
+                        <img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="52" height="52" loading="lazy" />
                         <div class="office-summary-identity">
                             <h4>@person.Name</h4>
                             <small>@person.JobTitle</small>
@@ -122,15 +122,28 @@
                         </div>
                         <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>
                     </header>
+                    <div class="office-summary-body">
                     <dl class="office-summary-metrics" aria-label="Activity count placeholders; tracking not connected">
                         <div><dt>Issues Raised</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z M12 9v5 M12 17h.01"/></svg><span>0</span></dd></div>
                         <div><dt>Tasks Completed</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#256e4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10z M7 12l3 3 7-7"/></svg><span>0</span></dd></div>
                         <div><dt>Decisions Made</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18 M6 12h6a6 6 0 0 0 6-6 M15 6l3-3 3 3"/></svg><span>0</span></dd></div>
                         <div><dt>Recommendations</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7653a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6 M10 22h4 M8 15a7 7 0 1 1 8 0l-1 1H9z"/></svg><span>0</span></dd></div>
                     </dl>
-                    <div class="office-summary-detail"><h5>Work Summary</h5><p>Activity tracking not connected.</p></div>
-                    <div class="office-summary-detail"><h5>Current Assignment</h5><p>Execution not connected.</p></div>
-                    <footer class="office-summary-footer"><button class="btn" type="button" disabled>View activity</button></footer>
+                    <section class="office-summary-timeline" aria-label="Activity timeline">
+                        <h5>Activity Timeline</h5>
+                        <ul>
+                            <li>
+                                <span class="office-summary-timeline-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3 M3 12h18"/></svg></span>
+                                <div class="office-summary-detail"><h6>Current Assignment</h6><p>Execution not connected.</p></div>
+                            </li>
+                            <li>
+                                <span class="office-summary-timeline-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>
+                                <div class="office-summary-detail"><h6>Recent Activity</h6><p>Activity tracking not connected.</p></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <footer class="office-summary-footer"><small>Since your last visit</small><button class="btn" type="button" disabled aria-label="View activity (not connected)" title="Activity tracking not connected"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg></button></footer>
+                    </div>
                 </article>
             }
             @if (!Model.Members.Any())
