@@ -167,3 +167,10 @@
 .td-report-toggle[aria-expanded=false] .td-department-chevron { transform: rotate(-90deg); }
 .td-report-toggle:focus-visible { outline: 2px solid #dfab36; }
 .td-node-canvas .td-org-children[hidden] { display: none; }
+
+.td-member-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 0 7px 5px; }
+.td-member-action { display: inline-flex; align-items: center; justify-content: center; border: 0; padding: 0; margin: 0; background: transparent; box-shadow: none; color: var(--muted); cursor: pointer; text-decoration: none; line-height: 1; }
+.td-member-action svg { width: 15px; height: 15px; display: block; }
+.td-member-action:hover { color: #193b2a; }
+.td-member-action-delete:hover { color: #dc2626; }
+.td-member-action:focus-visible { outline: 2px solid #dfab36; outline-offset: 3px; border-radius: 2px; }

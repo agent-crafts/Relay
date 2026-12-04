@@ -5,8 +5,10 @@
 <div class="td-node"><span class="td-avatar" aria-hidden="true">@if (Relay.Domain.Entities.TeamMemberAvatars.IsValid(member.Icon)) { <img src="@Url.Content("~/images/avatars/" + member.Icon + ".svg")" alt="" width="32" height="32" /> } else { <span>@(member.Name.Length > 0 ? member.Name.Substring(0, 1) : "?")</span> }</span><span><strong>@member.Name</strong><small class="td-member-title">@member.JobTitle</small><small class="td-member-department">@Model.DepartmentName</small></span></div>
                                     @if (Model.CanManage)
                                     {
-                                        <a class="btn studio-icon-button" asp-action="MemberForm" asp-route-id="@member.Id" data-member-dialog-link aria-label="Edit @member.Name" title="Edit member">@await Html.PartialAsync("_SidebarIcon", "edit")</a>
-                                        <button class="btn studio-icon-button studio-danger-link" type="button" data-member-delete="member-delete-@member.Id" aria-label="Delete @member.Name" aria-haspopup="dialog" title="Delete member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
+                                        <div class="td-member-actions">
+                                        <a class="td-member-action" asp-action="MemberForm" asp-route-id="@member.Id" data-member-dialog-link aria-label="Edit @member.Name" title="Edit member">@await Html.PartialAsync("_SidebarIcon", "edit")</a>
+                                        <button class="td-member-action td-member-action-delete" type="button" data-member-delete="member-delete-@member.Id" aria-label="Delete @member.Name" aria-haspopup="dialog" title="Delete member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
+                                        </div>
                                     }
 
 </div>
