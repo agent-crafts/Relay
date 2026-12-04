@@ -80,7 +80,8 @@ async function initialize() {
         box(.58,.035,.2,wall,0,1.105,.22,g);for(let i=0;i<9;i++)box(.045,.012,.12,metal,-.24+i*.06,1.129,.22,g);box(.12,.04,.2,metal,.45,1.12,.22,g);box(.25,.035,.32,material(0xe6e5d6),-.72,1.11,.1,g);cylinder(.09,.15,wall,.78,1.16,.12,g);
         box(.7,.13,.7,metal,0,.64,1.05,g);box(.7,.66,.13,metal,0,.99,1.38,g);cylinder(.08,.52,metal,0,.33,1.05,g);
         for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const leg=box(.075,.06,.43,metal,Math.sin(a)*.2,.14,1.05+Math.cos(a)*.2,g);leg.rotation.y=a;sphere(.06,metal,Math.sin(a)*.4,.09,1.05+Math.cos(a)*.4,g);}
-        if(roster[index].dataset.status==='Offline') { g.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);}}); return; }
+        const status=roster[index].dataset.status;
+        const offline=status==='Offline';
         const person=new T.Group();person.position.set(0,0,.95);g.add(person);
         const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index%6]);
         const shirt=material([0x356c57,0x405e88,0x94684b,0x657b52,0x59617c,0x8c536c][index%6]);
@@ -93,16 +94,24 @@ async function initialize() {
         for(const side of [-1,1]){sphere(.025,eyes,side*.078,1.60,-.211,person);sphere(.052,skin,side*.21,1.57,0,person);}
         sphere(.04,skin,0,1.55,-.23,person);
         if(index===0||index===2||index===5){const back=sphere(.18,hair,0,1.52,.13,person);back.scale.set(1,1.6,.65);}
-        moving.push({person,head,index});
+        const arms=[];
+        const avatarImage=roster[index].querySelector('img');
+        if(avatarImage){
+            const portrait=new T.Sprite(new T.SpriteMaterial({color:offline?0xb0b0b0:0xffffff,transparent:true}));
+            portrait.position.set(0,1.64,0);portrait.scale.set(.62,.62,1);
+            new T.TextureLoader().load(avatarImage.src,texture=>{texture.colorSpace=T.SRGBColorSpace;portrait.material.map=texture;portrait.material.needsUpdate=true;person.add(portrait);head.visible=false;cap.visible=false;render();},undefined,()=>{});
+            portrait.userData.person=index;people.push(portrait);
+        }
+        moving.push({person,head,index,arms,status});
         for(const side of [-1,1]){
             const arm=mesh(new T.CapsuleGeometry(.085,.29,4,8),shirt,side*.27,1.06,-.13,person);arm.rotation.x=-.9;
-            sphere(.085,skin,side*.27,.98,-.38,person);
+            const hand=sphere(.085,skin,side*.27,.98,-.38,person);arms.push({arm,hand});
             const thigh=mesh(new T.CapsuleGeometry(.105,.3,4,8),pants,side*.13,.66,-.2,person);thigh.rotation.x=Math.PI/2;
             box(.17,.43,.18,pants,side*.13,.42,-.39,person);box(.19,.13,.32,metal,side*.13,.17,-.47,person);
         }
-        person.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);}});
+        person.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);if(offline){o.material=o.material.clone();o.material.color.lerp(new T.Color(0xaaaaaa),.65);}}});
         const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
-        const ctx=canvas.getContext('2d');ctx.fillStyle='#183b2a';ctx.fillRect(0,0,256,64);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(roster[index].dataset.name,128,27);ctx.font='18px sans-serif';ctx.fillText(roster[index].dataset.status,128,51);
+        const ctx=canvas.getContext('2d');ctx.fillStyle=({Working:'#256e4b',Idle:'#2563a0',Waiting:'#94600c',Blocked:'#b45309',Error:'#b91c1c',Offline:'#64748b'})[status]||'#183b2a';ctx.fillRect(0,0,256,64);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(roster[index].dataset.name,128,27);ctx.font='18px sans-serif';ctx.fillText(roster[index].dataset.status,128,51);
         const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),depthTest:false}));label.position.set(x,2.3,z+.95);label.scale.set(2.5,.625,1);scene.add(label);
     }
     for(const {x,z,w,d,indices} of rooms)indices.forEach((index,i)=>workstation(x-w/2+2+(i%4)*3,z-d/2+1.4+Math.floor(i/4)*3.5,index));
@@ -118,7 +127,14 @@ async function initialize() {
     renderer.setAnimationLoop(time=>{
         if(reduced.matches||document.hidden||time-last<50)return;
         last=time;
-        for(const {person,index} of moving){if(roster[index].dataset.status==='Working')person.rotation.y=Math.sin(time*.0015+index)*.045;}
+        for(const {person,head,index,arms,status} of moving){
+            if(status==='Offline')continue;
+            const t=time*.001+index;
+            person.rotation.y=Math.sin(t*(status==='Working'?1.5:.7))*(status==='Waiting'?.12:.045);
+            person.position.y=Math.sin(t*1.3)*.012;
+            head.rotation.y=Math.sin(t*.8)*.12;
+            if(status==='Working')arms.forEach(({arm,hand},i)=>{const motion=Math.sin(t*9+i*Math.PI)*.035;arm.rotation.x=-.9+motion*4;hand.position.y=.98+motion;});
+        }
         renderer.render(scene,camera);
     });
     document.getElementById('office-3d').classList.add('office-3d-ready');
