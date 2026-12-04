@@ -23,7 +23,7 @@
     }
     @if (Model.Directory.Departments.Count == 0)
     {
-        <p>No departments yet. @(Model.CanManage ? "Add a department to get started." : "")</p>
+        <p>No departments yet. @if (Model.CanManage) { <a asp-controller="Departments" asp-action="Index">Manage departments in Settings.</a> }</p>
     }
     <section class="panel" aria-labelledby="td-chart-title">
         <div class="panelhead td-toolbar">
@@ -61,26 +61,7 @@
         </div>
         <div class="td-footer"><div class="td-controls"><button type="button" class="btn" data-td-action="out" aria-label="Zoom out">−</button><output class="td-zoom" aria-live="polite">100%</output><button type="button" class="btn" data-td-action="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-td-action="fit">Fit tree</button></div><small>Scroll to explore the chart.</small></div>
     </section>
-    @if (Model.CanManage)
-    {
-        <section class="panel" aria-labelledby="departments-title">
-            <div class="panelhead"><h2 id="departments-title">Departments</h2></div>
-            <form asp-action="CreateDepartment" method="post">
-                <label for="new-department">Department name</label>
-                <input id="new-department" name="Name" required maxlength="100" />
-                <button class="btn primary" type="submit">Add department</button>
-            </form>
-            @foreach (var department in Model.Directory.Departments)
-            {
-                <form asp-action="EditDepartment" asp-route-id="@department.Id" method="post">
-                    <label for="department-@department.Id">Department name</label>
-                    <input id="department-@department.Id" name="Name" value="@department.Name" required maxlength="100" />
-                    <button class="btn" type="submit">Rename</button>
-                </form>
-                <form asp-action="DeleteDepartment" asp-route-id="@department.Id" method="post"><button class="btn" type="submit">Delete @department.Name</button></form>
-            }
-        </section>
-    }
+
 </section>
 @section Scripts {
     <script defer src="~/js/team-directory.js" asp-append-version="true"></script>

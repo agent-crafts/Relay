@@ -1,0 +1,72 @@
+@model IReadOnlyList<Relay.Domain.Repositories.DepartmentSummary>
+@{ ViewData["Title"] = "Departments"; }
+<section class="panel" aria-labelledby="departments-heading">
+    <div class="panelhead">
+        <h1 id="departments-heading">Departments</h1>
+        <button class="btn primary" type="button" data-department-dialog="department-create" aria-haspopup="dialog">Add department</button>
+    </div>
+    @if (TempData["DepartmentError"] is string error)
+    {
+        <p role="alert">@error</p>
+    }
+    @if (Model.Count == 0)
+    {
+        <p>No departments yet. Add a department to get started.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th scope="col">Name</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var department in Model)
+            {
+                <tr>
+                    <td>@department.Name</td>
+                    <td>
+                        <button class="btn" type="button" data-department-dialog="department-edit-@department.Id" aria-haspopup="dialog" aria-label="Edit @department.Name">Edit</button>
+                        <button class="btn" type="button" data-department-dialog="department-delete-@department.Id" aria-haspopup="dialog" aria-label="Delete @department.Name">Delete</button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</section>
+<dialog id="department-create" aria-labelledby="department-create-title">
+    <h2 id="department-create-title">Add department</h2>
+    <form asp-action="Create" method="post">
+        <label for="department-name">Department name</label>
+        <input id="department-name" name="Name" required maxlength="100" autofocus />
+        <div class="actions">
+            <button type="button" class="btn" data-close-department-dialog>Cancel</button>
+            <button type="submit" class="btn primary">Add department</button>
+        </div>
+    </form>
+</dialog>
+@foreach (var department in Model)
+{
+    <dialog id="department-edit-@department.Id" aria-labelledby="department-edit-title-@department.Id">
+        <h2 id="department-edit-title-@department.Id">Edit department</h2>
+        <form asp-action="Edit" asp-route-id="@department.Id" method="post">
+            <label for="department-name-@department.Id">Department name</label>
+            <input id="department-name-@department.Id" name="Name" value="@department.Name" required maxlength="100" autofocus />
+            <div class="actions">
+                <button type="button" class="btn" data-close-department-dialog>Cancel</button>
+                <button type="submit" class="btn primary">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="department-delete-@department.Id" aria-labelledby="department-delete-title-@department.Id">
+        <h2 id="department-delete-title-@department.Id">Delete department?</h2>
+        <p>Delete @department.Name? Departments with active members cannot be deleted.</p>
+        <form asp-action="Delete" asp-route-id="@department.Id" method="post">
+            <div class="actions">
+                <button type="button" class="btn" data-close-department-dialog autofocus>Cancel</button>
+                <button type="submit" class="btn primary">Delete department</button>
+            </div>
+        </form>
+    </dialog>
+}
+@section Scripts {
+    <script defer src="~/js/departments.js" asp-append-version="true"></script>
+}

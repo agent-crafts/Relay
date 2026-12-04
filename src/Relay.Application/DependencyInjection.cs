@@ -4,6 +4,7 @@ using Relay.Application.Agents.Queries;
 using Relay.Application.TeamDirectory.Queries;
 using Relay.Application.TeamDirectory.Commands;
 using Relay.Application.Departments.Commands;
+using Relay.Application.Departments.Queries;
 using Relay.Application.Users.Commands;
 using Relay.Application.Users.Queries;
 
@@ -18,5 +19,5 @@ public static class DependencyInjection
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()
             .AddScoped<CreateTeamMemberHandler>().AddScoped<UpdateTeamMemberHandler>().AddScoped<DeleteTeamMemberHandler>()
-            .AddScoped<CreateDepartmentHandler>().AddScoped<UpdateDepartmentHandler>().AddScoped<DeleteDepartmentHandler>();
+            .AddScoped<ListDepartmentsHandler>().AddScoped<CreateDepartmentHandler>().AddScoped<UpdateDepartmentHandler>().AddScoped<DeleteDepartmentHandler>();
 }

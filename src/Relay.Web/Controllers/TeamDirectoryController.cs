@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Authorization;
 using Relay.Application.Agents.Queries;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.TeamDirectory.Commands;
-using Relay.Application.Departments.Commands;
 using Relay.Application.TeamDirectory.Queries;
 using Relay.Domain.Repositories;
 using Relay.Web.Authentication;
@@ -72,39 +71,6 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     public async Task<IActionResult> Delete(Guid id,
         [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
-
-    [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public Task<IActionResult> CreateDepartment([FromForm] DepartmentForm form,
-        [FromServices] CreateDepartmentHandler handler, CancellationToken token) =>
-        SaveDepartmentAsync(() => handler.HandleAsync(new(form.Name), token));
-
-    [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public Task<IActionResult> EditDepartment(Guid id, [FromForm] DepartmentForm form,
-        [FromServices] UpdateDepartmentHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(() => handler.HandleAsync(new(id, form.Name), token));
-
-    [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> DeleteDepartment(Guid id,
-        [FromServices] DeleteDepartmentHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id), token));
-
-    private async Task<IActionResult> SaveDepartmentAsync(Func<Task<DepartmentSaveResult>> save)
-    {
-        if (!ModelState.IsValid) return DirectoryError("Enter a valid department name.");
-        try { return DepartmentResult(await save()); }
-        catch (ArgumentException) { return DirectoryError("Invalid department name."); }
-    }
-
-    private IActionResult DepartmentResult(DepartmentSaveResult result) => result switch
-    {
-        DepartmentSaveResult.Saved => RedirectToAction(nameof(Index)),
-        DepartmentSaveResult.NotFound => DirectoryError("Department not found."),
-        DepartmentSaveResult.HasMembers => DirectoryError("Reassign active members before deleting this department."),
-        _ => DirectoryError("The department changed. Reload and try again.")
-    };
 
     private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
     {

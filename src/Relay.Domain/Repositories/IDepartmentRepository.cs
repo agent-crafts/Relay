@@ -4,6 +4,7 @@ namespace Relay.Domain.Repositories;
 
 public interface IDepartmentRepository
 {
+    Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token);
     Task<DepartmentSaveResult> CreateAsync(Department department, CancellationToken token);
     Task<DepartmentSaveResult> UpdateAsync(Guid id, string name, CancellationToken token);
     Task<DepartmentSaveResult> DeleteAsync(Guid id, CancellationToken token);

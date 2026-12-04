@@ -10,6 +10,10 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class DepartmentRepository(RelayDbContext context) : IDepartmentRepository
 {
+    public async Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token) =>
+        await context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)
+            .Select(d => new DepartmentSummary(d.Id, d.Name)).ToListAsync(token);
+
     public Task<DepartmentSaveResult> CreateAsync(Department department, CancellationToken token) =>
         SaveDepartmentAsync(department, token);
 
