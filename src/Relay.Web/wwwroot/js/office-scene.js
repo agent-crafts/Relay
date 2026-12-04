@@ -47,7 +47,10 @@ async function initialize() {
     const floorTexture=new T.CanvasTexture(floorCanvas);floorTexture.colorSpace=T.SRGBColorSpace;floorTexture.wrapS=floorTexture.wrapT=T.RepeatWrapping;floorTexture.repeat.set(4,3);
     box(width-.3,.12,depth-.3,material(0xffffff,{map:floorTexture}),0,0,0);
     for(const {x,z,w,d,name} of rooms){
-        const sign=document.createElement('canvas');sign.width=512;sign.height=80;const sc=sign.getContext('2d');sc.fillStyle='#30383d';sc.fillRect(0,0,512,80);sc.fillStyle='white';sc.font='32px sans-serif';sc.textAlign='center';sc.fillText(name,256,51,490);const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(sign)}));label.position.set(x,2.8,z-d/2);label.scale.set(4,.625,1);scene.add(label);
+        const sign=document.createElement('canvas');sign.width=1024;sign.height=128;const sc=sign.getContext('2d');sc.fillStyle='#30383d';sc.font='bold 72px sans-serif';sc.textAlign='center';sc.textBaseline='middle';sc.fillText(name,512,64,980);
+        const signTexture=new T.CanvasTexture(sign);signTexture.colorSpace=T.SRGBColorSpace;
+        const label=new T.Mesh(new T.PlaneGeometry(Math.min(w*.85,5),.65),new T.MeshBasicMaterial({map:signTexture,transparent:true,depthWrite:false}));
+        label.rotation.x=-Math.PI/2;label.position.set(x,.096,z+d*.44);scene.add(label);
         box(w*.84,.025,d*.76,material(0xb7b9b6),x,.075,z);
         box(w,.65,.13,wall,x,.38,z-d/2);
         box(w,1.85,.055,glass,x,1.63,z-d/2);
@@ -66,6 +69,7 @@ async function initialize() {
         for(let i=0;i<5;i++){const a=i*2.4;const leaf=sphere(.25,material(0x477b50),x+Math.cos(a)*.19,.65+i*.035,z+Math.sin(a)*.19);leaf.scale.set(.7,1.5,.7);}
     }
     for(const {x,z,w,d} of rooms)plant(x-w/2+.6,z-d/2+.6);
+    const avatarProfiles=[["426b59","f2c5a4","302b29","short",true,false],["536b8a","b97852","50372e","short",false,false],["85586c","80503b","191e24","short",false,true],["7c7047","e1aa83","a85c38","short",true,false],["344b54","f4d6b8","6d5544","short",false,false],["80634c","a86d49","d0a15c","short",false,false],["7c7047","80503b","50372e","long",true,false],["344b54","e1aa83","191e24","long",false,true],["80634c","f4d6b8","a85c38","long",false,false],["426b59","a86d49","6d5544","long",true,false],["536b8a","f2c5a4","d0a15c","long",false,false],["85586c","b97852","302b29","long",false,false],["426b59","f4d6b8","191e24","curly",true,true],["536b8a","a86d49","a85c38","curly",false,false],["85586c","f2c5a4","6d5544","curly",false,false],["7c7047","b97852","d0a15c","curly",true,false],["344b54","80503b","302b29","curly",false,false],["80634c","e1aa83","50372e","curly",false,true],["7c7047","f2c5a4","a85c38","bun",true,false],["344b54","b97852","6d5544","bun",false,false],["80634c","80503b","d0a15c","bun",false,false],["426b59","e1aa83","302b29","bun",true,false],["536b8a","f4d6b8","50372e","bun",false,true],["85586c","a86d49","191e24","bun",false,false]];
     const people=[];
     const moving=[];
     function workstation(x,z,index){
@@ -81,11 +85,11 @@ async function initialize() {
         box(.7,.13,.7,metal,0,.64,1.05,g);box(.7,.66,.13,metal,0,.99,1.38,g);cylinder(.08,.52,metal,0,.33,1.05,g);
         for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const leg=box(.075,.06,.43,metal,Math.sin(a)*.2,.14,1.05+Math.cos(a)*.2,g);leg.rotation.y=a;sphere(.06,metal,Math.sin(a)*.4,.09,1.05+Math.cos(a)*.4,g);}
         const status=roster[index].dataset.status;
-        const offline=status==='Offline';
+        if(status==='Offline')return;
         const person=new T.Group();person.position.set(0,0,.95);g.add(person);
-        const skin=material([0xc58e68,0xe1b18b,0x986447,0xd6a17d,0xb97d58,0xe5ba97][index%6]);
-        const shirt=material([0x356c57,0x405e88,0x94684b,0x657b52,0x59617c,0x8c536c][index%6]);
-        const pants=material(0x34434a), hair=material(0x382b25);
+        const avatarId=Number(roster[index].querySelector('img')?.src.match(/avatar-(\d+)\.svg/)?.[1]);
+        const [shirtColor,skinColor,hairColor,style,glasses,beard]=avatarProfiles[avatarId-1]||avatarProfiles[0];
+        const skin=material('#'+skinColor),shirt=material('#'+shirtColor),hair=material('#'+hairColor),pants=material(0x34434a);
         const torso=mesh(new T.CapsuleGeometry(.23,.38,5,12),shirt,0,1.03,0,person);torso.scale.set(1,1,.7);
         cylinder(.09,.15,skin,0,1.39,0,person);
         const head=sphere(.24,skin,0,1.58,0,person);head.scale.set(.88,1.12,.92);
@@ -93,15 +97,12 @@ async function initialize() {
         const eyes=material(0x332a26);
         for(const side of [-1,1]){sphere(.025,eyes,side*.078,1.60,-.211,person);sphere(.052,skin,side*.21,1.57,0,person);}
         sphere(.04,skin,0,1.55,-.23,person);
-        if(index===0||index===2||index===5){const back=sphere(.18,hair,0,1.52,.13,person);back.scale.set(1,1.6,.65);}
+        if(style==='long'){for(const side of [-1,1]){const lock=sphere(.115,hair,side*.19,1.48,.045,person);lock.scale.set(.85,2.1,1.1);}const back=sphere(.21,hair,0,1.48,.12,person);back.scale.set(1,1.55,.65);}
+        if(style==='curly')for(let i=0;i<7;i++){const a=i*Math.PI*2/7;sphere(.105,hair,Math.sin(a)*.15,1.78,Math.cos(a)*.13,person);}
+        if(style==='bun')sphere(.12,hair,.14,1.83,.12,person);
+        if(beard){const chin=sphere(.15,hair,0,1.46,-.135,person);chin.scale.set(1,.65,.65);}
+        if(glasses){for(const side of [-1,1]){const rim=mesh(new T.TorusGeometry(.068,.009,8,20),metal,side*.078,1.60,-.225,person);rim.scale.y=.85;}box(.035,.012,.015,metal,0,1.60,-.23,person);}
         const arms=[];
-        const avatarImage=roster[index].querySelector('img');
-        if(avatarImage){
-            const portrait=new T.Sprite(new T.SpriteMaterial({color:offline?0xb0b0b0:0xffffff,transparent:true}));
-            portrait.position.set(0,1.64,0);portrait.scale.set(.62,.62,1);
-            new T.TextureLoader().load(avatarImage.src,texture=>{texture.colorSpace=T.SRGBColorSpace;portrait.material.map=texture;portrait.material.needsUpdate=true;person.add(portrait);head.visible=false;cap.visible=false;render();},undefined,()=>{});
-            portrait.userData.person=index;people.push(portrait);
-        }
         moving.push({person,head,index,arms,status});
         for(const side of [-1,1]){
             const arm=mesh(new T.CapsuleGeometry(.085,.29,4,8),shirt,side*.27,1.06,-.13,person);arm.rotation.x=-.9;
@@ -109,7 +110,7 @@ async function initialize() {
             const thigh=mesh(new T.CapsuleGeometry(.105,.3,4,8),pants,side*.13,.66,-.2,person);thigh.rotation.x=Math.PI/2;
             box(.17,.43,.18,pants,side*.13,.42,-.39,person);box(.19,.13,.32,metal,side*.13,.17,-.47,person);
         }
-        person.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);if(offline){o.material=o.material.clone();o.material.color.lerp(new T.Color(0xaaaaaa),.65);}}});
+        person.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);}});
         const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
         const ctx=canvas.getContext('2d');ctx.fillStyle=({Working:'#256e4b',Idle:'#2563a0',Waiting:'#94600c',Blocked:'#b45309',Error:'#b91c1c',Offline:'#64748b'})[status]||'#183b2a';ctx.fillRect(0,0,256,64);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(roster[index].dataset.name,128,27);ctx.font='18px sans-serif';ctx.fillText(roster[index].dataset.status,128,51);
         const label=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),depthTest:false}));label.position.set(x,2.3,z+.95);label.scale.set(2.5,.625,1);scene.add(label);
@@ -125,15 +126,15 @@ async function initialize() {
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     let last=0;
     renderer.setAnimationLoop(time=>{
-        if(reduced.matches||document.hidden||time-last<50)return;
+        if(reduced.matches||document.hidden||time-last<33)return;
         last=time;
         for(const {person,head,index,arms,status} of moving){
             if(status==='Offline')continue;
             const t=time*.001+index;
-            person.rotation.y=Math.sin(t*(status==='Working'?1.5:.7))*(status==='Waiting'?.12:.045);
-            person.position.y=Math.sin(t*1.3)*.012;
+            person.rotation.y=Math.sin(t*(status==='Working'?1.5:.7))*(status==='Waiting'?.24:.12);
+            person.position.y=Math.sin(t*1.3)*.025;
             head.rotation.y=Math.sin(t*.8)*.12;
-            if(status==='Working')arms.forEach(({arm,hand},i)=>{const motion=Math.sin(t*9+i*Math.PI)*.035;arm.rotation.x=-.9+motion*4;hand.position.y=.98+motion;});
+            arms.forEach(({arm,hand},i)=>{const motion=Math.sin(t*(status==='Working'?9:2)+i*Math.PI)*(status==='Working'?.065:.018);arm.rotation.x=-.9+motion*4;hand.position.y=.98+motion;});
         }
         renderer.render(scene,camera);
     });
