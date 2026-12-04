@@ -89,3 +89,8 @@
 .td-org-member::before { content: ''; position: absolute; top: 32px; left: -12px; width: 12px; border-top: 1px solid var(--connector); }
 .td-org-member:last-child::after { content: ''; position: absolute; top: 33px; bottom: 0; left: -13px; width: 2px; background: #fbfcf9; }
 .td-org-member > .td-org-children { align-self: flex-start; }
+
+/* Compact employee identity card. */
+.td-member-card .td-node { align-items: flex-start; gap: 10px; }
+.td-member-card .td-avatar { width: 44px; height: 44px; border-radius: 8px; }
+.td-member-card .td-node > span:last-child { min-width: 0; padding-top: 2px; }
