@@ -29,3 +29,7 @@ Procedural articulated upper-body, head and arm groups preserve the selected ava
 The navigation label is HQ, the page title is Headquarters, and the 3D scene is Virtual HQ. The preferred route is `/hq`; the existing Office controller, view paths, internal identifiers and conventional routes remain compatible.
 
 Keyboard arrow keys pan the view continuously while the canvas has focus (click or Tab). Movement stops on key release, focus loss or visibility change; other page controls retain normal keyboard behavior.
+
+## Team activity summary
+
+A full-width section below the HQ workspace renders a responsive grid of active directory members, including members with Offline status. Cards display actual avatar, name, job title, department and persisted status. Completed tasks, issues, decisions and recommendations show zero placeholders; work summary and current assignment explicitly indicate disconnected tracking and execution. View activity is disabled until activity history exists. The intended reporting period is since the founder's last visit, not an implemented checkpoint or measured time range.

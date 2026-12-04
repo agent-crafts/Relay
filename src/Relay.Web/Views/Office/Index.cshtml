@@ -103,6 +103,42 @@
             <section data-context="recommendations"><p>Recommendations will appear here when activity tracking is connected. No activity count is available yet.</p></section>
         </dialog>
     </div>
+    <section class="office-team-summary" aria-labelledby="office-team-summary-title">
+        <div class="office-insights-heading">
+            <h3 id="office-team-summary-title">Team Activity Summary</h3>
+            <small>Since your last visit · Activity tracking not connected</small>
+        </div>
+        <div class="office-summary-grid">
+            @foreach (var person in Model.Members.OrderBy(m => m.Name))
+            {
+                var department = Model.Departments.FirstOrDefault(d => d.Id == person.DepartmentId);
+                <article class="panel office-summary-card">
+                    <header class="office-summary-person">
+                        <img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="44" height="44" loading="lazy" />
+                        <div class="office-summary-identity">
+                            <h4>@person.Name</h4>
+                            <small>@person.JobTitle</small>
+                            <small>@(department?.Name ?? "Unassigned department")</small>
+                        </div>
+                        <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>
+                    </header>
+                    <dl class="office-summary-metrics" aria-label="Activity count placeholders; tracking not connected">
+                        <div><dt>Completed</dt><dd>0</dd></div>
+                        <div><dt>Issues</dt><dd>0</dd></div>
+                        <div><dt>Decisions</dt><dd>0</dd></div>
+                        <div><dt>Recommendations</dt><dd>0</dd></div>
+                    </dl>
+                    <div class="office-summary-detail"><h5>Work Summary</h5><p>Activity tracking not connected.</p></div>
+                    <div class="office-summary-detail"><h5>Current Assignment</h5><p>Execution not connected.</p></div>
+                    <footer class="office-summary-footer"><button class="btn" type="button" disabled>View activity</button></footer>
+                </article>
+            }
+            @if (!Model.Members.Any())
+            {
+                <p class="sub">Add team members in Team Directory to see their activity summaries.</p>
+            }
+        </div>
+    </section>
     <dialog id="office-person-dialog" class="office-person-dialog" aria-labelledby="office-person-name">
         <h2 id="office-person-name"></h2><p id="office-person-role" class="sub"></p>
         <dl><dt>Department</dt><dd id="office-person-department"></dd><dt>Status</dt><dd id="office-person-status"></dd><dt>Assignment</dt><dd id="office-person-task"></dd></dl>
