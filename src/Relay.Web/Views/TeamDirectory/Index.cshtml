@@ -1,18 +1,18 @@
 @model Relay.Web.ViewModels.TeamDirectoryPage
 @{ ViewData["Title"] = "Team directory"; }
-<section class="td-page" aria-labelledby="td-title">
-    <div class="panel td-page-header">
-        <div class="panelhead td-page-heading">
-            <div class="td-page-identity">
+<section class="td-page agent-studio" aria-labelledby="td-title">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
                 <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "directory")</span>
                 <div>
-                    <h1 id="td-title">Team Directory</h1>
-                    <p>Manage your engineering team.</p>
+                    <h1 id="td-title" class="m-0 text-[18px] tracking-tight">Team Directory</h1>
+                    <p class="studio-roster-description">Manage your engineering team.</p>
                 </div>
             </div>
             @if (Model.CanManage)
             {
-                <a class="btn primary td-add-member" asp-action="MemberForm">Add member</a>
+                <a class="btn primary studio-add-agent" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add member</a>
             }
         </div>
     </div>
@@ -49,8 +49,8 @@
                                     <li><div class="td-node"><span class="td-avatar" aria-hidden="true">@member.Icon</span><span><strong>@member.Name</strong><small>@member.JobTitle · @member.Status</small><small>Reports to: @(Model.Directory.Members.FirstOrDefault(m => m.Id == member.ReportsToId)?.Name ?? "Principal Engineer")</small></span></div>
                                     @if (Model.CanManage)
                                     {
-                                        <a class="btn" asp-action="MemberForm" asp-route-id="@member.Id">Edit @member.Name</a>
-                                        <form asp-action="Delete" asp-route-id="@member.Id" method="post"><button class="btn" type="submit">Delete @member.Name</button></form>
+                                        <a class="btn studio-icon-button" asp-action="MemberForm" asp-route-id="@member.Id" data-member-dialog-link aria-label="Edit @member.Name" title="Edit member">@await Html.PartialAsync("_SidebarIcon", "edit")</a>
+                                        <button class="btn studio-icon-button studio-danger-link" type="button" data-member-delete="member-delete-@member.Id" aria-label="Delete @member.Name" aria-haspopup="dialog" title="Delete member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
                                     }
                                     </li>
                                 }
@@ -63,7 +63,31 @@
         <div class="td-footer"><div class="td-controls"><button type="button" class="btn" data-td-action="out" aria-label="Zoom out">−</button><output class="td-zoom" aria-live="polite">100%</output><button type="button" class="btn" data-td-action="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-td-action="fit">Fit tree</button></div><small>Scroll to explore the chart.</small></div>
     </section>
 
+    @if (Model.CanManage)
+    {
+        <dialog id="member-profile-dialog" class="studio-profile-dialog" aria-labelledby="member-profile-title"></dialog>
+        @if (ViewData["OpenMemberForm"] is Relay.Web.ViewModels.TeamMemberEditPage editPage)
+        {
+            <div class="panel studio-profile-fallback" data-member-profile-fallback>
+                <partial name="_MemberForm" model="editPage" />
+            </div>
+        }
+        @foreach (var member in Model.Directory.Members)
+        {
+            <dialog id="member-delete-@member.Id" class="studio-profile-dialog" aria-labelledby="member-delete-title-@member.Id">
+                <form class="studio-form" asp-action="Delete" asp-route-id="@member.Id" method="post" data-agent-save>
+                    <div class="studio-dialog-heading"><h2 id="member-delete-title-@member.Id">Delete member?</h2></div>
+                    <div class="studio-delete-message"><p>Delete @member.Name? Members with active reports cannot be deleted.</p></div>
+                    <div class="studio-footer">
+                        <button type="button" class="btn" data-close-member-dialog autofocus>Cancel</button>
+                        <button type="submit" class="btn studio-danger"><partial name="_SaveButtonIndicator" /> Delete member</button>
+                    </div>
+                </form>
+            </dialog>
+        }
+    }
 </section>
 @section Scripts {
+    <script defer src="~/js/member-dialogs.js" asp-append-version="true"></script>
     <script defer src="~/js/team-directory.js" asp-append-version="true"></script>
 }

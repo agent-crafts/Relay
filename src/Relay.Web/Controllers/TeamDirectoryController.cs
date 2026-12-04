@@ -24,7 +24,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     [HttpGet]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> MemberForm(Guid? id, [FromServices] ListAgentsHandler agents, CancellationToken token)
+    public async Task<IActionResult> MemberForm(Guid? id, CancellationToken token)
     {
         var result = await directory.HandleAsync(token);
         var form = new TeamMemberForm();
@@ -36,7 +36,8 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
                 AgentId = member.AgentId, DepartmentId = member.DepartmentId, ReportsToId = member.ReportsToId,
                 Description = member.Description, AdditionalInstructions = await directory.GetAdditionalInstructionsAsync(memberId, token) };
         }
-        return View(new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token)));
+        var page = new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token));
+        return Request.Headers["X-Relay-Member-Dialog"] == "1" ? PartialView("_MemberForm", page) : View(page);
     }
 
     [HttpGet]
@@ -89,7 +90,9 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     private async Task<IActionResult> InvalidMemberFormAsync(Guid? id, TeamMemberForm form, CancellationToken token)
     {
-        return View(nameof(MemberForm), new TeamMemberEditPage(id, form, await directory.HandleAsync(token), await agents.HandleAsync(token)));
+        var result = await directory.HandleAsync(token);
+        ViewData["OpenMemberForm"] = new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token));
+        return View(nameof(Index), new TeamDirectoryPage(result, true));
     }
 
     private IActionResult DirectoryError(string message) => Notice(message, true);

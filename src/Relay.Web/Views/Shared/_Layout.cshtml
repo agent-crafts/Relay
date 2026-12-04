@@ -24,7 +24,7 @@
     <title>@title · Relay</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
-    @if (isAgents || isDepartments)
+    @if (isAgents || isDepartments || isTeamDirectory)
     {
         <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
     }
@@ -105,7 +105,7 @@
                 else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
             </div>
         </header>
-        <main id="main" class="@(isAgents || isDepartments ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+        <main id="main" class="@(isAgents || isDepartments || isTeamDirectory ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
     </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
