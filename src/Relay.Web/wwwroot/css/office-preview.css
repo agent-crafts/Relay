@@ -74,5 +74,7 @@
 .office-context-item button { min-height:44px; width:100%; text-align:left; }
 .office-context-item p { font-size:13px; color:var(--muted); }
 .office-3d-ready ~ .office-floor { display:none; }
-.office-3d { height:clamp(520px,78vh,980px); }
+.office-3d { height:clamp(600px,88vh,1120px); }
 @media(max-width:420px){ .office-dock { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+#office-scene-message[hidden] { display:none; }
