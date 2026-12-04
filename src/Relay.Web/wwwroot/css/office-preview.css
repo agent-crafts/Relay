@@ -115,3 +115,6 @@
 #office-scene canvas { touch-action:none; cursor:grab; }
 #office-scene canvas.office-camera-dragging { cursor:grabbing; }
 .office-camera-controls { right:auto; max-width:calc(100% - 20px); }
+
+.office-insights .office-dock button { grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:8px; }
+.office-insights .office-dock span { grid-column:1/-1; }
