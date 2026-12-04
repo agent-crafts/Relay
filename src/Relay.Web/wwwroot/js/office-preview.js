@@ -30,3 +30,31 @@
     }));
     context.addEventListener('close',()=>{if(switching){switching=false;return;}contextOpener?.focus();});
 })();
+
+// Fullscreen the office panel, keeping its camera controls and header available.
+(() => {
+    const panel = document.getElementById('office-living-panel');
+    const toggle = document.getElementById('office-fullscreen-toggle');
+    const message = document.getElementById('office-fullscreen-message');
+    if (!panel || !toggle || !document.fullscreenEnabled || !panel.requestFullscreen) return;
+    toggle.hidden = false;
+    const sync = () => {
+        const active = document.fullscreenElement === panel;
+        const label = active ? 'Exit fullscreen' : 'Enter fullscreen';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('aria-pressed', String(active));
+        toggle.title = label;
+        toggle.querySelector('path').setAttribute('d', active ? 'M3 8h5V3 M21 8h-5V3 M16 21v-5h5 M8 21v-5H3' : 'M8 3H3v5 M16 3h5v5 M21 16v5h-5 M3 16v5h5');
+    };
+    document.addEventListener('fullscreenchange', sync);
+    toggle.addEventListener('click', async () => {
+        message.hidden = true;
+        try {
+            if (document.fullscreenElement === panel) await document.exitFullscreen();
+            else await panel.requestFullscreen();
+        } catch {
+            message.textContent = 'Fullscreen is unavailable in this browser.';
+            message.hidden = false;
+        }
+    });
+})();
