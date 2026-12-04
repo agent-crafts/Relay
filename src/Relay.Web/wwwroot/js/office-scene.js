@@ -137,6 +137,14 @@ async function initialize() {
         renderer.setSize(w,h,false);
         const aspect=w/h,half=distance*.43*Math.max(1,1.35/aspect);
         camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();
+        // Keep the center ray on the floor, inset from its perimeter.
+        // Project along the viewing direction to preserve screen-space panning.
+        const groundOffset=target.y/Math.tan(elevation);
+        target.set(
+            clamp(target.x-groundOffset*Math.sin(angle),-width*.4,width*.4),
+            0,
+            clamp(target.z-groundOffset*Math.cos(angle),-depth*.4,depth*.4)
+        );
         const r=extent*1.8/Math.cos(defaultElevation);
         camera.position.set(Math.sin(angle)*Math.cos(elevation)*r,Math.sin(elevation)*r,Math.cos(angle)*Math.cos(elevation)*r).add(target);
         camera.lookAt(target);camera.updateMatrixWorld();renderer.render(scene,camera);

@@ -137,4 +137,5 @@
     .office-preview .office-approvals { align-self:stretch; min-height:0; margin-block-end:0; contain:size; }
 }
 
-#office-scene canvas:focus-visible { outline:2px solid var(--green); outline-offset:-3px; }
+#office-scene canvas:focus { outline:none; box-shadow:none; }
+.office-living-heading:has(~ .office-3d canvas:focus-visible) small { text-decoration:underline; text-underline-offset:3px; }
