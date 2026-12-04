@@ -53,36 +53,45 @@
     }
 </section>
 <dialog class="studio-profile-dialog" id="department-create" aria-labelledby="department-create-title">
-    <div class="studio-dialog-heading"><h2 id="department-create-title">Add department</h2></div>
-    <form class="studio-form" asp-action="Create" method="post">
+    <form class="studio-form" asp-action="Create" method="post" data-agent-save>
+        <div class="studio-dialog-heading"><h2 id="department-create-title">Add department</h2></div>
         <div class="studio-fields"><div class="studio-field studio-wide"><label for="department-name">Department name</label>
         <input id="department-name" name="Name" required maxlength="100" autofocus /></div></div>
         <div class="studio-footer">
             <button type="button" class="btn" data-close-department-dialog>Cancel</button>
-            <button type="submit" class="btn primary">Add department</button>
+            <button type="submit" class="btn primary">
+                    <partial name="_SaveButtonIndicator" />
+                    Add department
+                </button>
         </div>
     </form>
 </dialog>
 @foreach (var department in Model)
 {
     <dialog class="studio-profile-dialog" id="department-edit-@department.Id" aria-labelledby="department-edit-title-@department.Id">
-        <div class="studio-dialog-heading"><h2 id="department-edit-title-@department.Id">Edit department</h2></div>
-        <form class="studio-form" asp-action="Edit" asp-route-id="@department.Id" method="post">
+        <form class="studio-form" asp-action="Edit" asp-route-id="@department.Id" method="post" data-agent-save>
+            <div class="studio-dialog-heading"><h2 id="department-edit-title-@department.Id">Edit department</h2></div>
             <div class="studio-fields"><div class="studio-field studio-wide"><label for="department-name-@department.Id">Department name</label>
             <input id="department-name-@department.Id" name="Name" value="@department.Name" required maxlength="100" autofocus /></div></div>
             <div class="studio-footer">
                 <button type="button" class="btn" data-close-department-dialog>Cancel</button>
-                <button type="submit" class="btn primary">Save changes</button>
+                <button type="submit" class="btn primary">
+                    <partial name="_SaveButtonIndicator" />
+                    Save changes
+                </button>
             </div>
         </form>
     </dialog>
     <dialog class="studio-profile-dialog" id="department-delete-@department.Id" aria-labelledby="department-delete-title-@department.Id">
-        <div class="studio-dialog-heading"><h2 id="department-delete-title-@department.Id">Delete department?</h2></div>
-        <p>Delete @department.Name? Departments with active members cannot be deleted.</p>
-        <form class="studio-form" asp-action="Delete" asp-route-id="@department.Id" method="post">
+        <form class="studio-form" asp-action="Delete" asp-route-id="@department.Id" method="post" data-agent-save>
+            <div class="studio-dialog-heading"><h2 id="department-delete-title-@department.Id">Delete department?</h2></div>
+            <div class="studio-fields"><div class="studio-field studio-wide"><p>Delete @department.Name? Departments with active members cannot be deleted.</p></div></div>
             <div class="studio-footer">
                 <button type="button" class="btn" data-close-department-dialog autofocus>Cancel</button>
-                <button type="submit" class="btn primary">Delete department</button>
+                <button type="submit" class="btn primary">
+                    <partial name="_SaveButtonIndicator" />
+                    Delete department
+                </button>
             </div>
         </form>
     </dialog>
