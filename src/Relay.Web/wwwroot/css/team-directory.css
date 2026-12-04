@@ -137,3 +137,20 @@
 .td-org-member:last-child::after { pointer-events: none; }
 .td-org-children::before { height: 10px; }
 .td-org-children > .td-org-branch::before { top: 0; }
+
+/* Node canvas: measured SVG edges replace layout-dependent pseudo connectors. */
+.td-node-canvas { position: relative; isolation: isolate; }
+.td-edges { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.td-edges path { fill: none; stroke: #91a99a; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.td-node-canvas .td-org-children::before,
+.td-node-canvas .td-org-branch::before,
+.td-node-canvas .td-org-branch::after,
+.td-node-canvas .td-org-members::before,
+.td-node-canvas .td-org-member::before,
+.td-node-canvas .td-org-member::after { content: none; }
+.td-node-canvas .td-root, .td-node-canvas .td-department, .td-node-canvas .td-member-card { position: relative; z-index: 1; }
+.td-node-canvas .td-org-department { width: max-content; max-width: 300px; }
+.td-node-canvas .td-org-children { padding-top: 32px; gap: 16px; }
+.td-node-canvas .td-org-branch { padding: 0 8px; }
+.td-node-canvas .td-org-members { padding: 18px 0 0 18px; gap: 18px; }
+.td-node-canvas .td-org-member { min-width: 0; }
