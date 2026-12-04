@@ -8,7 +8,7 @@ The owner subsequently selected a realistic corporate architectural direction ov
 
 The approved layout derives rooms from active departments and desks from active team members. Room dimensions and floor extent adapt to membership; offline members retain their desks but are not rendered as characters. The page reads the existing directory query on navigation, with no new persistence or execution integration. Room ordering follows the directory, with top-level reporting members first within each room; manager proximity, dedicated founder space, meetings, movement and live briefings remain future work. Uniform room cells simplify the initial layout; individual room sizing is not yet implemented.
 
-Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG designs, including colors, hairstyle, glasses and beard. Department labels lie flat on the floor near the rug. Motion is a reduced-motion-aware visual illustration of persisted status, not evidence of execution. Offline characters remain static. The profiles approximate the illustrated avatars; exact sculpted likenesses and skeletal animation are not implemented.
+Characters use a procedural 3D profile mapped to each of the 24 local avatar SVG designs, including colors, hairstyle, glasses and beard. Department labels lie flat on the floor near the rug. Motion is a reduced-motion-aware visual illustration of persisted status, not evidence of execution. Offline characters are not rendered. The profiles approximate the illustrated avatars; exact sculpted likenesses and skinned skeletal animation are not implemented.
 
 ## Operational insights
 
@@ -19,3 +19,7 @@ The approved footer replaces the Team, Meetings, Work and Attention dock with Is
 The office supports mouse orbit, right/middle-button or Shift-drag pan, wheel zoom, one-finger orbit and two-finger pan/pinch. Explicit camera buttons provide rotation, tilt, pan, zoom and reset. A stationary primary click selects a character; dragging does not. Camera elevation and zoom are bounded to keep navigation usable. Touch gestures are captured only on the office canvas.
 
 Camera controls are grouped in the Living Office header next to fullscreen, with a collapsible menu on narrower headers. The canvas remains unobstructed.
+
+## Desk animation
+
+Procedural articulated upper-body, head and arm groups preserve the selected avatar profile. Working members illustrate typing and periodic mouse use; Idle and Waiting use relaxed poses and distinct head movement. Blocked and Error retain non-working poses and existing colored status labels. Offline desks remain empty. Animation respects reduced motion and pauses rendering when the document is hidden. These visual poses are status illustrations, not execution telemetry. Walking, meetings and collaboration await activity integration; licensed rigged assets are not included.

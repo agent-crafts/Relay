@@ -90,26 +90,32 @@ async function initialize() {
         const avatarId=Number(roster[index].querySelector('img')?.src.match(/avatar-(\d+)\.svg/)?.[1]);
         const [shirtColor,skinColor,hairColor,style,glasses,beard]=avatarProfiles[avatarId-1]||avatarProfiles[0];
         const skin=material('#'+skinColor),shirt=material('#'+shirtColor),hair=material('#'+hairColor),pants=material(0x34434a);
-        const torso=mesh(new T.CapsuleGeometry(.23,.38,5,12),shirt,0,1.03,0,person);torso.scale.set(1,1,.7);
-        cylinder(.09,.15,skin,0,1.39,0,person);
-        const head=sphere(.24,skin,0,1.58,0,person);head.scale.set(.88,1.12,.92);
-        const cap=sphere(.245,hair,0,1.69,.035,person);cap.scale.set(.94,.65,.95);
+        const upper=new T.Group();upper.position.y=.76;person.add(upper);
+        const torso=mesh(new T.CapsuleGeometry(.23,.38,5,12),shirt,0,.27,0,upper);torso.scale.set(1,1,.7);
+        cylinder(.09,.15,skin,0,.63,0,upper);
+        const headJoint=new T.Group();headJoint.position.y=.69;upper.add(headJoint);
+        const headPivot=new T.Group();headPivot.position.y=-1.45;headJoint.add(headPivot);
+        const head=sphere(.24,skin,0,1.58,0,headPivot);head.scale.set(.88,1.12,.92);
+        const cap=sphere(.245,hair,0,1.69,.035,headPivot);cap.scale.set(.94,.65,.95);
         const eyes=material(0x332a26);
-        for(const side of [-1,1]){sphere(.025,eyes,side*.078,1.60,-.211,person);sphere(.052,skin,side*.21,1.57,0,person);}
-        sphere(.04,skin,0,1.55,-.23,person);
-        if(style==='long'){for(const side of [-1,1]){const lock=sphere(.115,hair,side*.19,1.48,.045,person);lock.scale.set(.85,2.1,1.1);}const back=sphere(.21,hair,0,1.48,.12,person);back.scale.set(1,1.55,.65);}
-        if(style==='curly')for(let i=0;i<7;i++){const a=i*Math.PI*2/7;sphere(.105,hair,Math.sin(a)*.15,1.78,Math.cos(a)*.13,person);}
-        if(style==='bun')sphere(.12,hair,.14,1.83,.12,person);
-        if(beard){const chin=sphere(.15,hair,0,1.46,-.135,person);chin.scale.set(1,.65,.65);}
-        if(glasses){for(const side of [-1,1]){const rim=mesh(new T.TorusGeometry(.068,.009,8,20),metal,side*.078,1.60,-.225,person);rim.scale.y=.85;}box(.035,.012,.015,metal,0,1.60,-.23,person);}
+        for(const side of [-1,1]){sphere(.025,eyes,side*.078,1.60,-.211,headPivot);sphere(.052,skin,side*.21,1.57,0,headPivot);}
+        sphere(.04,skin,0,1.55,-.23,headPivot);
+        if(style==='long'){for(const side of [-1,1]){const lock=sphere(.115,hair,side*.19,1.48,.045,headPivot);lock.scale.set(.85,2.1,1.1);}const back=sphere(.21,hair,0,1.48,.12,headPivot);back.scale.set(1,1.55,.65);}
+        if(style==='curly')for(let i=0;i<7;i++){const a=i*Math.PI*2/7;sphere(.105,hair,Math.sin(a)*.15,1.78,Math.cos(a)*.13,headPivot);}
+        if(style==='bun')sphere(.12,hair,.14,1.83,.12,headPivot);
+        if(beard){const chin=sphere(.15,hair,0,1.46,-.135,headPivot);chin.scale.set(1,.65,.65);}
+        if(glasses){for(const side of [-1,1]){const rim=mesh(new T.TorusGeometry(.068,.009,8,20),metal,side*.078,1.60,-.225,headPivot);rim.scale.y=.85;}box(.035,.012,.015,metal,0,1.60,-.23,headPivot);}
         const arms=[];
-        moving.push({person,head,index,arms,status});
         for(const side of [-1,1]){
-            const arm=mesh(new T.CapsuleGeometry(.085,.29,4,8),shirt,side*.27,1.06,-.13,person);arm.rotation.x=-.9;
-            const hand=sphere(.085,skin,side*.27,.98,-.38,person);arms.push({arm,hand});
+            const shoulder=new T.Vector3(side*.25,.47,-.02);
+            const upperArm=mesh(new T.CapsuleGeometry(.075,.1,4,8),shirt,0,0,0,upper);
+            const forearm=mesh(new T.CapsuleGeometry(.06,.12,4,8),skin,0,0,0,upper);
+            const hand=sphere(.07,skin,0,0,0,upper);hand.scale.set(1,.65,1.3);
+            arms.push({side,shoulder,upperArm,forearm,hand});
             const thigh=mesh(new T.CapsuleGeometry(.105,.3,4,8),pants,side*.13,.66,-.2,person);thigh.rotation.x=Math.PI/2;
             box(.17,.43,.18,pants,side*.13,.42,-.39,person);box(.19,.13,.32,metal,side*.13,.17,-.47,person);
         }
+        moving.push({upper,headJoint,index,arms,status});
         person.traverse(o=>{if(o.isMesh){o.userData.person=index;people.push(o);}});
         const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
         const ctx=canvas.getContext('2d');ctx.fillStyle=({Working:'#256e4b',Idle:'#2563a0',Waiting:'#94600c',Blocked:'#b45309',Error:'#b91c1c',Offline:'#64748b'})[status]||'#183b2a';ctx.fillRect(0,0,256,64);ctx.fillStyle='white';ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.fillText(roster[index].dataset.name,128,27);ctx.font='18px sans-serif';ctx.fillText(roster[index].dataset.status,128,51);
@@ -190,18 +196,41 @@ async function initialize() {
     canvas.addEventListener('lostpointercapture',e=>finish(e,false));
     new ResizeObserver(render).observe(host);render();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    let last=0;
-    renderer.setAnimationLoop(time=>{
-        if(reduced.matches||document.hidden||time-last<33)return;
-        last=time;
-        for(const {person,head,index,arms,status} of moving){
-            if(status==='Offline')continue;
-            const t=time*.001+index;
-            person.rotation.y=Math.sin(t*(status==='Working'?1.5:.7))*(status==='Waiting'?.24:.12);
-            person.position.y=Math.sin(t*1.3)*.025;
-            head.rotation.y=Math.sin(t*.8)*.12;
-            arms.forEach(({arm,hand},i)=>{const motion=Math.sin(t*(status==='Working'?9:2)+i*Math.PI)*(status==='Working'?.065:.018);arm.rotation.x=-.9+motion*4;hand.position.y=.98+motion;});
+    const vertical=new T.Vector3(0,1,0);
+    function segment(mesh,a,b){
+        const delta=new T.Vector3().subVectors(b,a);
+        mesh.position.copy(a).addScaledVector(delta,.5);
+        mesh.quaternion.setFromUnitVectors(vertical,delta.clone().normalize());
+        mesh.scale.y=delta.length()/(mesh.geometry.parameters.length+2*mesh.geometry.parameters.radius);
+    }
+    function pose(character,t,animated){
+        const {upper,headJoint,index,arms,status}=character;
+        const phase=index*1.73, clock=animated?t+phase:0;
+        const wave=(speed,offset=0)=>animated?Math.sin(clock*speed+offset):0;
+        const working=status==='Working',waiting=status==='Waiting',idle=status==='Idle';
+        const blocked=status==='Blocked',error=status==='Error';
+        const mouseMode=working&&animated&&Math.sin(clock*.45)>.65;
+        upper.rotation.x=(working?-.07:idle?.055:0)+wave(1.6)*.018;
+        upper.rotation.y=waiting?wave(.75)*.09:wave(.65)*.025;
+        headJoint.rotation.y=waiting?wave(.85)*.38:idle?wave(.55)*.22:working?wave(.65)*.065:wave(.5)*.045;
+        headJoint.rotation.x=working?.09+wave(1.1)*.045:blocked?.12:error?.18:wave(.8)*.035;
+        for(const {side,shoulder,upperArm,forearm,hand} of arms){
+            const typing=working&&!(mouseMode&&side===1);
+            const tap=typing?wave(11,side*1.8)*.023:0;
+            const elbow=new T.Vector3(side*.29,.22,-.19);
+            const end=working?new T.Vector3(mouseMode&&side===1?.45:side*.16,.43+tap,-.73+(mouseMode&&side===1?wave(2)*.04:wave(3,side)*.025)):new T.Vector3(side*.20,.02+wave(1.2,side)*.009,-.28);
+            if(!working)elbow.set(side*.30,.17,-.04);
+            segment(upperArm,shoulder,elbow);segment(forearm,elbow,end);hand.position.copy(end);
         }
+    }
+    for(const character of moving)pose(character,0,false);
+    render();
+    let last=0;
+    reduced.addEventListener('change',()=>{if(reduced.matches){for(const character of moving)pose(character,0,false);renderer.render(scene,camera);}});
+    renderer.setAnimationLoop(time=>{
+        if(reduced.matches||document.hidden||!moving.length||time-last<33)return;
+        last=time;
+        for(const character of moving)pose(character,time*.001,true);
         renderer.render(scene,camera);
     });
     document.getElementById('office-3d').classList.add('office-3d-ready');
