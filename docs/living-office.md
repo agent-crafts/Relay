@@ -27,3 +27,5 @@ Procedural articulated upper-body, head and arm groups preserve the selected ava
 ## Product naming
 
 The navigation label is HQ, the page title is Headquarters, and the 3D scene is Virtual HQ. The preferred route is `/hq`; the existing Office controller, view paths, internal identifiers and conventional routes remain compatible.
+
+Keyboard arrow keys pan the view continuously while the canvas has focus (click or Tab). Movement stops on key release, focus loss or visibility change; other page controls retain normal keyboard behavior.

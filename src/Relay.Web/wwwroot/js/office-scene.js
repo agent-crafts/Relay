@@ -160,6 +160,42 @@ async function initialize() {
         }render();
     }));
     const canvas=renderer.domElement,ray=new T.Raycaster(),pointers=new Map();
+    canvas.tabIndex=0;
+    canvas.setAttribute('aria-label','Virtual HQ camera. Use arrow keys to move the view.');
+    const arrowKeys=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']);
+    const heldKeys=new Set();
+    let keyboardFrame=0,previousFrame=0;
+    function stopKeyboard(){
+        heldKeys.clear();
+        if(keyboardFrame)cancelAnimationFrame(keyboardFrame);
+        keyboardFrame=0;previousFrame=0;
+    }
+    function moveKeyboard(time){
+        keyboardFrame=0;
+        if(!heldKeys.size||document.activeElement!==canvas||document.hidden){stopKeyboard();return;}
+        const dt=previousFrame?Math.min((time-previousFrame)/1000,.05):1/60;
+        previousFrame=time;
+        const dx=Number(heldKeys.has('ArrowRight'))-Number(heldKeys.has('ArrowLeft'));
+        const dy=Number(heldKeys.has('ArrowDown'))-Number(heldKeys.has('ArrowUp'));
+        const length=Math.hypot(dx,dy)||1;
+        pan(dx*360*dt/length,dy*360*dt/length);
+        render();
+        keyboardFrame=requestAnimationFrame(moveKeyboard);
+    }
+    canvas.addEventListener('keydown',e=>{
+        if(!arrowKeys.has(e.key)||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+        e.preventDefault();
+        heldKeys.add(e.key);
+        if(!keyboardFrame)keyboardFrame=requestAnimationFrame(moveKeyboard);
+    });
+    canvas.addEventListener('keyup',e=>{
+        if(!arrowKeys.has(e.key))return;
+        heldKeys.delete(e.key);
+        if(!heldKeys.size)stopKeyboard();
+    });
+    canvas.addEventListener('blur',stopKeyboard);
+    window.addEventListener('blur',stopKeyboard);
+    document.addEventListener('visibilitychange',stopKeyboard);
     let dragged=false,origin=null;
     function selectPerson(e){
         const r=canvas.getBoundingClientRect();
@@ -170,6 +206,7 @@ async function initialize() {
     canvas.addEventListener('wheel',e=>{e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?host.clientHeight:1);zoom(Math.exp(clamp(delta,-500,500)*.0015));render();},{passive:false});
     canvas.addEventListener('pointerdown',e=>{
         if(e.pointerType==='mouse'&&![0,1,2].includes(e.button))return;
+        canvas.focus({preventScroll:true});
         if(!pointers.size){dragged=false;origin={x:e.clientX,y:e.clientY};}
         else dragged=true;
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button!==0||e.shiftKey});
