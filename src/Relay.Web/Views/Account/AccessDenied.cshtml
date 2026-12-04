@@ -10,7 +10,7 @@
         <p class="lead">Your account doesn’t have permission to open this page. If you think you should have access, contact your workspace owner.</p>
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <a class="google" asp-controller="Office" asp-action="Index">Back to company office</a>
+            <a class="google" asp-controller="Home" asp-action="Index">Back to company office</a>
         }
         else
         {

@@ -23,7 +23,7 @@ public class UserAccessTests
     [InlineData("Owner", "/settings/users", HttpStatusCode.OK)]
     [InlineData("Inactive", "/settings/users", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/", HttpStatusCode.Redirect)]
-    [InlineData("Guest", "/Office/Index", HttpStatusCode.Redirect)]
+    [InlineData("Guest", "/Home/Index", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/studio/agents", HttpStatusCode.Redirect)]
     [InlineData("Member", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Inactive", "/studio/agents", HttpStatusCode.Redirect)]

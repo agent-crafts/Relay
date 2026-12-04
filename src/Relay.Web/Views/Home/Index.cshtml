@@ -1,0 +1,164 @@
+@model Relay.Domain.Repositories.TeamDirectoryResult
+@using Relay.Domain.Enums
+@{
+    ViewData["Title"] = "Headquarters";
+    var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).ToArray();
+    var statuses = new[] { TeamMemberStatus.Working, TeamMemberStatus.Idle, TeamMemberStatus.Waiting, TeamMemberStatus.Blocked, TeamMemberStatus.Error, TeamMemberStatus.Offline };
+    var counts = Model.Members.ToLookup(m => m.Status);
+}
+<section class="office-preview agent-studio" aria-labelledby="office-title">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "office")</span>
+                <div>
+                    <h1 id="office-title" class="m-0 text-[18px] tracking-tight">Headquarters</h1>
+                    <p class="studio-roster-description">A shared workspace for your engineering team.</p>
+                </div>
+            </div>
+            <span class="office-demo">Directory snapshot</span>
+        </div>
+    </div>
+    <ul class="office-status-overview" aria-label="Operational status counts">
+        @foreach (var status in statuses)
+        {
+            <li class="panel office-status-card relay-status--@status.ToString().ToLowerInvariant()">
+                <span class="office-status-label"><span class="relay-status-dot" aria-hidden="true"></span>@status</span>
+                <strong>@counts[status].Count()</strong>
+            </li>
+        }
+    </ul>
+    <div class="office-workspace">
+        <section class="office-floor-panel" id="office-living-panel" aria-labelledby="floor-title">
+            <div class="office-panel-heading office-living-heading"><div><h3 id="floor-title">Virtual HQ</h3><small>Select a teammate for details. Use arrow keys to navigate.</small></div>
+                <div class="office-header-tools">
+                    <details class="office-camera-menu">
+                        <summary class="btn" aria-label="Camera controls" title="Camera controls"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h16"/></svg></summary>
+                        <div class="office-camera-controls" role="group" aria-label="Camera controls">
+                            <button class="btn" type="button" data-camera="left" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7 M3 4v7h7"/></svg></button>
+                            <button class="btn" type="button" data-camera="right" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 0-3 7 M21 4v7h-7"/></svg></button>
+                            <button class="btn" type="button" data-camera="up" aria-label="Tilt up" title="Tilt up"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l7-7 7 7 M5 19h14"/></svg></button>
+                            <button class="btn" type="button" data-camera="down" aria-label="Tilt down" title="Tilt down"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l7 7 7-7 M5 5h14"/></svg></button>
+                            <button class="btn" type="button" data-camera="pan-left" aria-label="Pan left" title="Pan left"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M11 6l-6 6 6 6"/></svg></button>
+                            <button class="btn" type="button" data-camera="pan-right" aria-label="Pan right" title="Pan right"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+                            <button class="btn" type="button" data-camera="pan-up" aria-label="Pan up" title="Pan up"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5 M6 11l6-6 6 6"/></svg></button>
+                            <button class="btn" type="button" data-camera="pan-down" aria-label="Pan down" title="Pan down"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M6 13l6 6 6-6"/></svg></button>
+                            <button class="btn" type="button" data-camera="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7v6 M7 10h6 M16 16l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg></button>
+                            <button class="btn" type="button" data-camera="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h6 M16 16l5 5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg></button>
+                            <button class="btn" type="button" data-camera="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 7 M3 5v7h7"/></svg></button>
+                        </div>
+                    </details>
+                <button type="button" class="btn office-fullscreen-toggle" id="office-fullscreen-toggle" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false" hidden>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M3 16v5h5"/></svg>
+                </button>
+                </div>
+            </div>
+            <div class="office-3d" id="office-3d" aria-label="Interactive three-dimensional headquarters">
+                <p id="office-scene-message" role="status">Loading Virtual HQ…</p>
+                <div id="office-scene"></div>
+                <p id="office-fullscreen-message" role="status" hidden></p>
+            </div>
+            <section class="office-insights" aria-labelledby="office-insights-title">
+                <div class="office-insights-heading"><h3 id="office-insights-title">Operational Insights</h3><small>Activity tracking not connected</small></div>
+                <div class="office-dock">
+                    <button type="button" data-office-panel="issues" data-panel-title="Issues Raised" aria-haspopup="dialog" aria-controls="office-context"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z M12 9v5 M12 17h.01"/></svg><strong aria-label="Zero placeholder; activity tracking not connected">0</strong><span>Issues Raised</span></button>
+                    <button type="button" data-office-panel="completed" data-panel-title="Tasks Completed" aria-haspopup="dialog" aria-controls="office-context"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#256e4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10z M7 12l3 3 7-7"/></svg><strong aria-label="Zero placeholder; activity tracking not connected">0</strong><span>Tasks Completed</span></button>
+                    <button type="button" data-office-panel="decisions" data-panel-title="Decisions Made" aria-haspopup="dialog" aria-controls="office-context"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18 M6 12h6a6 6 0 0 0 6-6 M15 6l3-3 3 3"/></svg><strong aria-label="Zero placeholder; activity tracking not connected">0</strong><span>Decisions Made</span></button>
+                    <button type="button" data-office-panel="recommendations" data-panel-title="Recommendations" aria-haspopup="dialog" aria-controls="office-context"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7653a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6 M10 22h4 M8 15a7 7 0 1 1 8 0l-1 1H9z"/></svg><strong aria-label="Zero placeholder; activity tracking not connected">0</strong><span>Recommendations</span></button>
+                </div>
+            </section>
+            <div class="office-floor" id="office-roster" aria-label="Employee selection fallback">
+                @foreach (var room in rooms)
+                {
+                    <section class="office-room" data-office-room data-room-name="@room.Name" aria-label="@room.Name">
+                        <div class="office-room-heading"><h3>@room.Name</h3><small>@room.People.Length desks</small></div>
+                        <div class="office-desks">
+                            @foreach (var person in room.People)
+                            {
+                                <button type="button" class="office-person" data-office-person data-name="@person.Name" data-role="@person.JobTitle" data-department="@room.Name" data-status="@person.Status" data-task="Execution not connected" aria-haspopup="dialog" aria-controls="office-person-dialog">
+                                    <span class="office-desk" aria-hidden="true"><span class="office-monitor"></span><span class="office-keyboard"></span><span class="office-mug"></span></span>
+                                    <span class="office-seat"><img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="48" height="48" /><span class="office-led office-led--@person.Status.ToString().ToLowerInvariant()" aria-hidden="true"></span></span>
+                                    <strong>@person.Name</strong><small>@person.JobTitle</small><span class="office-person-status">@person.Status</span>
+                                </button>
+                            }
+                        </div>
+                    </section>
+                }
+                @if (rooms.Length == 0) { <p>Create a department in Settings to begin building your office.</p> }
+            </div>
+        </section>
+        <aside class="office-approvals panel" aria-labelledby="office-approvals-title">
+            <div class="office-panel-heading"><h3 id="office-approvals-title">Pending Approvals</h3></div>
+            <div class="office-approvals-content">
+                <p class="sub">Approval requests are not connected yet.</p>
+            </div>
+            <div class="office-approvals-footer"><button type="button" class="btn" disabled>View all approvals</button></div>
+        </aside>
+        <dialog class="office-person-dialog office-context" id="office-context" aria-labelledby="office-context-title">
+            <div class="office-context-heading"><h2 id="office-context-title">Headquarters</h2><form method="dialog"><button class="btn" autofocus>Close</button></form></div>
+            <p class="sub">Directory snapshot · No live execution</p>
+            <section data-context="issues"><p>Issues Raised will appear here when activity tracking is connected. No activity count is available yet.</p></section>
+            <section data-context="completed"><p>Tasks Completed will appear here when activity tracking is connected. No activity count is available yet.</p></section>
+            <section data-context="decisions"><p>Decisions Made will appear here when activity tracking is connected. No activity count is available yet.</p></section>
+            <section data-context="recommendations"><p>Recommendations will appear here when activity tracking is connected. No activity count is available yet.</p></section>
+        </dialog>
+    </div>
+    <section class="office-team-summary" aria-labelledby="office-team-summary-title">
+        <div class="office-insights-heading">
+            <h3 id="office-team-summary-title">Team Activity Summary</h3>
+            <small>Since your last visit · Activity tracking not connected</small>
+        </div>
+        <div class="office-summary-grid">
+            @foreach (var person in Model.Members.OrderBy(m => m.Name))
+            {
+                var department = Model.Departments.FirstOrDefault(d => d.Id == person.DepartmentId);
+                <article class="panel office-summary-card">
+                    <header class="office-summary-person">
+                        <img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="52" height="52" loading="lazy" />
+                        <div class="office-summary-identity">
+                            <h4>@person.Name</h4>
+                            <small>@person.JobTitle</small>
+                            <span class="office-summary-department">@(department?.Name ?? "Unassigned department")</span>
+                        </div>
+                        <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>
+                    </header>
+                    <div class="office-summary-body">
+                    <dl class="office-summary-metrics" aria-label="Activity count placeholders; tracking not connected">
+                        <div><dt>Issues Raised</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z M12 9v5 M12 17h.01"/></svg><span>0</span></dd></div>
+                        <div><dt>Tasks Completed</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#256e4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-10-10 10 10 0 0 1 10 10z M7 12l3 3 7-7"/></svg><span>0</span></dd></div>
+                        <div><dt>Decisions Made</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18 M6 12h6a6 6 0 0 0 6-6 M15 6l3-3 3 3"/></svg><span>0</span></dd></div>
+                        <div><dt>Recommendations</dt><dd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7653a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6 M10 22h4 M8 15a7 7 0 1 1 8 0l-1 1H9z"/></svg><span>0</span></dd></div>
+                    </dl>
+                    <section class="office-summary-timeline" aria-label="Activity timeline">
+                        <h5>Activity Timeline</h5>
+                        <ul>
+                            <li>
+                                <span class="office-summary-timeline-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3 M3 12h18"/></svg></span>
+                                <div class="office-summary-detail"><h6>Current Assignment</h6><p>Execution not connected.</p></div>
+                            </li>
+                            <li>
+                                <span class="office-summary-timeline-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>
+                                <div class="office-summary-detail"><h6>Recent Activity</h6><p>Activity tracking not connected.</p></div>
+                            </li>
+                        </ul>
+                    </section>
+                    <footer class="office-summary-footer"><small>Since your last visit</small><button class="btn" type="button" disabled aria-label="View activity (not connected)" title="Activity tracking not connected"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg></button></footer>
+                    </div>
+                </article>
+            }
+            @if (!Model.Members.Any())
+            {
+                <p class="sub">Add team members in Team Directory to see their activity summaries.</p>
+            }
+        </div>
+    </section>
+    <dialog id="office-person-dialog" class="office-person-dialog" aria-labelledby="office-person-name">
+        <h2 id="office-person-name"></h2><p id="office-person-role" class="sub"></p>
+        <dl><dt>Department</dt><dd id="office-person-department"></dd><dt>Status</dt><dd id="office-person-status"></dd><dt>Assignment</dt><dd id="office-person-task"></dd></dl>
+        <form method="dialog"><button class="btn" autofocus>Close</button></form>
+    </dialog>
+</section>
+@section Scripts {
+    <script defer src="~/js/office-preview.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/office-scene.js" asp-append-version="true"></script>
+}

@@ -15,7 +15,8 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapStaticAssets();
-app.MapControllerRoute("default", "{controller=Office}/{action=Index}/{id?}")
+app.MapControllerRoute("hq", "hq", new { controller = "Home", action = "Index" });
+app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}")
     .RequireAuthorization();
 app.Run();
 
