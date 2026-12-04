@@ -59,7 +59,7 @@ document.addEventListener('change', event => {
     const preview = picker.querySelector('[data-avatar-preview]');
     preview.src = input.nextElementSibling.src;
     preview.hidden = false;
-    picker.querySelector('[data-avatar-label]').textContent = 'Change avatar';
+    picker.querySelector('[data-avatar-placeholder]').hidden = true;
     picker.open = false;
     picker.querySelector('summary').focus();
 });
@@ -71,4 +71,13 @@ document.addEventListener('click', event => {
     document.querySelectorAll('[data-avatar-picker][open]').forEach(picker => {
         if (!picker.contains(event.target)) picker.open = false;
     });
+});
+
+document.addEventListener('keydown', event => {
+    const picker = event.target.closest('[data-avatar-picker][open]');
+    if (event.key === 'Escape' && picker) {
+        event.preventDefault();
+        picker.open = false;
+        picker.querySelector('summary').focus();
+    }
 });
