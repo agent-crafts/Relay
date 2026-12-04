@@ -7,8 +7,6 @@ public interface ITeamDirectoryRepository
 {
     Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
     Task<TeamDirectoryResult> ListAsync(CancellationToken token);
-    Task<DepartmentSaveResult> SaveDepartmentAsync(Department department, Guid? existingId, CancellationToken token);
-    Task<DepartmentSaveResult> DeleteDepartmentAsync(Guid id, CancellationToken token);
     Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token);
     Task<TeamMemberSaveResult> DeleteMemberAsync(Guid id, CancellationToken token);
 }
@@ -20,4 +18,3 @@ public sealed record TeamDirectoryResult(IReadOnlyList<DepartmentSummary> Depart
 
 public enum TeamMemberSaveResult { Saved, NotFound, InvalidAgent, InvalidDepartment, InvalidReportingLine, HasReports, Conflict }
 
-public enum DepartmentSaveResult { Saved, NotFound, HasMembers, Conflict }

@@ -4,8 +4,8 @@ namespace Relay.Application.Departments.Commands;
 
 public sealed record DeleteDepartmentCommand(Guid DepartmentId);
 
-public sealed class DeleteDepartmentHandler(ITeamDirectoryRepository directory)
+public sealed class DeleteDepartmentHandler(IDepartmentRepository departments)
 {
     public Task<DepartmentSaveResult> HandleAsync(DeleteDepartmentCommand command, CancellationToken token = default) =>
-        directory.DeleteDepartmentAsync(command.DepartmentId, token);
+        departments.DeleteAsync(command.DepartmentId, token);
 }
