@@ -80,7 +80,7 @@
 #office-scene-message[hidden] { display:none; }
 
 .office-status-overview { display:grid; grid-template-columns:repeat(6,minmax(132px,1fr)); gap:8px; list-style:none; margin:0; padding:0 0 2px; min-width:0; overflow-x:auto; }
-.office-status-card { padding:12px 15px; min-width:0; min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-radius:14px; }
+.office-status-card { margin-bottom:0; padding:12px 15px; min-width:0; min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-radius:14px; }
 .office-status-label { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); white-space:nowrap; }
 .office-status-label .relay-status-dot { flex:none; width:12px; height:12px; }
 .office-status-card strong { font-size:26px; line-height:1.2; font-variant-numeric:tabular-nums; }
