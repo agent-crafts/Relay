@@ -26,7 +26,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
     }
 
     [HttpPost("{id:guid}/playground")]
-    public async Task<IActionResult> RunPlayground(Guid id, [FromForm] Guid versionId, [FromForm] string? prompt,
+    public async Task<IActionResult> RunPlayground([FromRoute] Guid id, [FromForm] string? prompt,
         [FromServices] RunAgentPlaygroundHandler handler, CancellationToken token)
     {
         Response.Headers.CacheControl = "no-store";
@@ -38,13 +38,13 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
 
         try
         {
-            var result = await handler.HandleAsync(id, versionId, prompt, timeout.Token);
+            var result = await handler.HandleAsync(id, prompt, timeout.Token);
 
             return result.Status switch
             {
                 PlaygroundResultStatus.Completed => Json(new { output = result.Output }),
-                PlaygroundResultStatus.NotFound => NotFound(new { error = "Agent or version not found." }),
-                PlaygroundResultStatus.Unavailable => Conflict(new { error = "This agent version is not available for testing." }),
+                PlaygroundResultStatus.NotFound => NotFound(new { error = "Agent not found." }),
+                PlaygroundResultStatus.Unavailable => Conflict(new { error = "The agent must be enabled and have a configured active version." }),
                 _ => BadRequest(new { error = "Enter a prompt of up to 12,000 characters." })
             };
         }
