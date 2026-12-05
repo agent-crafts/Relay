@@ -20,6 +20,7 @@ internal sealed class AgentRuntime(IChatClient? chatClient, Func<string, IChatCl
         var client = request.Agent.Model is { Length: > 0 } model
             ? (modelClient ?? throw new InvalidOperationException("No model selector configured."))(model)
             : _chatClient ?? throw new InvalidOperationException("No default model client configured.");
+
         var agent = client.AsAIAgent(new ChatClientAgentOptions
         {
             Name = request.Agent.Name,
@@ -29,7 +30,9 @@ internal sealed class AgentRuntime(IChatClient? chatClient, Func<string, IChatCl
                 Temperature = request.Agent.Temperature
             }
         });
+
         var response = await agent.RunAsync(request.Input, cancellationToken: cancellationToken);
+
         return new AgentRunResult(response.Text);
     }
 }

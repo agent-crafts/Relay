@@ -30,12 +30,16 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         [FromServices] RunAgentPlaygroundHandler handler, CancellationToken token)
     {
         Response.Headers.CacheControl = "no-store";
-        if (!ModelState.IsValid) return BadRequest(new { error = "Invalid request." });
+        if (!ModelState.IsValid)
+            return BadRequest(new { error = "Invalid request." });
+
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(TimeSpan.FromSeconds(90));
+
         try
         {
             var result = await handler.HandleAsync(id, versionId, prompt, timeout.Token);
+
             return result.Status switch
             {
                 PlaygroundResultStatus.Completed => Json(new { output = result.Output }),

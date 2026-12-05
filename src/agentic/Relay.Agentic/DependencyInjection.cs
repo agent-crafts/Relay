@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
         return services;
     }
+
     /// <summary>Registers a runtime using a host-provided model selector.</summary>
     public static IServiceCollection AddRelayAgenticWithModelSelection(this IServiceCollection services)
     {

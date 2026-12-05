@@ -9,13 +9,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
 builder.Services.AddRelayAgenticWithModelSelection();
+
 builder.Services.AddSingleton<Func<string, IChatClient>>(_ => model =>
 {
     var key = builder.Configuration["OPENAI_API_KEY"];
     if (string.IsNullOrWhiteSpace(key))
         throw new InvalidOperationException("OpenAI API key is not configured.");
+
     return new OpenAIClient(key).GetChatClient(model).AsIChatClient();
 });
+
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRelayAuthentication(builder.Configuration);
 
