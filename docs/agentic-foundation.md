@@ -19,6 +19,21 @@ Console.WriteLine(response);
 
 The host owns provider configuration, credentials, client lifetime and authorization. Instructions must come from trusted configuration. This first increment creates a new agent per run and does not maintain conversational sessions.
 
+## Dependency injection
+
+The host registers its configured IChatClient and calls AddRelayAgentic. For example, in a host composition root where chatClient is already configured:
+
+```csharp
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.DependencyInjection;
+using Relay.Agentic;
+
+services.AddSingleton<IChatClient>(chatClient);
+services.AddRelayAgentic();
+```
+
+Consumers can inject AgentRuntime through their constructors. The runtime registration is scoped, idempotent and preserves an existing host registration. The host controls the model client lifetime and credentials; no default provider is registered. Relay.Web is not wired up yet because no model configuration has been agreed.
+
 ## Scope
 
 Microsoft.Agents.AI 1.28.0 provides the underlying agent implementation and Microsoft.Extensions.AI abstractions transitively. No custom tool contract, software planning schema, state machine, orchestration or persistence is introduced. Add capabilities only when a concrete use case requires them. No existing Relay feature is wired to the runtime yet.
@@ -33,4 +48,4 @@ dotnet build Relay.slnx --no-restore
 dotnet test Relay.slnx --no-build
 ```
 
-A constructor guard test is included. A provider-backed smoke test and further behavioral tests remain required; no build or model call has been verified in the editing environment.
+A constructor guard test and three DI registration tests are included. A provider-backed smoke test and further behavioral tests remain required; no build or model call has been verified in the editing environment.
