@@ -26,6 +26,16 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         return agent is null ? NotFound() : View(agent);
     }
 
+    [HttpGet("{id:guid}/playground")]
+    public async Task<IActionResult> Playground(Guid id, CancellationToken token)
+    {
+        Response.Headers.CacheControl = "no-store";
+
+        var agent = await getAgent.HandleAsync(id, token);
+
+        return agent is null ? NotFound() : PartialView("_AgentPlayground", agent);
+    }
+
     [HttpPost("{id:guid}/playground")]
     public async Task<IActionResult> RunPlayground([FromRoute] Guid id, [FromForm] string? prompt,
         [FromForm] List<AgentConversationTurn> history, [FromForm] Guid? conversationVersion,

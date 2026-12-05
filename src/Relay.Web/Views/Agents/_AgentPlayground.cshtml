@@ -5,7 +5,6 @@
     var available = Model.Status == AgentStatus.Active && version is not null
         && version.HasConfiguredModel && !string.IsNullOrWhiteSpace(version.Instructions);
 }
-<dialog id="agent-playground-dialog" class="studio-profile-dialog studio-playground" aria-labelledby="playground-title">
     <div class="studio-form">
         <div class="studio-profile-panel-heading studio-dialog-heading">
             <h2 id="playground-title">Agent Playground</h2>
@@ -36,4 +35,4 @@
             <p class="studio-help">Temporary chat · Uses the current active version · Enter to send, Shift+Enter for a new line.</p>
         }
     </div>
-</dialog>
+

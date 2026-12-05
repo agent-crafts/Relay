@@ -36,6 +36,7 @@
         </div>
     </div>
     <partial name="_AgentToast" />
+    <dialog id="agent-playground-dialog" class="studio-profile-dialog studio-playground" aria-label="Agent Playground"></dialog>
     <dialog id="agent-profile-dialog" class="studio-profile-dialog" aria-labelledby="agent-profile-title"></dialog>
     @if (ViewData["OpenAgentForm"] is AgentForm profile)
     {
@@ -87,7 +88,7 @@
                                     @await Html.PartialAsync("_SidebarIcon", "versions")
                                     <span>@(agent.ActiveVersionNumber is int version ? $"v{version}" : "—")</span>
                                 </a>
-                                <a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@agent.Id" asp-route-playground="true" aria-label="Open Playground for @agent.Name" title="Open Playground">@await Html.PartialAsync("_SidebarIcon", "playground")</a>
+                                <button type="button" class="btn studio-icon-button" data-playground-url="@Url.Action("Playground", new { id = agent.Id })" aria-haspopup="dialog" aria-controls="agent-playground-dialog" aria-label="Open Playground for @agent.Name" title="Open Playground">@await Html.PartialAsync("_SidebarIcon", "playground")</button>
                             </div>
                         </div>
                     </li>
@@ -98,5 +99,6 @@
 </section>
 
 @section Scripts {
+    <script defer src="~/js/agent-playground.js" asp-append-version="true"></script>
     <script defer src="~/js/agents.js" asp-append-version="true"></script>
 }
