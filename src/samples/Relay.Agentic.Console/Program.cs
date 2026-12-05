@@ -1,24 +1,20 @@
-using System.ClientModel;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using OpenAI;
 using Relay.Agentic;
-using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.ConsoleSample;
 
-var token = Environment.GetEnvironmentVariable("GITHUB_TOKEN");
-var model = Environment.GetEnvironmentVariable("GITHUB_MODEL");
+var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+var model = Environment.GetEnvironmentVariable("OPENAI_MODEL");
 
-if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(model))
+if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(model))
 {
-    Console.Error.WriteLine("Set GITHUB_TOKEN and GITHUB_MODEL before running the sample.");
+    Console.Error.WriteLine("Set OPENAI_API_KEY and OPENAI_MODEL before running the sample.");
     return 1;
 }
 
 var services = new ServiceCollection();
-services.AddSingleton<IChatClient>(_ => new OpenAIClient(
-    new ApiKeyCredential(token),
-    new OpenAIClientOptions { Endpoint = new Uri("https://models.github.ai/inference") })
+services.AddSingleton<IChatClient>(_ => new OpenAIClient(apiKey)
     .GetChatClient(model).AsIChatClient());
 services.AddRelayAgentic();
 services.AddScoped<ArchitectSample>();

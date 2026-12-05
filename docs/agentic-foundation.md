@@ -36,4 +36,4 @@ Run dotnet restore Relay.slnx, dotnet build Relay.slnx --no-restore, and dotnet 
 
 ## Runnable sample
 
-See [Relay.Agentic.Console](../src/samples/Relay.Agentic.Console/README.md) for a GitHub Models smoke test. Provider configuration stays in the sample composition root.
+See [Relay.Agentic.Console](../src/samples/Relay.Agentic.Console/README.md) for a OpenAI API smoke test. Provider configuration stays in the sample composition root.

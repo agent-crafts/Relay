@@ -1,10 +1,10 @@
 # Relay.Agentic.Console
 
-A single-turn, real-model smoke test using GitHub Models. The composition root configures the provider and DI; ArchitectSample uses only Relay-owned contracts.
+A single-turn, real-model smoke test using the OpenAI API. The composition root configures the provider and DI; ArchitectSample uses only Relay-owned contracts.
 
 ## Run
 
-Requires .NET 10, GitHub Models access and a token authorized for model inference (models:read where applicable). Choose an available model ID from the GitHub Models catalog. Set GITHUB_TOKEN and GITHUB_MODEL in your local environment using your preferred secret-management mechanism. Never commit tokens.
+Requires .NET 10, an OpenAI API key and API billing or credits. Choose a model ID available to your API project. Set OPENAI_API_KEY and OPENAI_MODEL in your local environment using your preferred secret-management mechanism. Never commit API keys. ChatGPT subscriptions do not include API usage.
 
 From the repository root:
 
