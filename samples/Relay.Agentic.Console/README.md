@@ -12,7 +12,7 @@ From the repository root:
 dotnet restore Relay.slnx
 dotnet build Relay.slnx --no-restore
 dotnet test Relay.slnx --no-build
-dotnet run --project src/samples/Relay.Agentic.Console -- "Design a distributed notification system."
+dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed notification system."
 ```
 
 Expected: a real text response from the selected model. Ctrl+C requests cancellation. Requests may consume provider quota or incur charges. No model response is simulated.
