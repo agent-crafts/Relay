@@ -8,15 +8,41 @@ This living handbook covers Days 1–2 and evolves alongside Relay. Architectura
 
 ### Agentic AI
 
-**Definition:** An approach in which AI systems select and adapt actions toward a goal within defined constraints.
+#### Definition
 
-An agent might inspect authentication code, propose a fix, run tests and prepare evidence for review. A model claiming success is not evidence. Dynamic action selection, rather than text generation alone, is the distinguishing feature.
+Agentic AI is an approach to building AI systems that can pursue a goal by selecting actions, observing their results and adapting subsequent decisions within explicit constraints.
 
-An agentic system combines a model with a goal, an execution environment and a feedback mechanism. Unlike a single model invocation, it can use observations to decide what to do next.
+#### How it differs from a single model call
 
-**Example:** An engineering agent investigating authentication failures inspects logs, discovers a configuration error and requests a test. If the test fails, it revises its hypothesis.
+A language model can generate an explanation or suggest a solution. An agentic system can additionally interact with its environment through tools and use the resulting evidence to decide what to do next.
 
-**Key takeaway:** Model confidence is not evidence. Verify outcomes with trusted observations.
+The distinction is not the number of model calls or tools. It is whether the system can adapt its execution path to observations.
+
+#### Practical example — Investigating an authentication failure
+
+Imagine that a developer reports that an API endpoint returns HTTP 401 for a valid user. The agent receives the goal of diagnosing the failure.
+
+1. **Inspect:** Read the authentication configuration and relevant logs using authorized read-only tools.
+2. **Form a hypothesis:** Identify a possible mismatch between the token issuer and the configured issuer.
+3. **Investigate:** Inspect the token validation settings to determine whether the hypothesis is supported.
+4. **Propose a fix:** Suggest a configuration change. Apply it only if the runtime permits writes and any required approval has been granted.
+5. **Verify:** Run the relevant authentication tests if authorized, and inspect the actual results.
+6. **Adapt:** If the tests fail, investigate the new evidence. If they pass, report the change and supporting test results.
+
+The next investigation step is not necessarily known before the run starts. It depends on what the agent discovers.
+
+#### Evidence and verification
+
+A statement such as "The authentication issue is fixed" is a model-generated claim, not proof.
+
+A passing test result, an inspected code diff or a verified configuration value provides evidence for a specific conclusion. Even passing tests do not prove that every possible authentication scenario is correct; the report should state what was actually checked.
+
+#### Key takeaways
+
+- The model selects or proposes actions; the runtime controls whether they can execute.
+- Observations inform subsequent decisions.
+- Permissions, budgets and stopping conditions bound autonomy.
+- Report verified outcomes separately from assumptions and proposed changes.
 
 ### Assistant vs. workflow vs. agent
 
