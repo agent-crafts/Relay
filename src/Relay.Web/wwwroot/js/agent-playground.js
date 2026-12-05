@@ -80,7 +80,7 @@
             messages.querySelector('.playground-welcome')?.remove();
             const label = document.createElement('span');
             label.className = 'playground-avatar';
-            label.textContent = '✦';
+            label.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14v12H5z M12 3v4m-4 5h1m6 0h1m-7 4h6 M2 11v4m20-4v4"/></svg>';
             label.setAttribute('aria-hidden', 'true');
             const body = document.createElement('div');
             body.textContent = value;
@@ -138,10 +138,19 @@
             send.hidden = true;
             prompt.value = '';
             append('user', input);
-            const pending = append('assistant', 'Responding…');
+            const pending = append('assistant', '');
             pending.classList.add('playground-pending');
             pending.setAttribute('aria-busy', 'true');
-            pending.querySelector('.playground-message-body').setAttribute('role', 'status');
+            const pendingBody = pending.querySelector('.playground-message-body');
+            pendingBody.setAttribute('role', 'status');
+            pendingBody.setAttribute('aria-label', 'Generating response');
+
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'playground-typing-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                pendingBody.append(dot);
+            }
 
             try {
                 const response = await fetch(form.action, {
@@ -159,6 +168,7 @@
                 bubble.removeAttribute('aria-busy');
                 const responseBody = bubble.querySelector('.playground-message-body');
                 responseBody.removeAttribute('role');
+                responseBody.removeAttribute('aria-label');
                 responseBody.textContent = result.output;
                 if (typeof result.html === 'string') {
                     const body = bubble.querySelector('.playground-message-body');
@@ -197,6 +207,7 @@
                 const stopped = controller.signal.aborted;
                 pending.classList.add(stopped ? 'playground-response-warning' : 'playground-response-error');
                 const body = pending.querySelector('.playground-message-body');
+                body.removeAttribute('aria-label');
                 body.setAttribute('role', stopped ? 'status' : 'alert');
                 body.textContent = stopped ? 'Response stopped.' : (error.message || 'Unable to complete the response.');
 
