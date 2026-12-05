@@ -181,3 +181,6 @@
 @media (max-width: 560px) {
     .studio-fields, .studio-draft-form .studio-fields { grid-template-columns: minmax(0, 1fr); }
 }
+.studio-playground { width: min(calc(100% - 24px), 820px); }
+.studio-playground-field { margin-top: 16px; }
+.studio-playground-output { min-height: 100px; max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: #f8faf6; }

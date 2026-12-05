@@ -37,3 +37,7 @@ Run dotnet restore Relay.slnx, dotnet build Relay.slnx --no-restore, and dotnet 
 ## Runnable sample
 
 See [Relay.Agentic.Console](../samples/Relay.Agentic.Console/README.md) for a OpenAI API smoke test. Provider configuration stays in the sample composition root.
+
+## Agent profile playground
+
+The Owner-only profile dialog tests saved active or draft versions of enabled agents using their stored model, instructions and temperature. Each run is independent, with no tools, persistence or assignment side effects. Configure OPENAI_API_KEY in Web user secrets or environment configuration. The browser sends only the version ID and prompt; the server resolves configuration and validates eligibility. Cancellation is cooperative and a 90-second server timeout bounds the request. Provider billing may still apply after cancellation.

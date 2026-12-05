@@ -24,6 +24,35 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         return agent is null ? NotFound() : View(agent);
     }
 
+    [HttpPost("{id:guid}/playground")]
+    public async Task<IActionResult> RunPlayground(Guid id, [FromForm] Guid versionId, [FromForm] string? prompt,
+        [FromServices] RunAgentPlaygroundHandler handler, CancellationToken token)
+    {
+        Response.Headers.CacheControl = "no-store";
+        if (!ModelState.IsValid) return BadRequest(new { error = "Invalid request." });
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(TimeSpan.FromSeconds(90));
+        try
+        {
+            var result = await handler.HandleAsync(id, versionId, prompt, timeout.Token);
+            return result.Status switch
+            {
+                PlaygroundStatus.Completed => Json(new { output = result.Output }),
+                PlaygroundStatus.NotFound => NotFound(new { error = "Agent or version not found." }),
+                PlaygroundStatus.Unavailable => Conflict(new { error = "This agent version is not available for testing." }),
+                _ => BadRequest(new { error = "Enter a prompt of up to 12,000 characters." })
+            };
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            return StatusCode(504, new { error = "Execution timed out." });
+        }
+        catch (Exception) when (!token.IsCancellationRequested)
+        {
+            return StatusCode(502, new { error = "Execution failed. Check OpenAI configuration and model access." });
+        }
+    }
+
     [HttpGet("new")]
     public Task<IActionResult> Create(CancellationToken token) => ShowProfileAsync(new(), token);
 

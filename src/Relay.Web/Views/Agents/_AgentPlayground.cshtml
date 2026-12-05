@@ -1,0 +1,48 @@
+@model Relay.Application.Agents.Queries.AgentDetails
+@using Relay.Domain.Enums
+@{
+    var versions = Model.Versions.Where(v => v.HasConfiguredModel && !string.IsNullOrWhiteSpace(v.Instructions)
+        && v.Status is AgentVersionStatus.Active or AgentVersionStatus.Draft).OrderBy(v => v.Status == AgentVersionStatus.Active ? 0 : 1).ToList();
+    var available = Model.Status == AgentStatus.Active && versions.Count > 0;
+}
+<dialog id="agent-playground-dialog" class="studio-profile-dialog studio-playground" aria-labelledby="playground-title">
+    <div class="studio-form">
+        <div class="studio-profile-panel-heading studio-dialog-heading">
+            <h2 id="playground-title">Agent Playground</h2>
+            <button type="button" class="btn" data-playground-close aria-label="Close Playground">Close</button>
+        </div>
+        <p class="studio-help">@Model.Name · Test saved instructions without changing agent configuration.</p>
+        @if (!available)
+        {
+            <p class="studio-notice studio-warning">Enable the agent and configure an active or draft version before testing.</p>
+        }
+        else
+        {
+            <form asp-action="RunPlayground" asp-route-id="@Model.Id" method="post" id="playground-form">
+                <div class="studio-field">
+                    <label for="playground-version">Version</label>
+                    <select id="playground-version" name="versionId">
+                        @foreach (var version in versions)
+                        {
+                            <option value="@version.Id">Version @version.VersionNumber · @version.Status · @version.Model</option>
+                        }
+                    </select>
+                </div>
+                <div class="studio-field studio-playground-field">
+                    <label for="playground-prompt">Prompt</label>
+                    <textarea id="playground-prompt" name="prompt" rows="5" maxlength="12000" required></textarea>
+                </div>
+                <div class="studio-footer">
+                    <button type="button" class="btn" data-playground-cancel disabled>Cancel run</button>
+                    <button type="submit" class="btn primary">Run agent</button>
+                </div>
+            </form>
+            <p role="status" aria-live="polite" id="playground-status">Ready</p>
+            <section aria-labelledby="playground-output-title">
+                <h3 id="playground-output-title">Response</h3>
+                <pre id="playground-output" class="studio-playground-output">No response yet.</pre>
+            </section>
+            <p class="studio-help">Each run is independent. Prompts are sent to OpenAI; no conversation is saved by Relay.</p>
+        }
+    </div>
+</dialog>
