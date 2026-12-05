@@ -12,16 +12,49 @@ This living handbook covers Days 1–2 and evolves alongside Relay. Architectura
 
 An agent might inspect authentication code, propose a fix, run tests and prepare evidence for review. A model claiming success is not evidence. Dynamic action selection, rather than text generation alone, is the distinguishing feature.
 
+An agentic system combines a model with a goal, an execution environment and a feedback mechanism. Unlike a single model invocation, it can use observations to decide what to do next.
+
+**Example:** An engineering agent investigating authentication failures inspects logs, discovers a configuration error and requests a test. If the test fails, it revises its hypothesis.
+
+**Key takeaway:** Model confidence is not evidence. Verify outcomes with trusted observations.
+
 ### Assistant vs. workflow vs. agent
 
-An assistant supports a user; a workflow follows predefined paths; an agent dynamically selects actions based on observations. A workflow may contain models, tools and conditions without becoming autonomous. Tool calling alone does not establish agency.
+The same language model can power all three approaches. The important difference is who controls the next action.
 
-```mermaid
-flowchart TD
-  U[User] --> A[Assistant] --> R[Suggestion]
-  W[Workflow] --> S1[Known step] --> S2[Known step]
-  G[Goal] --> D[Agent decision] --> T[Action] --> O[Observation] --> D
-```
+#### AI Assistant
+
+**Definition:** A system that supports a user's decisions by answering questions, explaining information or producing drafts.
+
+**Example:** A developer asks why an API test failed. The assistant explains the exception and suggests a fix. The developer decides whether to inspect another file, apply the fix or run a test.
+
+#### AI Workflow
+
+**Definition:** A predefined sequence or graph of operations executed according to explicit rules.
+
+**Example:** A CI workflow collects test logs, calls a model to summarize them and publishes a report. The designer determines the available steps and their connections before execution.
+
+A workflow can contain conditional branches, parallel steps, tools and model calls without becoming autonomous.
+
+#### AI Agent
+
+**Definition:** A goal-directed system that dynamically selects actions based on observations within runtime constraints.
+
+**Example:** An agent receives the goal of diagnosing the same failing test. It inspects logs, decides to inspect configuration, discovers a missing setting and requests another test. The next action depends on the previous observation.
+
+The agent may be restricted to read-only operations. Decision-making autonomy does not grant write permissions.
+
+| Dimension | Assistant | Workflow | Agent |
+|---|---|---|---|
+| Decision owner | User | Predefined rules | Model and runtime |
+| Execution path | User-directed | Defined in advance | Adapted to observations |
+| Typical result | Advice or draft | Repeatable output | Goal-directed outcome |
+
+**Common misconception:** Tool calling alone does not establish agency. A fixed pipeline can invoke many tools without dynamically choosing its next action.
+
+**Key takeaway:** Prefer a workflow when the process is known. Introduce agentic decisions when the investigation path genuinely depends on new evidence.
+
+![Assistant vs. workflow vs. agent](images/agentic/assistant-workflow-agent.svg)
 
 ### Agent runtime
 
@@ -29,9 +62,41 @@ flowchart TD
 
 The model proposes; the runtime enforces. Separate decision-making from execution, and use scoped services rather than exposing credentials to the model.
 
+#### Responsibilities
+
+The runtime receives requests, prepares model context, manages model interactions and controls execution. In a tool-enabled system it validates arguments, checks permissions, dispatches tools and returns observations. It also enforces termination limits and cancellation.
+
+**Example:** A model proposes reading a repository file. The runtime must check the caller's permissions and repository scope before invoking the tool.
+
+**Key takeaway:** The model proposes; the runtime enforces. Relay currently implements single-turn execution; tool dispatch and advanced policy enforcement are future capabilities.
+
 ### Context, memory and state
 
-Context is current model input; memory retains retrievable information; execution state tracks progress. A checkpoint is a persisted recovery point. Store run identifiers, steps, outcomes and external operation identifiers for sensitive resumable work rather than relying solely on conversation history.
+#### Context
+
+**Definition:** Information available to the model during the current invocation, including instructions, messages and selected tool results.
+
+Context is limited. Passing an entire repository may obscure relevant evidence and increase cost.
+
+#### Memory
+
+**Definition:** Information retained for retrieval across interactions or runs.
+
+A project convention or earlier investigation summary may be useful memory. Retrieved information may be stale and must not override trusted policies.
+
+#### Execution state
+
+**Definition:** Operational information describing the progress of a run.
+
+State includes run identifiers, completed steps, budgets, pending approvals and external operation identifiers.
+
+#### Checkpoint
+
+**Definition:** A persisted recovery point from which execution can safely resume.
+
+After creating a pull request, persist its identifier. If execution crashes, reconcile the external state before attempting another creation.
+
+**Key takeaway:** Context supports reasoning, memory supports retrieval, and state supports execution control.
 
 ### Agentic execution loop
 
@@ -39,22 +104,63 @@ Context is current model input; memory retains retrievable information; executio
 
 A failed test may require replanning rather than repeating the same action indefinitely. Set step, time and cost budgets and stop when progress stalls or approval is required.
 
-```mermaid
-flowchart LR
-  O[Observe] --> D[Decide and plan] --> A[Act] --> E[Evaluate]
-  E -->|Adapt| O
-  E -->|Goal met or limit reached| S[Stop]
-```
+![Agentic execution loop](images/agentic/execution-loop.svg)
+
+#### Execution steps
+
+1. Observe the request, current state and evidence.
+2. Decide which action is useful next.
+3. Execute the authorized action.
+4. Evaluate the result against the goal.
+5. Stop, request approval or adapt and repeat.
+
+**Example:** If a test fails because a dependency is missing, investigate that dependency rather than running the same test indefinitely.
+
+**Key takeaway:** Termination must be enforced even if the model requests additional actions.
 
 ### Patterns
 
-- **ReAct:** Interleaves reasoning and actions with observations. Useful for exploratory debugging. Record decisions, actions and evidence, not private model reasoning.
-- **Plan and Execute:** Separates planning from execution, with replanning as needed. Validate dependencies, file scope and acceptance criteria before granting write access.
-- **Evaluator-Optimizer:** Evaluates outputs against criteria and iteratively improves them. Prefer deterministic tests and static analysis where available; bound improvement cycles.
+#### ReAct (Reasoning and Acting)
+
+**Definition:** Interleaves decisions, actions and observations.
+
+Use it when the next step depends on the previous result, such as exploratory debugging. Record observable actions and evidence rather than private model reasoning.
+
+#### Plan and Execute
+
+**Definition:** Separates planning from execution.
+
+A planner proposes steps, a validator checks dependencies and scope, and an executor performs authorized operations. Replan when new evidence invalidates assumptions.
+
+#### Evaluator-Optimizer
+
+**Definition:** Evaluates an output against criteria and iteratively revises it.
+
+For example, generate a change, run tests and static analysis, then revise the change if checks fail. Prefer deterministic evidence and bound the number of iterations.
+
+**Key takeaway:** Select patterns according to uncertainty, risk and available evidence.
 
 ### Bounded autonomy, HITL and HOTL
 
-Bounded autonomy permits independent action within constraints. Human-in-the-loop (HITL) gates sensitive actions; human-on-the-loop (HOTL) supervises execution with the ability to intervene. Autonomy is not authorization. Enforce least privilege and require approval for sensitive merges or deployments according to policy.
+#### Bounded autonomy
+
+**Definition:** Independent action within explicit operational limits.
+
+An agent may read a repository and run tests but be prohibited from merging. The runtime enforces scope and budgets.
+
+#### Human-in-the-loop (HITL)
+
+**Definition:** Human participation at a defined decision or approval point.
+
+For example, stop before merging a PR and wait for an authorized reviewer. Bind approval to the operation and revision.
+
+#### Human-on-the-loop (HOTL)
+
+**Definition:** Human supervision with the ability to intervene during execution.
+
+For example, a developer monitors an investigation and cancels it when it exceeds a resource budget.
+
+**Key takeaway:** Autonomy is not authorization. Monitoring is not the same as mandatory approval.
 
 ### Lab 1 — Bounded C# execution
 
@@ -105,43 +211,37 @@ Expected: Completed with three steps; Budget exhausted with one. Exercise: injec
 
 Coordinate context, models, tools, policies, state and metrics. Keep authorization outside the model. Start with one component; split workers or storage only when requirements justify it.
 
-```mermaid
-flowchart TD
-  U[Request] --> R[Runtime]
-  R --> M[Model]
-  R --> P[Policy and limits]
-  R --> T[Scoped tools]
-  R --> S[State and telemetry]
-```
+![Runtime responsibilities](images/agentic/runtime-controller.svg)
+
+#### Responsibilities
+
+The controller establishes a run boundary, checks cancellation and budgets, routes model and tool calls and records outcomes. It can be an in-process component; a distributed service is not required.
+
+**Example:** Stop execution when the time budget expires, even if the model requests another action.
 
 ### Control plane and data plane
 
 The control plane defines and governs execution; the data plane performs workloads. Separation is logical first, not necessarily separate services. GitHub Issues define work, rulesets constrain it, Actions execute checks and pull requests retain review evidence.
 
-```mermaid
-flowchart TD
-  C[Control plane: definitions and policies] --> D[Data plane: execution]
-  D --> E[Evidence and telemetry] --> C
-```
+![Control and data planes](images/agentic/control-data-plane.svg)
+
+#### Control plane
+
+**Definition:** The layer that defines configuration, permissions and operational policies.
+
+Agent Studio is intended to configure agent definitions. Changing the allowed tool list is a control-plane operation.
+
+#### Data plane
+
+**Definition:** The layer that executes workloads under configured policies.
+
+Invoking an authorized tool or model is a data-plane operation. Both planes may coexist in one process while retaining separate responsibilities.
 
 ### Agent execution lifecycle and finite state machines
 
 An agent definition has a registration, update and retirement lifecycle. An individual run has its own identity, state and budget from creation to termination. A finite state machine (FSM) defines permitted transitions. Approval must be tied to the plan, approver and code revision; revalidate if scope or risk changes.
 
-```mermaid
-stateDiagram-v2
-  [*] --> Planning
-  Planning --> Validating
-  Validating --> AwaitingApproval
-  AwaitingApproval --> Executing: Approved and unchanged
-  Executing --> Completed
-  Executing --> Failed
-  Validating --> Failed
-  AwaitingApproval --> Cancelled
-  Completed --> [*]
-  Failed --> [*]
-  Cancelled --> [*]
-```
+![Run lifecycle](images/agentic/run-lifecycle.svg)
 
 ```csharp
 enum RunStatus { Planning, Validating, AwaitingApproval, Executing, Completed, Failed }
@@ -155,6 +255,22 @@ static class RunPolicy
 
 This illustrative predicate is not a full state machine. Production approval and plan integrity values must come from trusted storage, not model input. Test rejection, cancellation, plan changes and concurrent workers.
 
+#### Definition lifecycle
+
+An agent definition describes reusable configuration and has its own creation, update and retirement lifecycle.
+
+#### Run lifecycle
+
+Each invocation has an independent identifier, state, budget and outcome.
+
+#### Finite state machine (FSM)
+
+**Definition:** A finite set of states and permitted transitions.
+
+An FSM prevents invalid transitions, such as moving directly from planning to execution when approval is mandatory. In durable systems, protect transitions against concurrent updates.
+
+**Example:** A model saying that approval was granted is insufficient; consult trusted approval state.
+
 ### Agent orchestration
 
 **Definition:** Coordination of agents, tools, dependencies and execution flows toward a shared goal.
@@ -166,16 +282,25 @@ This illustrative predicate is not a full state machine. Production approval and
 
 Run security and quality reviews concurrently on the same immutable revision; avoid concurrent edits to the same file without coordination. Choose the simplest pattern that meets requirements.
 
-```mermaid
-flowchart TD
-  A[Sequential A] --> B[Sequential B]
-  C[Concurrent coordinator] --> D[Security]
-  C --> E[Quality]
-  D --> F[Combine]
-  E --> F
-  G[Supervisor] --> H[Selected worker]
-  I[Agent A] -->|Handoff| J[Agent B]
-```
+![Orchestration patterns](images/agentic/orchestration.svg)
+
+#### Sequential
+
+Use when one result is required by the next task.
+
+#### Concurrent
+
+Use when tasks are independent, such as security and maintainability reviews of the same immutable revision.
+
+#### Supervisor
+
+Use when a coordinator must dynamically select the next specialist based on evidence.
+
+#### Handoff
+
+Use when another agent should own the remaining task.
+
+**Key takeaway:** Multiple agents introduce coordination costs and additional failure modes. Choose the simplest suitable pattern.
 
 ### Structured plans and validation
 
@@ -187,15 +312,23 @@ public sealed record AgentPlan(string Goal, string BaseCommit,
     PlanStep[] Steps, string[] AcceptanceCriteria);
 ```
 
-```mermaid
-flowchart LR
-  P[Proposed plan] --> V[Schema validation] --> A[Authorization]
-  A --> H[Approval if required] --> E[Execution]
-  V -->|Invalid| R[Reject]
-  A -->|Denied| R
-```
+![Plan validation](images/agentic/plan-validation.svg)
 
 These are teaching examples, not contracts in Relay.Agentic. Task-specific plans belong in the consuming application.
+
+#### Schema validation
+
+Checks required fields and data types.
+
+#### Semantic validation
+
+Checks whether dependencies exist, steps are coherent and the plan is feasible.
+
+#### Authorization
+
+Checks whether the caller is permitted to execute each operation against its target resource.
+
+**Example:** A correctly formatted deployment plan may pass schema validation and still fail authorization. Never treat model-generated JSON as a trusted command.
 
 ### Tool contracts
 
@@ -213,6 +346,12 @@ public interface IAgentTool<TIn, TOut>
 ```
 
 Illustrative contract only; M3 will determine the actual runtime tool boundary.
+
+#### Anatomy of a tool
+
+A tool exposes a name, description, input schema, implementation and result. The model proposes a call; the runtime validates and authorizes it; the result becomes an observation.
+
+**Example:** A ReadFile tool accepts a repository-relative path and validates it against allowed scope. A description saying read-only is not a substitute for implementation restrictions.
 
 ### Dependency injection and model abstraction
 
@@ -232,6 +371,12 @@ public sealed class RequirementAnalyzer(IChatClient client)
 }
 ```
 
+#### Why the boundary matters
+
+Dependency injection separates object construction from application behavior. The composition root selects a provider; application code consumes its own contracts.
+
+**Example:** Relay switched from GitHub Models to OpenAI by changing the console composition root. The application-facing runtime contracts did not change. A fake runtime can also be substituted for tests.
+
 ### Reliability and recovery
 
 **Failure handling and retry policy:** Classify failures and apply bounded recovery. Retry transient network errors with backoff and jitter; honor Retry-After. Stop or escalate authorization failures. A failed test may require a different plan.
@@ -245,18 +390,21 @@ static string OperationKey(Guid runId, string stepId, string tool)
     => $"{runId:N}:{stepId}:{tool}";
 ```
 
-```mermaid
-flowchart TD
-  A[External operation] --> T[Timeout]
-  T --> R[Reconcile external state]
-  R -->|Found| S[Record success]
-  R -->|Absent and safe| B[Bounded retry]
-  R -->|Uncertain| E[Escalate]
-```
+![Recovery after timeout](images/agentic/recovery.svg)
 
 **Compensating action:** An operation counteracting a completed side effect in a failed distributed workflow. It is not necessarily an exact rollback. For example, close a PR created by the run if policy permits; never delete a branch containing another user's work. Record and authorize compensation.
 
 ## Day 2 practical lab — Microsoft Agent Framework
+
+#### Failure categories
+
+**Transient failures:** Temporary network or service errors; retry within a bounded policy.
+
+**Permanent failures:** Invalid credentials or denied permissions; correct or escalate rather than repeat.
+
+**Ambiguous failures:** The caller cannot determine whether an external operation succeeded; reconcile before retrying.
+
+**Example:** A timed-out write may already have created a resource. A timed-out read is generally safer to retry.
 
 ### Standalone framework example
 
@@ -285,14 +433,7 @@ Expected: a plan covering correlation ID definition, middleware, logging, outbou
 
 See [runtime architecture](agentic-foundation.md) and [console sample](../samples/Relay.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
 
-```mermaid
-flowchart TD
-  A[ArchitectSample] --> C[IAgentRuntime]
-  C --> R[Internal AgentRuntime]
-  R --> M[Microsoft Agent Framework]
-  M --> I[IChatClient]
-  I --> O[OpenAI API]
-```
+![Relay runtime architecture](images/agentic/relay-runtime.svg)
 
 Application code uses only AgentDefinition, AgentRunRequest, AgentRunResult and IAgentRuntime. The sample composition root configures OpenAI and calls AddRelayAgentic. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
 
@@ -346,11 +487,7 @@ Acceptance criteria: no write tools, objective and steps and risks and acceptanc
 
 **System of record:** The authoritative source of trusted information and operational decisions. GitHub stores issues, ADRs, PRs and CI evidence; ChatGPT assists analysis and review; GitHub coding agents may assist implementation. Development-time agents are distinct from Relay runtime agents.
 
-```mermaid
-flowchart LR
-  I[Issue] --> P[Plan and ADR] --> B[Branch and implementation]
-  B --> T[Tests and CI] --> R[PR review] --> M[Authorized merge]
-```
+![Relay engineering workflow](images/agentic/engineering-workflow.svg)
 
 Issue template: objective, context, scope, exclusions, implementation steps, risks, acceptance criteria, required tests, evidence and approver.
 
@@ -469,4 +606,4 @@ Original study questions, not official exam items. Choose the best answer before
 
 ## Maintenance
 
-Extend this file for future study days. Keep definitions, examples, diagrams, questions and answers together. Link to runnable code rather than duplicating implementation details unnecessarily. Record verification status and distinguish proposals from shipped behavior. Consult the official study guide for current objectives. The original PDF's teaching examples and references were not independently executed or link-checked during this conversion.
+Extend this file for future study days. Keep diagrams as SVG assets in images/agentic. Separate definitions, explanations, examples and takeaways for each concept. Keep definitions, examples, diagrams, questions and answers together. Link to runnable code rather than duplicating implementation details unnecessarily. Record verification status and distinguish proposals from shipped behavior. Consult the official study guide for current objectives. The original PDF's teaching examples and references were not independently executed or link-checked during this conversion.
