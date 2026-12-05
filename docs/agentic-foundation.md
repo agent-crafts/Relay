@@ -22,13 +22,11 @@ The result is text-only. Instructions must come from trusted configuration. Each
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
-using Relay.Agentic.Models;
 
-services.AddSingleton<IChatClientFactory, OpenAIChatClientFactory>();
-services.AddRelayAgentic();
+services.AddRelayAgentic(options => options.UseOpenAI(apiKey, defaultModel));
 ```
 
-The host owns model configuration, credentials and client lifetime. Scoped registration is idempotent. The host supplies its own factory implementation. The runtime depends on that single factory, which resolves an explicit model or a configured default. Both Web and Console use AddRelayAgentic(); provider clients are created only when a run needs one. The factory contract is a composition-only API in Relay.Agentic, not an application contract.
+The host supplies credentials and an optional default model through the composition API. Relay.Agentic owns the internal factory and OpenAI client creation. Both Web and Console use the same registration method. Credentials and model availability are checked when execution needs a client; no AI framework types are exposed through the application contracts.
 
 ## Validation
 

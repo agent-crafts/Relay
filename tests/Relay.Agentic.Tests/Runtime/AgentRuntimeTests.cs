@@ -1,5 +1,4 @@
 using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Models;
 
 namespace Relay.Agentic.Tests.Runtime;
 
@@ -20,6 +19,6 @@ public sealed class AgentRuntimeTests
 
         Assert.Equal(2, exported.Length);
         Assert.Contains(typeof(DependencyInjection), exported);
-        Assert.Contains(typeof(IChatClientFactory), exported);
+        Assert.Contains(typeof(AgenticOptions), exported);
     }
 }

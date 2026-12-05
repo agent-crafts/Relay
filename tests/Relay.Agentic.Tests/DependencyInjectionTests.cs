@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Models;
 
 namespace Relay.Agentic.Tests;
 
@@ -11,8 +10,8 @@ public sealed class DependencyInjectionTests
     public void AddRelayAgentic_RegistersScopedContractOnlyOnce()
     {
         var services = new ServiceCollection();
-        Assert.Same(services, services.AddRelayAgentic());
-        services.AddRelayAgentic();
+        Assert.Same(services, services.AddRelayAgentic(options => options.UseOpenAI(null)));
+        services.AddRelayAgentic(options => options.UseOpenAI(null));
         var registration = Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime));
         Assert.Equal(ServiceLifetime.Scoped, registration.Lifetime);
         Assert.NotNull(registration.ImplementationType);
@@ -27,37 +26,28 @@ public sealed class DependencyInjectionTests
     {
         var services = new ServiceCollection();
         services.AddTransient<IAgentRuntime>(_ => new StubRuntime());
-        services.AddRelayAgentic();
+        services.AddRelayAgentic(options => options.UseOpenAI(null));
         Assert.Equal(ServiceLifetime.Transient, Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime)).Lifetime);
     }
 
     [Fact]
-    public void RuntimeResolution_RequiresHostFactory()
+    public void AddRelayAgentic_RequiresProviderConfiguration()
     {
         var services = new ServiceCollection();
-        services.AddRelayAgentic();
-        using var provider = services.BuildServiceProvider();
-        using var scope = provider.CreateScope();
-        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
+
+        Assert.Throws<InvalidOperationException>(() => services.AddRelayAgentic(_ => { }));
     }
 
     [Fact]
-    public void RuntimeResolution_UsesHostFactoryWithoutCreatingClient()
+    public void RuntimeResolution_DoesNotRequireCredentialsUntilExecution()
     {
         var services = new ServiceCollection();
-        services.AddSingleton<IChatClientFactory, StubFactory>();
-        services.AddRelayAgentic();
+        services.AddRelayAgentic(options => options.UseOpenAI(null));
 
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
-    }
-
-    private sealed class StubFactory : IChatClientFactory
-    {
-        public IChatClient Create(string? model = null)
-            => throw new InvalidOperationException("Client creation must be deferred until execution.");
     }
 
     private sealed class StubRuntime : IAgentRuntime

@@ -1,6 +1,4 @@
 using Relay.Agentic;
-using Relay.Agentic.Models;
-using Relay.Web.Agents;
 using Relay.Application;
 using Relay.Infrastructure;
 using Relay.Web.Authentication;
@@ -8,8 +6,12 @@ using Relay.Web.Authentication;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
-builder.Services.AddSingleton<IChatClientFactory, OpenAIChatClientFactory>();
-builder.Services.AddRelayAgentic();
+builder.Services.AddRelayAgentic(options =>
+{
+    options.UseOpenAI(
+        builder.Configuration["OPENAI_API_KEY"],
+        builder.Configuration["OPENAI_MODEL"]);
+});
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRelayAuthentication(builder.Configuration);

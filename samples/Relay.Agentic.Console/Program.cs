@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
-using Relay.Agentic.Models;
 using Relay.Agentic.ConsoleSample;
 
 var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
@@ -13,8 +12,7 @@ if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(model))
 }
 
 var services = new ServiceCollection();
-services.AddSingleton<IChatClientFactory>(new OpenAIChatClientFactory(apiKey, model));
-services.AddRelayAgentic();
+services.AddRelayAgentic(options => options.UseOpenAI(apiKey, model));
 services.AddScoped<ArchitectSample>();
 
 using var cancellation = new CancellationTokenSource();
