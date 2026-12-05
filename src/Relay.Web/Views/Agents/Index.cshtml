@@ -87,8 +87,7 @@
                                     @await Html.PartialAsync("_SidebarIcon", "versions")
                                     <span>@(agent.ActiveVersionNumber is int version ? $"v{version}" : "—")</span>
                                 </a>
-                                <a class="btn studio-icon-button" asp-action="Edit" asp-route-id="@agent.Id" aria-label="Edit @agent.Name" title="Edit agent" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "edit")</a>
-                                <a class="btn studio-icon-button studio-danger-link" asp-action="Delete" asp-route-id="@agent.Id" aria-label="Delete @agent.Name" title="Delete agent" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "trash")</a>
+                                <a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@agent.Id" asp-route-playground="true" aria-label="Open Playground for @agent.Name" title="Open Playground">@await Html.PartialAsync("_SidebarIcon", "playground")</a>
                             </div>
                         </div>
                     </li>

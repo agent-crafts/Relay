@@ -8,6 +8,12 @@
     opener.addEventListener('click', () => dialog.showModal());
     dialog.querySelector('[data-playground-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { current?.abort(); opener.focus(); });
+    if (new URLSearchParams(window.location.search).get('playground') === 'true') {
+        dialog.showModal();
+        const url = new URL(window.location.href);
+        url.searchParams.delete('playground');
+        window.history.replaceState(window.history.state, '', url);
+    }
     if (!form) return;
 
     const messages = document.getElementById('playground-messages');
