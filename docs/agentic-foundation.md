@@ -20,15 +20,15 @@ The result is text-only. Instructions must come from trusted configuration. Each
 ## Host composition
 
 ```csharp
-using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
+using Relay.Agentic.Models;
 
-services.AddSingleton<IChatClient>(chatClient);
+services.AddSingleton<IChatClientFactory, OpenAIChatClientFactory>();
 services.AddRelayAgentic();
 ```
 
-The host owns model configuration, credentials and client lifetime. Scoped registration is idempotent. No existing use case or Web composition root is wired yet.
+The host owns model configuration, credentials and client lifetime. Scoped registration is idempotent. The host supplies its own factory implementation. The runtime depends on that single factory, which resolves an explicit model or a configured default. Both Web and Console use AddRelayAgentic(); provider clients are created only when a run needs one. The factory contract is a composition-only API in Relay.Agentic, not an application contract.
 
 ## Validation
 
@@ -40,4 +40,4 @@ See [Relay.Agentic.Console](../samples/Relay.Agentic.Console/README.md) for a Op
 
 ## Agent profile playground
 
-The Owner-only profile dialog tests saved active or draft versions of enabled agents using their stored model, instructions and temperature. Each run is independent, with no tools, persistence or assignment side effects. Configure OPENAI_API_KEY in Web user secrets or environment configuration. The browser sends only the version ID and prompt; the server resolves configuration and validates eligibility. Cancellation is cooperative and a 90-second server timeout bounds the request. Provider billing may still apply after cancellation.
+The Owner-only profile dialog tests saved active or draft versions of enabled agents using their stored model, instructions and temperature. Each run is independent, with no tools, persistence or assignment side effects. Configure OPENAI_API_KEY in Web user secrets or environment configuration. OPENAI_MODEL is the optional default for requests without an explicit model. The browser sends only the version ID and prompt; the server resolves configuration and validates eligibility. Cancellation is cooperative and a 90-second server timeout bounds the request. Provider billing may still apply after cancellation.

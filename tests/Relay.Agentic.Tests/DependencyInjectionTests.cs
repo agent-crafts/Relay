@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Models;
 
 namespace Relay.Agentic.Tests;
 
@@ -31,13 +32,32 @@ public sealed class DependencyInjectionTests
     }
 
     [Fact]
-    public void RuntimeResolution_RequiresHostModelClient()
+    public void RuntimeResolution_RequiresHostFactory()
     {
         var services = new ServiceCollection();
         services.AddRelayAgentic();
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
         Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
+    }
+
+    [Fact]
+    public void RuntimeResolution_UsesHostFactoryWithoutCreatingClient()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<IChatClientFactory, StubFactory>();
+        services.AddRelayAgentic();
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
+    }
+
+    private sealed class StubFactory : IChatClientFactory
+    {
+        public IChatClient Create(string? model = null)
+            => throw new InvalidOperationException("Client creation must be deferred until execution.");
     }
 
     private sealed class StubRuntime : IAgentRuntime

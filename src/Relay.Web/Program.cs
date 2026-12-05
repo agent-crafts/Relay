@@ -1,6 +1,6 @@
-using Microsoft.Extensions.AI;
-using OpenAI;
 using Relay.Agentic;
+using Relay.Agentic.Models;
+using Relay.Web.Agents;
 using Relay.Application;
 using Relay.Infrastructure;
 using Relay.Web.Authentication;
@@ -8,16 +8,8 @@ using Relay.Web.Authentication;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
-builder.Services.AddRelayAgenticWithModelSelection();
-
-builder.Services.AddSingleton<Func<string, IChatClient>>(_ => model =>
-{
-    var key = builder.Configuration["OPENAI_API_KEY"];
-    if (string.IsNullOrWhiteSpace(key))
-        throw new InvalidOperationException("OpenAI API key is not configured.");
-
-    return new OpenAIClient(key).GetChatClient(model).AsIChatClient();
-});
+builder.Services.AddSingleton<IChatClientFactory, OpenAIChatClientFactory>();
+builder.Services.AddRelayAgentic();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRelayAuthentication(builder.Configuration);

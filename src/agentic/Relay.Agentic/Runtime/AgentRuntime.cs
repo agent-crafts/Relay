@@ -1,12 +1,13 @@
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Models;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClient? chatClient, Func<string, IChatClient>? modelClient = null) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgentRuntime
 {
-    private readonly IChatClient? _chatClient = chatClient;
+    private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
     public async Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
     {
@@ -17,9 +18,7 @@ internal sealed class AgentRuntime(IChatClient? chatClient, Func<string, IChatCl
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var client = request.Agent.Model is { Length: > 0 } model
-            ? (modelClient ?? throw new InvalidOperationException("No model selector configured."))(model)
-            : _chatClient ?? throw new InvalidOperationException("No default model client configured.");
+        var client = _chatClientFactory.Create(request.Agent.Model);
 
         var agent = client.AsAIAgent(new ChatClientAgentOptions
         {
