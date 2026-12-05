@@ -9,6 +9,7 @@
     dialog.addEventListener('close', () => {
         loading?.abort();
         current?.abort();
+        dialog.classList.remove('playground-expanded');
         dialog.replaceChildren();
         opener?.focus();
     });
@@ -53,6 +54,13 @@
 
     function initialize() {
         dialog.querySelector('[data-playground-close]').addEventListener('click', () => dialog.close());
+        const expand = dialog.querySelector('[data-playground-expand]');
+        expand.addEventListener('click', () => {
+            const expanded = dialog.classList.toggle('playground-expanded');
+            expand.setAttribute('aria-pressed', String(expanded));
+            expand.setAttribute('aria-label', expanded ? 'Collapse' : 'Expand');
+            expand.title = expanded ? 'Collapse' : 'Expand';
+        });
         const form = document.getElementById('playground-form');
         if (!form) return;
 
@@ -62,17 +70,23 @@
         const send = form.querySelector('[type=submit]');
         const stop = form.querySelector('[data-playground-cancel]');
         const reset = dialog.querySelector('[data-playground-new]');
+        const welcome = messages.firstElementChild.cloneNode(true);
         const history = [];
         let conversationVersion = null;
 
         function append(role, value) {
             const bubble = document.createElement('div');
             bubble.className = 'studio-playground-message studio-playground-' + role;
-            const label = document.createElement('strong');
-            label.textContent = role === 'user' ? 'You' : 'Agent';
+            messages.querySelector('.playground-welcome')?.remove();
+            const label = document.createElement('span');
+            label.className = 'playground-avatar';
+            label.textContent = '✦';
+            label.setAttribute('aria-hidden', 'true');
             const body = document.createElement('div');
             body.textContent = value;
-            bubble.append(label, body);
+            if (role === 'assistant') bubble.append(label);
+            body.className = 'playground-message-body';
+            bubble.append(body);
             messages.append(bubble);
             messages.scrollTop = messages.scrollHeight;
             return bubble;
@@ -82,10 +96,14 @@
             if (current) return;
             history.length = 0;
             conversationVersion = null;
-            messages.replaceChildren();
+            messages.replaceChildren(welcome.cloneNode(true));
             prompt.value = '';
             status.textContent = 'New chat';
             prompt.focus();
+        });
+        prompt.addEventListener('input', () => {
+            prompt.style.height = 'auto';
+            prompt.style.height = Math.min(prompt.scrollHeight, 160) + 'px';
         });
         stop.addEventListener('click', () => current?.abort());
         prompt.addEventListener('keydown', event => {
@@ -116,6 +134,8 @@
             current = controller;
             send.disabled = reset.disabled = true;
             stop.disabled = false;
+            stop.hidden = false;
+            send.hidden = true;
             prompt.value = '';
             const userBubble = append('user', input);
             status.textContent = 'Agent is responding…';
@@ -135,13 +155,15 @@
                 const copy = document.createElement('button');
                 copy.type = 'button';
                 copy.className = 'btn';
-                copy.textContent = 'Copy';
+                copy.textContent = '⧉';
+                copy.title = 'Copy response';
+                copy.setAttribute('aria-label', 'Copy response');
                 copy.addEventListener('click', async () => {
                     try { await navigator.clipboard.writeText(result.output); }
                     catch { status.textContent = 'Unable to copy response.'; }
                 });
                 bubble.append(copy);
-                status.textContent = 'Ready';
+                status.textContent = 'Playground · Temporary conversation';
             } catch (error) {
                 userBubble.remove();
                 if (!prompt.value) prompt.value = input;
@@ -150,6 +172,8 @@
                 current = null;
                 send.disabled = reset.disabled = false;
                 stop.disabled = true;
+                stop.hidden = true;
+                send.hidden = false;
                 if (dialog.open) prompt.focus();
             }
         });

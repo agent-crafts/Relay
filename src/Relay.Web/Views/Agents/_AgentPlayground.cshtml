@@ -5,34 +5,40 @@
     var available = Model.Status == AgentStatus.Active && version is not null
         && version.HasConfiguredModel && !string.IsNullOrWhiteSpace(version.Instructions);
 }
-    <div class="studio-form">
-        <div class="studio-profile-panel-heading studio-dialog-heading">
-            <h2 id="playground-title">Agent Playground</h2>
-            <button type="button" class="btn" data-playground-new>New chat</button>
-            <button type="button" class="btn" data-playground-close aria-label="Close Playground">Close</button>
+<div class="playground-shell">
+    <header class="playground-header">
+        <span class="studio-icon" data-role="@Model.Role">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
+        <div class="playground-identity">
+            <h2 id="playground-title">@Model.Name</h2>
+            <p>@Model.Role · @(version is null ? "No active version" : $"v{version.VersionNumber}")</p>
         </div>
-        <p class="studio-help">@Model.Name · Test saved instructions without changing agent configuration.</p>
-        @if (!available)
-        {
-            <p class="studio-notice studio-warning">Enable the agent and configure an active version before testing.</p>
-        }
-        else
-        {
-            <div id="playground-messages" class="studio-playground-messages" role="log" aria-live="polite" aria-label="Conversation">
-                <p class="studio-help">Start a conversation with @Model.Name.</p>
+        <button type="button" class="btn studio-icon-button" data-playground-new title="New chat" aria-label="New chat">＋</button>
+        <button type="button" class="btn studio-icon-button" data-playground-expand title="Expand" aria-label="Expand" aria-pressed="false">⛶</button>
+        <button type="button" class="btn studio-icon-button" data-playground-close title="Close" aria-label="Close Playground">×</button>
+    </header>
+    @if (!available)
+    {
+        <p class="studio-notice studio-warning">Enable the agent and configure an active version before testing.</p>
+    }
+    else
+    {
+        <div id="playground-messages" class="studio-playground-messages" role="log" aria-live="polite" aria-label="Conversation">
+            <div class="playground-welcome">
+                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
+                <h2>How can @Model.Name help you?</h2>
+                <p>Test your agent's instructions and capabilities.</p>
             </div>
-            <form asp-action="RunPlayground" asp-route-id="@Model.Id" method="post" id="playground-form">
-                <div class="studio-field studio-playground-field">
-                    <label for="playground-prompt">Message</label>
-                    <textarea id="playground-prompt" name="prompt" rows="3" maxlength="12000" required placeholder="Message @Model.Name..."></textarea>
-                </div>
-                <div class="studio-footer">
-                    <button type="button" class="btn" data-playground-cancel disabled>Stop</button>
-                    <button type="submit" class="btn primary">Send</button>
+        </div>
+        <footer class="playground-footer">
+            <form asp-action="RunPlayground" asp-route-id="@Model.Id" method="post" id="playground-form" class="playground-composer">
+                <textarea id="playground-prompt" name="prompt" rows="2" maxlength="12000" required aria-label="Message" placeholder="Message @Model.Name..."></textarea>
+                <div class="playground-composer-actions">
+                    <span>@version?.Model</span>
+                    <button type="button" class="playground-send" data-playground-cancel disabled hidden aria-label="Stop generation" title="Stop generation">■</button>
+                    <button type="submit" class="playground-send" aria-label="Send message" title="Send message">↑</button>
                 </div>
             </form>
-            <p role="status" aria-live="polite" id="playground-status">Ready</p>
-            <p class="studio-help">Temporary chat · Uses the current active version · Enter to send, Shift+Enter for a new line.</p>
-        }
-    </div>
-
+            <p role="status" aria-live="polite" id="playground-status">Playground · Temporary conversation</p>
+        </footer>
+    }
+</div>
