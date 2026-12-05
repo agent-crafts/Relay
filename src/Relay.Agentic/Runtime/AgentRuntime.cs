@@ -1,33 +1,24 @@
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Agents;
+using Relay.Agentic.Abstractions.Runtime;
 
 namespace Relay.Agentic.Runtime;
 
-/// <summary>Creates and runs single-turn agents using a caller-configured model client.</summary>
-public sealed class AgentRuntime(IChatClient chatClient)
+internal sealed class AgentRuntime(IChatClient chatClient) : IAgentRuntime
 {
     private readonly IChatClient _chatClient = chatClient ?? throw new ArgumentNullException(nameof(chatClient));
 
-    public AIAgent Create(AgentDefinition definition)
+    public async Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(definition);
-        ArgumentException.ThrowIfNullOrWhiteSpace(definition.Name);
-        ArgumentException.ThrowIfNullOrWhiteSpace(definition.Instructions);
-
-        return _chatClient.AsAIAgent(
-            name: definition.Name,
-            instructions: definition.Instructions);
-    }
-
-    public Task<AgentResponse> RunAsync(
-        AgentDefinition definition,
-        string input,
-        CancellationToken cancellationToken = default)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(input);
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(request.Agent);
+        ArgumentException.ThrowIfNullOrWhiteSpace(request.Agent.Name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(request.Agent.Instructions);
+        ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
-        return Create(definition).RunAsync(input, cancellationToken: cancellationToken);
+        var agent = _chatClient.AsAIAgent(name: request.Agent.Name, instructions: request.Agent.Instructions);
+        var response = await agent.RunAsync(request.Input, cancellationToken: cancellationToken);
+        return new AgentRunResult(response.Text);
     }
 }

@@ -1,35 +1,33 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Runtime;
+using Relay.Agentic.Abstractions.Runtime;
 
 namespace Relay.Agentic.Tests;
 
 public sealed class DependencyInjectionTests
 {
     [Fact]
-    public void AddRelayAgentic_RegistersScopedRuntimeOnlyOnce()
+    public void AddRelayAgentic_RegistersScopedContractOnlyOnce()
     {
         var services = new ServiceCollection();
-
         Assert.Same(services, services.AddRelayAgentic());
         services.AddRelayAgentic();
-
-        var registration = Assert.Single(services, service => service.ServiceType == typeof(AgentRuntime));
+        var registration = Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime));
         Assert.Equal(ServiceLifetime.Scoped, registration.Lifetime);
-        Assert.Equal(typeof(AgentRuntime), registration.ImplementationType);
-        Assert.DoesNotContain(services, service => service.ServiceType == typeof(IChatClient));
+        Assert.NotNull(registration.ImplementationType);
+        Assert.False(registration.ImplementationType!.IsVisible);
+        Assert.True(typeof(IAgentRuntime).IsAssignableFrom(registration.ImplementationType));
+        Assert.DoesNotContain(services, s => s.ServiceType == typeof(IChatClient));
+        Assert.DoesNotContain(services, s => s.ServiceType == registration.ImplementationType);
     }
 
     [Fact]
-    public void AddRelayAgentic_PreservesHostRuntimeRegistration()
+    public void AddRelayAgentic_PreservesHostRegistration()
     {
         var services = new ServiceCollection();
-        services.AddTransient<AgentRuntime>();
-
+        services.AddTransient<IAgentRuntime>(_ => new StubRuntime());
         services.AddRelayAgentic();
-
-        var registration = Assert.Single(services, service => service.ServiceType == typeof(AgentRuntime));
-        Assert.Equal(ServiceLifetime.Transient, registration.Lifetime);
+        Assert.Equal(ServiceLifetime.Transient, Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime)).Lifetime);
     }
 
     [Fact]
@@ -39,8 +37,12 @@ public sealed class DependencyInjectionTests
         services.AddRelayAgentic();
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
+        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
+    }
 
-        Assert.Throws<InvalidOperationException>(() =>
-            scope.ServiceProvider.GetRequiredService<AgentRuntime>());
+    private sealed class StubRuntime : IAgentRuntime
+    {
+        public Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+            => Task.FromResult(new AgentRunResult("stub"));
     }
 }
