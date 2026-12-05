@@ -12,6 +12,6 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <Using Include="Xunit" />
-    <ProjectReference Include="../../src/Relay.Agentic/Relay.Agentic.csproj" />
+    <ProjectReference Include="../../src/agentic/Relay.Agentic/Relay.Agentic.csproj" />
   </ItemGroup>
 </Project>
