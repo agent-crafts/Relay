@@ -33,3 +33,7 @@ The host owns model configuration, credentials and client lifetime. Scoped regis
 ## Validation
 
 Run dotnet restore Relay.slnx, dotnet build Relay.slnx --no-restore, and dotnet test Relay.slnx --no-build. DI and assembly boundary tests are included; build, tests and model execution remain unverified.
+
+## Runnable sample
+
+See [Relay.Agentic.Console](../src/samples/Relay.Agentic.Console/README.md) for a GitHub Models smoke test. Provider configuration stays in the sample composition root.
