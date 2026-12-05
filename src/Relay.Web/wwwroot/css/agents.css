@@ -96,6 +96,15 @@
 .studio-danger-link { color: #94362e; }
 .btn.studio-icon-button, .btn.studio-version-button { min-height: 40px; padding: 0 10px; }
 .btn.studio-icon-button { width: 40px; padding: 0; }
+.studio-card-actions .btn.studio-icon-button,
+.studio-card-actions .btn.studio-version-button {
+    box-sizing: border-box;
+    width: 72px;
+    height: 44px;
+    flex: 0 0 72px;
+    padding: 0 6px;
+    justify-content: center;
+}
 .studio-profile-dialog { width: min(calc(100% - 24px), 540px); max-height: calc(100% - 24px); padding: 0; overflow-wrap: anywhere; }
 .studio-profile-dialog:has(> .studio-draft-form) { width: min(calc(100% - 24px), 900px); }
 .studio-draft-form .studio-fields { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
