@@ -6,13 +6,18 @@ using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
 
-public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Output = null);
+public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Output = null, Guid? ActiveVersionId = null);
 
 public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime)
 {
-    public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, CancellationToken token)
+    public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(prompt) || prompt.Length > 12000)
+            return new(PlaygroundResultStatus.InvalidInput);
+
+        if (history.Count > 20 || history.Any(t => t is null || string.IsNullOrWhiteSpace(t.User)
+            || t.User.Length > 12000 || string.IsNullOrWhiteSpace(t.Assistant) || t.Assistant.Length > 64000)
+            || history.Sum(t => (long)t.User.Length + t.Assistant.Length) > 128000)
             return new(PlaygroundResultStatus.InvalidInput);
 
         var agent = await getAgent.HandleAsync(id, token);
@@ -25,9 +30,12 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
             || !version.HasConfiguredModel || string.IsNullOrWhiteSpace(version.Instructions))
             return new(PlaygroundResultStatus.Unavailable);
 
-        var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, version.Instructions,
-            version.Model, (float)version.Temperature), prompt), token);
+        if (history.Count > 0 && conversationVersion != version.Id)
+            return new(PlaygroundResultStatus.VersionChanged);
 
-        return new(PlaygroundResultStatus.Completed, result.Output);
+        var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, version.Instructions,
+            version.Model, (float)version.Temperature), prompt, history), token);
+
+        return new(PlaygroundResultStatus.Completed, result.Output, version.Id);
     }
 }

@@ -30,7 +30,17 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
             }
         });
 
-        var response = await agent.RunAsync(request.Input, cancellationToken: cancellationToken);
+        var messages = new List<ChatMessage>();
+
+        foreach (var turn in request.History ?? [])
+        {
+            messages.Add(new ChatMessage(ChatRole.User, turn.User));
+            messages.Add(new ChatMessage(ChatRole.Assistant, turn.Assistant));
+        }
+
+        messages.Add(new ChatMessage(ChatRole.User, request.Input));
+
+        var response = await agent.RunAsync(messages, cancellationToken: cancellationToken);
 
         return new AgentRunResult(response.Text);
     }

@@ -1,4 +1,5 @@
 using Relay.Application.Agents.Enums;
+using Relay.Agentic.Abstractions.Runtime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Agents.Commands;
@@ -27,6 +28,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
 
     [HttpPost("{id:guid}/playground")]
     public async Task<IActionResult> RunPlayground([FromRoute] Guid id, [FromForm] string? prompt,
+        [FromForm] List<AgentConversationTurn> history, [FromForm] Guid? conversationVersion,
         [FromServices] RunAgentPlaygroundHandler handler, CancellationToken token)
     {
         Response.Headers.CacheControl = "no-store";
@@ -38,14 +40,15 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
 
         try
         {
-            var result = await handler.HandleAsync(id, prompt, timeout.Token);
+            var result = await handler.HandleAsync(id, prompt, history, conversationVersion, timeout.Token);
 
             return result.Status switch
             {
-                PlaygroundResultStatus.Completed => Json(new { output = result.Output }),
+                PlaygroundResultStatus.Completed => Json(new { output = result.Output, activeVersionId = result.ActiveVersionId }),
                 PlaygroundResultStatus.NotFound => NotFound(new { error = "Agent not found." }),
                 PlaygroundResultStatus.Unavailable => Conflict(new { error = "The agent must be enabled and have a configured active version." }),
-                _ => BadRequest(new { error = "Enter a prompt of up to 12,000 characters." })
+                PlaygroundResultStatus.VersionChanged => Conflict(new { error = "The active version changed. Start a new chat." }),
+                _ => BadRequest(new { error = "Invalid prompt or conversation history. Start a new chat if the history limit was reached." })
             };
         }
         catch (OperationCanceledException) when (!token.IsCancellationRequested)

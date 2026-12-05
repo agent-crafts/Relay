@@ -9,6 +9,7 @@
     <div class="studio-form">
         <div class="studio-profile-panel-heading studio-dialog-heading">
             <h2 id="playground-title">Agent Playground</h2>
+            <button type="button" class="btn" data-playground-new>New chat</button>
             <button type="button" class="btn" data-playground-close aria-label="Close Playground">Close</button>
         </div>
         <p class="studio-help">@Model.Name · Test saved instructions without changing agent configuration.</p>
@@ -18,23 +19,21 @@
         }
         else
         {
+            <div id="playground-messages" class="studio-playground-messages" role="log" aria-live="polite" aria-label="Conversation">
+                <p class="studio-help">Start a conversation with @Model.Name.</p>
+            </div>
             <form asp-action="RunPlayground" asp-route-id="@Model.Id" method="post" id="playground-form">
-                <p class="studio-help">Uses the current active version at execution time.</p>
                 <div class="studio-field studio-playground-field">
-                    <label for="playground-prompt">Prompt</label>
-                    <textarea id="playground-prompt" name="prompt" rows="5" maxlength="12000" required></textarea>
+                    <label for="playground-prompt">Message</label>
+                    <textarea id="playground-prompt" name="prompt" rows="3" maxlength="12000" required placeholder="Message @Model.Name..."></textarea>
                 </div>
                 <div class="studio-footer">
-                    <button type="button" class="btn" data-playground-cancel disabled>Cancel run</button>
-                    <button type="submit" class="btn primary">Run agent</button>
+                    <button type="button" class="btn" data-playground-cancel disabled>Stop</button>
+                    <button type="submit" class="btn primary">Send</button>
                 </div>
             </form>
             <p role="status" aria-live="polite" id="playground-status">Ready</p>
-            <section aria-labelledby="playground-output-title">
-                <h3 id="playground-output-title">Response</h3>
-                <pre id="playground-output" class="studio-playground-output">No response yet.</pre>
-            </section>
-            <p class="studio-help">Each run is independent. Prompts are sent to OpenAI; no conversation is saved by Relay.</p>
+            <p class="studio-help">Temporary chat · Uses the current active version · Enter to send, Shift+Enter for a new line.</p>
         }
     </div>
 </dialog>

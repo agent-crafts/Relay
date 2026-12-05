@@ -5,5 +5,6 @@ public enum PlaygroundResultStatus
     Completed,
     NotFound,
     Unavailable,
-    InvalidInput
+    InvalidInput,
+    VersionChanged
 }
