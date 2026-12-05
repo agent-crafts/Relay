@@ -1,3 +1,4 @@
+using Relay.Application.Agents.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Agents.Commands;
@@ -37,9 +38,9 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
             var result = await handler.HandleAsync(id, versionId, prompt, timeout.Token);
             return result.Status switch
             {
-                PlaygroundStatus.Completed => Json(new { output = result.Output }),
-                PlaygroundStatus.NotFound => NotFound(new { error = "Agent or version not found." }),
-                PlaygroundStatus.Unavailable => Conflict(new { error = "This agent version is not available for testing." }),
+                PlaygroundResultStatus.Completed => Json(new { output = result.Output }),
+                PlaygroundResultStatus.NotFound => NotFound(new { error = "Agent or version not found." }),
+                PlaygroundResultStatus.Unavailable => Conflict(new { error = "This agent version is not available for testing." }),
                 _ => BadRequest(new { error = "Enter a prompt of up to 12,000 characters." })
             };
         }
