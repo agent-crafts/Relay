@@ -152,14 +152,31 @@
                 history.push({ user: input, assistant: result.output });
                 conversationVersion = result.activeVersionId;
                 const bubble = append('assistant', result.output);
+                if (typeof result.html === 'string') {
+                    const body = bubble.querySelector('.playground-message-body');
+                    body.classList.add('playground-markdown');
+                    body.innerHTML = result.html;
+                }
                 const copy = document.createElement('button');
                 copy.type = 'button';
                 copy.className = 'btn';
-                copy.textContent = '⧉';
+                copy.className = 'playground-copy';
+                const copyIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+                copy.innerHTML = copyIcon;
                 copy.title = 'Copy response';
                 copy.setAttribute('aria-label', 'Copy response');
                 copy.addEventListener('click', async () => {
-                    try { await navigator.clipboard.writeText(result.output); }
+                    try {
+                        await navigator.clipboard.writeText(result.output);
+                        copy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+                        copy.title = 'Copied';
+                        copy.setAttribute('aria-label', 'Copied');
+                        setTimeout(() => {
+                            copy.innerHTML = copyIcon;
+                            copy.title = 'Copy response';
+                            copy.setAttribute('aria-label', 'Copy response');
+                        }, 1500);
+                    }
                     catch { status.textContent = 'Unable to copy response.'; }
                 });
                 bubble.append(copy);

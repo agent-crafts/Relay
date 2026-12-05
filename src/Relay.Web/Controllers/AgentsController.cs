@@ -1,3 +1,5 @@
+using Markdig;
+using Ganss.Xss;
 using Relay.Application.Agents.Enums;
 using Relay.Agentic.Abstractions.Runtime;
 using Microsoft.AspNetCore.Authorization;
@@ -54,7 +56,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
 
             return result.Status switch
             {
-                PlaygroundResultStatus.Completed => Json(new { output = result.Output, activeVersionId = result.ActiveVersionId }),
+                PlaygroundResultStatus.Completed => Json(new { output = result.Output, html = RenderPlaygroundMarkdown(result.Output ?? string.Empty), activeVersionId = result.ActiveVersionId }),
                 PlaygroundResultStatus.NotFound => NotFound(new { error = "Agent not found." }),
                 PlaygroundResultStatus.Unavailable => Conflict(new { error = "The agent must be enabled and have a configured active version." }),
                 PlaygroundResultStatus.VersionChanged => Conflict(new { error = "The active version changed. Start a new chat." }),
@@ -69,6 +71,26 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         {
             return StatusCode(502, new { error = "Execution failed. Check OpenAI configuration and model access." });
         }
+    }
+
+    private static string RenderPlaygroundMarkdown(string markdown)
+    {
+        var pipeline = new MarkdownPipelineBuilder()
+            .DisableHtml()
+            .UsePipeTables()
+            .UseAutoLinks()
+            .Build();
+
+        var sanitizer = new HtmlSanitizer();
+        sanitizer.AllowedTags.Clear();
+
+        foreach (var tag in new[] { "p", "br", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "em", "del", "ul", "ol", "li", "blockquote", "pre", "code", "table", "thead", "tbody", "tr", "th", "td", "hr", "a" })
+            sanitizer.AllowedTags.Add(tag);
+
+        sanitizer.AllowedAttributes.Clear();
+        sanitizer.AllowedAttributes.Add("href");
+
+        return sanitizer.Sanitize(Markdown.ToHtml(markdown, pipeline));
     }
 
     [HttpGet("new")]

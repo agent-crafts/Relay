@@ -260,3 +260,27 @@
     .studio-playground .studio-playground-messages { padding: 16px; }
     .playground-footer { padding: 12px; }
 }
+
+.playground-send { display: inline-grid; place-items: center; padding: 0; flex: 0 0 36px; }
+.playground-copy { grid-column: 2; justify-self: start; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.playground-copy:hover { background: #edf0ed; color: #315c40; }
+.playground-copy:focus-visible, .playground-send:focus-visible { outline: 2px solid #315c40; outline-offset: 3px; }
+.playground-markdown { white-space: normal; }
+.playground-markdown > :first-child { margin-top: 0; }
+.playground-markdown > :last-child { margin-bottom: 0; }
+.playground-markdown p, .playground-markdown ul, .playground-markdown ol, .playground-markdown blockquote, .playground-markdown pre { margin: 0 0 12px; }
+.playground-markdown h1, .playground-markdown h2, .playground-markdown h3, .playground-markdown h4 { margin: 20px 0 8px; line-height: 1.35; }
+.playground-markdown h1 { font-size: 22px; }
+.playground-markdown h2 { font-size: 19px; }
+.playground-markdown h3 { font-size: 16px; }
+.playground-markdown ul, .playground-markdown ol { padding-left: 24px; }
+.playground-markdown ul { list-style: disc; }
+.playground-markdown ol { list-style: decimal; }
+.playground-markdown pre { padding: 14px; border: 1px solid #dce3dc; border-radius: 10px; background: #f4f6f4; overflow-x: auto; white-space: pre; }
+.playground-markdown code { font-family: ui-monospace, monospace; font-size: .9em; background: #edf0ed; border-radius: 4px; padding: 2px 4px; }
+.playground-markdown pre code { background: transparent; padding: 0; }
+.playground-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 12px 0; }
+.playground-markdown th, .playground-markdown td { border: 1px solid #dce3dc; padding: 8px 12px; text-align: left; }
+.playground-markdown th { background: #f4f6f4; }
+.playground-markdown blockquote { border-left: 3px solid #a5b9a7; padding-left: 12px; color: var(--muted); }
+.playground-markdown a { text-decoration: underline; }
