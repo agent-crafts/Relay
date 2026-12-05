@@ -137,8 +137,11 @@
             stop.hidden = false;
             send.hidden = true;
             prompt.value = '';
-            const userBubble = append('user', input);
-            status.textContent = 'Agent is responding…';
+            append('user', input);
+            const pending = append('assistant', 'Responding…');
+            pending.classList.add('playground-pending');
+            pending.setAttribute('aria-busy', 'true');
+            pending.querySelector('.playground-message-body').setAttribute('role', 'status');
 
             try {
                 const response = await fetch(form.action, {
@@ -151,7 +154,12 @@
 
                 history.push({ user: input, assistant: result.output });
                 conversationVersion = result.activeVersionId;
-                const bubble = append('assistant', result.output);
+                const bubble = pending;
+                bubble.classList.remove('playground-pending');
+                bubble.removeAttribute('aria-busy');
+                const responseBody = bubble.querySelector('.playground-message-body');
+                responseBody.removeAttribute('role');
+                responseBody.textContent = result.output;
                 if (typeof result.html === 'string') {
                     const body = bubble.querySelector('.playground-message-body');
                     body.classList.add('playground-markdown');
@@ -180,11 +188,20 @@
                     catch { status.textContent = 'Unable to copy response.'; }
                 });
                 bubble.append(copy);
+                messages.scrollTop = messages.scrollHeight;
                 status.textContent = 'Playground · Temporary conversation';
             } catch (error) {
-                userBubble.remove();
+                pending.classList.remove('playground-pending');
+                pending.removeAttribute('aria-busy');
+
+                const stopped = controller.signal.aborted;
+                pending.classList.add(stopped ? 'playground-response-warning' : 'playground-response-error');
+                const body = pending.querySelector('.playground-message-body');
+                body.setAttribute('role', stopped ? 'status' : 'alert');
+                body.textContent = stopped ? 'Response stopped.' : (error.message || 'Unable to complete the response.');
+
                 if (!prompt.value) prompt.value = input;
-                status.textContent = controller.signal.aborted ? 'Stopped' : error.message;
+                status.textContent = 'Playground · Temporary conversation';
             } finally {
                 current = null;
                 send.disabled = reset.disabled = false;

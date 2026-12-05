@@ -284,3 +284,40 @@
 .playground-markdown th { background: #f4f6f4; }
 .playground-markdown blockquote { border-left: 3px solid #a5b9a7; padding-left: 12px; color: var(--muted); }
 .playground-markdown a { text-decoration: underline; }
+
+.playground-pending .playground-message-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+}
+.playground-pending .playground-message-body::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #819b85;
+    box-shadow: 10px 0 #819b85, 20px 0 #819b85;
+    margin-right: 20px;
+    animation: playground-responding 1.2s ease-in-out infinite;
+}
+@keyframes playground-responding {
+    0%, 100% { opacity: .35; }
+    50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .playground-pending .playground-message-body::after { animation: none; }
+}
+.playground-response-error .playground-message-body,
+.playground-response-warning .playground-message-body {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+.playground-response-error .playground-message-body {
+    color: #991b1b;
+    background: #fef2f2;
+}
+.playground-response-warning .playground-message-body {
+    color: #854d0e;
+    background: #fefce8;
+}
