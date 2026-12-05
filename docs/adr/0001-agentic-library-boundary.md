@@ -1,7 +1,6 @@
-# ADR 0001 — Introduce Relay.Agentic as an internal library
+# ADR 0001 — Generic agent runtime boundary
 
 - Status: Proposed
-- Context: GH-600 learning requires practical agent runtime, planning and tool safety concepts while Relay already has Agent Studio domain models and lifecycle invariants.
-- Decision: Place a self-contained `src/Relay.Agentic` class library in the existing solution. Add dedicated tests. Keep agent execution lifecycle distinct from agent configuration/version lifecycle. Do not couple the library to Relay.Domain, persistence, web UI or a specific model provider in this initial change.
-- Consequences: The library can be tested independently and integrated incrementally. Actual Microsoft Agent Framework and Microsoft.Extensions.AI adapter wiring, execution, policy enforcement and persistence are deferred to focused follow-on work.
-- Alternatives considered: A separate repository (rejected by owner), direct changes to Agent Studio (rejected to avoid modifying its existing lifecycle), a speculative multi-package platform (deferred).
+- Context: Relay needs executable agents without coupling the execution library to software engineering tasks or existing Agent Studio configuration entities.
+- Decision: Keep Relay.Agentic inside the existing solution. Use Microsoft Agent Framework for agent creation and execution, accepting a host-configured IChatClient. Return native framework responses. Keep business-specific plans, policies and workflows outside the generic runtime unless a demonstrated reusable need arises.
+- Consequences: The first increment supports single-turn agent creation and execution without persistence or provider-specific dependencies in Relay.Agentic. The host must configure a model and own credentials and authorization. Framework API compatibility and real model execution must be verified before merge.

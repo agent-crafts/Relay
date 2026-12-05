@@ -1,36 +1,31 @@
-# Relay.Agentic — Foundation (GH-600 Days 1–2)
+# Relay.Agentic — Single-agent runtime
 
-## Status
+Relay.Agentic is a provider-neutral application-level integration layer over Microsoft Agent Framework. It is not a replacement for the framework and does not prescribe a task-specific output schema.
 
-This change establishes a standalone `Relay.Agentic` .NET class library **inside** the existing Relay repository. It does **not** implement model inference, create agent instances, invoke actual tools, modify existing Agent Studio behavior, or introduce persistence.
+## First use case
 
-## Responsibility boundaries
+A consumer supplies an already configured Microsoft.Extensions.AI IChatClient, an agent name and trusted instructions, and a user task. The runtime creates a framework agent and returns its native AgentResponse.
 
-- **Planning**: `ImplementationPlan` and `PlanStep` represent proposed work.
-- **Validation**: `PlanValidator` checks required fields, unique steps and an explicit action allow-list; schema correctness alone does not mean authorization.
-- **Runtime**: `AgentRunStateMachine` constrains state transitions; a state transition does not perform the corresponding action.
-- **Tools**: `IAgentTool` defines an asynchronous operation contract without granting permissions.
+```csharp
+using Relay.Agentic.Agents;
+using Relay.Agentic.Runtime;
 
-An application must validate actual resource-level authorization and enforce approval at execution time. The example allow-list is not a complete authorization framework.
-
-## Dependency direction
-
-```text
-Relay.Agentic.Tests -> Relay.Agentic
-Relay.Application (not yet integrated) -> Relay.Agentic (future, after review)
-Relay.Agentic -> .NET BCL (foundation)
+// chatClient is an IChatClient configured by the host.
+var runtime = new AgentRuntime(chatClient);
+var definition = new AgentDefinition("Translator", "Translate text into English.");
+var response = await runtime.RunAsync(definition, "Bonjour");
+Console.WriteLine(response);
 ```
 
-No changes to the domain model, persistence, existing features or database migrations are included.
+The host owns provider configuration, credentials, client lifetime and authorization. Instructions must come from trusted configuration. This first increment creates a new agent per run and does not maintain conversational sessions.
 
-## Intended follow-on work
+## Scope
 
-1. Verify and integrate Microsoft Agent Framework and Microsoft.Extensions.AI packages against the repository's actual runtime, with a provider-neutral adapter.
-2. Add an executable planning example using a configured model; do not store credentials in source control.
-3. Introduce context-aware execution authorization, approval storage and audit evidence before enabling side-effecting tools.
-4. Decide whether tool implementations belong in Infrastructure and whether execution state requires persistence.
+Microsoft.Agents.AI 1.28.0 provides the underlying agent implementation and Microsoft.Extensions.AI abstractions transitively. No custom tool contract, software planning schema, state machine, orchestration or persistence is introduced. Add capabilities only when a concrete use case requires them. No existing Relay feature is wired to the runtime yet.
 
 ## Validation
+
+Run from the repository root:
 
 ```sh
 dotnet restore Relay.slnx
@@ -38,4 +33,4 @@ dotnet build Relay.slnx --no-restore
 dotnet test Relay.slnx --no-build
 ```
 
-Tests accompany the change; do not treat their presence as proof they were executed.
+A constructor guard test is included. A provider-backed smoke test and further behavioral tests remain required; no build or model call has been verified in the editing environment.
