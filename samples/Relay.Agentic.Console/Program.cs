@@ -12,7 +12,7 @@ if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(model))
 }
 
 var services = new ServiceCollection();
-services.AddRelayAgentic(options => options.UseOpenAI(apiKey, model));
+services.AddAgenticAI(options => options.UseOpenAI(apiKey, model));
 services.AddScoped<ArchitectSample>();
 
 using var cancellation = new CancellationTokenSource();

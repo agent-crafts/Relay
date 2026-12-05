@@ -23,7 +23,7 @@ The result is text-only. Instructions must come from trusted configuration. Each
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
 
-services.AddRelayAgentic(options => options.UseOpenAI(apiKey, defaultModel));
+services.AddAgenticAI(options => options.UseOpenAI(apiKey, defaultModel));
 ```
 
 The host supplies credentials and an optional default model through the composition API. Relay.Agentic owns the internal factory and OpenAI client creation. Both Web and Console use the same registration method. Credentials and model availability are checked when execution needs a client; no AI framework types are exposed through the application contracts.
@@ -38,4 +38,4 @@ See [Relay.Agentic.Console](../samples/Relay.Agentic.Console/README.md) for a Op
 
 ## Agent profile playground
 
-The Owner-only profile dialog tests saved active or draft versions of enabled agents using their stored model, instructions and temperature. Each run is independent, with no tools, persistence or assignment side effects. Configure OPENAI_API_KEY in Web user secrets or environment configuration. OPENAI_MODEL is the optional default for requests without an explicit model. The browser sends only the version ID and prompt; the server resolves configuration and validates eligibility. Cancellation is cooperative and a 90-second server timeout bounds the request. Provider billing may still apply after cancellation.
+The Owner-only profile dialog tests saved active or draft versions of enabled agents using their stored model, instructions and temperature. Each run is independent, with no tools, persistence or assignment side effects. Web configuration uses AgenticAI:OpenAI:ApiKey and AgenticAI:OpenAI:DefaultModel in appsettings.json. The committed values are empty placeholders; set the API key using Web user secrets (`dotnet user-secrets set "AgenticAI:OpenAI:ApiKey" "YOUR_API_KEY" --project src/Relay.Web`) or the AgenticAI__OpenAI__ApiKey environment variable. DefaultModel is optional for requests with an explicit model. The console sample retains its OPENAI_API_KEY and OPENAI_MODEL environment variables. The browser sends only the version ID and prompt; the server resolves configuration and validates eligibility. Cancellation is cooperative and a 90-second server timeout bounds the request. Provider billing may still apply after cancellation.

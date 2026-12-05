@@ -9,7 +9,7 @@ namespace Relay.Agentic;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddRelayAgentic(
+    public static IServiceCollection AddAgenticAI(
         this IServiceCollection services,
         Action<AgenticOptions> configure)
     {

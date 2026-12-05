@@ -461,7 +461,7 @@ See [runtime architecture](agentic-foundation.md) and [console sample](../sample
 
 ![Relay runtime architecture](images/agentic/relay-runtime.svg)
 
-Application code uses only AgentDefinition, AgentRunRequest, AgentRunResult and IAgentRuntime. The sample composition root configures OpenAI and calls AddRelayAgentic. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
+Application code uses only AgentDefinition, AgentRunRequest, AgentRunResult and IAgentRuntime. The sample composition root configures OpenAI and calls AddAgenticAI. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
 
 Set OPENAI_API_KEY and OPENAI_MODEL locally. Never commit secrets. API billing is separate from ChatGPT subscriptions.
 
