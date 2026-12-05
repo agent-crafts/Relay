@@ -2,7 +2,7 @@
 
 From fundamentals to production-grade agentic systems with C# and .NET.
 
-Independent study material for GH-600 (Developing in Agentic AI Systems), not official exam questions. This living handbook covers Days 1–2 and evolves alongside Relay. Architectural examples are teaching proposals unless explicitly identified as implemented.
+This living handbook covers Days 1–2 and evolves alongside Relay. Architectural examples are teaching proposals unless explicitly identified as implemented.
 
 ## Day 1 — Agentic AI fundamentals
 
