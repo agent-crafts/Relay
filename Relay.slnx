@@ -9,8 +9,8 @@
     <Project Path="src/agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
     <Project Path="src/agentic/Relay.Agentic/Relay.Agentic.csproj" />
   </Folder>
-  <Folder Name="/src/samples/">
-    <Project Path="src/samples/Relay.Agentic.Console/Relay.Agentic.Console.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/Relay.Agentic.Console/Relay.Agentic.Console.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Relay.Domain.Tests/Relay.Domain.Tests.csproj" />
