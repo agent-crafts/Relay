@@ -22,11 +22,32 @@ The following diagram describes the **target architecture**, not a claim that al
 
 ![Relay target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/relay-target-architecture.svg)
 
+
+### Component interaction chart
+
+```mermaid
+flowchart TD
+    H[Human: goals and approvals] --> O[Relay Orchestrator]
+    O --> A[Atlas: Architect]
+    O --> F[Forge: Developer]
+    O --> S[Sentinel: Reviewer]
+    A --> R[Relay.Agentic Runtime]
+    F --> R
+    S --> R
+    R --> T[Tool Integration / MCP]
+    R --- M[Sessions and memory]
+    R --- V[Evaluation and telemetry]
+    R --- P[Guardrails and permissions]
+    T --> G[GitHub]
+    T --> L[Files]
+    T --> C[CI/CD]
+    T --> X[APIs]
+```
+
 The orchestrator, tool integration, persistent memory, and governance capabilities in this diagram are planned. Human approvals and least-privilege access must be enforced before sensitive operations are enabled.
 
 ## Engineering roadmap
 
-![Relay engineering roadmap showing ten milestones and their status](docs/images/agentic/relay-engineering-roadmap.svg)
 
 | Milestone | Capability | Status |
 | --- | --- | --- |
