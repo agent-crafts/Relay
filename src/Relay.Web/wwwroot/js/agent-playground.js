@@ -98,13 +98,31 @@
             conversationVersion = null;
             messages.replaceChildren(welcome.cloneNode(true));
             prompt.value = '';
+            resizePrompt();
             status.textContent = 'New chat';
             prompt.focus();
         });
-        prompt.addEventListener('input', () => {
+        function resizePrompt() {
             prompt.style.height = 'auto';
-            prompt.style.height = Math.min(prompt.scrollHeight, 160) + 'px';
+            prompt.style.height = prompt.scrollHeight + 'px';
+        }
+
+        prompt.addEventListener('input', resizePrompt);
+        const resizeObserver = new ResizeObserver(() => {
+            if (!dialog.open || !prompt.isConnected) {
+                resizeObserver.disconnect();
+                return;
+            }
+
+            if (prompt.clientWidth !== previousWidth) {
+                previousWidth = prompt.clientWidth;
+                resizePrompt();
+            }
         });
+        let previousWidth = prompt.clientWidth;
+        resizeObserver.observe(prompt);
+        dialog.addEventListener('close', () => resizeObserver.disconnect(), { once: true });
+        resizePrompt();
         stop.addEventListener('click', () => current?.abort());
         prompt.addEventListener('keydown', event => {
             if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -137,6 +155,7 @@
             stop.hidden = false;
             send.hidden = true;
             prompt.value = '';
+            resizePrompt();
             append('user', input);
             const pending = append('assistant', '');
             pending.classList.add('playground-pending');
@@ -213,6 +232,7 @@
                 body.textContent = stopped ? 'Response stopped.' : (error.message || 'Unable to complete the response.');
 
                 if (!prompt.value) prompt.value = input;
+                resizePrompt();
                 status.textContent = 'Playground · Temporary conversation';
             } finally {
                 current = null;

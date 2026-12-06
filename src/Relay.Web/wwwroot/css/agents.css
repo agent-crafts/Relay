@@ -247,7 +247,7 @@
 .studio-playground-assistant .btn { grid-column: 2; justify-self: start; border: 0; background: transparent; color: var(--muted); min-height: 28px; padding: 0 8px; }
 .playground-footer { flex: none; padding: 12px max(20px, calc((100% - 740px) / 2)); }
 .playground-composer { border: 1px solid var(--line); border-radius: 20px; padding: 12px 14px; }
-.playground-composer textarea { display: block; width: 100%; box-sizing: border-box; border: 0; background: transparent; resize: none; font: inherit; min-height: 44px; max-height: 160px; color: inherit; }
+.playground-composer textarea { display: block; width: 100%; box-sizing: border-box; border: 0; background: transparent; resize: none; font: inherit; line-height: 1.5; padding: 0; min-height: 1.5em; max-height: 6em; overflow-y: auto; color: inherit; }
 .playground-composer:focus-within { outline: 1px solid var(--green); }
 .playground-composer-actions { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
 .playground-composer-actions span { flex: 1; }
