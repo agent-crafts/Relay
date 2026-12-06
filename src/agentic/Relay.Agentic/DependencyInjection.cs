@@ -1,17 +1,33 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Runtime;
 using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Models;
+using Relay.Agentic.Providers.OpenAI;
+using Relay.Agentic.Runtime;
 
 namespace Relay.Agentic;
 
 public static class DependencyInjection
 {
-    /// <summary>Registers the runtime. The host must register an IChatClient.</summary>
-    public static IServiceCollection AddRelayAgentic(this IServiceCollection services)
+    public static IServiceCollection AddAgenticAI(
+        this IServiceCollection services,
+        Action<AgenticOptions> configure)
     {
         ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(configure);
+
+        var options = new AgenticOptions();
+        configure(options);
+
+        if (!options.OpenAIConfigured)
+            throw new InvalidOperationException("Configure an AI provider using UseOpenAI.");
+
+        var apiKey = options.ApiKey;
+        var defaultModel = options.DefaultModel;
+
+        services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
+
         return services;
     }
 }

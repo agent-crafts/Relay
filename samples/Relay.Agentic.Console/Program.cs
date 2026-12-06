@@ -1,6 +1,4 @@
-using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
-using OpenAI;
 using Relay.Agentic;
 using Relay.Agentic.ConsoleSample;
 
@@ -14,9 +12,7 @@ if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(model))
 }
 
 var services = new ServiceCollection();
-services.AddSingleton<IChatClient>(_ => new OpenAIClient(apiKey)
-    .GetChatClient(model).AsIChatClient());
-services.AddRelayAgentic();
+services.AddAgenticAI(options => options.UseOpenAI(apiKey, model));
 services.AddScoped<ArchitectSample>();
 
 using var cancellation = new CancellationTokenSource();

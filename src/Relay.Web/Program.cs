@@ -1,3 +1,4 @@
+using Relay.Agentic;
 using Relay.Application;
 using Relay.Infrastructure;
 using Relay.Web.Authentication;
@@ -5,6 +6,13 @@ using Relay.Web.Authentication;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+builder.Services.AddAgenticAI(options =>
+{
+    options.UseOpenAI(
+        builder.Configuration["AgenticAI:OpenAI:ApiKey"],
+        builder.Configuration["AgenticAI:OpenAI:DefaultModel"]);
+});
+
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddRelayAuthentication(builder.Configuration);
 

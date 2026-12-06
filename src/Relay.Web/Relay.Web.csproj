@@ -22,10 +22,13 @@
     <Folder Include="wwwroot/js/" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Markdig" Version="0.41.3" />
+    <PackageReference Include="HtmlSanitizer" Version="9.0.892" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.12" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../agentic/Relay.Agentic/Relay.Agentic.csproj" />
     <ProjectReference Include="../Relay.Application/Relay.Application.csproj" />
     <ProjectReference Include="../Relay.Infrastructure/Relay.Infrastructure.csproj" />
   </ItemGroup>
