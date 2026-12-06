@@ -109,6 +109,18 @@ This living handbook covers Days 1–4 and evolves alongside Relay. Architectura
     - [Automatic versus manual function invocation](#automatic-versus-manual-function-invocation)
     - [Framework integration and next practical step](#framework-integration-and-next-practical-step)
   - [Native function anatomy — framework deep dive](#native-function-anatomy--framework-deep-dive)
+  - [Part 5 — Model Context Protocol (MCP)](#part-5--model-context-protocol-mcp)
+    - [Business motivation and definition](#business-motivation-and-definition)
+    - [Host, client and server](#host-client-and-server)
+    - [Data layer and transport layer](#data-layer-and-transport-layer)
+    - [MCP primitives](#mcp-primitives)
+    - [Lifecycle and capability negotiation](#lifecycle-and-capability-negotiation)
+    - [Discovery and exposure policy](#discovery-and-exposure-policy)
+    - [End-to-end tool execution](#end-to-end-tool-execution)
+    - [MCP transports](#mcp-transports)
+    - [Native functions, MCP tools and REST APIs](#native-functions-mcp-tools-and-rest-apis)
+    - [Proposed Relay architecture and business-driven learning](#proposed-relay-architecture-and-business-driven-learning)
+    - [Key takeaways and references](#key-takeaways-and-references)
 - [Glossary](#glossary)
 - [Milestone progress](#milestone-progress)
 - [References](#references)
@@ -1176,6 +1188,230 @@ The framework binds named values to typed parameters and invokes the implementat
 > **Important note:** Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.
 
 The experimental implementation is included in [PR #15](https://github.com/agent-crafts/Relay/pull/15) alongside this handbook. Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
+
+
+### Part 5 — Model Context Protocol (MCP)
+
+#### Business motivation and definition
+
+**Model Context Protocol (MCP):** An open protocol standardizing how AI applications connect to external capability providers and discover and access tools, resources and reusable prompts. Introduced by Anthropic in November 2024, it separates the AI-facing integration contract from provider-specific implementations.
+
+Atlas needs issue and repository information, Forge needs approved implementation capabilities, and Sentinel needs changes and test evidence. Without MCP, each external integration requires an adapter for its API, authentication, discovery and data formats. Shared interfaces and dependency injection can reduce duplication even without MCP. MCP adds a standardized protocol boundary; it does not eliminate provider-specific integration or authorization.
+
+| Concern | GitHub | Jira | PostgreSQL |
+| --- | --- | --- | --- |
+| Communication | HTTP | HTTP | Database protocol |
+| Authentication | Token | OAuth/token | Database credentials |
+| Discovery | API documentation | API documentation | Database metadata |
+| Data | JSON | JSON | Result sets |
+
+![MCP architecture](images/agentic/day4-mcp-architecture.svg)
+
+> **Important note:** MCP is not a language model, agent runtime, orchestration engine or authorization policy engine. MAF and MEAI remain complementary technologies. MCP is optional, not a prerequisite for agentic systems.
+
+#### Host, client and server
+
+**MCP host:** The AI application that manages clients, coordinates model interactions and controls capability exposure. Relay is the proposed host.
+
+**MCP client:** A protocol component that communicates with an MCP server, exchanging requests, responses and notifications. The host manages client connections or communication relationships; an agent or language model is not itself the client.
+
+**MCP server:** A program exposing capabilities through MCP, potentially delegating operations to external APIs.
+
+| Responsibility | Host | Client | Server |
+| --- | --- | --- | --- |
+| Agent and model management | Owns | — | — |
+| Tool exposure policy | Owns | Supports | Advertises capabilities |
+| Protocol messaging | Coordinates | Sends/receives | Sends/receives |
+| Discovery | Consumes | Requests | Provides |
+| External operation | Authorizes and coordinates | Invokes | Executes or delegates |
+| Authorization | Enforces application policy | Carries appropriate credentials | Enforces server-side access |
+
+#### Data layer and transport layer
+
+**Data layer:** Defines message structure, semantics, operations, parameters, results and errors.
+
+**Transport layer:** Delivers messages between endpoints. Separating message semantics from delivery allows compatible operations across different transports.
+
+**JSON-RPC 2.0:** A lightweight remote procedure call protocol representing requests, responses, notifications and errors using JSON.
+
+An illustrative GitHub REST operation is `GET /repos/agent-crafts/Relay/issues/11`. An equivalent conceptual MCP tool invocation is:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 101,
+  "method": "tools/call",
+  "params": {
+    "name": "get_issue",
+    "arguments": {
+      "owner": "agent-crafts",
+      "repo": "Relay",
+      "issue_number": 11
+    }
+  }
+}
+```
+
+The example omits revision-specific metadata. Discover the actual server tool name and schema instead of assuming these illustrative identifiers.
+
+| Field | Meaning |
+| --- | --- |
+| jsonrpc | JSON-RPC version |
+| id | Request-response correlation |
+| method | Protocol operation |
+| params | Operation parameters |
+| name | Business capability identifier |
+| arguments | Tool-specific inputs |
+
+A request has an identifier; a response correlates to that identifier and contains a result or error. A notification has no identifier and does not receive a JSON-RPC response.
+
+> **Important note:** A request ID is not an idempotency key. Retrying a timed-out pull request creation can duplicate effects; reconcile uncertain outcomes before retrying writes.
+
+#### MCP primitives
+
+**Protocol primitive:** A fundamental capability or interaction type defined by a protocol.
+
+| Primitive | Definition | Typical control | Discovery | Usage |
+| --- | --- | --- | --- | --- |
+| Tools | Executable capabilities accepting structured inputs | Model-driven | tools/list | tools/call |
+| Resources | Addressable data for retrieval and context | Application-driven | resources/list | resources/read |
+| Prompts | Reusable interaction templates producing messages | User-driven | prompts/list | prompts/get |
+
+These control categories describe typical usage, not mandatory restrictions. A host can invoke a tool without a model.
+
+An illustrative tool definition:
+
+```json
+{
+  "name": "get_issue",
+  "description": "Reads a GitHub issue.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "owner": { "type": "string" },
+      "repo": { "type": "string" },
+      "issue_number": { "type": "integer" }
+    },
+    "required": ["owner", "repo", "issue_number"]
+  }
+}
+```
+
+Unlike native reflection-generated metadata, this contract is supplied by the server. Resource examples include hypothetical URIs such as `relay://architecture/guidelines`, `relay://engineering/coding-standards` and `relay://repository/structure`. The host retrieves relevant content and decides what enters model context. A hypothetical `architecture_review` prompt accepts repository, issue number and architecture style and returns prepared messages. A prompt is not an agent and does not automatically perform inference.
+
+#### Lifecycle and capability negotiation
+
+**Capability negotiation:** Exchange of supported protocol versions and features to establish compatible interactions.
+
+For the 2025-11-25 protocol revision, initialization uses an `initialize` request, version and capability exchange, and `notifications/initialized` before normal operations. The client can then discover and invoke supported tools. Other revisions may change discovery, session semantics and request metadata. Consult the versioned specification and actual SDK/server compatibility before implementing; do not mix lifecycle messages from different revisions.
+
+The earlier lesson discussed a newer revision using stateless requests and server discovery. Its exact revision and wire contract have not been independently verified for this handbook, so they are not treated as established implementation requirements.
+
+| Concept | Question |
+| --- | --- |
+| Capability | Can the system perform the operation? |
+| Permission | Is this identity allowed to perform it? |
+| Availability | Is it currently accessible? |
+| Approval | Has this particular action been authorized where required? |
+
+Advertising a branch deletion tool does not authorize Atlas to delete branches.
+
+#### Discovery and exposure policy
+
+Use `tools/list` to obtain available definitions, following pagination when provided. Filter the catalog against trusted identity, repository scope and allowed operations before exposing definitions to the model. Reevaluate authorization at invocation time. Where supported, tool-list change notifications can trigger catalog refresh; behavior depends on the protocol revision and server capabilities.
+
+![Tool discovery and execution](images/agentic/day4-mcp-execution.svg)
+
+For Atlas, the proposed allowlist contains issue and repository reads, not pull request creation or branch deletion. Treat server metadata and returned content as untrusted data; discovery is not permission.
+
+#### End-to-end tool execution
+
+1. The host discovers server tools and filters them by policy.
+2. The runtime sends the user's request and authorized tool definitions to the model.
+3. The model proposes a tool call with structured arguments.
+4. The runtime validates inputs and authorizes the operation using trusted context.
+5. The MCP client sends a `tools/call` request.
+6. The server enforces access and retrieves actual issue data from GitHub.
+7. The client returns the result to the runtime, which supplies appropriate context to the model.
+8. The model produces an evidence-based analysis, subject to verification.
+
+Model tool calling and MCP invocation are separate operations. The model proposes; the trusted runtime controls execution. A protocol error and a tool-level execution error are distinct failure categories.
+
+#### MCP transports
+
+**stdio:** Exchanges protocol messages through a process's standard input and output streams. A host commonly launches a local server process. Keep protocol messages on stdout and diagnostics on stderr. Manage process lifetime, OS permissions, environment variables and resource consumption.
+
+**Streamable HTTP:** HTTP-based transport supporting MCP communication, with optional server-sent event streaming where supported by the revision. Suitable for remote services as well as local HTTP endpoints. The legacy HTTP+SSE transport is distinct from Streamable HTTP.
+
+| Aspect | stdio | Streamable HTTP |
+| --- | --- | --- |
+| Deployment | Local process | Local or remote service |
+| Communication | Process streams | HTTP |
+| Scaling | Process-oriented | Service-oriented |
+| Security | OS permissions and process isolation | Network and application security |
+| Failure modes | Process crash, broken stream | Network and service failures |
+| Relay example | Local development tool | Remote GitHub integration |
+
+#### Native functions, MCP tools and REST APIs
+
+| Aspect | Native function | MCP tool | REST API |
+| --- | --- | --- | --- |
+| Contract | .NET method | MCP schema | HTTP API contract |
+| Execution | Host implementation | MCP server | API server |
+| Discovery | Registration/reflection | Protocol discovery | Documentation/OpenAPI when available |
+| Integration | Framework-specific | Standard AI-facing protocol | General-purpose integration |
+| Network | Not necessarily | Transport-dependent | Typically |
+| Complexity | Lower for local logic | Additional protocol boundary | Provider-specific adapter |
+
+A native function can wrap a GitHub API client:
+
+```csharp
+var tool = AIFunctionFactory.Create(githubTools.GetIssueAsync);
+```
+
+A direct API call might look like:
+
+```csharp
+var issue = await githubClient.GetIssueAsync(
+    owner,
+    repository,
+    issueNumber,
+    cancellationToken);
+```
+
+These are illustrative signatures, not implemented Relay APIs. Native functions suit internal business operations and narrowly controlled adapters. MCP suits reusable discoverable external capabilities. Direct REST suits precise provider-specific integration or deterministic operations outside agent execution. An MCP server may itself call REST APIs.
+
+#### Proposed Relay architecture and business-driven learning
+
+The target business capability is Atlas reading a real GitHub issue and relevant repository context, then producing a project-specific architecture proposal. Forge implementation, Sentinel review and team orchestration are subsequent capabilities, not completed work.
+
+| Concept | Business value |
+| --- | --- |
+| Native function | Expose a controlled business operation |
+| Metadata and schema | Describe repository and issue inputs |
+| Discovery and selection | Find appropriate permitted read tools |
+| Binding | Convert model arguments to typed inputs |
+| Authorization | Restrict repositories and operations |
+| Middleware | Observe and control execution |
+| Error handling | Handle missing issues and unavailable services |
+| MCP | Standardize external capability integration |
+| Evaluation | Verify analysis against real evidence |
+
+![Proposed Relay integration boundary](images/agentic/day4-mcp-relay.svg)
+
+Relay.Web delegates use cases to Relay.Application, which consumes Relay.Agentic.Abstractions. Relay.Agentic implements the runtime with MAF/MEAI and proposed native/MCP adapters. Keep external SDK types out of consumer contracts. Relay owns business policies, not a custom implementation of JSON-RPC, transports or protocol discovery. No new production interfaces or projects are approved by this teaching diagram.
+
+The console calculator remains an isolated introductory experiment. PR #15 includes an interactive menu for the offline native function lab and existing OpenAI architect sample; actual execution and CI verification remain pending. Further practical work should prioritize the real Atlas business case rather than expanding disconnected examples.
+
+#### Key takeaways and references
+
+MCP is a communication protocol; the host manages the application, the client communicates and the server provides capabilities. Tools execute, resources supply addressable context and prompts prepare interactions. JSON-RPC defines message semantics; transport delivers messages. Capability discovery never grants authorization. Keep model-generated requests separate from trusted execution and choose native functions or MCP according to business requirements.
+
+- [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP specification](https://modelcontextprotocol.io/specification/)
+- [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
+
+Parts covering external integration, security, reliability and the verified integrated practical lab will follow as they are studied and completed.
 
 
 ## Glossary
