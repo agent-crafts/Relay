@@ -52,3 +52,21 @@ Expected: function metadata and JSON schema, zero calls after creation, result 4
 ## Target business case
 
 [Issue #11](https://github.com/agent-crafts/Relay/issues/11) is a closed historical CI issue suitable for read-only analysis. The target Atlas prompt is: Read issue #11, inspect relevant repository files and propose an implementation architecture grounded in evidence. No GitHub connection or tool permissions have been approved for this implementation yet. Test denied writes, missing issues, unavailable service and untrusted issue content. Do not invent tool execution results.
+
+
+## Lab 02 — Agent Team Planning
+
+**Status:** Approved business direction; implementation pending.
+
+An engineering manager asks Atlas to recommend a work plan using the actual agents configured in Relay. Native functions expose existing application capabilities; GitHub MCP integration will follow separately.
+
+### Incremental delivery
+
+- [ ] Register native capabilities without exposing AI framework types to the Application layer.
+- [ ] Resolve and bind only authorized tools for a run.
+- [ ] Expose a minimal engineering team projection through the existing ListAgentsHandler.
+- [ ] Expose an authorized agent profile projection.
+- [ ] Produce an advisory team plan; do not persist assignments or infer duty availability from configuration status.
+- [ ] Verify tool execution, authorization, cancellation and live model behavior.
+
+Tool registration and authorization contracts must be agreed before runtime changes. No write tools, new persistence or GitHub integration are included in this increment.
