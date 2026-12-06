@@ -147,9 +147,9 @@ public class UserAccessTests
         { ["role"] = requestedRole, ["active"] = "false", ["__RequestVerificationToken"] = token }));
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
         var result = await client.GetStringAsync(response.Headers.Location);
-        Assert.Contains($"role=\"{toastRole}\" data-access-toast", result);
+        Assert.Contains($"role=\"{toastRole}\" data-toast", result);
         Assert.Contains(message, result);
-        Assert.DoesNotContain("data-access-toast", await client.GetStringAsync("/settings/users"));
+        Assert.DoesNotContain("data-toast", await client.GetStringAsync("/settings/users"));
     }
 
     internal sealed class DirectoryStub(User user, User? member = null) : IUserRepository
