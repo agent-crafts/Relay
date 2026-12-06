@@ -174,6 +174,7 @@
                     const body = bubble.querySelector('.playground-message-body');
                     body.classList.add('playground-markdown');
                     body.innerHTML = result.html;
+                    window.RelayRichContent?.render(body);
                 }
                 const copy = document.createElement('button');
                 copy.type = 'button';

@@ -89,6 +89,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
 
         sanitizer.AllowedAttributes.Clear();
         sanitizer.AllowedAttributes.Add("href");
+        sanitizer.AllowedAttributes.Add("class");
 
         return sanitizer.Sanitize(Markdown.ToHtml(markdown, pipeline));
     }

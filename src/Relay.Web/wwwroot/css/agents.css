@@ -320,3 +320,9 @@
     color: #854d0e;
     background: #fefce8;
 }
+
+.playground-rich { margin: 12px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; overflow: auto; }
+.playground-rich svg { max-width: 100%; height: auto; }
+.playground-rich label { display: block; margin: 10px 0; }
+.playground-rich input:not([type=checkbox]) { display: block; width: 100%; border: 1px solid var(--line); padding: 8px; border-radius: 6px; }
+.playground-rich-note { font-size: 12px; color: var(--muted); }
