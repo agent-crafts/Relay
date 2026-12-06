@@ -1175,7 +1175,7 @@ The framework binds named values to typed parameters and invokes the implementat
 
 > **Important note:** Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.
 
-The experimental implementation is tracked in [PR #16](https://github.com/agent-crafts/Relay/pull/16). Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
+The experimental implementation is included in [PR #15](https://github.com/agent-crafts/Relay/pull/15) alongside this handbook. Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
 
 
 ## Glossary
