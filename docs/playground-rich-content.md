@@ -14,3 +14,7 @@ No agent tools are required. Ask an active agent to return each fenced block.
 | Regression | Send another message, copy response, reset and close | Existing behavior preserved |
 
 Libraries are version-pinned CDN modules for this prototype. Browser network access is required. Review dependencies and migrate to locally bundled packages before production. No image generation or external agent tools. UI is a limited form preview, not a full design editor.
+
+## Diagram lightbox QA
+
+Click a rendered Mermaid diagram to open the enlarged preview. Verify Minimize, clicking the enlarged image, and Escape each close only the preview, restore focus to the diagram, and preserve the conversation. Verify keyboard activation with Enter/Space, multiple diagrams, and mobile viewport sizing. No additional dependency is required.

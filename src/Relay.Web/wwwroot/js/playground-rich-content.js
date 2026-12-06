@@ -18,6 +18,57 @@ function element(tag, text) {
     if (text !== undefined) node.textContent = text;
     return node;
 }
+function makeImageExpandable(img) {
+    const trigger = element('button');
+    trigger.type = 'button';
+    trigger.className = 'playground-image-trigger';
+    trigger.setAttribute('aria-label', 'Maximize diagram');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.title = 'Maximize diagram';
+
+    const hint = element('span', '⛶');
+    hint.className = 'playground-image-expand';
+    hint.setAttribute('aria-hidden', 'true');
+    trigger.append(img, hint);
+
+    trigger.addEventListener('click', () => {
+        const playground = trigger.closest('dialog');
+        if (!playground?.open) return;
+
+        const viewer = element('dialog');
+        viewer.className = 'playground-image-viewer';
+        viewer.setAttribute('aria-label', 'Expanded diagram');
+
+        const toolbar = element('div');
+        toolbar.className = 'playground-image-toolbar';
+        const close = element('button', '↙ Minimize');
+        close.type = 'button';
+        close.className = 'btn';
+        close.setAttribute('aria-label', 'Minimize diagram');
+        toolbar.append(close);
+
+        const preview = img.cloneNode();
+        preview.removeAttribute('style');
+        const viewport = element('div');
+        viewport.className = 'playground-image-viewport';
+        viewport.append(preview);
+        viewer.append(toolbar, viewport);
+        playground.append(viewer);
+
+        close.addEventListener('click', () => viewer.close());
+        preview.addEventListener('click', () => viewer.close());
+        viewer.addEventListener('close', () => {
+            viewer.remove();
+            if (trigger.isConnected && playground.open) trigger.focus({ preventScroll: true });
+        }, { once: true });
+
+        viewer.showModal();
+        close.focus();
+    });
+
+    return trigger;
+}
+
 function parseChart(source) {
     const data = JSON.parse(source);
     if (!['bar', 'line'].includes(data.type) || !Array.isArray(data.labels) || !Array.isArray(data.values)
@@ -43,7 +94,7 @@ async function renderBlock(code) {
         img.alt = 'Agent-generated diagram';
         img.style.maxWidth = '100%';
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        panel.append(img);
+        panel.append(makeImageExpandable(img));
     } else if (language === 'math') {
         const { default: katex } = await load('katex@0.16.27/dist/katex.mjs');
         style('katex@0.16.27/dist/katex.min.css');
