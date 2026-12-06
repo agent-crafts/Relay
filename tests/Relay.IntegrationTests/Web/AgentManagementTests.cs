@@ -93,7 +93,7 @@ public class AgentManagementTests
         var invalidPage = await invalid.Content.ReadAsStringAsync();
         Assert.Contains("The Name field is required.", invalidPage);
         Assert.Contains("data-agent-profile-fallback", invalidPage);
-        Assert.DoesNotContain("data-agent-toast", invalidPage);
+        Assert.DoesNotContain("data-toast", invalidPage);
         Assert.Contains("class=\"btn primary\" type=\"submit\">", invalidPage);
         Assert.Empty(agents.Records);
 
@@ -107,13 +107,20 @@ public class AgentManagementTests
         var delete = $"{list}/{agent.Id}/delete";
         var roster = await client.GetStringAsync(list);
         Assert.Contains("Agent added.", roster);
-        Assert.Contains("id=\"toast\" role=\"status\" data-agent-toast", roster);
+        Assert.Contains("id=\"toast\" role=\"status\" data-toast", roster);
         Assert.Contains("data-dismiss-toast", roster);
         Assert.Contains("<li class=\"panel studio-agent-card\"", roster);
         Assert.Contains("aria-label=\"Versions for Mira Chen: No published version\"", roster);
-        Assert.Contains($"href=\"{edit}\"", roster);
-        Assert.Contains($"href=\"{delete}\"", roster);
-        Assert.Contains("No published version yet", await client.GetStringAsync(profile));
+        Assert.Contains($"href=\"{profile}\"", roster);
+        Assert.DoesNotContain($"href=\"{edit}\"", roster);
+        Assert.DoesNotContain($"href=\"{delete}\"", roster);
+        Assert.Contains($"data-playground-url=\"{profile}/playground\"", roster);
+
+        var initialProfile = await client.GetStringAsync(profile);
+        Assert.Contains("No published version yet", initialProfile);
+        Assert.Contains($"href=\"{edit}\"", initialProfile);
+        Assert.Contains($"href=\"{delete}\"", initialProfile);
+        Assert.Contains($"data-playground-url=\"{profile}/playground\"", initialProfile);
         var editForm = await client.GetStringAsync(edit);
         Assert.Contains("Mira Chen", editForm);
         Assert.Contains($"action=\"{edit}\"", editForm);
@@ -123,7 +130,7 @@ public class AgentManagementTests
         var updatedProfile = await client.GetStringAsync(profile);
         Assert.Contains("Mira Updated", updatedProfile);
         Assert.Contains("Agent updated.", updatedProfile);
-        Assert.Contains("id=\"toast\" role=\"status\" data-agent-toast", updatedProfile);
+        Assert.Contains("id=\"toast\" role=\"status\" data-toast", updatedProfile);
         Assert.Contains("data-dismiss-toast", updatedProfile);
         Assert.DoesNotContain("class=\"studio-notice\" role=\"status\"", updatedProfile);
         Assert.DoesNotContain("Agent updated.", await client.GetStringAsync(profile));
@@ -140,7 +147,7 @@ public class AgentManagementTests
         var draftEdit = $"{versions}/{version.Id}/edit";
         var activate = $"{versions}/{version.Id}/activate";
         var versionsPage = await client.GetStringAsync(versions);
-        Assert.Contains("id=\"toast\" role=\"status\" data-agent-toast", versionsPage);
+        Assert.Contains("id=\"toast\" role=\"status\" data-toast", versionsPage);
         Assert.Contains("Draft saved.", versionsPage);
         Assert.Contains("<h2>Version 1</h2>", versionsPage);
         Assert.Contains("data-status=\"Draft\">Draft</span>", versionsPage);
@@ -227,7 +234,7 @@ public class AgentManagementTests
         Assert.Equal(HttpStatusCode.Redirect, enabled.StatusCode);
         Assert.Equal(profile, enabled.Headers.Location?.OriginalString);
         Assert.Equal(AgentStatus.Active, agent.Status);
-        Assert.Contains("data-agent-toast", await client.GetStringAsync(profile));
+        Assert.Contains("data-toast", await client.GetStringAsync(profile));
 
         var confirmation = await client.GetStringAsync(delete);
         Assert.Contains("Delete Mira Updated?", confirmation);
