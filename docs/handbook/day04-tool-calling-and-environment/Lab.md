@@ -86,3 +86,7 @@ Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolReso
 ### Step 03 — Runtime binding
 
 AgentRuntime resolves supplied definitions before creating the model client and binds the resulting tools through ChatOptions.Tools. No tools preserves the previous null option. Only trusted application code may supply delegates; binding does not authorize business operations. Public-contract tests exercise rejection before provider initialization, without friend assemblies or API credentials. Successful model-driven invocation, cancellation and business authorization still require verification. No business tools are exposed by the application in this increment.
+
+### Step 04 — Engineering team projection
+
+The existing agent summary and repository projection now include the nullable agent description. The native tool projects ID, name, role, description and configuration status, omitting instructions and model configuration. Description helps distinguish agents with the same role; it is descriptive data, not executable instructions or proof of availability. Repository regression assertions cover populated, updated and null descriptions. The tool is not yet registered or exposed to the Playground pending agreement on the permission policy. CI verification is pending.

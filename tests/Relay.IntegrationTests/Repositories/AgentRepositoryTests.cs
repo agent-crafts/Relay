@@ -34,6 +34,7 @@ public class AgentRepositoryTests
         var draftSummary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
         Assert.Null(draftSummary.ActiveVersionNumber);
         Assert.Null(draftSummary.ActiveModel);
+        Assert.Equal("Draft a plan.", draftSummary.Description);
         var loaded = Assert.IsType<Agent>(await repository.GetAsync(agent.Id, default));
         loaded.Update(loaded.Name, AgentRole.Planner, "Review the plan.", AgentStatus.Disabled);
         Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
@@ -42,6 +43,7 @@ public class AgentRepositoryTests
         Assert.Equal(AgentStatus.Disabled, loaded.Status);
         Assert.Equal(AgentRole.Planner, loaded.Role);
         Assert.Equal("Review the plan.", loaded.Description);
+        Assert.Equal("Review the plan.", Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id).Description);
         Assert.Equal("Draft a plan.", Assert.Single(loaded.Versions).Instructions);
         Assert.Equal(7, Assert.Single(await db.Database.SqlQuery<int>($"SELECT role FROM agents WHERE id = {agent.Id}").ToListAsync()));
         Assert.Equal(1, Assert.Single(await db.Database.SqlQuery<int>($"SELECT status FROM agents WHERE id = {agent.Id}").ToListAsync()));
@@ -92,6 +94,7 @@ public class AgentRepositoryTests
             var summary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
             Assert.Equal(2, summary.ActiveVersionNumber);
             Assert.Equal("replacement-model", summary.ActiveModel);
+            Assert.Null(summary.Description);
 
             var firstPublishedAt = versions[0].ActivatedAtUtc;
             db.ChangeTracker.Clear();
