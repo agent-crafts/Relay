@@ -1,6 +1,6 @@
 # Day 2 — Agentic AI Architecture
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Practice.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
 
 ![WARNING: Recovery: A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.](images/callouts/01-warning.svg)
 
@@ -231,7 +231,7 @@ static string OperationKey(Guid runId, string stepId, string tool)
 
 ## Practical lab
 
-See [Practice.md](Practice.md) for implementation, commands and evidence.
+See [Lab.md](Lab.md) for implementation, commands and evidence.
 
 
 ## Relay engineering workflow

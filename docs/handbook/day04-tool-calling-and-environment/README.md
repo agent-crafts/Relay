@@ -1,6 +1,6 @@
 # Day 4 — Tool Calling And Environment
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Practice.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
 
 ![NOTE: Version awareness: Verify the MCP protocol revision and SDK compatibility before adopting wire-level examples.](images/callouts/01-note.svg)
 

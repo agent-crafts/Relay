@@ -25,4 +25,4 @@ Update outline.md after every completed lesson, practical lab, assessment or ver
 
 ## Daily practice chapters
 
-Every day must contain Practice.md, separate from README.md theory. Include business problem, issue or case context, requirements, architecture decisions, implementation steps, relevant code and commands, acceptance criteria, failure scenarios, verification evidence and limitations. Link actual repository files and issues. Use the same SVG callout standard. Mark future labs as planned; never invent issue IDs, implementation or results. Keep the outline synchronized with practice status.
+Every day must contain Lab.md, separate from README.md theory. Include business problem, issue or case context, requirements, architecture decisions, implementation steps, relevant code and commands, acceptance criteria, failure scenarios, verification evidence and limitations. Link actual repository files and issues. Use the same SVG callout standard. Mark future labs as planned; never invent issue IDs, implementation or results. Keep the outline synchronized with practice status.

@@ -1,6 +1,6 @@
 # Day 3 — Agentic SDLC
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Practice.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
 
 ![DANGER: Quality gates: Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.](images/callouts/01-caution.svg)
 
@@ -184,7 +184,7 @@ Prefer goals with explicit constraints, read repository context before acting, d
 
 ## Practical lab
 
-See [Practice.md](Practice.md) for implementation, commands and evidence.
+See [Lab.md](Lab.md) for implementation, commands and evidence.
 
 
 ## Scenario-based architecture review

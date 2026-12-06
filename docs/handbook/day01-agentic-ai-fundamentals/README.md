@@ -1,6 +1,6 @@
 # Day 1 — Agentic AI Fundamentals
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Practice.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
 
 ![IMPORTANT: Evidence over confidence: An agent's explanation is not proof that a tool ran or an external state changed.](images/callouts/01-important.svg)
 
