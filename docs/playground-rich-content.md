@@ -18,3 +18,7 @@ Libraries are version-pinned CDN modules for this prototype. Browser network acc
 ## Diagram lightbox QA
 
 Click a rendered Mermaid diagram to open the enlarged preview. Verify Minimize, clicking the enlarged image, and Escape each close only the preview, restore focus to the diagram, and preserve the conversation. Verify keyboard activation with Enter/Space, multiple diagrams, and mobile viewport sizing. No additional dependency is required.
+
+## Instruction ownership
+
+`Relay.Application.Agents.Playground.PlaygroundInstructions` composes the active agent version's instructions with the Playground's shared presentation instructions at execution time. Agent definitions remain unchanged. Other consumers can define their own presentation instructions; `Relay.Agentic` and its abstractions remain independent of presentation formats. The browser renderer remains responsible for validation and display.

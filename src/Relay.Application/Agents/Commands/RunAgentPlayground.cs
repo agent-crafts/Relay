@@ -1,4 +1,5 @@
 using Relay.Application.Agents.Enums;
+using Relay.Application.Agents.Playground;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Application.Agents.Queries;
@@ -33,7 +34,7 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
         if (history.Count > 0 && conversationVersion != version.Id)
             return new(PlaygroundResultStatus.VersionChanged);
 
-        var instructions = version.Instructions + "\n\nPlayground presentation formats: use fenced mermaid for diagrams, math for LaTeX, chart for JSON with type (bar or line), labels and values arrays, and ui for JSON with title and fields (each with label and type: text, email, password or checkbox). Use these only when useful. UI previews are local and do not execute actions.";
+        var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
         var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, instructions,
             version.Model, (float)version.Temperature), prompt, history), token);
