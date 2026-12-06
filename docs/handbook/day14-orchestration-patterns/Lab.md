@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Choose an orchestration pattern that respects dependencies.
+
+## Business story
+
+Illustrative business scenario: Atlas must finish a design before Forge starts implementation, while independent checks could run together.
+
+## Purpose of the day
+
+Choose an orchestration pattern that respects dependencies. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Select suitable sequential, concurrent or supervisor execution.

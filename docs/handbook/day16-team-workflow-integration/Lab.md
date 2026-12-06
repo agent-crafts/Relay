@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Integrate specialized agents into a bounded workflow with independent quality gates.
+
+## Business story
+
+Illustrative business scenario: The engineering team wants Atlas, Forge and Sentinel to work together instead of manually copying messages.
+
+## Purpose of the day
+
+Integrate specialized agents into a bounded workflow with independent quality gates. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Connect Atlas, Forge and Sentinel under human supervision.

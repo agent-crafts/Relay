@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Define specialized roles and their authority boundaries.
+
+## Business story
+
+Illustrative business scenario: One agent is expected to design, implement and review its own work. The team wants clearer responsibilities.
+
+## Purpose of the day
+
+Define specialized roles and their authority boundaries. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Separate architecture, implementation and review responsibilities.

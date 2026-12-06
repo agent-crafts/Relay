@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Assess mastery, review implementation evidence and identify remaining gaps.
+
+## Business story
+
+Illustrative business scenario: The course is ending, but the team needs to know which capabilities are understood and which still need work.
+
+## Purpose of the day
+
+Assess mastery, review implementation evidence and identify remaining gaps. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Identify readiness and remaining production gaps.

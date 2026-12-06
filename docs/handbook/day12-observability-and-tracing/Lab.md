@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Trace a run from request to outcome while protecting sensitive data.
+
+## Business story
+
+Illustrative business scenario: A user reports that an agent run took too long, but the team cannot see which model call or tool caused the delay.
+
+## Purpose of the day
+
+Trace a run from request to outcome while protecting sensitive data. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Explain latency, failures and tool execution.

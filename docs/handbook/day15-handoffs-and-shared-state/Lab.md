@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Transfer validated requirements, decisions and evidence between agents.
+
+## Business story
+
+Illustrative business scenario: Forge receives a design from Atlas but misses an important constraint because the handoff was incomplete.
+
+## Purpose of the day
+
+Transfer validated requirements, decisions and evidence between agents. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Pass an approved plan and evidence without losing context.

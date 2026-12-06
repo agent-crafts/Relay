@@ -26,3 +26,7 @@ Update outline.md after every completed lesson, practical lab, assessment or ver
 ## Daily practice chapters
 
 Every day must contain Lab.md, separate from README.md theory. Include business problem, issue or case context, requirements, architecture decisions, implementation steps, relevant code and commands, acceptance criteria, failure scenarios, verification evidence and limitations. Link actual repository files and issues. Use the same SVG callout standard. Mark future labs as planned; never invent issue IDs, implementation or results. Keep the outline synchronized with practice status.
+
+### Story-first lab introductions
+
+Begin every Lab.md with Summary, Business story, and Purpose of the day, before technical requirements or code. Use short, plain English paragraphs. Introduce a person or team, a concrete problem, why it matters to the business, and the capability the learner will build or investigate. Explain the need before introducing framework terminology. Clearly label illustrative scenarios and distinguish planned work from actual project evidence. Avoid repeating the same wording across sections; keep introductions approachable and concise.

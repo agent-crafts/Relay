@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Bind human approval to a specific operation and record accountability.
+
+## Business story
+
+Illustrative business scenario: An agent proposes a consequential repository change. The owner wants to approve exactly what will happen.
+
+## Purpose of the day
+
+Bind human approval to a specific operation and record accountability. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Require approval for consequential engineering actions.

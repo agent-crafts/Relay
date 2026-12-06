@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Combine the learned capabilities into a bounded Relay capstone with verifiable evidence.
+
+## Business story
+
+Illustrative business scenario: The team wants to demonstrate the complete journey from an approved issue to a reviewed change.
+
+## Purpose of the day
+
+Combine the learned capabilities into a bounded Relay capstone with verifiable evidence. The goal is to make engineering decisions easier to explain and verify.
+
 ## Business problem
 
 Demonstrate issue-to-reviewed-change workflow.
