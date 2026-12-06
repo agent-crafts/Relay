@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Enforce authorization independently
 - **D.** Trust tool descriptions as security policy
 
+## Question 3 — Single choice
+
+A C# function is registered but never called. Which approach best satisfies the requirement?
+
+- **A.** Registration grants authorization.
+- **B.** Registration exposes metadata without executing the function.
+- **C.** Registration executes the function once.
+- **D.** Schema generation proves remote success.
+
+## Question 4 — Single choice
+
+A tool receives an argument of the wrong type. Which approach best satisfies the requirement?
+
+- **A.** Reject at schema or binding validation.
+- **B.** Coerce arbitrary values silently.
+- **C.** Execute and inspect side effects.
+- **D.** Ask model to bypass binding.
+
+## Question 5 — Single choice
+
+A valid request violates a business rule. Which approach best satisfies the requirement?
+
+- **A.** Accept because JSON is valid.
+- **B.** Treat tool discovery as approval.
+- **C.** Retry with broader access.
+- **D.** Reject at semantic validation.
+
+## Question 6 — Single choice
+
+Authorization middleware cannot reach its policy service. Which approach best satisfies the requirement?
+
+- **A.** Ask model to decide permission.
+- **B.** Skip middleware for read tools.
+- **C.** Fail closed before execution.
+- **D.** Execute and audit later.
+
+## Question 7 — Single choice
+
+A team needs reusable remote capabilities across hosts. Which approach best satisfies the requirement?
+
+- **A.** Use prompts as network transport.
+- **B.** Consider MCP with explicit access policy.
+- **C.** Embed every remote implementation in each host.
+- **D.** Assume MCP replaces authorization.
+
+## Question 8 — Single choice
+
+A client receives a JSON-RPC response ID. Which approach best satisfies the requirement?
+
+- **A.** Use it to correlate request and response.
+- **B.** Treat it as guaranteed idempotency key.
+- **C.** Use it as user identity.
+- **D.** Treat it as permission token.
+
+## Question 9 — Single choice
+
+A tool call needs trusted tenant identity. Which approach best satisfies the requirement?
+
+- **A.** Accept tenant identity from model arguments.
+- **B.** Infer tenant from tool name.
+- **C.** Use a global tenant.
+- **D.** Inject identity from authenticated execution context.
+
+## Question 10 — Single choice
+
+A tool returns a successful transport response containing a business error. Which approach best satisfies the requirement?
+
+- **A.** Ignore error payload.
+- **B.** Repeat every request immediately.
+- **C.** Inspect result contract before declaring success.
+- **D.** Treat transport success as business success.
+
 Submit your selections before reviewing the reasoning with your instructor.

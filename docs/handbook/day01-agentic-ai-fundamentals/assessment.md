@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Allow the model to grant itself permissions
 - **D.** Treat confidence as verification
 
+## Question 3 — Single choice
+
+A support agent must choose diagnostic steps based on new log evidence. Which approach best satisfies the requirement?
+
+- **A.** Bounded agent loop.
+- **B.** Fixed sequence with no branching.
+- **C.** Single response without tools.
+- **D.** Unrestricted autonomous remediation.
+
+## Question 4 — Single choice
+
+A nightly export follows identical known steps. Which approach best satisfies the requirement?
+
+- **A.** Open-ended agent planning.
+- **B.** Human approval for every read.
+- **C.** Multi-agent debate.
+- **D.** Deterministic workflow.
+
+## Question 5 — Single choice
+
+An agent proposes a database change requiring approval. Which approach best satisfies the requirement?
+
+- **A.** Model self-review.
+- **B.** Automatic retry.
+- **C.** HITL before execution.
+- **D.** HOTL monitoring after execution.
+
+## Question 6 — Single choice
+
+A run must resume after interruption. Which approach best satisfies the requirement?
+
+- **A.** Regenerate all prior actions.
+- **B.** Persist execution checkpoint.
+- **C.** Store only user preferences.
+- **D.** Increase context length.
+
+## Question 7 — Single choice
+
+An agent alternates observations and actions. Which approach best satisfies the requirement?
+
+- **A.** ReAct.
+- **B.** Static batch pipeline.
+- **C.** Evaluator-only scoring.
+- **D.** Single completion.
+
+## Question 8 — Single choice
+
+A complex task needs decomposition before execution. Which approach best satisfies the requirement?
+
+- **A.** Execute every suggested action immediately.
+- **B.** Use memory as authorization.
+- **C.** Disable planning limits.
+- **D.** Plan and execute with runtime validation.
+
+## Question 9 — Single choice
+
+A draft needs iterative improvement against a rubric. Which approach best satisfies the requirement?
+
+- **A.** Fixed tool discovery.
+- **B.** Replay previous answers.
+- **C.** Evaluator-optimizer with iteration limit.
+- **D.** Unlimited self-critique.
+
+## Question 10 — Single choice
+
+An agent reports a successful external change. Which approach best satisfies the requirement?
+
+- **A.** Trust the plan alone.
+- **B.** Verify actual external result.
+- **C.** Accept confident prose.
+- **D.** Check prompt length.
+
 Submit your selections before reviewing the reasoning with your instructor.
