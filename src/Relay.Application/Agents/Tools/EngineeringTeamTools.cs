@@ -5,8 +5,10 @@ namespace Relay.Application.Agents.Tools;
 
 internal sealed class EngineeringTeamTools(ListAgentsHandler listAgents) : INativeToolDefinition
 {
+    public const string ToolName = "get_engineering_team";
+
     public NativeToolDefinition GetDefinition() => new(
-        Name: "get_engineering_team",
+        Name: ToolName,
         Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
         Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)GetEngineeringTeamAsync);
 
