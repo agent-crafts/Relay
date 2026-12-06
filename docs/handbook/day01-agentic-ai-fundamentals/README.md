@@ -1,6 +1,18 @@
 # Day 1 — Agentic AI Fundamentals
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+What changes when an AI system can do more than answer a question? This chapter introduces agents through their decisions, actions and boundaries.
+
+## Business Story
+
+Imagine a developer investigating a 401 error. A chatbot can suggest causes, but an agent with authorized access could inspect evidence, choose the next diagnostic step and revise its hypothesis. The difference matters when the team needs a reliable investigation rather than another plausible answer.
+
+## Purpose of the Day
+
+Follow the journey from assistant to workflow to agent, then understand the runtime, memory, execution loop and autonomy patterns that make those behaviors possible.
 
 ![IMPORTANT: Evidence over confidence: An agent's explanation is not proof that a tool ran or an external state changed.](images/callouts/01-important.svg)
 
@@ -79,6 +91,8 @@ A passing test result, an inspected code diff or a verified configuration value 
 - Observations inform subsequent decisions.
 - Permissions, budgets and stopping conditions bound autonomy.
 - Report verified outcomes separately from assumptions and proposed changes.
+
+Now that we have seen what an agent can do, the next question is whether every AI-powered task actually needs one.
 
 ### Assistant vs. workflow vs. agent
 

@@ -1,6 +1,18 @@
 # Day 2 — Agentic AI Architecture
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+An agent is not just a model with a prompt. Its architecture determines what it can do, how it recovers and who remains in control.
+
+## Business Story
+
+Imagine Relay running an architect agent for several application features. Each feature should not need to know which AI provider is behind the runtime. A timeout or invalid plan should not turn into an uncontrolled operation.
+
+## Purpose of the Day
+
+Explore the execution controller, state, orchestration, contracts and independent validation gates that turn model decisions into controlled execution.
 
 ![WARNING: Recovery: A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.](images/callouts/01-warning.svg)
 
@@ -53,6 +65,8 @@ Coordinate context, models, tools, policies, state and metrics. Keep authorizati
 The controller establishes a run boundary, checks cancellation and budgets, routes model and tool calls and records outcomes. It can be an in-process component; a distributed service is not required.
 
 **Example:** Stop execution when the time budget expires, even if the model requests another action.
+
+The execution controller gives us a starting point. To understand how it governs work, we need to separate control decisions from the data being processed.
 
 ### Control plane and data plane
 

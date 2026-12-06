@@ -1,6 +1,18 @@
 # Day 3 — Agentic SDLC
 
-[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Lab.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+Software delivery becomes agentic when agents can contribute to a goal across multiple engineering steps, not merely suggest code.
+
+## Business Story
+
+Relay issue #11 asked for automated CI. A convincing implementation was not enough: failed tests required investigation and correction before the owner could authorize a merge. This is a real project example of why evidence matters.
+
+## Purpose of the Day
+
+Follow an issue from requirements through planning, implementation, review and CI. Understand where autonomy helps and where independent checks and human decisions remain essential.
 
 ![DANGER: Quality gates: Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.](images/callouts/01-caution.svg)
 
@@ -47,6 +59,8 @@ The traditional lifecycle includes requirements, design, implementation, testing
 | Accountability | Human | Human | Human |
 
 For example, implementing conversation persistence in Relay requires understanding existing contracts, identifying storage requirements, designing changes, writing tests and reviewing the result. A tool-enabled agent could perform authorized steps, but the current Playground only produces proposals and responses.
+
+The distinction between delivery approaches becomes concrete when we turn a business goal into smaller, verifiable engineering tasks.
 
 ### Goal-oriented execution and task decomposition
 
