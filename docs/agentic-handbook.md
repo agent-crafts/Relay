@@ -433,41 +433,6 @@ dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed noti
 
 Live execution was confirmed by the project owner. Full unit-test results have not been independently verified.
 
-### Lab extension — tools and structured validation (future milestones)
-
-A read-only tool can expose lab information. Tool descriptions guide selection but do not enforce security. The following framework example depends on compatible tool-registration APIs and is not yet integrated into Relay.Agentic.
-
-```csharp
-using System.ComponentModel;
-// With client configured as above:
-[Description("Returns the proposed lab technology stack.")]
-static string GetStack() => "C#, .NET, GitHub, Agent Framework";
-
-AIAgent plannerWithTool = client.AsAIAgent(
-    instructions: "Use the stack tool when relevant. Plan only.",
-    name: "RelayPlanner",
-    tools: [AIFunctionFactory.Create(GetStack)]);
-var output = await plannerWithTool.RunAsync("Use the stack tool and propose a testing strategy.");
-Console.WriteLine(output);
-```
-
-Use the framework's supported structured-output API, then validate independently:
-
-```csharp
-public sealed record ImplementationPlan(string Objective, string[] Steps,
-    string[] Risks, string[] AcceptanceCriteria);
-public static class PlanValidator
-{
-    public static bool IsValid(ImplementationPlan? plan) =>
-        plan is not null
-        && !string.IsNullOrWhiteSpace(plan.Objective)
-        && plan.Steps is { Length: > 0 }
-        && plan.AcceptanceCriteria is { Length: > 0 };
-}
-```
-
-Acceptance criteria: no write tools, objective and steps and risks and acceptance criteria present, incomplete plans rejected, results logged without secrets. The sample validator checks only basic structure, not every criterion or authorization. Exercise: test valid and empty plans, add independent deployment-denial and per-step policies, use fake models for unit tests. These examples are not verified builds.
-
 ## Relay engineering workflow
 
 **System of record:** The authoritative source of trusted information and operational decisions. GitHub stores issues, ADRs, PRs and CI evidence; ChatGPT assists analysis and review; GitHub coding agents may assist implementation. Development-time agents are distinct from Relay runtime agents.
