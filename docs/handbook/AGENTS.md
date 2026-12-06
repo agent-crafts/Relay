@@ -30,3 +30,7 @@ Every day must contain Lab.md, separate from README.md theory. Include business 
 ### Story-first lab introductions
 
 Begin every Lab.md with Summary, Business story, and Purpose of the day, before technical requirements or code. Use short, plain English paragraphs. Introduce a person or team, a concrete problem, why it matters to the business, and the capability the learner will build or investigate. Explain the need before introducing framework terminology. Clearly label illustrative scenarios and distinguish planned work from actual project evidence. Avoid repeating the same wording across sections; keep introductions approachable and concise.
+
+### Story-driven theory chapters
+
+Every daily README.md and Lab.md must open with Summary, Business Story, and Purpose of the Day. Introduce the business need before terminology. Carry a concrete scenario through the chapter, using natural transitions that explain why the next section follows from the previous one. Teach the reader to reason rather than memorize: motivate each concept, define it precisely, explain how it works, show an example, discuss trade-offs and connect it to the next concept. Use short readable paragraphs, meaningful diagrams, selective SVG alerts and worked scenarios; avoid repetitive definitions, filler and abrupt topic changes. Preserve technical depth and verified evidence. Close with a natural link to the corresponding Lab.md. Planned chapters must remain explicitly marked as planned.

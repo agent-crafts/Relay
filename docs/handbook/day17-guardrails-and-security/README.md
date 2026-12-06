@@ -1,6 +1,18 @@
 # Day 17 — Guardrails And Security
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+A tool-enabled agent needs security controls beyond its prompt.
+
+## Business Story
+
+Imagine a repository file attempting to instruct an agent to modify protected resources.
+
+## Purpose of the Day
+
+Explore guardrails, authorization and untrusted inputs.
 
 ## Contents
 

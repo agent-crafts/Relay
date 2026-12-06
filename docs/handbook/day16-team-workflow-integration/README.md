@@ -1,6 +1,18 @@
 # Day 16 — Team Workflow Integration
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+A team of agents becomes useful when its work connects to a business outcome.
+
+## Business Story
+
+Imagine Atlas, Forge and Sentinel collaborating without engineers manually copying every message.
+
+## Purpose of the Day
+
+Explore integrated workflows, boundaries and quality gates.
 
 ## Contents
 
