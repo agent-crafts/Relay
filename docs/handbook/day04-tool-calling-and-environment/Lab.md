@@ -94,3 +94,7 @@ The existing agent summary and repository projection now include the nullable ag
 ### Step 05 — Native tool registration and discovery
 
 AddApplication registers EngineeringTeamTools as a scoped INativeToolDefinition. Consumers can discover registered providers through IEnumerable<INativeToolDefinition> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
+
+### Step 06 — Owner Playground role-based authorization
+
+The existing OwnerPolicy protects the HTTP entry point. After existing agent eligibility and version checks, RunAgentPlaygroundHandler discovers native definitions and grants only the exact get_engineering_team name to AgentRole.Architect. Other roles receive no tools. Future registered tools are denied by default, including for architects. The role comes from persisted agent details, not the prompt or browser. This policy is scoped to the Owner Playground use case; it is not a general permission system or continuous revocation mechanism. Public handler tests cover all eight roles, exclusion of an unrelated write tool and disabled architects. CI and live invocation verification remain pending.
