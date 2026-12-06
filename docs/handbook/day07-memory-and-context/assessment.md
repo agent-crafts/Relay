@@ -95,3 +95,23 @@ In an agentic engineering system, personal data is unnecessary. What is the most
 - **D.** Minimize stored content.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **B** | Retrieve relevant authorized evidence within a budget. |
+| 2 | **C, D** | Check access before retrieval; Track evidence provenance. |
+| 3 | **C** | Check source revision. |
+| 4 | **B** | Filter before retrieval. |
+| 5 | **A** | Rank relevant evidence. |
+| 6 | **D** | Treat retrieved content as data. |
+| 7 | **C** | Resolve using provenance. |
+| 8 | **B** | Apply retention and deletion policy. |
+| 9 | **A** | Evaluate retrieval relevance. |
+| 10 | **D** | Minimize stored content. |
+
+</details>

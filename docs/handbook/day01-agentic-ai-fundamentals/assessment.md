@@ -95,3 +95,23 @@ An agent reports a successful external change. Which approach best satisfies the
 - **D.** Check prompt length.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Use bounded read-only tools and require approval for remediation. |
+| 2 | **A, B** | Record actual tool results; Enforce an execution budget. |
+| 3 | **A** | Bounded agent loop. |
+| 4 | **D** | Deterministic workflow. |
+| 5 | **C** | HITL before execution. |
+| 6 | **B** | Persist execution checkpoint. |
+| 7 | **A** | ReAct. |
+| 8 | **D** | Plan and execute with runtime validation. |
+| 9 | **C** | Evaluator-optimizer with iteration limit. |
+| 10 | **B** | Verify actual external result. |
+
+</details>

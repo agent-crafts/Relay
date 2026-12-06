@@ -95,3 +95,23 @@ In an agentic engineering system, cancellation arrives during write. What is the
 - **D.** Proceed using the model's confidence without an independent check.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **A** | Reconcile external state using a stable operation identity. |
+| 2 | **B, C** | Persist recovery checkpoints; Use idempotency where supported. |
+| 3 | **B** | Reconcile external state. |
+| 4 | **A** | Retry with bounded backoff. |
+| 5 | **D** | Stop and report. |
+| 6 | **C** | Validate state before resume. |
+| 7 | **B** | Deduplicate using stable identity. |
+| 8 | **A** | Use defined compensation. |
+| 9 | **D** | Escalate failure. |
+| 10 | **C** | Determine external outcome. |
+
+</details>

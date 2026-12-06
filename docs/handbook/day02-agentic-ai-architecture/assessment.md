@@ -95,3 +95,23 @@ A tool returns a business error. Which approach best satisfies the requirement?
 - **D.** Discard result details.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **C** | Reconcile remote state before deciding whether to retry. |
+| 2 | **A, D** | Check authorization independently; Validate business invariants. |
+| 3 | **D** | Inject a provider-neutral runtime contract. |
+| 4 | **C** | Reject transition in execution controller. |
+| 5 | **B** | Concurrent orchestration with bounded resources. |
+| 6 | **A** | Reject at authorization gate. |
+| 7 | **D** | Use a defined compensating action. |
+| 8 | **C** | Keep run associated with its selected version. |
+| 9 | **B** | Track delegated work and results. |
+| 10 | **A** | Interpret typed result and apply recovery policy. |
+
+</details>

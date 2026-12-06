@@ -95,3 +95,23 @@ In an agentic engineering system, new configuration wins narrowly. What is the m
 - **D.** Assess uncertainty.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **B** | Compare against a baseline using representative cases. |
+| 2 | **C, D** | Measure quality and cost; Control experimental variables. |
+| 3 | **C** | Evaluate representative cases. |
+| 4 | **B** | Compare repeated runs. |
+| 5 | **A** | Measure component latency. |
+| 6 | **D** | Run regression suite. |
+| 7 | **C** | Evaluate quality-cost tradeoff. |
+| 8 | **B** | Isolate experimental variables. |
+| 9 | **A** | Use held-out evaluation. |
+| 10 | **D** | Assess uncertainty. |
+
+</details>

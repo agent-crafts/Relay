@@ -95,3 +95,23 @@ An agent can read code but must not merge. Which approach best satisfies the req
 - **D.** Grant minimum read permissions.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **B** | Block merge and investigate the failing checks. |
+| 2 | **C, D** | Require CI evidence for the relevant revision; Preserve human merge authorization. |
+| 3 | **C** | Clarify measurable outcomes before implementation. |
+| 4 | **B** | Apply relevant repository constraints within higher-level policy. |
+| 5 | **A** | Decompose into verifiable units with dependencies. |
+| 6 | **D** | Require actual test output for the revision. |
+| 7 | **C** | Return work for correction before merge. |
+| 8 | **B** | Require scoped human authorization. |
+| 9 | **A** | Link issue, plan, commit and verification evidence. |
+| 10 | **D** | Grant minimum read permissions. |
+
+</details>

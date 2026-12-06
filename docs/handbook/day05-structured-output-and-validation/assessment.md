@@ -95,3 +95,23 @@ In an agentic engineering system, optional field absent. What is the most approp
 - **D.** Repeat the previous operation without examining its outcome.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Reject the plan at semantic validation. |
+| 2 | **A, B** | Validate required fields; Check business constraints. |
+| 3 | **A** | Reject against schema. |
+| 4 | **D** | Check business invariants. |
+| 5 | **C** | Reject invalid contract value. |
+| 6 | **B** | Request bounded regeneration. |
+| 7 | **A** | Check authorization. |
+| 8 | **D** | Version the schema. |
+| 9 | **C** | Record validation failure. |
+| 10 | **B** | Apply documented default only. |
+
+</details>

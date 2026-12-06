@@ -95,3 +95,23 @@ In an agentic engineering system, test cases leak into tuning. What is the most 
 - **D.** Repeat the previous operation without examining its outcome.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Evaluate against representative requirements and explicit criteria. |
+| 2 | **A, B** | Use representative cases; Record independent evidence. |
+| 3 | **A** | Use representative evaluation cases. |
+| 4 | **D** | Score factual correctness. |
+| 5 | **C** | Calibrate against human judgments. |
+| 6 | **B** | Run baseline regression suite. |
+| 7 | **A** | Evaluate final outcome separately. |
+| 8 | **D** | Include targeted safety cases. |
+| 9 | **C** | Review multiple metrics. |
+| 10 | **B** | Maintain held-out cases. |
+
+</details>

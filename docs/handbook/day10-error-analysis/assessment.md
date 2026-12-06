@@ -95,3 +95,23 @@ In an agentic engineering system, logs lack correlation. What is the most approp
 - **D.** Disable the relevant runtime control to reduce friction.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **C** | Reproduce the failure and isolate contributing factors. |
+| 2 | **A, D** | Create a regression case; Capture relevant execution evidence. |
+| 3 | **D** | Inspect tool result and parser. |
+| 4 | **C** | Compare retrieval and reasoning evidence. |
+| 5 | **B** | Capture reproducible conditions. |
+| 6 | **A** | Classify policy failure. |
+| 7 | **D** | Compare against baseline. |
+| 8 | **C** | Isolate variables. |
+| 9 | **B** | Create regression case. |
+| 10 | **A** | Add run identifiers. |
+
+</details>

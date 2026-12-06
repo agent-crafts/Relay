@@ -95,3 +95,23 @@ In an agentic engineering system, history contains tool output. What is the most
 - **D.** Disable the relevant runtime control to reduce friction.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **C** | Bind history to the authorized user and compatible agent version. |
+| 2 | **A, D** | Track relevant version metadata; Isolate session ownership. |
+| 3 | **D** | Enforce ownership checks. |
+| 4 | **C** | Check compatibility before replay. |
+| 5 | **B** | Bound retained history. |
+| 6 | **A** | Control state updates. |
+| 7 | **D** | Create isolated session. |
+| 8 | **C** | Preserve execution state separately. |
+| 9 | **B** | Apply retention policy. |
+| 10 | **A** | Preserve provenance. |
+
+</details>
