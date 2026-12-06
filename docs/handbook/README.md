@@ -1,0 +1,41 @@
+# GH-600 Agentic AI Engineering Handbook
+
+From fundamentals to production-grade agentic systems with C# and .NET.
+
+Start with the [21-day outline and progress tracker](outline.md). Relay is the practical business project; architectural examples remain proposals unless explicitly verified.
+
+## Daily chapters
+
+- [Day 1 — Agentic AI Fundamentals](day01-agentic-ai-fundamentals/README.md)
+- [Day 2 — Agentic AI Architecture](day02-agentic-ai-architecture/README.md)
+- [Day 3 — Agentic SDLC](day03-agentic-sdlc/README.md)
+- [Day 4 — Tool Calling And Environment](day04-tool-calling-and-environment/README.md)
+- [Day 5 — Structured Output And Validation](day05-structured-output-and-validation/README.md)
+- [Day 6 — Sessions And Execution State](day06-sessions-and-execution-state/README.md)
+- [Day 7 — Memory And Context](day07-memory-and-context/README.md)
+- [Day 8 — Durable Execution And Recovery](day08-durable-execution-and-recovery/README.md)
+- [Day 9 — Evaluation Fundamentals](day09-evaluation-fundamentals/README.md)
+- [Day 10 — Error Analysis](day10-error-analysis/README.md)
+- [Day 11 — Agent Tuning](day11-agent-tuning/README.md)
+- [Day 12 — Observability And Tracing](day12-observability-and-tracing/README.md)
+- [Day 13 — Multi Agent Fundamentals](day13-multi-agent-fundamentals/README.md)
+- [Day 14 — Orchestration Patterns](day14-orchestration-patterns/README.md)
+- [Day 15 — Handoffs And Shared State](day15-handoffs-and-shared-state/README.md)
+- [Day 16 — Team Workflow Integration](day16-team-workflow-integration/README.md)
+- [Day 17 — Guardrails And Security](day17-guardrails-and-security/README.md)
+- [Day 18 — Human Oversight And Accountability](day18-human-oversight-and-accountability/README.md)
+- [Day 19 — Integrated Relay Capstone](day19-integrated-relay-capstone/README.md)
+- [Day 20 — Exam Review And Practice](day20-exam-review-and-practice/README.md)
+- [Day 21 — Final Assessment And Retrospective](day21-final-assessment-and-retrospective/README.md)
+
+## Handbook standard
+
+This handbook serves software engineers, architects, technical leads and GH-600 candidates. Chapters combine precise definitions, deep technical explanations, production trade-offs, original scenario-based architecture reviews and verified Relay examples. See [authoring instructions](AGENTS.md) for formatting, evidence and progress rules.
+
+## Shared material
+
+- [Glossary](glossary.md)
+- [References](references.md)
+- [Relay runtime foundation](../agentic-foundation.md)
+
+Each day owns its Markdown chapters, diagrams and related learning assets. Keep practical implementation in the actual solution or samples and link to it. Record verified results in the day chapter and progress in the outline. Future chapters are placeholders, not completed lessons.

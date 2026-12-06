@@ -1,0 +1,24 @@
+# Handbook authoring instructions
+
+These instructions apply to all files under docs/handbook and supplement the repository root AGENTS.md.
+
+## Audience and purpose
+
+Write an English professional reference for engineers, architects, technical leads and GH-600 certification candidates. Teach how to design, implement, verify and govern agentic systems using C#, .NET, Microsoft Agent Framework and Microsoft.Extensions.AI. Relay is the recurring practical business case, not the only applicable architecture.
+
+## Chapter structure
+
+- Explain the business problem and why the concept matters.
+- Provide the English term and precise definition, then explain internals, responsibilities, boundaries and execution flow.
+- Include diagrams, comparison tables, relevant C# or protocol examples, alternatives and trade-offs where useful.
+- Cover security, reliability, failure modes and verification as appropriate.
+- Use realistic scenario-based architecture reviews with constraints, competing approaches, a recommended decision, reasoning and verification evidence. Prefer applied judgment over direct definition questions. Use original exam-style scenarios; never claim they are actual exam questions.
+- Distinguish implemented and verified behavior from illustrative code, hypothetical scenarios and proposed architecture. Formal assessments remain separate; record scores in outline.md.
+
+## GitHub Markdown formatting
+
+Use actual SVG callout cards embedded as Markdown images, not native GitHub alerts. Store cards in the corresponding day folder under images/callouts/. Use a solid pale background, rounded border, accent stripe, clear severity label, bold heading and readable wrapped body text. Use red for CAUTION/DANGER, amber for WARNING, purple for IMPORTANT, blue for NOTE and green for TIP. Include the full message in image alt text and SVG title/description for accessibility; keep the text editable in the SVG source. Use CAUTION for critical security or irreversible risks, WARNING for operational hazards, IMPORTANT for essential principles, NOTE for clarifications and TIP for best practices. Do not rely on custom HTML/CSS or renderer-specific alerts. Check wrapping and contrast when rendering; avoid overuse. Use consistent heading levels, fenced code with language identifiers, blank lines between logical code blocks, descriptive links and accessible SVG diagrams. Keep assets inside the corresponding zero-padded day folder.
+
+## Progress and verification
+
+Update outline.md after every completed lesson, practical lab, assessment or verified milestone. Track theory, implementation, verification and assessment independently. Do not mark planned content complete. Verify relative links, table of contents anchors and diagrams when possible; report unverified results. Consult official versioned documentation for technical claims and exam objectives. Keep credentials out of examples and repository files. Do not merge before successful CI and explicit owner authorization.
