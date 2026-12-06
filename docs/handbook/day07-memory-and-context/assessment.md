@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Check access before retrieval
 - **D.** Track evidence provenance
 
+## Question 3 — Single choice
+
+In an agentic engineering system, retrieved file is obsolete. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Check source revision.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 4 — Single choice
+
+In an agentic engineering system, user requests restricted context. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Filter before retrieval.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
+## Question 5 — Single choice
+
+In an agentic engineering system, context exceeds budget. What is the most appropriate response?
+
+- **A.** Rank relevant evidence.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
+## Question 6 — Single choice
+
+In an agentic engineering system, memory contains injected instructions. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Treat retrieved content as data.
+
+## Question 7 — Single choice
+
+In an agentic engineering system, duplicate memories conflict. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Resolve using provenance.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 8 — Single choice
+
+In an agentic engineering system, user requests deletion. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Apply retention and deletion policy.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
+## Question 9 — Single choice
+
+In an agentic engineering system, search returns irrelevant matches. What is the most appropriate response?
+
+- **A.** Evaluate retrieval relevance.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
+## Question 10 — Single choice
+
+In an agentic engineering system, personal data is unnecessary. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Minimize stored content.
+
 Submit your selections before reviewing the reasoning with your instructor.

@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Treat session IDs as authorization
 - **D.** Isolate session ownership
 
+## Question 3 — Single choice
+
+In an agentic engineering system, two users share a session identifier. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Enforce ownership checks.
+
+## Question 4 — Single choice
+
+In an agentic engineering system, agent version changes. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Check compatibility before replay.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 5 — Single choice
+
+In an agentic engineering system, conversation grows. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Bound retained history.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
+## Question 6 — Single choice
+
+In an agentic engineering system, concurrent messages arrive. What is the most appropriate response?
+
+- **A.** Control state updates.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
+## Question 7 — Single choice
+
+In an agentic engineering system, user starts new chat. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Create isolated session.
+
+## Question 8 — Single choice
+
+In an agentic engineering system, run interrupted. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Preserve execution state separately.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 9 — Single choice
+
+In an agentic engineering system, session expires. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Apply retention policy.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
+## Question 10 — Single choice
+
+In an agentic engineering system, history contains tool output. What is the most appropriate response?
+
+- **A.** Preserve provenance.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
 Submit your selections before reviewing the reasoning with your instructor.

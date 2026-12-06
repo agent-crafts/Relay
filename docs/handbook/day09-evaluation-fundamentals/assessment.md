@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Change the rubric after seeing results
 - **D.** Ignore failed cases
 
+## Question 3 — Single choice
+
+In an agentic engineering system, requirements vary by issue. What is the most appropriate response?
+
+- **A.** Use representative evaluation cases.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
+## Question 4 — Single choice
+
+In an agentic engineering system, output is fluent but wrong. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Score factual correctness.
+
+## Question 5 — Single choice
+
+In an agentic engineering system, evaluator disagrees with reviewer. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Calibrate against human judgments.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 6 — Single choice
+
+In an agentic engineering system, model changes. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Run baseline regression suite.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
+## Question 7 — Single choice
+
+In an agentic engineering system, tool succeeds but answer is wrong. What is the most appropriate response?
+
+- **A.** Evaluate final outcome separately.
+- **B.** Proceed using the model's confidence without an independent check.
+- **C.** Repeat the previous operation without examining its outcome.
+- **D.** Disable the relevant runtime control to reduce friction.
+
+## Question 8 — Single choice
+
+In an agentic engineering system, rare critical failure. What is the most appropriate response?
+
+- **A.** Proceed using the model's confidence without an independent check.
+- **B.** Repeat the previous operation without examining its outcome.
+- **C.** Disable the relevant runtime control to reduce friction.
+- **D.** Include targeted safety cases.
+
+## Question 9 — Single choice
+
+In an agentic engineering system, metric improves but quality falls. What is the most appropriate response?
+
+- **A.** Repeat the previous operation without examining its outcome.
+- **B.** Disable the relevant runtime control to reduce friction.
+- **C.** Review multiple metrics.
+- **D.** Proceed using the model's confidence without an independent check.
+
+## Question 10 — Single choice
+
+In an agentic engineering system, test cases leak into tuning. What is the most appropriate response?
+
+- **A.** Disable the relevant runtime control to reduce friction.
+- **B.** Maintain held-out cases.
+- **C.** Proceed using the model's confidence without an independent check.
+- **D.** Repeat the previous operation without examining its outcome.
+
 Submit your selections before reviewing the reasoning with your instructor.
