@@ -1,0 +1,17 @@
+using Relay.Domain.Enums;
+
+namespace Relay.Application.Agents.NativeTools;
+
+internal static class NativeToolPermissions
+{
+    private static readonly Dictionary<AgentRole, HashSet<string>> RoleTools = new()
+    {
+        [AgentRole.Architect] = new(StringComparer.Ordinal) { EngineeringTeamTool.ToolName }
+    };
+
+    public static bool HasPermissions(AgentRole role) =>
+        RoleTools.TryGetValue(role, out var tools) && tools.Count > 0;
+
+    public static bool IsAllowed(AgentRole role, string toolName) =>
+        RoleTools.TryGetValue(role, out var tools) && tools.Contains(toolName);
+}
