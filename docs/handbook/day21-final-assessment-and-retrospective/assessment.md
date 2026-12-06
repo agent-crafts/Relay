@@ -22,4 +22,76 @@ In the same business scenario, which two controls should the team apply? **Selec
 - **C.** Hide known limitations
 - **D.** Mark planned work complete
 
+## Question 3 — Single choice
+
+A lab builds but has not run. What should the engineering team do?
+
+- **A.** Proceed based on the agent's confidence alone.
+- **B.** Defer the relevant check until after consequential execution.
+- **C.** Repeat the previous step without investigating the condition.
+- **D.** Mark execution unverified.
+
+## Question 4 — Single choice
+
+A live sample succeeds once. What should the engineering team do?
+
+- **A.** Defer the relevant check until after consequential execution.
+- **B.** Repeat the previous step without investigating the condition.
+- **C.** Record limited evidence scope.
+- **D.** Proceed based on the agent's confidence alone.
+
+## Question 5 — Single choice
+
+A critical test is skipped. What should the engineering team do?
+
+- **A.** Repeat the previous step without investigating the condition.
+- **B.** Investigate verification gap.
+- **C.** Proceed based on the agent's confidence alone.
+- **D.** Defer the relevant check until after consequential execution.
+
+## Question 6 — Single choice
+
+A planned integration is documented. What should the engineering team do?
+
+- **A.** Keep status planned.
+- **B.** Proceed based on the agent's confidence alone.
+- **C.** Defer the relevant check until after consequential execution.
+- **D.** Repeat the previous step without investigating the condition.
+
+## Question 7 — Single choice
+
+An assessment exposes a misconception. What should the engineering team do?
+
+- **A.** Proceed based on the agent's confidence alone.
+- **B.** Defer the relevant check until after consequential execution.
+- **C.** Repeat the previous step without investigating the condition.
+- **D.** Target remediation.
+
+## Question 8 — Single choice
+
+A regression appears after change. What should the engineering team do?
+
+- **A.** Defer the relevant check until after consequential execution.
+- **B.** Repeat the previous step without investigating the condition.
+- **C.** Reopen relevant verification.
+- **D.** Proceed based on the agent's confidence alone.
+
+## Question 9 — Single choice
+
+A release requires approval. What should the engineering team do?
+
+- **A.** Repeat the previous step without investigating the condition.
+- **B.** Obtain authorized decision.
+- **C.** Proceed based on the agent's confidence alone.
+- **D.** Defer the relevant check until after consequential execution.
+
+## Question 10 — Single choice
+
+A retrospective identifies risks. What should the engineering team do?
+
+- **A.** Prioritize evidence-based next steps.
+- **B.** Proceed based on the agent's confidence alone.
+- **C.** Defer the relevant check until after consequential execution.
+- **D.** Repeat the previous step without investigating the condition.
+
 Submit your selections before reviewing the reasoning with your instructor.

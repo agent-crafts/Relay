@@ -44,3 +44,5 @@ Each day must include assessment.md with original business scenarios and questio
 Use original GH-600-aligned English scenario questions with single-choice and multiple-select options, explicit selection counts, realistic constraints and plausible distractors. Test decisions rather than definitions. Vary correct option positions. Keep answers separate from the learner-facing questions. Verify alignment with the official study guide before expanding each assessment; never claim access to actual exam items.
 
 Render every assessment option as a separate Markdown bullet with a bold letter (for example, `- **A.** Option text`). Never use consecutive plain-text lettered lines, which GitHub Markdown can collapse into one paragraph.
+
+Each daily assessment must contain at least ten distinct scenario-based questions. Include single-choice and multiple-select items, vary answer positions, and use separate Markdown bullets for options. Review distractors for plausibility and align provisional questions with the completed lesson before use.
