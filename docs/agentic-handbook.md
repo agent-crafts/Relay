@@ -188,47 +188,6 @@ For example, a developer monitors an investigation and cancels it when it exceed
 
 **Key takeaway:** Autonomy is not authorization. Monitoring is not the same as mandatory approval.
 
-### Lab 1 — Bounded C# execution
-
-This isolated deterministic simulation teaches execution limits; it is not a real AI agent.
-
-```bash
-dotnet new console -n Relay.BoundedLab
-cd Relay.BoundedLab
-```
-
-Replace Program.cs:
-
-```csharp
-var runtime = new BoundedRuntime();
-Console.WriteLine(await runtime.RunAsync(3, CancellationToken.None));
-
-sealed class BoundedRuntime
-{
-    public async Task<string> RunAsync(int maxSteps, CancellationToken ct)
-    {
-        var history = new List<string>();
-        for (int i = 0; i < maxSteps; i++)
-        {
-            ct.ThrowIfCancellationRequested();
-            var action = history.Count == 0 ? "inspect" : "test";
-            if (action is not ("inspect" or "test"))
-                return "Blocked";
-            var observation = await ExecuteAsync(action);
-            history.Add(observation);
-            if (observation == "Tests passed")
-                return "Completed";
-        }
-        return "Budget exhausted";
-    }
-
-    private static Task<string> ExecuteAsync(string action) =>
-        Task.FromResult(action == "inspect" ? "Issue identified" : "Tests passed");
-}
-```
-
-Expected: Completed with three steps; Budget exhausted with one. Exercise: inject a failed test and an unauthorized action, add bounded retries and verify rejection. Do not introduce unrestricted shell access. The simulation must never report success without evidence.
-
 ## Day 2 — Designing agentic AI architectures
 
 ### Execution controller
