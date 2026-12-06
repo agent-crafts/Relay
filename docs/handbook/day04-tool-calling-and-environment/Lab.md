@@ -75,7 +75,7 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 The common ToolDefinition carries a stable name and semantic description. NativeToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs), [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/NativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs), [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/INativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
@@ -89,4 +89,8 @@ AgentRuntime resolves supplied definitions before creating the model client and 
 
 ### Step 04 — Engineering team projection
 
-The existing agent summary and repository projection now include the nullable agent description. The native tool projects ID, name, role, description and configuration status, omitting instructions and model configuration. Description helps distinguish agents with the same role; it is descriptive data, not executable instructions or proof of availability. Repository regression assertions cover populated, updated and null descriptions. The tool is not yet registered or exposed to the Playground pending agreement on the permission policy. CI verification is pending.
+The existing agent summary and repository projection now include the nullable agent description. The native tool projects ID, name, role, description and configuration status, omitting instructions and model configuration. Description helps distinguish agents with the same role; it is descriptive data, not executable instructions or proof of availability. Repository regression assertions cover populated, updated and null descriptions. The projection is implemented; Playground exposure remains pending agreement on the permission policy. CI verification is pending.
+
+### Step 05 — Native tool registration and discovery
+
+AddApplication registers EngineeringTeamTools as a scoped INativeToolDefinition. Consumers can discover registered providers through IEnumerable<INativeToolDefinition> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
