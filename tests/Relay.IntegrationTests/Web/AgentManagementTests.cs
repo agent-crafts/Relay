@@ -111,9 +111,16 @@ public class AgentManagementTests
         Assert.Contains("data-dismiss-toast", roster);
         Assert.Contains("<li class=\"panel studio-agent-card\"", roster);
         Assert.Contains("aria-label=\"Versions for Mira Chen: No published version\"", roster);
-        Assert.Contains($"href=\"{edit}\"", roster);
-        Assert.Contains($"href=\"{delete}\"", roster);
-        Assert.Contains("No published version yet", await client.GetStringAsync(profile));
+        Assert.Contains($"href=\"{profile}\"", roster);
+        Assert.DoesNotContain($"href=\"{edit}\"", roster);
+        Assert.DoesNotContain($"href=\"{delete}\"", roster);
+        Assert.Contains($"data-playground-url=\"{profile}/playground\"", roster);
+
+        var initialProfile = await client.GetStringAsync(profile);
+        Assert.Contains("No published version yet", initialProfile);
+        Assert.Contains($"href=\"{edit}\"", initialProfile);
+        Assert.Contains($"href=\"{delete}\"", initialProfile);
+        Assert.Contains($"data-playground-url=\"{profile}/playground\"", initialProfile);
         var editForm = await client.GetStringAsync(edit);
         Assert.Contains("Mira Chen", editForm);
         Assert.Contains($"action=\"{edit}\"", editForm);
