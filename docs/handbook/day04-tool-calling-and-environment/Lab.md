@@ -70,3 +70,9 @@ An engineering manager asks Atlas to recommend a work plan using the actual agen
 - [ ] Verify tool execution, authorization, cancellation and live model behavior.
 
 Tool registration and authorization contracts must be agreed before runtime changes. No write tools, new persistence or GitHub integration are included in this increment.
+
+### Step 01 — Native tool registration contract
+
+A tool definition carries a stable name, semantic description and trusted .NET delegate. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
+
+Implementation: [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/NativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
