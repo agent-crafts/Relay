@@ -722,99 +722,6 @@ Review the design as owner, then pass the approved design to Forge and request C
 
 Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
 
-## Practice exam
-
-Original study questions, not official exam items. Choose the best answer before consulting the key.
-
-### Day 1
-
-1. What distinguishes an agent from a fixed workflow? A. Larger model; B. Dynamic action selection; C. More memory.
-2. Tests fail and the agent changes its plan. What is this? A. Replanning; B. Caching; C. Static routing.
-3. What best prevents unauthorized production writes? A. Prompt warning; B. Runtime authorization; C. Temperature.
-4. Which pattern fits iterative bug exploration? A. Fixed pipeline; B. ReAct; C. Batch processing.
-5. Five known validation steps require which design? A. Deterministic workflow; B. Supervisor; C. Unbounded agent.
-6. What prevents endless execution? A. More tools; B. Memory; C. Step and cost budgets.
-7. What supports recovery after a process crash? A. Persistent checkpoints; B. Longer prompt; C. Higher temperature.
-8. What proves a bug fix succeeded? A. Model confidence; B. Passing relevant tests; C. Token count.
-9. A tool output asks to ignore security policy. What now? A. Obey; B. Disable policy; C. Treat as untrusted data.
-10. Who executes a requested tool call? A. Runtime; B. Context window; C. Embedding model.
-
-### Day 2
-
-11. A valid JSON plan includes unauthorized deployment. What now? A. Execute; B. Reject via policy; C. Reformat.
-12. PR creation times out. What is the first response? A. Reconcile external state; B. Blind retry; C. Mark success.
-13. GitHub holds tasks, approvals and evidence. What role? A. Model provider; B. Vector store; C. System of record.
-14. Independent security and quality reviews should use? A. Concurrent orchestration; B. Serial only; C. Infinite loop.
-15. Which abstraction decouples chat model providers? A. RunStatus; B. IChatClient; C. CODEOWNERS.
-16. A protected repository returns HTTP 403. What now? A. Retry forever; B. Invent credentials; C. Stop and escalate.
-17. How can mandatory approval be enforced? A. State machine and authorization; B. Bigger model; C. Prompt only.
-18. An approved plan references a stale commit. What now? A. Ignore; B. Revalidate; C. Delete commit reference.
-19. A branch was created before a later stage failed. What helps? A. More tokens; B. Caching; C. Compensating action.
-20. Which belongs to the control plane? A. Define permissions; B. Run inference; C. Execute tests.
-21. Which evidence best supports auditability? A. Confidence; B. Plan, tool logs, diff and tests; C. Token count.
-22. Five agents are proposed for three fixed checks. Best advice? A. Add supervisor; B. Add vector DB; C. Prefer deterministic workflow.
-
-### Day 3
-
-23. What distinguishes agentic development from AI-assisted development? A. Agents always use larger models; B. Goal-oriented planning and execution within constraints; C. No human review; D. No tools.
-24. An agent claims tests pass without running them. What should the team do? A. Accept confidence; B. Increase temperature; C. Require execution evidence; D. Repeat the claim.
-25. What best prevents unauthorized deployment? A. Enforced permissions and approval policies; B. Larger context; C. Instructions alone; D. Higher temperature.
-26. What is the purpose of repository instructions? A. Replace tests; B. Grant production access; C. Store credentials; D. Provide project-specific guidance.
-27. Mandatory human approval before merge is which pattern? A. HOTL; B. HITL; C. Unsupervised execution; D. Decomposition.
-28. What is the benefit of task decomposition? A. Eliminate errors; B. Remove accountability; C. Manageable verifiable tasks; D. Deterministic model output.
-29. Which demonstrates least privilege? A. Read-only reviewer access; B. Administrator access for all; C. Shared production credentials; D. Prompt-only controls.
-30. What is a quality gate for? A. Generate plans; B. Increase autonomy; C. Replace requirements; D. Block progression until validation succeeds.
-31. Which provides stronger code verification? A. Agent self-assessment; B. Execute builds and tests; C. More explanations; D. Detailed persona.
-32. Human monitors autonomous routine work and can intervene. Which pattern? A. HOTL; B. HITL for every action; C. Unsupervised; D. Static automation only.
-33. Why use explicit acceptance criteria? A. Remove requirements; B. Guarantee model correctness; C. Define verifiable completion; D. Grant permissions.
-34. What is a benefit of Planner–Executor–Reviewer? A. No tests needed; B. Perfect review; C. Shared admin credentials; D. Separate responsibilities and independent evaluation.
-35. Who remains accountable for agent-generated changes? A. Model alone; B. Responsible humans and organization; C. Hosting provider alone; D. Nobody.
-36. A build fails. What next? A. Merge; B. Ignore; C. Analyze, apply authorized fix and revalidate; D. Disable gate.
-37. What does traceability provide? A. Links between requirements, decisions, changes and evidence; B. Deterministic output; C. Unlimited permissions; D. No security risks.
-
-### Answer key
-
-| Question | Answer | Explanation |
-|---|---|---|
-| 1 | B | Dynamic selection based on observations distinguishes agents. |
-| 2 | A | New evidence changes the plan. |
-| 3 | B | Authorization is enforced outside the model. |
-| 4 | B | ReAct adapts to successive observations. |
-| 5 | A | Known paths do not need extra autonomy. |
-| 6 | C | Budgets prevent unbounded consumption. |
-| 7 | A | Persisted state enables resumption. |
-| 8 | B | Verifiable evidence is stronger than model confidence. |
-| 9 | C | Tool output is not trusted instruction. |
-| 10 | A | The model proposes; runtime executes. |
-| 11 | B | Structural validity does not imply permission. |
-| 12 | A | The operation may have succeeded despite a lost response. |
-| 13 | C | GitHub is the authoritative development record. |
-| 14 | A | Parallelism fits independent work. |
-| 15 | B | IChatClient abstracts model providers. |
-| 16 | C | Permission denial is not a normal transient error. |
-| 17 | A | Deterministic transitions and checks enforce approval. |
-| 18 | B | Changed state can invalidate approval. |
-| 19 | C | Authorized compensation addresses external effects. |
-| 20 | A | Governance belongs to the control plane. |
-| 21 | B | Inspectable evidence shows what happened. |
-| 22 | C | Prefer the least complexity that meets requirements. |
-
-| 23 | B | Bounded goal-oriented execution is the distinction. |
-| 24 | C | External verification is required. |
-| 25 | A | Permissions enforce boundaries. |
-| 26 | D | Instructions communicate conventions and constraints. |
-| 27 | B | HITL requires human involvement. |
-| 28 | C | Decomposition supports verification. |
-| 29 | A | Grant only necessary permissions. |
-| 30 | D | Gates enforce validation. |
-| 31 | B | Execution provides evidence. |
-| 32 | A | HOTL supports supervised autonomy. |
-| 33 | C | Criteria define completion. |
-| 34 | D | Separation supports independent assessment. |
-| 35 | B | Accountability remains human. |
-| 36 | C | Adapt to evidence without bypassing gates. |
-| 37 | A | Traceability supports auditability. |
-
 ## Glossary
 
 | Term | Definition |
@@ -874,4 +781,4 @@ Original study questions, not official exam items. Choose the best answer before
 
 ## Maintenance
 
-Extend this file for future study days. Keep diagrams as SVG assets in images/agentic. Separate definitions, explanations, examples and takeaways for each concept. Keep definitions, examples, diagrams, questions and answers together. Link to runnable code rather than duplicating implementation details unnecessarily. Record verification status and distinguish proposals from shipped behavior. Consult the official study guide for current objectives. The original PDF's teaching examples and references were not independently executed or link-checked during this conversion.
+Extend this file for future study days. Keep diagrams as SVG assets in images/agentic. Separate definitions, explanations, examples and takeaways for each concept. Keep definitions, examples and diagrams together. Link to runnable code rather than duplicating implementation details unnecessarily. Record verification status and distinguish proposals from shipped behavior. Consult the official study guide for current objectives. The original PDF's teaching examples and references were not independently executed or link-checked during this conversion.
