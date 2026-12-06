@@ -26,6 +26,8 @@ The orchestrator, tool integration, persistent memory, and governance capabiliti
 
 ## Engineering roadmap
 
+![Relay engineering roadmap showing ten milestones and their status](docs/images/agentic/relay-engineering-roadmap.svg)
+
 | Milestone | Capability | Status |
 | --- | --- | --- |
 | M1 | Agentic foundation: abstractions, dependency injection, architecture boundaries | Implemented |
