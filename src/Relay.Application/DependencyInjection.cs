@@ -1,6 +1,7 @@
+using Relay.Application.Tools.NativeTools.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Application.Agents.NativeTools;
+using Relay.Application.Tools.NativeTools;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;
 using Relay.Application.TeamDirectory.Queries;

@@ -1,6 +1,7 @@
+using Relay.Application.Tools.NativeTools.AgentManagement;
 using Relay.Domain.Enums;
 
-namespace Relay.Application.Agents.NativeTools;
+namespace Relay.Application.Tools.NativeTools;
 
 internal static class NativeToolPermissions
 {

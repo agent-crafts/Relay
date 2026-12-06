@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
-using Relay.Application.Agents.NativeTools;
+using Relay.Application.Tools.NativeTools;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
