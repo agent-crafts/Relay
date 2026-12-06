@@ -22,3 +22,5 @@ internal sealed class EngineeringTeamTools(ListAgentsHandler listAgents)
             agent.Status.ToString())).ToArray();
     }
 }
+
+internal sealed record EngineeringTeamMember(Guid Id, string Name, string Role, string? Description, string Status);
