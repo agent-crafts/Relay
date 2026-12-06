@@ -2,8 +2,17 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
+> [!WARNING]
+> **Recovery:** A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.
+
+> [!CAUTION]
+> **Independent gates:** Schema validity, business validity and authorization are separate checks.
+
 ## Contents
 
+- [Scenario-based architecture review](#scenario-based-architecture-review)
+  - [Handling a timed-out write](#handling-a-timed-out-write)
+  - [Validating a structured implementation plan](#validating-a-structured-implementation-plan)
 - [Day 2 — Designing agentic AI architectures](#day-2--designing-agentic-ai-architectures)
   - [Execution controller](#execution-controller)
     - [Responsibilities](#responsibilities)
@@ -290,3 +299,23 @@ Issue template: objective, context, scope, exclusions, implementation steps, ris
 Architecture review: start with a single agent; use deterministic workflows for known steps; add durable storage when recovery requires it; separate authorization from instructions; record operation IDs and outcomes without secrets. Do not add vector databases or multi-agent systems without a requirement.
 
 Production review: time and cost limits, tool isolation, input validation, secret protection, prompt-injection resistance, plan-bound approvals, performance monitoring, failure tests and recovery.
+
+## Scenario-based architecture review
+
+The following original teaching scenarios use realistic engineering constraints and worked decisions. They are not actual certification exam items.
+
+### Handling a timed-out write
+
+**Scenario:** Forge requests creation of a pull request. The remote service accepts the request but the response is lost. The runtime must decide whether to retry.
+
+**Recommended decision:** Reconcile using the branch and existing pull request state; use an idempotency mechanism where supported.
+
+**Reasoning and verification:** Blind retries can duplicate effects. A timeout is not proof of failure. Record the actual outcome and retry only when safe.
+
+### Validating a structured implementation plan
+
+**Scenario:** Atlas returns valid JSON describing a change to an unauthorized repository. The plan matches the schema and contains all required fields.
+
+**Recommended decision:** Apply schema validation, semantic business validation and authorization as independent gates.
+
+**Reasoning and verification:** A valid schema establishes shape, not correctness or permission. Reject the operation even if the model describes it confidently.

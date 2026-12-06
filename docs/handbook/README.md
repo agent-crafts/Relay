@@ -28,6 +28,10 @@ Start with the [21-day outline and progress tracker](outline.md). Relay is the p
 - [Day 20 — Exam Review And Practice](day20-exam-review-and-practice/README.md)
 - [Day 21 — Final Assessment And Retrospective](day21-final-assessment-and-retrospective/README.md)
 
+## Handbook standard
+
+This handbook serves software engineers, architects, technical leads and GH-600 candidates. Chapters combine precise definitions, deep technical explanations, production trade-offs, original scenario-based architecture reviews and verified Relay examples. See [authoring instructions](AGENTS.md) for formatting, evidence and progress rules.
+
 ## Shared material
 
 - [Glossary](glossary.md)

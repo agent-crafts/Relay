@@ -2,8 +2,17 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
+> [!IMPORTANT]
+> **Evidence over confidence:** An agent's explanation is not proof that a tool ran or an external state changed.
+
+> [!CAUTION]
+> **Bounded autonomy:** Do not grant production write permissions merely because an agent can reason about a problem.
+
 ## Contents
 
+- [Scenario-based architecture review](#scenario-based-architecture-review)
+  - [Choosing autonomy for incident triage](#choosing-autonomy-for-incident-triage)
+  - [Separating memory from execution state](#separating-memory-from-execution-state)
 - [Day 1 — Agentic AI fundamentals](#day-1--agentic-ai-fundamentals-1)
   - [Agentic AI](#agentic-ai)
     - [Definition](#definition)
@@ -216,3 +225,23 @@ For example, stop before merging a PR and wait for an authorized reviewer. Bind 
 For example, a developer monitors an investigation and cancels it when it exceeds a resource budget.
 
 **Key takeaway:** Autonomy is not authorization. Monitoring is not the same as mandatory approval.
+
+## Scenario-based architecture review
+
+The following original teaching scenarios use realistic engineering constraints and worked decisions. They are not actual certification exam items.
+
+### Choosing autonomy for incident triage
+
+**Scenario:** A service returns HTTP 401 after a deployment. The team needs diagnosis, but production changes require approval. A fixed workflow can collect standard logs; an agent can select additional read-only evidence based on findings.
+
+**Recommended decision:** Use bounded agentic investigation with deterministic evidence collection where possible. Require approval before changing credentials or deployment configuration.
+
+**Reasoning and verification:** An unrestricted agent creates unnecessary operational risk; a fixed workflow alone may miss unexpected causes. Verify the diagnosis against actual logs and configuration, not the model's confidence.
+
+### Separating memory from execution state
+
+**Scenario:** A support agent loses its connection during a multi-step investigation. The team wants it to resume without repeating completed operations.
+
+**Recommended decision:** Persist execution checkpoints and relevant evidence separately from conversational memory.
+
+**Reasoning and verification:** Conversation history alone cannot establish whether an external operation completed. Checkpoint recovery and reconciliation are required for uncertain effects.

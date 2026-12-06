@@ -2,8 +2,17 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
+> [!CAUTION]
+> **Quality gates:** Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.
+
+> [!WARNING]
+> **Evidence scope:** A passing PR run does not independently establish that a later merged revision was tested.
+
 ## Contents
 
+- [Scenario-based architecture review](#scenario-based-architecture-review)
+  - [Responding to a failed CI gate](#responding-to-a-failed-ci-gate)
+  - [Assigning engineering responsibilities](#assigning-engineering-responsibilities)
 - [Day 3 — Agentic Software Development Lifecycle](#day-3--agentic-software-development-lifecycle)
   - [Traditional, AI-assisted and agentic SDLC](#traditional-ai-assisted-and-agentic-sdlc)
   - [Goal-oriented execution and task decomposition](#goal-oriented-execution-and-task-decomposition)
@@ -220,3 +229,23 @@ The final run verified all 59 tests, including seven PostgreSQL repository tests
 A required Build and test status check on main, with no bypass and up-to-date branches, was recommended to the owner. Ruleset enforcement was not independently verified. CI is implemented; continuous deployment is outside this lab. The logs also reported known vulnerabilities in HtmlSanitizer 9.0.892 and AngleSharp 0.17.1, plus deprecated action runtime warnings. These remain outstanding and passing tests do not establish security.
 
 **Key lesson:** Agents propose, systems verify, and humans govern. Execution evidence is stronger than an unverified model claim, but a passing suite establishes only the checks actually performed.
+
+## Scenario-based architecture review
+
+The following original teaching scenarios use realistic engineering constraints and worked decisions. They are not actual certification exam items.
+
+### Responding to a failed CI gate
+
+**Scenario:** A pull request contains a plausible implementation, but integration tests fail. Forge claims the change is complete and Sentinel finds no obvious defect.
+
+**Recommended decision:** Keep the pull request unmerged, inspect failing test evidence, correct the issue and rerun CI for the latest revision.
+
+**Reasoning and verification:** Agent agreement is not independent verification. The real Relay CI lab required two corrective runs before 59 tests passed; this illustrates evidence-driven quality gates.
+
+### Assigning engineering responsibilities
+
+**Scenario:** A team wants Atlas to design, Forge to implement and Sentinel to review a new feature while preserving human ownership.
+
+**Recommended decision:** Separate role responsibilities and require traceable acceptance criteria, independent tests and human merge authorization.
+
+**Reasoning and verification:** Multiple agents do not automatically create independent evidence; shared model errors remain possible. Do not equate a reviewer agent's verdict with merge permission.

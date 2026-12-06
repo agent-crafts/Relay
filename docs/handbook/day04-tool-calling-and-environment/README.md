@@ -2,8 +2,18 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
+> [!NOTE]
+> **Version awareness:** Verify the MCP protocol revision and SDK compatibility before adopting wire-level examples.
+
+> [!TIP]
+> **Integration strategy:** Start with an authorized read-only business capability and verify actual tool results before expanding scope.
+
 ## Contents
 
+- [Scenario-based architecture review](#scenario-based-architecture-review)
+  - [Filtering discovered MCP capabilities](#filtering-discovered-mcp-capabilities)
+  - [Choosing native functions or MCP](#choosing-native-functions-or-mcp)
+  - [Authorization service unavailable](#authorization-service-unavailable)
 - [Day 4 — Tool calling and environment interaction](#day-4--tool-calling-and-environment-interaction)
   - [Agent environment](#agent-environment)
   - [Agent tools and their anatomy](#agent-tools-and-their-anatomy)
@@ -56,7 +66,8 @@ An agent operates within an environment rather than in isolation. In Relay, that
 
 ![Agent environment](images/day4-environment.svg)
 
-> **Important note — Environment boundary:** Instructions claiming access to GitHub do not establish actual access. A real integration, available capability and appropriate credentials and authorization are required.
+> [!CAUTION]
+> **Environment boundary:** Instructions claiming access to GitHub do not establish actual access. A real integration, available capability and appropriate credentials and authorization are required.
 
 ### Agent tools and their anatomy
 
@@ -77,7 +88,8 @@ For example, get_github_issue accepts an owner, repository and issue number. Its
 
 Categories can overlap. A migration against a disposable CI database has a different risk profile from a production migration. Read operations can expose sensitive information or trigger operational side effects such as audit logging.
 
-> **Important note — Read-only is not risk-free:** Retrieved content may contain confidential data or prompt injection. Apply authorization, data minimization and untrusted-content handling even to read-only tools.
+> [!CAUTION]
+> **Read-only is not risk-free:** Retrieved content may contain confidential data or prompt injection. Apply authorization, data minimization and untrusted-content handling even to read-only tools.
 
 ### Tool calling versus tool execution
 
@@ -87,7 +99,8 @@ Categories can overlap. A migration against a disposable CI database has a diffe
 
 The model interprets the goal, proposes a tool and arguments, and interprets returned evidence. The runtime or tool host validates arguments, enforces authorization, executes code, applies timeouts and cancellation, and captures results. The application may also select mandatory tools deterministically.
 
-> **Important note — Security boundary:** The model requests; the runtime validates and executes. A syntactically valid model-generated request is not authorization.
+> [!CAUTION]
+> **Security boundary:** The model requests; the runtime validates and executes. A syntactically valid model-generated request is not authorization.
 
 ### Tool calling lifecycle
 
@@ -120,7 +133,8 @@ This is an illustrative request, not an execution result. The host checks tool a
 
 A closed issue alone does not prove CI success. Further calls can retrieve the associated PR and workflow evidence. The model can then report a grounded conclusion. Correlate results with the originating call identifier, and distinguish tool failures from successful results.
 
-> **Important note — Bounded execution:** A single agent run may contain multiple model calls and tool invocations. Enforce iteration limits, timeouts, cancellation and resource budgets outside the model.
+> [!WARNING]
+> **Bounded execution:** A single agent run may contain multiple model calls and tool invocations. Enforce iteration limits, timeouts, cancellation and resource budgets outside the model.
 
 ### Tool discovery
 
@@ -130,7 +144,8 @@ Static registration exposes a predefined set of tools. Dynamic discovery determi
 
 For Atlas, a repository analysis task might expose issue and file reading, while a CI investigation might expose workflow status and log retrieval. Discovery can occur through a local registry or a remote integration such as MCP.
 
-> **Important note — Discovery is not authorization:** Knowing that a tool exists does not grant permission to invoke it. Relevance, availability and authorization are separate concerns.
+> [!CAUTION]
+> **Discovery is not authorization:** Knowing that a tool exists does not grant permission to invoke it. Relevance, availability and authorization are separate concerns.
 
 ### Tool selection
 
@@ -142,7 +157,8 @@ A description such as “Gets data” is ambiguous. Prefer “Retrieves a GitHub
 
 ![Hybrid tool selection](images/day4-selection.svg)
 
-> **Important note — Defense in depth:** Filter tools before model exposure and independently authorize each invocation. Never rely solely on tool descriptions or agent instructions to enforce permissions.
+> [!CAUTION]
+> **Defense in depth:** Filter tools before model exposure and independently authorize each invocation. Never rely solely on tool descriptions or agent instructions to enforce permissions.
 
 ### Introductory C# example
 
@@ -201,7 +217,8 @@ Distinguish the model from its execution host, tool descriptions from implementa
 
 Unlike a conventional method consumer, a model selects arguments probabilistically. A contract therefore needs both model-readable metadata and executable checks. Names, descriptions and schemas describe the capability; output semantics, preconditions, postconditions, error semantics and execution policy define the wider application contract. Not all of these elements are transmitted to the model. For example, a merge operation can accept a simple PR number while requiring passing CI, current branch state and human authorization.
 
-> **Important note:** A description is not an implementation or an enforcement mechanism.
+> [!IMPORTANT]
+> **Key principle:** A description is not an implementation or an enforcement mechanism.
 
 #### JSON Schema
 
@@ -249,7 +266,8 @@ For a request to analyze issue 11 in agent-crafts/Relay, the model may produce o
 
 These are independent concerns, not a mandatory order of all checks. Authorize before sensitive lookups to prevent resource-existence leaks. Some semantic checks require external reads; enforce mutable preconditions at the actual operation boundary to avoid stale decisions.
 
-> **Important note:** Valid arguments do not imply a valid business operation or an authorized operation.
+> [!CAUTION]
+> **Key principle:** Valid arguments do not imply a valid business operation or an authorized operation.
 
 #### Native C# functions and generated metadata
 
@@ -317,7 +335,8 @@ Keep raw exceptions, credentials and sensitive internal details out of model-vis
 
 Tool calling requests an external capability and may produce side effects when executed. Structured output produces machine-readable response data for an application or other consumer; generation alone does not invoke code. Atlas could retrieve issue #11 using a tool and then return a typed architecture assessment. Structured output is covered more deeply in M4.
 
-> **Important note:** Neither schema-constrained tool arguments nor structured responses establish factual correctness, authorization or successful external execution.
+> [!CAUTION]
+> **Key principle:** Neither schema-constrained tool arguments nor structured responses establish factual correctness, authorization or successful external execution.
 
 
 ### Part 3 — Tool execution, middleware and invocation pipeline
@@ -364,7 +383,8 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 This illustrative excerpt assumes a logger and appropriate imports. It is not a proposed custom Relay middleware framework and has not been compiled or executed.
 
-> **Important note:** Reuse suitable Microsoft Agent Framework and Microsoft.Extensions.AI interception mechanisms before introducing custom abstractions.
+> [!IMPORTANT]
+> **Key principle:** Reuse suitable Microsoft Agent Framework and Microsoft.Extensions.AI interception mechanisms before introducing custom abstractions.
 
 #### Invocation pipeline
 
@@ -380,7 +400,8 @@ A conceptual pipeline resolves the call, establishes trusted execution context, 
 
 Invalid arguments or denied authorization must prevent execution. Missing required approval can suspend execution; resumption requires a trusted approval bound to the intended operation and revalidation of relevant conditions. Do not treat an unavailable authorization service as permission.
 
-> **Important note — Fail closed:** Deny or suspend operations when required authorization or approval cannot be established.
+> [!CAUTION]
+> **Fail closed:** Deny or suspend operations when required authorization or approval cannot be established.
 
 #### Pre-execution and post-execution processing
 
@@ -401,7 +422,8 @@ A network timeout after a create-PR request does not prove that no PR was create
 
 Establish identity and permissions through trusted authentication, configuration and runtime state. Never allow model-generated fields such as admin=true to elevate privileges. Avoid exposing credentials to the model.
 
-> **Important note:** Model-generated arguments are untrusted input; execution identity and permissions must originate from trusted components.
+> [!CAUTION]
+> **Key principle:** Model-generated arguments are untrusted input; execution identity and permissions must originate from trusted components.
 
 #### Automatic versus manual function invocation
 
@@ -465,7 +487,8 @@ var result = await function.InvokeAsync(arguments);
 
 The framework binds named values to typed parameters and invokes the implementation. The expected result is 42; checked arithmetic throws on integer overflow. Direct invocation requires no language model or API credentials. Successful direct invocation would not establish that a model can select the function or generate correct arguments.
 
-> **Important note:** Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.
+> [!CAUTION]
+> **Key principle:** Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.
 
 The experimental implementation is included in [PR #15](https://github.com/agent-crafts/Relay/pull/15) alongside this handbook. Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
 
@@ -487,7 +510,8 @@ Atlas needs issue and repository information, Forge needs approved implementatio
 
 ![MCP architecture](images/day4-mcp-architecture.svg)
 
-> **Important note:** MCP is not a language model, agent runtime, orchestration engine or authorization policy engine. MAF and MEAI remain complementary technologies. MCP is optional, not a prerequisite for agentic systems.
+> [!CAUTION]
+> **Key principle:** MCP is not a language model, agent runtime, orchestration engine or authorization policy engine. MAF and MEAI remain complementary technologies. MCP is optional, not a prerequisite for agentic systems.
 
 #### Host, client and server
 
@@ -545,7 +569,8 @@ The example omits revision-specific metadata. Discover the actual server tool na
 
 A request has an identifier; a response correlates to that identifier and contains a result or error. A notification has no identifier and does not receive a JSON-RPC response.
 
-> **Important note:** A request ID is not an idempotency key. Retrying a timed-out pull request creation can duplicate effects; reconcile uncertain outcomes before retrying writes.
+> [!WARNING]
+> **Key principle:** A request ID is not an idempotency key. Retrying a timed-out pull request creation can duplicate effects; reconcile uncertain outcomes before retrying writes.
 
 #### MCP primitives
 
@@ -692,3 +717,31 @@ MCP is a communication protocol; the host manages the application, the client co
 - [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
 
 Parts covering external integration, security, reliability and the verified integrated practical lab will follow as they are studied and completed.
+
+## Scenario-based architecture review
+
+The following original teaching scenarios use realistic engineering constraints and worked decisions. They are not actual certification exam items.
+
+### Filtering discovered MCP capabilities
+
+**Scenario:** Atlas is asked to analyze issue #11. The GitHub MCP server advertises issue reads, file reads and branch deletion. Atlas is read-only.
+
+**Recommended decision:** Expose only permitted read capabilities, validate repository and issue arguments, and independently authorize every invocation.
+
+**Reasoning and verification:** Discovery and JSON Schema do not grant access. Hiding write tools reduces exposure but is not sufficient enforcement. Verify denied operations never reach the external service.
+
+### Choosing native functions or MCP
+
+**Scenario:** Relay needs an internal execution-budget calculation and reusable GitHub access across several agents.
+
+**Recommended decision:** Use a native function for local deterministic logic; evaluate MCP for discoverable external GitHub capabilities against direct REST integration.
+
+**Reasoning and verification:** A remote MCP server for simple local logic adds unnecessary failure modes. Direct REST may be preferable for a narrow integration; MCP is not mandatory.
+
+### Authorization service unavailable
+
+**Scenario:** A tool invocation has valid arguments but the policy service times out before a repository write.
+
+**Recommended decision:** Fail closed: deny or suspend the operation until authorization can be established.
+
+**Reasoning and verification:** Fail-open behavior confuses absence of denial with permission. Verify that the tool was never invoked and record the policy failure.
