@@ -1,0 +1,92 @@
+name: Relay CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relay-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: relay_ci
+          POSTGRES_PASSWORD: relay_ci_disposable
+          POSTGRES_DB: relay_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relay_ci -d relay_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      ASPNETCORE_ENVIRONMENT: Testing
+      ConnectionStrings__Relay: Host=127.0.0.1;Port=5432;Database=relay_ci;Username=relay_ci;Password=relay_ci_disposable
+      RELAY_TEST_POSTGRES: Host=127.0.0.1;Port=5432;Database=relay_ci;Username=relay_ci;Password=relay_ci_disposable
+      Authentication__Google__ClientId: ""
+      Authentication__Google__ClientSecret: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies and EF tools
+        run: |
+          dotnet restore Relay.slnx
+          dotnet tool restore --tool-manifest dotnet-tools.json
+
+      - name: Build solution
+        run: dotnet build Relay.slnx --no-restore
+
+      - name: Apply migrations to disposable database
+        run: |
+          test -n "$RELAY_TEST_POSTGRES"
+          test "$ConnectionStrings__Relay" = "$RELAY_TEST_POSTGRES"
+          dotnet ef migrations script --idempotent --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --output "$RUNNER_TEMP/relay-ci-migrations.sql"
+          dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
+
+      - name: Run all tests
+        run: dotnet test Relay.slnx --no-build --logger trx
+
+      - name: Verify integration tests were not skipped
+        if: success()
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          reports = list(Path("tests/Relay.IntegrationTests/TestResults").glob("*.trx"))
+          if not reports:
+              raise SystemExit("Missing integration test results")
+          results = [result for report in reports
+                     for result in ET.parse(report).getroot().findall(".//{*}UnitTestResult")]
+          repository_tests = [r for r in results if ".Repositories." in r.get("testName", "")]
+          if len(repository_tests) < 7 or any(r.get("outcome") != "Passed" for r in repository_tests):
+              raise SystemExit("Expected at least seven passing PostgreSQL repository tests")
+          print(f"Verified {len(repository_tests)} passing repository tests")
+
+      - name: Publish test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relay-test-results
+          path: tests/**/TestResults/*.trx
+          if-no-files-found: warn
+          retention-days: 14
