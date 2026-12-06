@@ -1,6 +1,18 @@
 # Day 10 — Error Analysis
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+Failures are opportunities to understand system behavior rather than merely retry.
+
+## Business Story
+
+Imagine an agent repeatedly missing an important constraint despite producing polished answers.
+
+## Purpose of the Day
+
+Explore error classification, root-cause analysis and regression evidence.
 
 ## Contents
 

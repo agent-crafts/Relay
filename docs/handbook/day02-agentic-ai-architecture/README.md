@@ -1,6 +1,18 @@
 # Day 2 — Agentic AI Architecture
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+An agent is not just a model with a prompt. Its architecture determines what it can do, how it recovers and who remains in control.
+
+## Business Story
+
+Imagine Relay running an architect agent for several application features. Each feature should not need to know which AI provider is behind the runtime. A timeout or invalid plan should not turn into an uncontrolled operation.
+
+## Purpose of the Day
+
+Explore the execution controller, state, orchestration, contracts and independent validation gates that turn model decisions into controlled execution.
 
 ![WARNING: Recovery: A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.](images/callouts/01-warning.svg)
 
@@ -35,10 +47,7 @@
   - [Dependency injection and model abstraction](#dependency-injection-and-model-abstraction)
     - [Why the boundary matters](#why-the-boundary-matters)
   - [Reliability and recovery](#reliability-and-recovery)
-- [Day 2 practical lab — Microsoft Agent Framework](#day-2-practical-lab--microsoft-agent-framework)
-    - [Failure categories](#failure-categories)
-  - [Standalone framework example](#standalone-framework-example)
-  - [Current Relay implementation (M1–M2)](#current-relay-implementation-m1m2)
+- [Practical lab](#practical-lab)
 - [Relay engineering workflow](#relay-engineering-workflow)
 
 ## Day 2 — Designing agentic AI architectures
@@ -56,6 +65,8 @@ Coordinate context, models, tools, policies, state and metrics. Keep authorizati
 The controller establishes a run boundary, checks cancellation and budgets, routes model and tool calls and records outcomes. It can be an in-process component; a distributed service is not required.
 
 **Example:** Stop execution when the time budget expires, even if the model requests another action.
+
+The execution controller gives us a starting point. To understand how it governs work, we need to separate control decisions from the data being processed.
 
 ### Control plane and data plane
 
@@ -232,59 +243,10 @@ static string OperationKey(Guid runId, string stepId, string tool)
 
 **Compensating action:** An operation counteracting a completed side effect in a failed distributed workflow. It is not necessarily an exact rollback. For example, close a PR created by the run if policy permits; never delete a branch containing another user's work. Record and authorize compensation.
 
-## Day 2 practical lab — Microsoft Agent Framework
+## Practical lab
 
-#### Failure categories
+See [Lab.md](Lab.md) for implementation, commands and evidence.
 
-**Transient failures:** Temporary network or service errors; retry within a bounded policy.
-
-**Permanent failures:** Invalid credentials or denied permissions; correct or escalate rather than repeat.
-
-**Ambiguous failures:** The caller cannot determine whether an external operation succeeded; reconcile before retrying.
-
-**Example:** A timed-out write may already have created a resource. A timed-out read is generally safer to retry.
-
-### Standalone framework example
-
-The original lab demonstrates a read-only planner. Use compatible versions of Microsoft.Agents.AI, Microsoft.Extensions.AI.OpenAI and OpenAI. Review the official quickstart before selecting versions.
-
-```csharp
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-using OpenAI;
-
-var key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
-    ?? throw new InvalidOperationException("Missing API key");
-var model = Environment.GetEnvironmentVariable("OPENAI_MODEL")
-    ?? throw new InvalidOperationException("Missing model ID");
-IChatClient client = new OpenAIClient(key).GetChatClient(model).AsIChatClient();
-AIAgent planner = client.AsAIAgent(
-    instructions: "Produce plans only. Identify risks and tests. Do not invent repository contents.",
-    name: "RelayPlanner");
-var result = await planner.RunAsync("Plan correlation ID support for a .NET application.");
-Console.WriteLine(result);
-```
-
-Expected: a plan covering correlation ID definition, middleware, logging, outbound propagation and tests. Actual output varies. No file-writing tools are exposed.
-
-### Current Relay implementation (M1–M2)
-
-See [runtime architecture](../../agentic-foundation.md) and [console sample](../../../samples/Relay.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
-
-![Relay runtime architecture](images/relay-runtime.svg)
-
-Application code uses only AgentDefinition, AgentRunRequest, AgentRunResult and IAgentRuntime. The sample composition root configures OpenAI and calls AddAgenticAI. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
-
-Set OPENAI_API_KEY and OPENAI_MODEL locally. Never commit secrets. API billing is separate from ChatGPT subscriptions.
-
-```bash
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
-dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed notification system."
-```
-
-Live execution was confirmed by the project owner. Full unit-test results have not been independently verified.
 
 ## Relay engineering workflow
 

@@ -1,6 +1,18 @@
 # Day 4 — Tool Calling And Environment
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
+
+## Summary
+
+An agent can reason about a repository, but reasoning alone cannot retrieve a file. Tools bridge that gap.
+
+## Business Story
+
+Imagine asking Atlas to analyze GitHub issue #11. Without an authorized connection, it must rely on information an engineer supplies. With a controlled read tool, it could gather evidence itself. Giving it that ability also creates a new responsibility: deciding what it may access.
+
+## Purpose of the Day
+
+Begin with the environment and tool anatomy, then follow a tool request through discovery, selection, validation and execution. Native C# functions and MCP illustrate different integration boundaries.
 
 ![NOTE: Version awareness: Verify the MCP protocol revision and SDK compatibility before adopting wire-level examples.](images/callouts/01-note.svg)
 
@@ -86,6 +98,8 @@ For example, get_github_issue accepts an owner, repository and issue number. Its
 Categories can overlap. A migration against a disposable CI database has a different risk profile from a production migration. Read operations can expose sensitive information or trigger operational side effects such as audit logging.
 
 ![DANGER: Read-only is not risk-free: Retrieved content may contain confidential data or prompt injection. Apply authorization, data minimization and untrusted-content handling even to read-only tools.](images/callouts/04-caution.svg)
+
+Knowing which tools exist is only half the story. We now need to follow the boundary between a model requesting an action and the runtime actually performing it.
 
 ### Tool calling versus tool execution
 
