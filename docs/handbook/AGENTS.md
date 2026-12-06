@@ -22,3 +22,7 @@ Use actual SVG callout cards embedded as Markdown images, not native GitHub aler
 ## Progress and verification
 
 Update outline.md after every completed lesson, practical lab, assessment or verified milestone. Track theory, implementation, verification and assessment independently. Do not mark planned content complete. Verify relative links, table of contents anchors and diagrams when possible; report unverified results. Consult official versioned documentation for technical claims and exam objectives. Keep credentials out of examples and repository files. Do not merge before successful CI and explicit owner authorization.
+
+## Daily practice chapters
+
+Every day must contain Practice.md, separate from README.md theory. Include business problem, issue or case context, requirements, architecture decisions, implementation steps, relevant code and commands, acceptance criteria, failure scenarios, verification evidence and limitations. Link actual repository files and issues. Use the same SVG callout standard. Mark future labs as planned; never invent issue IDs, implementation or results. Keep the outline synchronized with practice status.

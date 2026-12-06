@@ -1,0 +1,42 @@
+# Day 04 — Practice: Atlas repository intelligence
+
+[Theory](README.md) · [Progress tracker](../outline.md)
+
+**Status:** In progress; offline lab merged, live tool integration pending
+
+## Business problem
+
+Analyze a real GitHub issue and repository context without manual copying.
+
+## Implementation and investigation steps
+
+1. Run native function lab.
+2. Discover actual GitHub read tool contracts.
+3. Decide REST/native or MCP integration.
+4. Authorize repository reads.
+5. Invoke from playground.
+6. Verify evidence.
+
+## Acceptance criteria
+
+- Atlas reads issue #11 and relevant files.
+- Denies writes and unauthorized repositories.
+- Reports failures accurately.
+
+## Verification and evidence
+
+
+
+## Existing code and execution
+
+[NativeFunctionLab.cs](../../../samples/Relay.Agentic.Console/NativeFunctionLab.cs) and [Program.cs](../../../samples/Relay.Agentic.Console/Program.cs) were merged in [PR #15](https://github.com/agent-crafts/Relay/pull/15). [CI run #7](https://github.com/agent-crafts/Relay/actions/runs/47656706983) passed build and automated tests before merge; direct lab execution remains unverified.
+
+```bash
+dotnet run --project samples/Relay.Agentic.Console -- --lab-01
+```
+
+Expected: function metadata and JSON schema, zero calls after creation, result 42, one call after invocation. Capture actual output before marking verified.
+
+## Target business case
+
+[Issue #11](https://github.com/agent-crafts/Relay/issues/11) is a closed historical CI issue suitable for read-only analysis. The target Atlas prompt is: Read issue #11, inspect relevant repository files and propose an implementation architecture grounded in evidence. No GitHub connection or tool permissions have been approved for this implementation yet. Test denied writes, missing issues, unavailable service and untrusted issue content. Do not invent tool execution results.

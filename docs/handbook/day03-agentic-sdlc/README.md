@@ -1,6 +1,6 @@
 # Day 3 — Agentic SDLC
 
-[Progress outline](../outline.md) · [Handbook index](../README.md)
+[Progress outline](../outline.md) · [Handbook index](../README.md) · [Practice](Practice.md)
 
 ![DANGER: Quality gates: Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.](images/callouts/01-caution.svg)
 
@@ -23,11 +23,7 @@
   - [Planner–Executor–Reviewer pattern](#plannerexecutorreviewer-pattern)
   - [Traceability](#traceability)
   - [Day 3 takeaways](#day-3-takeaways)
-- [Day 3 practical lab — Continuous integration and engineering quality gates](#day-3-practical-lab--continuous-integration-and-engineering-quality-gates)
-  - [Objective and actual execution](#objective-and-actual-execution)
-  - [Implementation and isolation](#implementation-and-isolation)
-  - [Evidence-driven regression analysis](#evidence-driven-regression-analysis)
-  - [Governance and remaining risks](#governance-and-remaining-risks)
+- [Practical lab](#practical-lab)
 
 ## Day 3 — Agentic Software Development Lifecycle
 
@@ -186,47 +182,10 @@ A traceable change connects issue, design decision, commit, test result, pull re
 
 Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
 
-## Day 3 practical lab — Continuous integration and engineering quality gates
+## Practical lab
 
-### Objective and actual execution
+See [Practice.md](Practice.md) for implementation, commands and evidence.
 
-[Issue #11](https://github.com/agent-crafts/Relay/issues/11) defined the requirements and acceptance criteria for automated validation of Relay. [PR #13](https://github.com/agent-crafts/Relay/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
-
-Atlas, Forge and Sentinel were configured as specialized architect, developer and reviewer agents. The actual repository changes were performed through ChatGPT's GitHub integration under human direction, not by autonomous Relay agents. This distinction matters: role configuration does not establish tool access or automated orchestration.
-
-### Implementation and isolation
-
-The implemented workflow is [ci.yml](../../../.github/workflows/ci.yml). It runs on pull requests targeting main, uses Ubuntu 24.04 and .NET 10, grants contents read permission, cancels superseded runs for the same PR and limits execution to 20 minutes. A disposable PostgreSQL 17 service is provisioned for each job. Both database connection variables target that service; no production credentials are required.
-
-The following commands are excerpts from the implemented workflow:
-
-```bash
-dotnet restore Relay.slnx
-dotnet tool restore --tool-manifest dotnet-tools.json
-dotnet build Relay.slnx --no-restore
-dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
-dotnet test Relay.slnx --no-build --logger trx
-```
-
-The workflow also generates an idempotent migration script before applying migrations, checks that both connection variables match, verifies at least seven repository tests passed, and uploads TRX reports even on failure. The service container is removed after execution. Database isolation is a job-level boundary; individual repository tests also use transactions and independent test data where applicable.
-
-### Evidence-driven regression analysis
-
-| Run | Passed | Failed | Skipped |
-|---|---:|---:|---:|
-| [1](https://github.com/agent-crafts/Relay/actions/runs/47638046352) | 56 | 3 | 0 |
-| [2](https://github.com/agent-crafts/Relay/actions/runs/47638426064) | 58 | 1 | 0 |
-| [3](https://github.com/agent-crafts/Relay/actions/runs/47639376178) | 59 | 0 | 0 |
-
-The first run exposed obsolete toast selectors after consolidation into the shared notification component. Tests were updated to expect the actual data-toast attribute while retaining role and message checks. The second run exposed obsolete roster edit/delete links after management actions moved to the agent profile. The corrected test verifies the profile link, absence of edit/delete links on cards, presence of those links on the profile, and playground entry points on both surfaces. Existing lifecycle operations remain tested.
-
-The final run verified all 59 tests, including seven PostgreSQL repository tests, and published results. PR #13 was squash merged as commit 198abc7 and issue #11 was closed. The merged revision itself has not been independently rerun.
-
-### Governance and remaining risks
-
-A required Build and test status check on main, with no bypass and up-to-date branches, was recommended to the owner. Ruleset enforcement was not independently verified. CI is implemented; continuous deployment is outside this lab. The logs also reported known vulnerabilities in HtmlSanitizer 9.0.892 and AngleSharp 0.17.1, plus deprecated action runtime warnings. These remain outstanding and passing tests do not establish security.
-
-**Key lesson:** Agents propose, systems verify, and humans govern. Execution evidence is stronger than an unverified model claim, but a passing suite establishes only the checks actually performed.
 
 ## Scenario-based architecture review
 
