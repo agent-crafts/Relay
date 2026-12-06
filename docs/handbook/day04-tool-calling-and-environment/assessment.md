@@ -95,3 +95,23 @@ A tool returns a successful transport response containing a business error. Whic
 - **D.** Treat transport success as business success.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Explanation |
+| --- | --- | --- |
+| 1 | **A** | Filter the exposed capabilities and enforce authorization at invocation. Discovery is not permission. |
+| 2 | **B, C** | Contract validation and authorization are independent controls; valid arguments do not establish permission. |
+| 3 | **B** | Function registration exposes metadata. The function executes only when invoked. |
+| 4 | **A** | Reject incompatible arguments at schema or binding validation before execution. |
+| 5 | **D** | Semantic validation checks business rules beyond structural validity. |
+| 6 | **C** | Fail closed when authorization cannot be established; do not execute the operation. |
+| 7 | **B** | MCP supports reusable remote capabilities across compatible hosts, but explicit access controls remain necessary. |
+| 8 | **A** | A JSON-RPC response ID correlates a response with its request; it does not guarantee idempotency or authorization. |
+| 9 | **D** | Tenant identity must come from trusted authenticated execution context rather than model-generated arguments. |
+| 10 | **C** | Transport success does not establish business success. Inspect the tool result contract and its error information. |
+
+</details>
