@@ -11,7 +11,7 @@ public sealed class NativeToolContractTests
     {
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task");
 
-        Assert.Null(request.NativeTools);
+        Assert.Null(request.Tools);
     }
 
     [Fact]
@@ -21,9 +21,12 @@ public sealed class NativeToolContractTests
         Func<string> handler = () => { calls++; return "team"; };
         var definition = new NativeToolDefinition("get_engineering_team", "Read team members", handler);
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task",
-            NativeTools: [definition]);
+            Tools: [definition]);
 
-        Assert.Same(definition, Assert.Single(request.NativeTools!));
+        Assert.Same(definition, Assert.Single(request.Tools!));
+        Assert.IsAssignableFrom<ToolDefinition>(definition);
+        Assert.Equal("get_engineering_team", definition.Name);
+        Assert.Equal("Read team members", definition.Description);
         Assert.Same(handler, definition.Handler);
         Assert.Equal(0, calls);
     }
