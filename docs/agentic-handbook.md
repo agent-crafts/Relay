@@ -99,6 +99,15 @@ This living handbook covers Days 1–4 and evolves alongside Relay. Architectura
     - [Native C# functions and generated metadata](#native-c-functions-and-generated-metadata)
     - [Tool result contracts](#tool-result-contracts)
     - [Tool calling versus structured output](#tool-calling-versus-structured-output)
+  - [Part 3 — Tool execution, middleware and invocation pipeline](#part-3--tool-execution-middleware-and-invocation-pipeline)
+    - [Tool invocation and execution host](#tool-invocation-and-execution-host)
+    - [Cross-cutting concerns and middleware](#cross-cutting-concerns-and-middleware)
+    - [Invocation pipeline](#invocation-pipeline)
+    - [Short-circuiting](#short-circuiting)
+    - [Pre-execution and post-execution processing](#pre-execution-and-post-execution-processing)
+    - [Tool execution context](#tool-execution-context)
+    - [Automatic versus manual function invocation](#automatic-versus-manual-function-invocation)
+    - [Framework integration and next practical step](#framework-integration-and-next-practical-step)
 - [Glossary](#glossary)
 - [Milestone progress](#milestone-progress)
 - [References](#references)
@@ -1016,6 +1025,102 @@ Keep raw exceptions, credentials and sensitive internal details out of model-vis
 Tool calling requests an external capability and may produce side effects when executed. Structured output produces machine-readable response data for an application or other consumer; generation alone does not invoke code. Atlas could retrieve issue #11 using a tool and then return a typed architecture assessment. Structured output is covered more deeply in M4.
 
 > **Important note:** Neither schema-constrained tool arguments nor structured responses establish factual correctness, authorization or successful external execution.
+
+
+### Part 3 — Tool execution, middleware and invocation pipeline
+
+#### Tool invocation and execution host
+
+**Tool invocation:** Invoking a specific tool with supplied arguments within an execution context and obtaining its outcome.
+
+**Execution host:** The trusted software environment responsible for invoking tools, managing resources, enforcing applicable policies and returning results.
+
+A model-generated call is a request, not evidence of execution. Function resolution identifies a registered capability; argument binding maps structured values to typed parameters; the invocation mechanism runs the applicable policies and implementation, then returns the outcome. Record requested, executed and succeeded as distinct states. Execution may occur in a local C# function, remote API, MCP server, isolated worker or background service. In-process execution is not inherently safe: native code may access files, databases and environment variables.
+
+#### Cross-cutting concerns and middleware
+
+**Cross-cutting concerns:** Responsibilities applying across multiple operations that benefit from consistent management rather than duplication.
+
+**Middleware:** A composable component intercepting an operation to perform processing before, after or instead of forwarding to the next component.
+
+Logging, authorization, validation, approval, timeouts, rate limits, telemetry and error classification are common concerns. Keep domain-specific rules in their appropriate domain or integration boundary. Centralized interception reduces duplication but does not eliminate the need for resource-specific authorization.
+
+A conceptual C# middleware pattern:
+
+```csharp
+public async Task<TResult> InvokeAsync<TResult>(
+    Func<CancellationToken, Task<TResult>> next,
+    CancellationToken cancellationToken)
+{
+    logger.LogInformation("Tool invocation started");
+
+    var stopwatch = Stopwatch.StartNew();
+
+    try
+    {
+        return await next(cancellationToken);
+    }
+    finally
+    {
+        logger.LogInformation(
+            "Tool invocation finished in {Elapsed} ms",
+            stopwatch.ElapsedMilliseconds);
+    }
+}
+```
+
+This illustrative excerpt assumes a logger and appropriate imports. It is not a proposed custom Relay middleware framework and has not been compiled or executed.
+
+> **Important note:** Reuse suitable Microsoft Agent Framework and Microsoft.Extensions.AI interception mechanisms before introducing custom abstractions.
+
+#### Invocation pipeline
+
+**Definition:** An ordered composition of processing stages through which an invocation passes before, during and after execution.
+
+![Invocation pipeline](images/agentic/day4-invocation.svg)
+
+A conceptual pipeline resolves the call, establishes trusted execution context, validates arguments, authorizes the operation, checks approval and business preconditions, applies execution controls, invokes the tool, sanitizes and classifies results, records outcomes and returns evidence to the model. Observability, error handling and deadlines may wrap the entire pipeline. Authorization must precede sensitive resource lookups; mutable preconditions must be enforced at the operation boundary. This is not an approved Relay implementation or a mandatory framework stage order.
+
+#### Short-circuiting
+
+**Definition:** Terminating an invocation pipeline before reaching the underlying implementation when a required condition is not satisfied.
+
+Invalid arguments or denied authorization must prevent execution. Missing required approval can suspend execution; resumption requires a trusted approval bound to the intended operation and revalidation of relevant conditions. Do not treat an unavailable authorization service as permission.
+
+> **Important note — Fail closed:** Deny or suspend operations when required authorization or approval cannot be established.
+
+#### Pre-execution and post-execution processing
+
+Pre-execution processing occurs before the underlying operation, including validation, authorization, approval and budget checks. Post-execution processing handles returned outcomes or failures, including output sanitization, error classification and audit evidence. Duration measurement, audit logging and budget accounting can span both phases.
+
+A network timeout after a create-PR request does not prove that no PR was created. Reconcile external state before retrying an operation with potentially duplicated effects.
+
+#### Tool execution context
+
+**Definition:** Trusted runtime information associated with an invocation, used to enforce policies, correlate execution and manage resources.
+
+| Model-generated arguments | Host-controlled context |
+|---|---|
+| Repository owner | Authenticated user identity |
+| Repository name | Agent identity |
+| Issue number | Run and invocation identifiers |
+| Other business parameters | Permissions, cancellation and budget |
+
+Establish identity and permissions through trusted authentication, configuration and runtime state. Never allow model-generated fields such as admin=true to elevate privileges. Avoid exposing credentials to the model.
+
+> **Important note:** Model-generated arguments are untrusted input; execution identity and permissions must originate from trusted components.
+
+#### Automatic versus manual function invocation
+
+**Automatic invocation:** A framework-managed mechanism that detects function calls, invokes registered functions, returns results to the model and manages continuation.
+
+**Manual invocation:** An application-managed approach that explicitly processes requests, invokes tools and supplies results to subsequent model calls.
+
+Automatic invocation reduces boilerplate and maintenance; manual invocation may be appropriate for specialized control requirements. Neither mode automatically guarantees authorization, bounded execution or safe side effects. Relay's proposed direction is framework-managed invocation with application-specific policies, subject to verification of the actual installed framework extension points. No custom invocation engine or new contracts have been approved.
+
+#### Framework integration and next practical step
+
+Inspect the installed Microsoft Agent Framework and Microsoft.Extensions.AI APIs before choosing interception mechanisms. Distinguish model-call interception, agent-run interception and individual function-invocation interception: they have different scopes. A model-call interceptor alone is not a reliable per-tool authorization boundary. The next practical step is a small native function in the existing console sample, with actual invocation evidence, cancellation and denied-operation tests, before extending the generic Relay runtime. No Day 4 implementation or verification has yet occurred.
 
 
 ## Glossary
