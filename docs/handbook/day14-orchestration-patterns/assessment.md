@@ -8,18 +8,18 @@ Original GH-600-style practice questions for Day 14. These are not official exam
 
 Implementation depends on an approved design. What should the engineering team do?
 
-A. Allow implementation before approval.
-B. Use handoffs without tracking prerequisites.
-C. Sequence dependent tasks and parallelize independent checks.
-D. Start every task concurrently.
+- **A.** Allow implementation before approval.
+- **B.** Use handoffs without tracking prerequisites.
+- **C.** Sequence dependent tasks and parallelize independent checks.
+- **D.** Start every task concurrently.
 
 ## Question 2 — Multiple select
 
 In the same business scenario, which two controls should the team apply? **Select two.**
 
-A. Define failure propagation
-B. Ignore prerequisite failures
-C. Retry indefinitely
-D. Represent dependencies
+- **A.** Define failure propagation
+- **B.** Ignore prerequisite failures
+- **C.** Retry indefinitely
+- **D.** Represent dependencies
 
 Submit your selections before reviewing the reasoning with your instructor.

@@ -42,3 +42,5 @@ Each day must include assessment.md with original business scenarios and questio
 ### Exam-style assessment format
 
 Use original GH-600-aligned English scenario questions with single-choice and multiple-select options, explicit selection counts, realistic constraints and plausible distractors. Test decisions rather than definitions. Vary correct option positions. Keep answers separate from the learner-facing questions. Verify alignment with the official study guide before expanding each assessment; never claim access to actual exam items.
+
+Render every assessment option as a separate Markdown bullet with a bold letter (for example, `- **A.** Option text`). Never use consecutive plain-text lettered lines, which GitHub Markdown can collapse into one paragraph.
