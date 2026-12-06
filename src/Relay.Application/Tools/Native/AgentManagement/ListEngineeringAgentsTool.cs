@@ -1,7 +1,7 @@
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
 
-namespace Relay.Application.Tools.NativeTools.AgentManagement;
+namespace Relay.Application.Tools.Native.AgentManagement;
 
 internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : INativeToolDefinition
 {
