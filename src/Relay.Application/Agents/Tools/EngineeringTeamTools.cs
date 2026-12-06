@@ -3,7 +3,7 @@ using Relay.Application.Agents.Queries;
 
 namespace Relay.Application.Agents.Tools;
 
-internal sealed class EngineeringTeamTools(ListAgentsHandler listAgents)
+internal sealed class EngineeringTeamTools(ListAgentsHandler listAgents) : INativeToolDefinition
 {
     public NativeToolDefinition GetDefinition() => new(
         Name: "get_engineering_team",

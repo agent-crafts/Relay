@@ -65,3 +65,7 @@ For documentation-only changes, review accuracy, links and the diff; a runtime b
 5. Update relevant authoritative documentation when behavior or decisions change. Do not duplicate requirements in multiple documents or create tracking issues/boards without an agreed workflow.
 
 Write repository documentation, code-facing content and PRs in English. Distinguish implemented behavior, proposed requirements, and prototype behavior. A merged PR is not proof of deployment or release.
+
+## Native tools
+
+Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
