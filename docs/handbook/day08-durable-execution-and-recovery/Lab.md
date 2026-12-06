@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Learn to reconcile external state and recover without duplicating effects.
+
+## Business story
+
+Illustrative business scenario: A network failure interrupts an engineering operation. The team cannot tell whether the remote action already succeeded.
+
+## Purpose of the day
+
+Learn to reconcile external state and recover without duplicating effects. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Avoid duplicate effects after an interrupted run.

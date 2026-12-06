@@ -4,6 +4,18 @@
 
 **Status:** Runtime implemented; live inference owner-confirmed
 
+## Summary
+
+Understand the runtime boundary and run an agent through a reusable application contract.
+
+## Business story
+
+Illustrative business scenario: A team needs architecture advice repeatedly, but does not want every application feature to depend directly on an AI provider. Relay needs a reusable way to run an architect agent.
+
+## Purpose of the day
+
+Understand the runtime boundary and run an agent through a reusable application contract. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Provide a reusable runtime boundary for architecture analysis.

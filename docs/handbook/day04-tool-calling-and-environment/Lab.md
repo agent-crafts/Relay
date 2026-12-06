@@ -4,6 +4,18 @@
 
 **Status:** In progress; offline lab merged, live tool integration pending
 
+## Summary
+
+Understand how tools connect an agent to external systems and how the runtime controls access.
+
+## Business story
+
+Illustrative business scenario: Atlas is asked to design a solution for GitHub issue #11. Today, an engineer must copy the issue and relevant code into the conversation. The target is for Atlas to retrieve that evidence itself, without permission to change the repository.
+
+## Purpose of the day
+
+Understand how tools connect an agent to external systems and how the runtime controls access. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Analyze a real GitHub issue and repository context without manual copying.

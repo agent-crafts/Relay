@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Learn to tune one variable at a time and compare quality, cost and latency.
+
+## Business story
+
+Illustrative business scenario: Atlas produces acceptable plans, but some are unnecessarily expensive or slow. The team wants measurable improvement.
+
+## Purpose of the day
+
+Learn to tune one variable at a time and compare quality, cost and latency. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Improve quality without unnecessary cost or latency.

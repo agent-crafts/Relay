@@ -4,6 +4,18 @@
 
 **Status:** Implemented and verified in PR CI
 
+## Summary
+
+Understand how independent build and test evidence protects the main branch.
+
+## Business story
+
+Actual project case: A developer opens a pull request. The code looks reasonable, but nobody knows whether it builds or works against PostgreSQL. Relay issue #11 addressed this problem by introducing automated CI.
+
+## Purpose of the day
+
+Understand how independent build and test evidence protects the main branch. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Prevent unverified engineering changes from merging.

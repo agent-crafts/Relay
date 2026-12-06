@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Learn to produce structured proposals and reject invalid or unauthorized plans.
+
+## Business story
+
+Illustrative business scenario: Atlas writes a useful architecture proposal, but Forge cannot reliably extract its requirements from free-form prose.
+
+## Purpose of the day
+
+Learn to produce structured proposals and reject invalid or unauthorized plans. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Make Atlas output machine-readable acceptance criteria.

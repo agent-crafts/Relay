@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Learn to retrieve relevant evidence within a bounded context budget.
+
+## Business story
+
+Illustrative business scenario: Atlas receives a question about a large repository. Sending every file would be expensive and distracting.
+
+## Purpose of the day
+
+Learn to retrieve relevant evidence within a bounded context budget. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Provide relevant repository knowledge without overloading model context.

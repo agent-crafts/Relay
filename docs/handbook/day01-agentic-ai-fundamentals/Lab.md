@@ -4,6 +4,18 @@
 
 **Status:** Illustrative case; execution not verified
 
+## Summary
+
+Learn how a bounded agent investigates a problem without making unsafe changes.
+
+## Business story
+
+Illustrative business scenario: A developer receives a 401 error just before a release. Instead of guessing or changing credentials, an agent helps investigate the available evidence.
+
+## Purpose of the day
+
+Learn how a bounded agent investigates a problem without making unsafe changes. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Diagnose HTTP 401 without changing production configuration.

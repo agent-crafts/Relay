@@ -4,6 +4,18 @@
 
 **Status:** Planned — not implemented or verified
 
+## Summary
+
+Learn to classify failures, reproduce them and create regression cases.
+
+## Business story
+
+Illustrative business scenario: An agent misses a requirement despite producing a polished answer. The team needs to understand the cause rather than simply retry.
+
+## Purpose of the day
+
+Learn to classify failures, reproduce them and create regression cases. The business value is a more reliable, evidence-driven engineering workflow.
+
 ## Business problem
 
 Identify why a proposal misses a requirement or selects an incorrect tool.
