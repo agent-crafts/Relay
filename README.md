@@ -14,29 +14,13 @@ Relay aims to turn engineering goals into verifiable outcomes through a team of 
 
 Agent Studio configures agents and their versions. Office and Team Directory represent the operational engineering team. Configuration and operational execution remain distinct.
 
-## Architecture
+## Target Architecture
 
 Relay uses .NET 10, ASP.NET Core MVC, PostgreSQL, Microsoft Agent Framework, and Microsoft.Extensions.AI. Its reusable agent runtime separates application-facing contracts from framework and provider implementation details.
 
 The following diagram describes the **target architecture**, not a claim that all capabilities already exist.
 
-```mermaid
-flowchart TD
-    H[Human: goals and approvals] --> O[Relay Orchestrator]
-    O --> A[Atlas: Architect]
-    O --> F[Forge: Developer]
-    O --> S[Sentinel: Reviewer]
-    A --> R[Relay.Agentic Runtime]
-    F --> R
-    S --> R
-    R --> T[Tool Integration / MCP]
-    T --> G[GitHub]
-    T --> C[CI systems]
-    T --> X[Files and APIs]
-    R --- M[Sessions and memory]
-    R --- V[Evaluation and observability]
-    R --- P[Permissions and guardrails]
-```
+![Relay target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/relay-target-architecture.svg)
 
 The orchestrator, tool integration, persistent memory, and governance capabilities in this diagram are planned. Human approvals and least-privilege access must be enforced before sensitive operations are enabled.
 
