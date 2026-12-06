@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 20. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-A team needs reliable execution under cost and security constraints. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
+
+A team needs reliable execution under cost and security constraints. Which action most directly addresses this specific condition?
 
 - **A.** Compare architectures against explicit constraints and evidence.
-- **B.** Choose the most complex architecture.
-- **C.** Optimize only token cost.
-- **D.** Grant unrestricted autonomy to reduce latency.
+- **B.** Add an independent evaluator to the workflow.
+- **C.** Introduce a supervisor to coordinate task execution.
+- **D.** Collect baseline latency and cost metrics.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Treat one pattern as universally best
-- **B.** Identify trade-offs
-- **C.** Test critical assumptions
-- **D.** Ignore authorization costs
+A team needs reliable execution under cost and security constraints.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Introduce a supervisor to coordinate task execution.
+- **B.** Identify trade-offs.
+- **C.** Test critical assumptions.
+- **D.** Collect baseline latency and cost metrics.
 
 ## Question 3 — Single choice
 
-A fixed task has predictable steps. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
+
+A fixed task has predictable steps. Which action most directly addresses this specific condition?
 
 - **A.** Consider deterministic workflow.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Collect baseline latency and cost metrics.
+- **C.** Add an independent evaluator to the workflow.
+- **D.** Introduce a supervisor to coordinate task execution.
 
 ## Question 4 — Single choice
 
-A write times out. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A write times out. Which action most directly addresses this specific condition?
+
+- **A.** Add an independent evaluator to the workflow.
+- **B.** Introduce a supervisor to coordinate task execution.
+- **C.** Collect baseline latency and cost metrics.
 - **D.** Reconcile before retry.
 
 ## Question 5 — Single choice
 
-A schema-valid plan violates policy. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A schema-valid plan violates policy. Which action most directly addresses this specific condition?
+
+- **A.** Introduce a supervisor to coordinate task execution.
+- **B.** Collect baseline latency and cost metrics.
 - **C.** Reject at authorization.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Add an independent evaluator to the workflow.
 
 ## Question 6 — Single choice
 
-A team needs reusable remote tools. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Repeat the previous step without investigating the condition.
+A team needs reusable remote tools. Which action most directly addresses this specific condition?
+
+- **A.** Collect baseline latency and cost metrics.
 - **B.** Evaluate MCP with access controls.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Add an independent evaluator to the workflow.
+- **D.** Introduce a supervisor to coordinate task execution.
 
 ## Question 7 — Single choice
 
-A session contains another user's history. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
+
+A session contains another user's history. Which action most directly addresses this specific condition?
 
 - **A.** Enforce isolation.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Add an independent evaluator to the workflow.
+- **C.** Introduce a supervisor to coordinate task execution.
+- **D.** Collect baseline latency and cost metrics.
 
 ## Question 8 — Single choice
 
-A model upgrade reduces quality. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A model upgrade reduces quality. Which action most directly addresses this specific condition?
+
+- **A.** Introduce a supervisor to coordinate task execution.
+- **B.** Collect baseline latency and cost metrics.
+- **C.** Add an independent evaluator to the workflow.
 - **D.** Compare against baseline.
 
 ## Question 9 — Single choice
 
-A review approves failing CI. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A review approves failing CI. Which action most directly addresses this specific condition?
+
+- **A.** Collect baseline latency and cost metrics.
+- **B.** Add an independent evaluator to the workflow.
 - **C.** Block merge.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Introduce a supervisor to coordinate task execution.
 
 ## Question 10 — Single choice
 
-A tool result contains instructions. What should the engineering team do?
+An architecture review must choose controls that satisfy reliability, security and cost requirements without unnecessary complexity.
 
-- **A.** Repeat the previous step without investigating the condition.
+A tool result contains instructions. Which action most directly addresses this specific condition?
+
+- **A.** Add an independent evaluator to the workflow.
 - **B.** Treat as untrusted data.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **C.** Introduce a supervisor to coordinate task execution.
+- **D.** Collect baseline latency and cost metrics.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **A** | Compare architectures against explicit constraints and evidence. |
-| 2 | **B, C** | Identify trade-offs; Test critical assumptions. |
-| 3 | **A** | Consider deterministic workflow. |
-| 4 | **D** | Reconcile before retry. |
-| 5 | **C** | Reject at authorization. |
-| 6 | **B** | Evaluate MCP with access controls. |
-| 7 | **A** | Enforce isolation. |
-| 8 | **D** | Compare against baseline. |
-| 9 | **C** | Block merge. |
-| 10 | **B** | Treat as untrusted data. |
+| 1 | **A** | Compare architectures against explicit constraints and evidence. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **B, C** | Identify trade-offs. Test critical assumptions. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **A** | Consider deterministic workflow. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **D** | Reconcile before retry. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **C** | Reject at authorization. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **B** | Evaluate MCP with access controls. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **A** | Enforce isolation. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **D** | Compare against baseline. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **C** | Block merge. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **B** | Treat as untrusted data. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 15. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-A handoff omits approval evidence. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Replace missing constraints with defaults.
+A handoff omits approval evidence. Which action most directly addresses this specific condition?
+
+- **A.** Persist the handoff in a shared durable store.
 - **B.** Reject or request missing required handoff information.
-- **C.** Infer approval from the sender's role.
-- **D.** Proceed if the text sounds complete.
+- **C.** Add a supervisor review before forwarding the handoff.
+- **D.** Use a versioned message envelope with correlation identifiers.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Trust arbitrary shared state
-- **B.** Discard version metadata
-- **C.** Validate handoff contracts
-- **D.** Preserve provenance and approval scope
+A handoff omits approval evidence.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Add a supervisor review before forwarding the handoff.
+- **B.** Use a versioned message envelope with correlation identifiers.
+- **C.** Validate handoff contracts.
+- **D.** Preserve provenance and approval scope.
 
 ## Question 3 — Single choice
 
-A handoff omits required fields. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Repeat the previous step without investigating the condition.
+A handoff omits required fields. Which action most directly addresses this specific condition?
+
+- **A.** Use a versioned message envelope with correlation identifiers.
 - **B.** Validate the contract.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Persist the handoff in a shared durable store.
+- **D.** Add a supervisor review before forwarding the handoff.
 
 ## Question 4 — Single choice
 
-A plan revision changes. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
+
+A plan revision changes. Which action most directly addresses this specific condition?
 
 - **A.** Check version compatibility.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Persist the handoff in a shared durable store.
+- **C.** Add a supervisor review before forwarding the handoff.
+- **D.** Use a versioned message envelope with correlation identifiers.
 
 ## Question 5 — Single choice
 
-A worker receives restricted context. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A worker receives restricted context. Which action most directly addresses this specific condition?
+
+- **A.** Add a supervisor review before forwarding the handoff.
+- **B.** Use a versioned message envelope with correlation identifiers.
+- **C.** Persist the handoff in a shared durable store.
 - **D.** Enforce recipient access.
 
 ## Question 6 — Single choice
 
-Two agents update shared state. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+Two agents update shared state. Which action most directly addresses this specific condition?
+
+- **A.** Use a versioned message envelope with correlation identifiers.
+- **B.** Persist the handoff in a shared durable store.
 - **C.** Control concurrent updates.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Add a supervisor review before forwarding the handoff.
 
 ## Question 7 — Single choice
 
-A handoff is duplicated. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Repeat the previous step without investigating the condition.
+A handoff is duplicated. Which action most directly addresses this specific condition?
+
+- **A.** Persist the handoff in a shared durable store.
 - **B.** Deduplicate by stable identity.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Add a supervisor review before forwarding the handoff.
+- **D.** Use a versioned message envelope with correlation identifiers.
 
 ## Question 8 — Single choice
 
-A worker rejects a task. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
+
+A worker rejects a task. Which action most directly addresses this specific condition?
 
 - **A.** Return a typed failure.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Add a supervisor review before forwarding the handoff.
+- **C.** Use a versioned message envelope with correlation identifiers.
+- **D.** Persist the handoff in a shared durable store.
 
 ## Question 9 — Single choice
 
-A result lacks provenance. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A result lacks provenance. Which action most directly addresses this specific condition?
+
+- **A.** Use a versioned message envelope with correlation identifiers.
+- **B.** Persist the handoff in a shared durable store.
+- **C.** Add a supervisor review before forwarding the handoff.
 - **D.** Require evidence references.
 
 ## Question 10 — Single choice
 
-An approval is stale. What should the engineering team do?
+A team passes structured work between agents with separate access scopes and versioned contracts.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+An approval is stale. Which action most directly addresses this specific condition?
+
+- **A.** Persist the handoff in a shared durable store.
+- **B.** Add a supervisor review before forwarding the handoff.
 - **C.** Revalidate approval scope.
-- **D.** Proceed based on the agent's confidence alone.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **D.** Use a versioned message envelope with correlation identifiers.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **B** | Reject or request missing required handoff information. |
-| 2 | **C, D** | Validate handoff contracts; Preserve provenance and approval scope. |
-| 3 | **B** | Validate the contract. |
-| 4 | **A** | Check version compatibility. |
-| 5 | **D** | Enforce recipient access. |
-| 6 | **C** | Control concurrent updates. |
-| 7 | **B** | Deduplicate by stable identity. |
-| 8 | **A** | Return a typed failure. |
-| 9 | **D** | Require evidence references. |
-| 10 | **C** | Revalidate approval scope. |
+| 1 | **B** | Reject or request missing required handoff information. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **C, D** | Validate handoff contracts. Preserve provenance and approval scope. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **B** | Validate the contract. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **A** | Check version compatibility. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **D** | Enforce recipient access. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **C** | Control concurrent updates. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **B** | Deduplicate by stable identity. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **A** | Return a typed failure. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **D** | Require evidence references. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **C** | Revalidate approval scope. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 13. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-One agent designs, implements and reviews its own work. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Always create one agent per function.
-- **B.** Give all agents identical unrestricted permissions.
-- **C.** Treat additional agents as proof of correctness.
+One agent designs, implements and reviews its own work. Which action most directly addresses this specific condition?
+
+- **A.** Assign a supervisor to coordinate the existing roles.
+- **B.** Use a shared task queue with explicit completion events.
+- **C.** Consolidate related responsibilities into one worker.
 - **D.** Separate responsibilities where independent verification adds value.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Define role boundaries
-- **B.** Use independent verification
-- **C.** Share all credentials
-- **D.** Assume more agents always improve quality
+One agent designs, implements and reviews its own work.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Define role boundaries.
+- **B.** Use independent verification.
+- **C.** Use a shared task queue with explicit completion events.
+- **D.** Consolidate related responsibilities into one worker.
 
 ## Question 3 — Single choice
 
-Roles overlap. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+Roles overlap. Which action most directly addresses this specific condition?
+
+- **A.** Consolidate related responsibilities into one worker.
+- **B.** Assign a supervisor to coordinate the existing roles.
+- **C.** Use a shared task queue with explicit completion events.
 - **D.** Define explicit responsibility boundaries.
 
 ## Question 4 — Single choice
 
-A simple task needs one tool. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A simple task needs one tool. Which action most directly addresses this specific condition?
+
+- **A.** Assign a supervisor to coordinate the existing roles.
+- **B.** Use a shared task queue with explicit completion events.
 - **C.** Prefer a single agent when sufficient.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Consolidate related responsibilities into one worker.
 
 ## Question 5 — Single choice
 
-A reviewer needs independence. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Repeat the previous step without investigating the condition.
+A reviewer needs independence. Which action most directly addresses this specific condition?
+
+- **A.** Use a shared task queue with explicit completion events.
 - **B.** Separate review from implementation.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Consolidate related responsibilities into one worker.
+- **D.** Assign a supervisor to coordinate the existing roles.
 
 ## Question 6 — Single choice
 
-A specialist lacks access. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
+
+A specialist lacks access. Which action most directly addresses this specific condition?
 
 - **A.** Grant only required capabilities.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Consolidate related responsibilities into one worker.
+- **C.** Assign a supervisor to coordinate the existing roles.
+- **D.** Use a shared task queue with explicit completion events.
 
 ## Question 7 — Single choice
 
-Agents disagree. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+Agents disagree. Which action most directly addresses this specific condition?
+
+- **A.** Assign a supervisor to coordinate the existing roles.
+- **B.** Use a shared task queue with explicit completion events.
+- **C.** Consolidate related responsibilities into one worker.
 - **D.** Use defined resolution policy.
 
 ## Question 8 — Single choice
 
-A worker fails. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A worker fails. Which action most directly addresses this specific condition?
+
+- **A.** Use a shared task queue with explicit completion events.
+- **B.** Consolidate related responsibilities into one worker.
 - **C.** Report failure to coordinator.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Assign a supervisor to coordinate the existing roles.
 
 ## Question 9 — Single choice
 
-Team complexity rises. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
 
-- **A.** Repeat the previous step without investigating the condition.
+Team complexity rises. Which action most directly addresses this specific condition?
+
+- **A.** Consolidate related responsibilities into one worker.
 - **B.** Evaluate coordination overhead.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Assign a supervisor to coordinate the existing roles.
+- **D.** Use a shared task queue with explicit completion events.
 
 ## Question 10 — Single choice
 
-A role changes. What should the engineering team do?
+An engineering team is dividing work among specialist agents while controlling coordination overhead and access scope.
+
+A role changes. Which action most directly addresses this specific condition?
 
 - **A.** Version its configuration.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **B.** Assign a supervisor to coordinate the existing roles.
+- **C.** Use a shared task queue with explicit completion events.
+- **D.** Consolidate related responsibilities into one worker.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **D** | Separate responsibilities where independent verification adds value. |
-| 2 | **A, B** | Define role boundaries; Use independent verification. |
-| 3 | **D** | Define explicit responsibility boundaries. |
-| 4 | **C** | Prefer a single agent when sufficient. |
-| 5 | **B** | Separate review from implementation. |
-| 6 | **A** | Grant only required capabilities. |
-| 7 | **D** | Use defined resolution policy. |
-| 8 | **C** | Report failure to coordinator. |
-| 9 | **B** | Evaluate coordination overhead. |
-| 10 | **A** | Version its configuration. |
+| 1 | **D** | Separate responsibilities where independent verification adds value. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **A, B** | Define role boundaries. Use independent verification. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **D** | Define explicit responsibility boundaries. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **C** | Prefer a single agent when sufficient. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **B** | Separate review from implementation. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **A** | Grant only required capabilities. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **D** | Use defined resolution policy. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **C** | Report failure to coordinator. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **B** | Evaluate coordination overhead. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **A** | Version its configuration. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

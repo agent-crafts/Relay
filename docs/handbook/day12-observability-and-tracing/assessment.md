@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 12. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-A run is slow and its bottleneck is unknown. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
+
+A run is slow and its bottleneck is unknown. Which action most directly addresses this specific condition?
 
 - **A.** Correlate model and tool spans with durations.
-- **B.** Log every secret and prompt verbatim.
-- **C.** Increase all timeouts without investigation.
-- **D.** Measure only total request count.
+- **B.** Collect aggregate metrics at the service boundary.
+- **C.** Increase trace sampling for the affected workload.
+- **D.** Add structured logs to the model invocation stage.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Infer tool success from latency
-- **B.** Correlate spans with run identity
-- **C.** Redact sensitive telemetry
-- **D.** Store API keys in traces
+A run is slow and its bottleneck is unknown.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Increase trace sampling for the affected workload.
+- **B.** Correlate spans with run identity.
+- **C.** Redact sensitive telemetry.
+- **D.** Add structured logs to the model invocation stage.
 
 ## Question 3 — Single choice
 
-A trace spans multiple services. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
+
+A trace spans multiple services. Which action most directly addresses this specific condition?
 
 - **A.** Propagate correlation identifiers.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Add structured logs to the model invocation stage.
+- **C.** Collect aggregate metrics at the service boundary.
+- **D.** Increase trace sampling for the affected workload.
 
 ## Question 4 — Single choice
 
-A tool span contains credentials. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A tool span contains credentials. Which action most directly addresses this specific condition?
+
+- **A.** Collect aggregate metrics at the service boundary.
+- **B.** Increase trace sampling for the affected workload.
+- **C.** Add structured logs to the model invocation stage.
 - **D.** Redact sensitive fields.
 
 ## Question 5 — Single choice
 
-Latency varies by provider. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+Latency varies by provider. Which action most directly addresses this specific condition?
+
+- **A.** Increase trace sampling for the affected workload.
+- **B.** Add structured logs to the model invocation stage.
 - **C.** Measure provider-specific durations.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Collect aggregate metrics at the service boundary.
 
 ## Question 6 — Single choice
 
-A run fails before tool execution. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Repeat the previous step without investigating the condition.
+A run fails before tool execution. Which action most directly addresses this specific condition?
+
+- **A.** Add structured logs to the model invocation stage.
 - **B.** Record the failure stage.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Collect aggregate metrics at the service boundary.
+- **D.** Increase trace sampling for the affected workload.
 
 ## Question 7 — Single choice
 
-Trace volume is excessive. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
+
+Trace volume is excessive. Which action most directly addresses this specific condition?
 
 - **A.** Apply deliberate sampling.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Collect aggregate metrics at the service boundary.
+- **C.** Increase trace sampling for the affected workload.
+- **D.** Add structured logs to the model invocation stage.
 
 ## Question 8 — Single choice
 
-A user reports a specific failure. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A user reports a specific failure. Which action most directly addresses this specific condition?
+
+- **A.** Increase trace sampling for the affected workload.
+- **B.** Add structured logs to the model invocation stage.
+- **C.** Collect aggregate metrics at the service boundary.
 - **D.** Locate the correlated run.
 
 ## Question 9 — Single choice
 
-A tool returns an error. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A tool returns an error. Which action most directly addresses this specific condition?
+
+- **A.** Add structured logs to the model invocation stage.
+- **B.** Collect aggregate metrics at the service boundary.
 - **C.** Record outcome separately from duration.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Increase trace sampling for the affected workload.
 
 ## Question 10 — Single choice
 
-A metric shows rising cost. What should the engineering team do?
+A distributed agent platform must diagnose production failures while limiting telemetry overhead and protecting credentials.
 
-- **A.** Repeat the previous step without investigating the condition.
+A metric shows rising cost. Which action most directly addresses this specific condition?
+
+- **A.** Collect aggregate metrics at the service boundary.
 - **B.** Measure token and tool usage.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **C.** Increase trace sampling for the affected workload.
+- **D.** Add structured logs to the model invocation stage.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **A** | Correlate model and tool spans with durations. |
-| 2 | **B, C** | Correlate spans with run identity; Redact sensitive telemetry. |
-| 3 | **A** | Propagate correlation identifiers. |
-| 4 | **D** | Redact sensitive fields. |
-| 5 | **C** | Measure provider-specific durations. |
-| 6 | **B** | Record the failure stage. |
-| 7 | **A** | Apply deliberate sampling. |
-| 8 | **D** | Locate the correlated run. |
-| 9 | **C** | Record outcome separately from duration. |
-| 10 | **B** | Measure token and tool usage. |
+| 1 | **A** | Correlate model and tool spans with durations. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **B, C** | Correlate spans with run identity. Redact sensitive telemetry. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **A** | Propagate correlation identifiers. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **D** | Redact sensitive fields. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **C** | Measure provider-specific durations. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **B** | Record the failure stage. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **A** | Apply deliberate sampling. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **D** | Locate the correlated run. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **C** | Record outcome separately from duration. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **B** | Measure token and tool usage. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

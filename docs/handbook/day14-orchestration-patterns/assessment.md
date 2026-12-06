@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 14. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-Implementation depends on an approved design. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Allow implementation before approval.
-- **B.** Use handoffs without tracking prerequisites.
+Implementation depends on an approved design. Which action most directly addresses this specific condition?
+
+- **A.** Use a sequential workflow with explicit completion events.
+- **B.** Use bounded concurrent execution for independent work.
 - **C.** Sequence dependent tasks and parallelize independent checks.
-- **D.** Start every task concurrently.
+- **D.** Delegate scheduling to a supervisor with a task registry.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Define failure propagation
-- **B.** Ignore prerequisite failures
-- **C.** Retry indefinitely
-- **D.** Represent dependencies
+Implementation depends on an approved design.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Define failure propagation.
+- **B.** Use bounded concurrent execution for independent work.
+- **C.** Delegate scheduling to a supervisor with a task registry.
+- **D.** Represent dependencies.
 
 ## Question 3 — Single choice
 
-Two tasks share a mutable resource. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+Two tasks share a mutable resource. Which action most directly addresses this specific condition?
+
+- **A.** Delegate scheduling to a supervisor with a task registry.
+- **B.** Use a sequential workflow with explicit completion events.
 - **C.** Coordinate conflicting writes.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Use bounded concurrent execution for independent work.
 
 ## Question 4 — Single choice
 
-A task needs an approved plan. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Repeat the previous step without investigating the condition.
+A task needs an approved plan. Which action most directly addresses this specific condition?
+
+- **A.** Use a sequential workflow with explicit completion events.
 - **B.** Enforce prerequisite completion.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Use bounded concurrent execution for independent work.
+- **D.** Delegate scheduling to a supervisor with a task registry.
 
 ## Question 5 — Single choice
 
-Independent checks run slowly. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
+
+Independent checks run slowly. Which action most directly addresses this specific condition?
 
 - **A.** Use bounded concurrency.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Use bounded concurrent execution for independent work.
+- **C.** Delegate scheduling to a supervisor with a task registry.
+- **D.** Use a sequential workflow with explicit completion events.
 
 ## Question 6 — Single choice
 
-A supervisor loses a worker result. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A supervisor loses a worker result. Which action most directly addresses this specific condition?
+
+- **A.** Delegate scheduling to a supervisor with a task registry.
+- **B.** Use a sequential workflow with explicit completion events.
+- **C.** Use bounded concurrent execution for independent work.
 - **D.** Track delegated execution state.
 
 ## Question 7 — Single choice
 
-A workflow loops indefinitely. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A workflow loops indefinitely. Which action most directly addresses this specific condition?
+
+- **A.** Use a sequential workflow with explicit completion events.
+- **B.** Use bounded concurrent execution for independent work.
 - **C.** Enforce iteration limits.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Delegate scheduling to a supervisor with a task registry.
 
 ## Question 8 — Single choice
 
-A worker cannot finish. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Repeat the previous step without investigating the condition.
+A worker cannot finish. Which action most directly addresses this specific condition?
+
+- **A.** Use bounded concurrent execution for independent work.
 - **B.** Apply failure propagation policy.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Delegate scheduling to a supervisor with a task registry.
+- **D.** Use a sequential workflow with explicit completion events.
 
 ## Question 9 — Single choice
 
-A handoff changes responsibility. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
+
+A handoff changes responsibility. Which action most directly addresses this specific condition?
 
 - **A.** Record ownership transfer.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Delegate scheduling to a supervisor with a task registry.
+- **C.** Use a sequential workflow with explicit completion events.
+- **D.** Use bounded concurrent execution for independent work.
 
 ## Question 10 — Single choice
 
-A workflow needs predictable ordering. What should the engineering team do?
+An orchestration service coordinates dependent implementation and verification tasks under a shared execution budget.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A workflow needs predictable ordering. Which action most directly addresses this specific condition?
+
+- **A.** Use a sequential workflow with explicit completion events.
+- **B.** Use bounded concurrent execution for independent work.
+- **C.** Delegate scheduling to a supervisor with a task registry.
 - **D.** Use explicit sequential orchestration.
-
-Submit your selections before reviewing the reasoning with your instructor.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **C** | Sequence dependent tasks and parallelize independent checks. |
-| 2 | **A, D** | Define failure propagation; Represent dependencies. |
-| 3 | **C** | Coordinate conflicting writes. |
-| 4 | **B** | Enforce prerequisite completion. |
-| 5 | **A** | Use bounded concurrency. |
-| 6 | **D** | Track delegated execution state. |
-| 7 | **C** | Enforce iteration limits. |
-| 8 | **B** | Apply failure propagation policy. |
-| 9 | **A** | Record ownership transfer. |
-| 10 | **D** | Use explicit sequential orchestration. |
+| 1 | **C** | Sequence dependent tasks and parallelize independent checks. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **A, D** | Define failure propagation. Represent dependencies. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **C** | Coordinate conflicting writes. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **B** | Enforce prerequisite completion. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **A** | Use bounded concurrency. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **D** | Track delegated execution state. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **C** | Enforce iteration limits. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **B** | Apply failure propagation policy. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **A** | Record ownership transfer. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **D** | Use explicit sequential orchestration. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

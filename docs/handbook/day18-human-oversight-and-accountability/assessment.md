@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 18. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-An approved operation changes after human review. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Execute if the new operation is similar.
-- **B.** Record approval after execution.
+An approved operation changes after human review. Which action most directly addresses this specific condition?
+
+- **A.** Record the proposed action in the audit trail.
+- **B.** Notify the designated owner of the execution status.
 - **C.** Invalidate the approval and request approval for the changed operation.
-- **D.** Reuse approval because the agent is unchanged.
+- **D.** Require a second agent to review the proposed operation.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Record actor and decision evidence
-- **B.** Treat silence as consent
-- **C.** Reuse expired approvals
-- **D.** Bind approval to operation scope
+An approved operation changes after human review.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Record actor and decision evidence.
+- **B.** Notify the designated owner of the execution status.
+- **C.** Require a second agent to review the proposed operation.
+- **D.** Bind approval to operation scope.
 
 ## Question 3 — Single choice
 
-Approval expires before execution. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+Approval expires before execution. Which action most directly addresses this specific condition?
+
+- **A.** Require a second agent to review the proposed operation.
+- **B.** Record the proposed action in the audit trail.
 - **C.** Request renewed approval.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Notify the designated owner of the execution status.
 
 ## Question 4 — Single choice
 
-A plan changes after review. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Repeat the previous step without investigating the condition.
+A plan changes after review. Which action most directly addresses this specific condition?
+
+- **A.** Record the proposed action in the audit trail.
 - **B.** Invalidate affected approval.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Notify the designated owner of the execution status.
+- **D.** Require a second agent to review the proposed operation.
 
 ## Question 5 — Single choice
 
-An owner delegates review. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
+
+An owner delegates review. Which action most directly addresses this specific condition?
 
 - **A.** Verify delegated authority.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Notify the designated owner of the execution status.
+- **C.** Require a second agent to review the proposed operation.
+- **D.** Record the proposed action in the audit trail.
 
 ## Question 6 — Single choice
 
-An agent reports completion. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+An agent reports completion. Which action most directly addresses this specific condition?
+
+- **A.** Require a second agent to review the proposed operation.
+- **B.** Record the proposed action in the audit trail.
+- **C.** Notify the designated owner of the execution status.
 - **D.** Require independent evidence.
 
 ## Question 7 — Single choice
 
-A high-impact action is proposed. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A high-impact action is proposed. Which action most directly addresses this specific condition?
+
+- **A.** Record the proposed action in the audit trail.
+- **B.** Notify the designated owner of the execution status.
 - **C.** Require prior human approval.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Require a second agent to review the proposed operation.
 
 ## Question 8 — Single choice
 
-A decision is disputed. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Repeat the previous step without investigating the condition.
+A decision is disputed. Which action most directly addresses this specific condition?
+
+- **A.** Notify the designated owner of the execution status.
 - **B.** Inspect audit evidence.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Require a second agent to review the proposed operation.
+- **D.** Record the proposed action in the audit trail.
 
 ## Question 9 — Single choice
 
-A reviewer has conflicting responsibilities. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
+
+A reviewer has conflicting responsibilities. Which action most directly addresses this specific condition?
 
 - **A.** Separate decision authority.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Require a second agent to review the proposed operation.
+- **C.** Record the proposed action in the audit trail.
+- **D.** Notify the designated owner of the execution status.
 
 ## Question 10 — Single choice
 
-An emergency exception is needed. What should the engineering team do?
+A regulated organization requires attributable human decisions for consequential agent actions.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+An emergency exception is needed. Which action most directly addresses this specific condition?
+
+- **A.** Record the proposed action in the audit trail.
+- **B.** Notify the designated owner of the execution status.
+- **C.** Require a second agent to review the proposed operation.
 - **D.** Use explicit authorized exception process.
-
-Submit your selections before reviewing the reasoning with your instructor.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **C** | Invalidate the approval and request approval for the changed operation. |
-| 2 | **A, D** | Record actor and decision evidence; Bind approval to operation scope. |
-| 3 | **C** | Request renewed approval. |
-| 4 | **B** | Invalidate affected approval. |
-| 5 | **A** | Verify delegated authority. |
-| 6 | **D** | Require independent evidence. |
-| 7 | **C** | Require prior human approval. |
-| 8 | **B** | Inspect audit evidence. |
-| 9 | **A** | Separate decision authority. |
-| 10 | **D** | Use explicit authorized exception process. |
+| 1 | **C** | Invalidate the approval and request approval for the changed operation. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **A, D** | Record actor and decision evidence. Bind approval to operation scope. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **C** | Request renewed approval. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **B** | Invalidate affected approval. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **A** | Verify delegated authority. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **D** | Require independent evidence. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **C** | Require prior human approval. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **B** | Inspect audit evidence. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **A** | Separate decision authority. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **D** | Use explicit authorized exception process. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

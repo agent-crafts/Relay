@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 19. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
-Relay must demonstrate an issue-to-reviewed-change workflow. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Skip negative tests to meet the deadline.
+Relay must demonstrate an issue-to-reviewed-change workflow. Which action most directly addresses this specific condition?
+
+- **A.** Document the architecture and its intended execution flow.
 - **B.** Choose bounded scope and verify each required outcome.
-- **C.** Declare success when the model says done.
-- **D.** Include unimplemented capabilities in the demonstration.
+- **C.** Run the existing unit test suite against the runtime.
+- **D.** Collect a reviewer assessment of the generated proposal.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Hide failed runs
-- **B.** Assume planned features exist
-- **C.** Define acceptance criteria
-- **D.** Verify external outcomes independently
+Relay must demonstrate an issue-to-reviewed-change workflow.
+
+Which two controls directly address the preceding scenario? **Select two.**
+
+- **A.** Run the existing unit test suite against the runtime.
+- **B.** Collect a reviewer assessment of the generated proposal.
+- **C.** Define acceptance criteria.
+- **D.** Verify external outcomes independently.
 
 ## Question 3 — Single choice
 
-Capstone scope grows beyond approved goals. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Repeat the previous step without investigating the condition.
+Capstone scope grows beyond approved goals. Which action most directly addresses this specific condition?
+
+- **A.** Collect a reviewer assessment of the generated proposal.
 - **B.** Reconfirm scope.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Document the architecture and its intended execution flow.
+- **D.** Run the existing unit test suite against the runtime.
 
 ## Question 4 — Single choice
 
-A tool integration is not implemented. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+
+A tool integration is not implemented. Which action most directly addresses this specific condition?
 
 - **A.** Label it as planned.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Document the architecture and its intended execution flow.
+- **C.** Run the existing unit test suite against the runtime.
+- **D.** Collect a reviewer assessment of the generated proposal.
 
 ## Question 5 — Single choice
 
-A demo has no test evidence. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A demo has no test evidence. Which action most directly addresses this specific condition?
+
+- **A.** Run the existing unit test suite against the runtime.
+- **B.** Collect a reviewer assessment of the generated proposal.
+- **C.** Document the architecture and its intended execution flow.
 - **D.** Verify acceptance criteria.
 
 ## Question 6 — Single choice
 
-An agent attempts an unauthorized write. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+An agent attempts an unauthorized write. Which action most directly addresses this specific condition?
+
+- **A.** Collect a reviewer assessment of the generated proposal.
+- **B.** Document the architecture and its intended execution flow.
 - **C.** Block and record denial.
-- **D.** Proceed based on the agent's confidence alone.
+- **D.** Run the existing unit test suite against the runtime.
 
 ## Question 7 — Single choice
 
-A workflow stops halfway. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Repeat the previous step without investigating the condition.
+A workflow stops halfway. Which action most directly addresses this specific condition?
+
+- **A.** Document the architecture and its intended execution flow.
 - **B.** Demonstrate recovery behavior.
-- **C.** Proceed based on the agent's confidence alone.
-- **D.** Defer the relevant check until after consequential execution.
+- **C.** Run the existing unit test suite against the runtime.
+- **D.** Collect a reviewer assessment of the generated proposal.
 
 ## Question 8 — Single choice
 
-A test passes on an older revision. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+
+A test passes on an older revision. Which action most directly addresses this specific condition?
 
 - **A.** Verify the relevant revision.
-- **B.** Proceed based on the agent's confidence alone.
-- **C.** Defer the relevant check until after consequential execution.
-- **D.** Repeat the previous step without investigating the condition.
+- **B.** Run the existing unit test suite against the runtime.
+- **C.** Collect a reviewer assessment of the generated proposal.
+- **D.** Document the architecture and its intended execution flow.
 
 ## Question 9 — Single choice
 
-A reviewer finds a critical defect. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Proceed based on the agent's confidence alone.
-- **B.** Defer the relevant check until after consequential execution.
-- **C.** Repeat the previous step without investigating the condition.
+A reviewer finds a critical defect. Which action most directly addresses this specific condition?
+
+- **A.** Collect a reviewer assessment of the generated proposal.
+- **B.** Document the architecture and its intended execution flow.
+- **C.** Run the existing unit test suite against the runtime.
 - **D.** Block release.
 
 ## Question 10 — Single choice
 
-A final report lists capabilities. What should the engineering team do?
+Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-- **A.** Defer the relevant check until after consequential execution.
-- **B.** Repeat the previous step without investigating the condition.
+A final report lists capabilities. Which action most directly addresses this specific condition?
+
+- **A.** Document the architecture and its intended execution flow.
+- **B.** Run the existing unit test suite against the runtime.
 - **C.** Separate verified and unverified claims.
-- **D.** Proceed based on the agent's confidence alone.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **D.** Collect a reviewer assessment of the generated proposal.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **B** | Choose bounded scope and verify each required outcome. |
-| 2 | **C, D** | Define acceptance criteria; Verify external outcomes independently. |
-| 3 | **B** | Reconfirm scope. |
-| 4 | **A** | Label it as planned. |
-| 5 | **D** | Verify acceptance criteria. |
-| 6 | **C** | Block and record denial. |
-| 7 | **B** | Demonstrate recovery behavior. |
-| 8 | **A** | Verify the relevant revision. |
-| 9 | **D** | Block release. |
-| 10 | **C** | Separate verified and unverified claims. |
+| 1 | **B** | Choose bounded scope and verify each required outcome. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 2 | **C, D** | Define acceptance criteria. Verify external outcomes independently. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 3 | **B** | Reconfirm scope. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 4 | **A** | Label it as planned. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 5 | **D** | Verify acceptance criteria. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 6 | **C** | Block and record denial. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 7 | **B** | Demonstrate recovery behavior. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 8 | **A** | Verify the relevant revision. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 9 | **D** | Block release. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
+| 10 | **C** | Separate verified and unverified claims. The selected action targets the stated condition; the other approaches may support the wider workflow but do not directly resolve it. |
 
 </details>

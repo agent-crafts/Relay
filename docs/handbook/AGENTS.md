@@ -48,3 +48,7 @@ Render every assessment option as a separate Markdown bullet with a bold letter 
 Each daily assessment must contain at least ten distinct scenario-based questions. Include single-choice and multiple-select items, vary answer positions, and use separate Markdown bullets for options. Review distractors for plausibility and align provisional questions with the completed lesson before use.
 
 Every daily assessment must end with a Correct Answers and Explanations section inside a GitHub Markdown details/summary block. Include question number, correct option letters, and rationale; verify keys against the final option ordering.
+
+### Certification-style quality gate
+
+Target intermediate-to-advanced application, analysis and architectural decisions. Give each question a realistic business situation, explicit constraints and a precise decision. Use plausible, distinct, parallel alternatives rather than obviously unsafe or unrelated choices. Explain why the keyed option meets all constraints and why each alternative does not. Independently review every item for ambiguity and answer-key correctness; map it to the current official GH-600 study guide. Treat unfinished-day assessments as provisional until reviewed. Do not claim official exam equivalence.
