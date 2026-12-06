@@ -85,10 +85,14 @@ async function renderBlock(code) {
     const panel = element('div');
     panel.className = 'playground-rich';
     if (language === 'mermaid') {
-        if (/%%|^\s*---|\bclick\b|<|\bimage\b/im.test(source)) throw new Error('Unsupported diagram directive');
+        // Allow ordinary comments and reverse arrows; reject configuration and active content.
+        if (/%%\s*\{|^\s*---|^\s*click\s|<\/?[a-z][^>]*>|\bimage\s*:/im.test(source))
+            throw new Error('Unsupported diagram directive');
+        const diagram = source.replace(/^[ \t]*%%(?!\s*\{).*$/gm, '')
+            .replace(/\[([^\[\]\n"]*\([^\[\]\n"]*\)[^\[\]\n"]*)\]/g, '["$1"]');
         const { default: mermaid } = await load('mermaid@11.12.2/dist/mermaid.esm.min.mjs');
         mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', maxTextSize: 20000, maxEdges: 100, flowchart: { htmlLabels: false }, suppressErrorRendering: true });
-        const { svg } = await mermaid.render('relay-diagram-' + (++sequence), source);
+        const { svg } = await mermaid.render('relay-diagram-' + (++sequence), diagram);
         // SVG is displayed as an image, not injected as active DOM.
         const img = element('img');
         img.alt = 'Agent-generated diagram';
@@ -138,7 +142,8 @@ window.RelayRichContent = {
     async render(root) {
         for (const code of root.querySelectorAll('pre > code')) {
             try { await renderBlock(code); }
-            catch {
+            catch (error) {
+                console.warn('Relay rich content rendering failed:', error);
                 const note = element('p', 'Preview unavailable. Original source is shown.');
                 note.className = 'playground-rich-note';
                 if (code.parentElement?.isConnected) code.parentElement.after(note);
