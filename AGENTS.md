@@ -69,3 +69,5 @@ Write repository documentation, code-facing content and PRs in English. Distingu
 ## Native tools
 
 Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
+
+Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application agent native tool implementations in `Agents/NativeTools`.

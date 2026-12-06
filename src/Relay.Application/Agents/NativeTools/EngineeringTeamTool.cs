@@ -1,9 +1,9 @@
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
 
-namespace Relay.Application.Agents.Tools;
+namespace Relay.Application.Agents.NativeTools;
 
-internal sealed class EngineeringTeamTools(ListAgentsHandler listAgents) : INativeToolDefinition
+internal sealed class EngineeringTeamTool(ListAgentsHandler listAgents) : INativeToolDefinition
 {
     public const string ToolName = "get_engineering_team";
 

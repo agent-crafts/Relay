@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
-using Relay.Application.Agents.Tools;
+using Relay.Application.Agents.NativeTools;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
@@ -16,7 +16,7 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 {
     private static readonly Dictionary<AgentRole, HashSet<string>> RoleTools = new()
     {
-        [AgentRole.Architect] = new(StringComparer.Ordinal) { EngineeringTeamTools.ToolName }
+        [AgentRole.Architect] = new(StringComparer.Ordinal) { EngineeringTeamTool.ToolName }
     };
 
     public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)
