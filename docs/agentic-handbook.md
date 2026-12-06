@@ -602,6 +602,153 @@ A traceable change connects issue, design decision, commit, test result, pull re
 
 Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
 
+## Day 4 — Tool calling and environment interaction
+
+### Agent environment
+
+**Definition:** The external context, systems, resources and interfaces through which an agent observes information, performs actions and receives feedback.
+
+An agent operates within an environment rather than in isolation. In Relay, that environment can include GitHub repositories, issues, pull requests, source files, databases, CI pipelines, external APIs, other agents and human supervisors. Observation retrieves information; action changes state; feedback reports outcomes; communication exchanges information; human intervention supplies decisions or approvals.
+
+![Agent environment](images/agentic/day4-environment.svg)
+
+> **Important note — Environment boundary:** Instructions claiming access to GitHub do not establish actual access. A real integration, available capability and appropriate credentials and authorization are required.
+
+### Agent tools and their anatomy
+
+**Definition:** An externally implemented capability exposed through a defined interface, allowing an agent to retrieve information, perform computations or execute actions.
+
+A tool may be a local C# method, REST integration, database query or MCP tool. It need not use a network. Its name identifies the capability, its description explains purpose and appropriate use, and its input schema describes arguments. The implementation performs the operation; the result communicates its outcome. Execution policies constrain access and effects independently of the model.
+
+For example, get_github_issue accepts an owner, repository and issue number. Its description explains that it retrieves issue requirements and status. Its implementation calls GitHub using host-managed credentials. Its policy restricts access to authorized repositories.
+
+### Tool classification
+
+| Category | Meaning | Examples |
+|---|---|---|
+| Read-only | Retrieves information without intentionally changing business state | Read issue, inspect CI logs |
+| Write | Creates, updates or deletes external state | Create branch, update issue |
+| High-impact | Produces significant, sensitive or difficult-to-reverse effects | Merge PR, deploy production |
+| Computational | Performs specialized or deterministic computation | Validate schema, calculate coverage |
+
+Categories can overlap. A migration against a disposable CI database has a different risk profile from a production migration. Read operations can expose sensitive information or trigger operational side effects such as audit logging.
+
+> **Important note — Read-only is not risk-free:** Retrieved content may contain confidential data or prompt injection. Apply authorization, data minimization and untrusted-content handling even to read-only tools.
+
+### Tool calling versus tool execution
+
+**Tool calling:** The model generates a structured request to invoke an available capability.
+
+**Tool execution:** The execution host validates and invokes the requested capability and captures its actual result.
+
+The model interprets the goal, proposes a tool and arguments, and interprets returned evidence. The runtime or tool host validates arguments, enforces authorization, executes code, applies timeouts and cancellation, and captures results. The application may also select mandatory tools deterministically.
+
+> **Important note — Security boundary:** The model requests; the runtime validates and executes. A syntactically valid model-generated request is not authorization.
+
+### Tool calling lifecycle
+
+![Tool calling lifecycle](images/agentic/day4-tool-loop.svg)
+
+Consider the request to analyze GitHub issue #11 and verify its implementation. The runtime exposes authorized read tools. The model selects a tool and emits structured arguments, for example:
+
+```json
+{
+  "id": "call_001",
+  "name": "get_github_issue",
+  "arguments": {
+    "owner": "agent-crafts",
+    "repository": "Relay",
+    "issueNumber": 11
+  }
+}
+```
+
+This is an illustrative request, not an execution result. The host checks tool availability, schema, semantic constraints, repository authorization and execution budget. The implementation may then perform GET /repos/agent-crafts/Relay/issues/11. A simplified result based on the actual closed issue is:
+
+```json
+{
+  "number": 11,
+  "title": "Establish continuous integration for Relay",
+  "state": "closed",
+  "state_reason": "completed"
+}
+```
+
+A closed issue alone does not prove CI success. Further calls can retrieve the associated PR and workflow evidence. The model can then report a grounded conclusion. Correlate results with the originating call identifier, and distinguish tool failures from successful results.
+
+> **Important note — Bounded execution:** A single agent run may contain multiple model calls and tool invocations. Enforce iteration limits, timeouts, cancellation and resource budgets outside the model.
+
+### Tool discovery
+
+**Definition:** Identifying available capabilities and retrieving their metadata to determine suitability for a task.
+
+Static registration exposes a predefined set of tools. Dynamic discovery determines available candidates at runtime. Semantic discovery uses the meaning of the task and tool descriptions to retrieve relevant candidates. Large catalogs may increase context consumption, latency and selection ambiguity; expose only relevant, authorized capabilities.
+
+For Atlas, a repository analysis task might expose issue and file reading, while a CI investigation might expose workflow status and log retrieval. Discovery can occur through a local registry or a remote integration such as MCP.
+
+> **Important note — Discovery is not authorization:** Knowing that a tool exists does not grant permission to invoke it. Relevance, availability and authorization are separate concerns.
+
+### Tool selection
+
+**Definition:** Choosing the most appropriate available capability for a particular objective or execution step.
+
+Model-driven selection uses tool descriptions, schemas and context. Deterministic selection uses explicit application rules, such as mandatory CI verification before merging. Hybrid selection lets the model propose actions while the host filters and enforces policy.
+
+A description such as “Gets data” is ambiguous. Prefer “Retrieves a GitHub issue by repository owner, repository name and issue number; use it to inspect requirements, acceptance criteria and status; does not modify the issue.”
+
+![Hybrid tool selection](images/agentic/day4-selection.svg)
+
+> **Important note — Defense in depth:** Filter tools before model exposure and independently authorize each invocation. Never rely solely on tool descriptions or agent instructions to enforce permissions.
+
+### Introductory C# example
+
+Microsoft.Extensions.AI can wrap a native method as an AI function, which Microsoft Agent Framework can expose to an agent.
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed class EngineeringTools
+{
+    [Description("Gets the technology stack used by Relay.")]
+    public string GetTechnologyStack()
+    {
+        return ".NET 10, ASP.NET Core, PostgreSQL";
+    }
+}
+```
+
+```csharp
+var engineeringTools = new EngineeringTools();
+
+var tool = AIFunctionFactory.Create(
+    engineeringTools.GetTechnologyStack);
+
+var agent = chatClient.AsAIAgent(
+    new ChatClientAgentOptions
+    {
+        Name = "Atlas",
+
+        ChatOptions = new ChatOptions
+        {
+            Instructions = "You are a software architect.",
+
+            Tools = [tool]
+        }
+    });
+```
+
+This is an illustrative excerpt, not a complete standalone program or verified Relay implementation. The existing framework should provide function invocation rather than Relay rebuilding that machinery. Application-specific authorization and integration boundaries still require design.
+
+### Relay architecture direction
+
+Keep Relay.Agentic.Abstractions independent of external AI framework types. Keep framework implementation details inside Relay.Agentic and expose only application-level contracts to consumers. Native functions and MCP integrations are candidate capability sources; exact ownership, registration and permission contracts are not yet approved. Do not introduce GitHub-specific behavior into the generic runtime. The first proposed practical capability is authorized read-only GitHub access. No Day 4 practical implementation has been completed.
+
+### Day 4 takeaways — Part 1
+
+Distinguish the model from its execution host, tool descriptions from implementations, discovery from authorization, and requested actions from observed results. Prefer bounded execution and least privilege. Subsequent lessons will cover schemas, invocation middleware, MCP, security, reliability and the practical implementation.
+
+
 ## Glossary
 
 | Term | Definition |
