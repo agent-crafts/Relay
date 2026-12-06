@@ -15,15 +15,15 @@
 
 | Day | Topic | Theory | Practical / verification | Assessment |
 | --- | --- | --- | --- | --- |
-| 01 | [Agentic AI Fundamentals](day1-agentic-ai-fundamentals/README.md) | Complete | Introductory example; execution unverified | 12/12 |
-| 02 | [Agentic AI Architecture](day2-agentic-ai-architecture/README.md) | Complete | M1/M2 merged; live sample owner-confirmed | 14/15 |
-| 03 | [Agentic SDLC](day3-agentic-sdlc/README.md) | Complete | CI lab merged; 59 tests passed | 15/15 |
-| 04 | [Tool Calling And Environment](day4-tool-calling-and-environment/README.md) | In progress | Offline lab in PR #15; execution pending | Part 3: 5/6; final pending |
-| 05 | [Structured Output And Validation](day5-structured-output-and-validation/README.md) | Not started | Not started | Pending |
-| 06 | [Sessions And Execution State](day6-sessions-and-execution-state/README.md) | Not started | Not started | Pending |
-| 07 | [Memory And Context](day7-memory-and-context/README.md) | Not started | Not started | Pending |
-| 08 | [Durable Execution And Recovery](day8-durable-execution-and-recovery/README.md) | Not started | Not started | Pending |
-| 09 | [Evaluation Fundamentals](day9-evaluation-fundamentals/README.md) | Not started | Not started | Pending |
+| 01 | [Agentic AI Fundamentals](day01-agentic-ai-fundamentals/README.md) | Complete | Introductory example; execution unverified | 12/12 |
+| 02 | [Agentic AI Architecture](day02-agentic-ai-architecture/README.md) | Complete | M1/M2 merged; live sample owner-confirmed | 14/15 |
+| 03 | [Agentic SDLC](day03-agentic-sdlc/README.md) | Complete | CI lab merged; 59 tests passed | 15/15 |
+| 04 | [Tool Calling And Environment](day04-tool-calling-and-environment/README.md) | In progress | Offline lab in PR #15; execution pending | Part 3: 5/6; final pending |
+| 05 | [Structured Output And Validation](day05-structured-output-and-validation/README.md) | Not started | Not started | Pending |
+| 06 | [Sessions And Execution State](day06-sessions-and-execution-state/README.md) | Not started | Not started | Pending |
+| 07 | [Memory And Context](day07-memory-and-context/README.md) | Not started | Not started | Pending |
+| 08 | [Durable Execution And Recovery](day08-durable-execution-and-recovery/README.md) | Not started | Not started | Pending |
+| 09 | [Evaluation Fundamentals](day09-evaluation-fundamentals/README.md) | Not started | Not started | Pending |
 | 10 | [Error Analysis](day10-error-analysis/README.md) | Not started | Not started | Pending |
 | 11 | [Agent Tuning](day11-agent-tuning/README.md) | Not started | Not started | Pending |
 | 12 | [Observability And Tracing](day12-observability-and-tracing/README.md) | Not started | Not started | Pending |
