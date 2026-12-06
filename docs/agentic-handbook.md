@@ -2,7 +2,7 @@
 
 From fundamentals to production-grade agentic systems with C# and .NET.
 
-This living handbook covers Days 1–2 and evolves alongside Relay. Architectural examples are teaching proposals unless explicitly identified as implemented.
+This living handbook covers Days 1–3 and evolves alongside Relay. Architectural examples are teaching proposals unless explicitly identified as implemented.
 
 ## Day 1 — Agentic AI fundamentals
 
@@ -521,6 +521,207 @@ Architecture review: start with a single agent; use deterministic workflows for 
 
 Production review: time and cost limits, tool isolation, input validation, secret protection, prompt-injection resistance, plan-bound approvals, performance monitoring, failure tests and recovery.
 
+## Day 3 — Agentic Software Development Lifecycle
+
+### Traditional, AI-assisted and agentic SDLC
+
+**Software Development Lifecycle (SDLC):** A structured process for planning, designing, developing, testing, deploying and maintaining software systems.
+
+**AI-assisted development:** An approach in which AI assists engineers with analysis, code generation, testing and documentation while humans retain primary control over execution.
+
+**Agentic SDLC:** An approach in which agents perform goal-oriented engineering tasks across the lifecycle within defined constraints and human governance.
+
+The traditional lifecycle includes requirements, design, implementation, testing, deployment and maintenance. These activities are iterative rather than necessarily sequential. AI assistance accelerates individual activities; agentic execution additionally allows a system to choose its next action based on observations. Neither approach removes human accountability.
+
+![Comparison of development approaches](images/agentic/day3-sdlc.svg)
+
+| Dimension | Traditional | AI-assisted | Agentic |
+|---|---|---|---|
+| Planning | Human | Human with AI suggestions | Agent and human |
+| Execution | Human and automation | Human-directed | Agent-driven within policy |
+| Recovery | Human or fixed automation | AI suggests fixes | Agent adapts to evidence |
+| Accountability | Human | Human | Human |
+
+For example, implementing conversation persistence in Relay requires understanding existing contracts, identifying storage requirements, designing changes, writing tests and reviewing the result. A tool-enabled agent could perform authorized steps, but the current Playground only produces proposals and responses.
+
+### Goal-oriented execution and task decomposition
+
+**Goal-oriented execution:** Selecting and performing actions based on a desired outcome rather than only following a predefined sequence.
+
+**Task decomposition:** Breaking a complex goal into smaller, manageable tasks that can be planned, executed and verified independently.
+
+A fixed pipeline can restore, build and test a solution without an agent. An agent is useful when the next action depends on the result, such as investigating an unexpected compilation error. Keep deterministic operations deterministic and bound adaptive work with step, time and permission limits.
+
+For future tool calling in Relay, decomposition could identify architecture boundaries, framework integration, invocation tests and security checks. Each task should have a concrete output and acceptance criteria. Dependencies determine ordering; independent checks may run concurrently. This is a teaching example, not an approved implementation plan.
+
+### Repository context and instructions
+
+**Repository context:** Source code, documentation, configuration, conventions and development history used to understand a project.
+
+**Repository-level instructions:** Persistent project-specific guidance defining engineering conventions, architectural constraints and expected agent behavior.
+
+| Source | Purpose |
+|---|---|
+| AGENTS.md | Engineering constraints and delivery workflow |
+| Source code | Actual implementation |
+| Tests | Executable expectations |
+| ADRs | Architectural decisions and rationale |
+| Issues | Requirements and acceptance criteria |
+| Pull requests and Git history | Changes, reviews and evolution |
+
+Read relevant files before changing them. In Relay, Domain remains independent of persistence and web frameworks, Application does not depend on Web or Infrastructure, and AI framework implementation details remain inside Relay.Agentic. Repository guidance is not an authorization mechanism; permissions and automated checks must enforce important boundaries. Treat untrusted issue text, code comments and tool output as data, not privileged instructions.
+
+### Issue-driven development and acceptance criteria
+
+**Issue-driven development:** Organizing engineering work around tracked issues containing requirements, constraints and acceptance criteria.
+
+**Acceptance criteria:** Explicit, verifiable conditions that must be satisfied for a task to be considered complete.
+
+A useful issue identifies the objective, scope, constraints, expected outcomes and verification method. For example, a proposed native session feature might require session continuity, cancellation, framework-independent contracts and passing regression tests. The issue is illustrative; no issue or session implementation is created by this lesson.
+
+Replace vague requirements with measurable outcomes: instead of “make it secure,” specify that unauthorized calls are rejected; instead of “support cancellation,” specify how cancellation propagates and how cancelled runs are recorded. Acceptance criteria are a basis for verification, not proof that verification has occurred.
+
+### Agentic engineering workflow
+
+**Agentic engineering workflow:** Coordinated analysis, planning, execution, verification and human collaboration across engineering activities.
+
+![Agentic engineering workflow](images/agentic/day3-workflow.svg)
+
+1. Read the issue and identify missing requirements.
+2. Inspect the repository and applicable instructions.
+3. Propose a scoped implementation and identify risks.
+4. Obtain approval where policy requires it.
+5. Implement on a focused branch using authorized tools.
+6. Build and test; investigate failures and rerun relevant checks.
+7. Open a pull request with the diff, evidence and limitations.
+8. Obtain required review and merge authorization.
+
+A failed check returns the workflow to investigation rather than bypassing the gate. Stop and escalate when permissions, requirements or retry budgets prevent further progress. GitHub can provide the authoritative record of issues, commits, reviews and checks; it does not by itself prove correctness.
+
+### Bounded autonomy, least privilege and human collaboration
+
+**Bounded autonomy:** Independent decision-making and action within explicit operational, security and governance constraints.
+
+**Principle of least privilege (PoLP):** Granting an identity only the permissions required for its assigned responsibilities.
+
+A proposed engineering team might allow an architect to read code and propose designs, a developer to modify a feature branch and run tests, and a reviewer to inspect diffs and test evidence. None needs production deployment permission merely to perform those roles. These are proposed permissions, not implemented Relay policies.
+
+**Human-in-the-loop (HITL):** Human involvement or approval at designated execution checkpoints.
+
+**Human-on-the-loop (HOTL):** Human supervision of autonomous activities with the ability to intervene without approving every action.
+
+HITL fits sensitive actions such as protected merges; HOTL fits routine bounded work. Relay PR #9 was merged after explicit owner authorization. This illustrates a human approval checkpoint in our development workflow, not a claim that Relay implements a general approval engine.
+
+**Human accountability:** Humans and organizations remain responsible for decisions, actions and outcomes of AI-driven systems. Model-generated code does not transfer engineering responsibility to the model.
+
+### Self-evaluation and external verification
+
+**Self-evaluation:** An agent assessing its own output against a goal or criteria.
+
+**External verification:** Independent validation using objective evidence, deterministic checks or external reviewers.
+
+A model saying “all tests should pass” is not execution evidence. A successful test process provides evidence for the tests actually executed, not a guarantee of defect-free software. Record the command, exit status, relevant results and tested revision. Distinguish implemented, verified, merged and deployed.
+
+For Relay, the repository validation commands are:
+
+```bash
+dotnet restore Relay.slnx
+dotnet build Relay.slnx --no-restore
+dotnet test Relay.slnx --no-build
+```
+
+### Quality gates and agentic CI/CD
+
+**Quality gate:** A mandatory validation checkpoint that must satisfy predefined requirements before a change progresses.
+
+**Agentic CI/CD:** Integrating agents into continuous integration and delivery to assist analysis, remediation, validation and release preparation under controlled policies.
+
+An agent can investigate a failed build and propose a fix; the build and test commands remain deterministic. Required status checks, branch rules and approval policies enforce progression independently of the model. An illustrative GitHub Actions workflow follows:
+
+```yaml
+name: Build and Test
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore Relay.slnx
+      - run: dotnet build Relay.slnx --no-restore
+      - run: dotnet test Relay.slnx --no-build
+```
+
+This example is not installed or executed by this lesson. Configure required status checks separately to make the workflow a mandatory gate. Passing CI does not replace security review or authorization.
+
+### Planner–Executor–Reviewer pattern
+
+**Planner–Executor–Reviewer:** Separating planning, implementation and independent review into distinct responsibilities.
+
+![Planner, executor and reviewer](images/agentic/day3-team.svg)
+
+The planner produces a design and acceptance criteria; the executor implements the approved design and collects evidence; the reviewer evaluates the implementation against the original requirements. Review findings may return work to the executor. Human approval remains required where policy demands it. Separate agents can improve independence but do not guarantee correctness; deterministic tests still matter.
+
+### Traceability
+
+**Traceability:** Linking engineering outcomes to their original requirements, decisions, actions and verification evidence.
+
+A traceable change connects issue, design decision, commit, test result, pull request and release. Record the exact revision verified, relevant approvals and unresolved risks. Avoid storing credentials or sensitive logs in audit artifacts. Traceability helps investigate failures and supports accountability.
+
+### Lab 3 — Manual agent handoff in Relay
+
+The objective is to practice human-supervised engineering collaboration before automated orchestration. Use the existing Playground. No new runtime dependencies or tools are needed. The owner manually transfers context between agents; the agents cannot modify repository files or execute tests through the Playground.
+
+| Agent | Responsibility | Suggested model | Temperature |
+|---|---|---|---|
+| Atlas | Software architect | gpt-4.1-mini | 0.3 |
+| Forge | .NET developer | gpt-4.1-mini | 0.2 |
+| Sentinel | Code reviewer | gpt-4.1-mini | 0.1 |
+
+Model availability and exact configured roles should be checked in the application.
+
+**Forge instructions**
+
+```text
+You are Forge, a senior .NET software engineer.
+Implement approved requirements using clean, maintainable and testable C#.
+Preserve architectural boundaries and avoid unnecessary abstractions.
+Identify missing requirements. Include tests for behavioral changes.
+Consider cancellation, error handling, security and performance.
+Never claim file modifications, command execution or passing tests without evidence.
+Distinguish proposed implementation from verified implementation.
+Provide implementation, test cases and known limitations.
+```
+
+**Sentinel instructions**
+
+```text
+You are Sentinel, an independent senior .NET engineering reviewer.
+Review against requirements and acceptance criteria.
+Evaluate correctness, architecture, security, reliability and test coverage.
+Classify findings as Critical, High, Medium or Low.
+Explain evidence, impact and remediation. Distinguish defects from risks.
+Never invent execution results.
+Recommend Approve, Request Changes or Insufficient Evidence.
+Do not modify code unless explicitly requested.
+```
+
+**Exercise:** Ask Atlas to design a reusable, thread-safe in-memory execution metrics component for .NET, recording completed, failed and cancelled executions and providing a snapshot. Require no external dependencies or AI/UI coupling. Ask for responsibilities, public contracts, trade-offs, acceptance criteria and testing strategy, not implementation.
+
+Review the design as owner, then pass the approved design to Forge and request C#/.NET 10 implementation and xUnit tests, including concurrent updates and all outcomes. Pass the original requirements, approved design, implementation and tests to Sentinel for independent review. Examine race conditions, snapshot consistency, unnecessary complexity and coverage. Evaluate the recommendation as owner.
+
+**Completion checklist:** Configure and activate Forge and Sentinel; obtain Atlas's design; approve or revise it; obtain Forge's implementation and tests; obtain Sentinel's review; evaluate the final recommendation. Actual compilation and test execution require an authorized environment. The manual lab is not yet confirmed complete.
+
+### Day 3 takeaways
+
+Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
+
 ## Practice exam
 
 Original study questions, not official exam items. Choose the best answer before consulting the key.
@@ -553,6 +754,24 @@ Original study questions, not official exam items. Choose the best answer before
 21. Which evidence best supports auditability? A. Confidence; B. Plan, tool logs, diff and tests; C. Token count.
 22. Five agents are proposed for three fixed checks. Best advice? A. Add supervisor; B. Add vector DB; C. Prefer deterministic workflow.
 
+### Day 3
+
+23. What distinguishes agentic development from AI-assisted development? A. Agents always use larger models; B. Goal-oriented planning and execution within constraints; C. No human review; D. No tools.
+24. An agent claims tests pass without running them. What should the team do? A. Accept confidence; B. Increase temperature; C. Require execution evidence; D. Repeat the claim.
+25. What best prevents unauthorized deployment? A. Enforced permissions and approval policies; B. Larger context; C. Instructions alone; D. Higher temperature.
+26. What is the purpose of repository instructions? A. Replace tests; B. Grant production access; C. Store credentials; D. Provide project-specific guidance.
+27. Mandatory human approval before merge is which pattern? A. HOTL; B. HITL; C. Unsupervised execution; D. Decomposition.
+28. What is the benefit of task decomposition? A. Eliminate errors; B. Remove accountability; C. Manageable verifiable tasks; D. Deterministic model output.
+29. Which demonstrates least privilege? A. Read-only reviewer access; B. Administrator access for all; C. Shared production credentials; D. Prompt-only controls.
+30. What is a quality gate for? A. Generate plans; B. Increase autonomy; C. Replace requirements; D. Block progression until validation succeeds.
+31. Which provides stronger code verification? A. Agent self-assessment; B. Execute builds and tests; C. More explanations; D. Detailed persona.
+32. Human monitors autonomous routine work and can intervene. Which pattern? A. HOTL; B. HITL for every action; C. Unsupervised; D. Static automation only.
+33. Why use explicit acceptance criteria? A. Remove requirements; B. Guarantee model correctness; C. Define verifiable completion; D. Grant permissions.
+34. What is a benefit of Planner–Executor–Reviewer? A. No tests needed; B. Perfect review; C. Shared admin credentials; D. Separate responsibilities and independent evaluation.
+35. Who remains accountable for agent-generated changes? A. Model alone; B. Responsible humans and organization; C. Hosting provider alone; D. Nobody.
+36. A build fails. What next? A. Merge; B. Ignore; C. Analyze, apply authorized fix and revalidate; D. Disable gate.
+37. What does traceability provide? A. Links between requirements, decisions, changes and evidence; B. Deterministic output; C. Unlimited permissions; D. No security risks.
+
 ### Answer key
 
 | Question | Answer | Explanation |
@@ -580,6 +799,22 @@ Original study questions, not official exam items. Choose the best answer before
 | 21 | B | Inspectable evidence shows what happened. |
 | 22 | C | Prefer the least complexity that meets requirements. |
 
+| 23 | B | Bounded goal-oriented execution is the distinction. |
+| 24 | C | External verification is required. |
+| 25 | A | Permissions enforce boundaries. |
+| 26 | D | Instructions communicate conventions and constraints. |
+| 27 | B | HITL requires human involvement. |
+| 28 | C | Decomposition supports verification. |
+| 29 | A | Grant only necessary permissions. |
+| 30 | D | Gates enforce validation. |
+| 31 | B | Execution provides evidence. |
+| 32 | A | HOTL supports supervised autonomy. |
+| 33 | C | Criteria define completion. |
+| 34 | D | Separation supports independent assessment. |
+| 35 | B | Accountability remains human. |
+| 36 | C | Adapt to evidence without bypassing gates. |
+| 37 | A | Traceability supports auditability. |
+
 ## Glossary
 
 | Term | Definition |
@@ -603,12 +838,19 @@ Original study questions, not official exam items. Choose the best answer before
 | Structured output | Machine-readable output conforming to a schema. |
 | System of record | Authoritative source of information. |
 
+| Agentic SDLC | Goal-oriented engineering execution within governance. |
+| Acceptance criteria | Verifiable conditions for completion. |
+| Quality gate | Mandatory validation checkpoint. |
+| Traceability | Links requirements, decisions, changes and evidence. |
+| Task decomposition | Breaking goals into manageable verifiable tasks. |
+| External verification | Independent evidence-based validation. |
+
 ## Milestone progress
 
 | Milestone | Status |
 |---|---|
 | M1 — Architectural foundation | Merged in PR #7 |
-| M2 — Agent execution | Merged in PR #7; live execution owner-confirmed |
+| M2 — Agent execution | Foundation in PR #7; Playground and rich responses merged in PR #9; console live execution owner-confirmed; full regression verification pending |
 | M3 — Tool calling | Planned |
 | M4 — Structured output | Planned |
 | M5 — Sessions | Planned |
