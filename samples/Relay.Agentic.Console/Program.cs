@@ -2,6 +2,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
 using Relay.Agentic.ConsoleSample;
 
+if (args is ["--lab-01"])
+{
+    return await NativeFunctionLab.RunAsync();
+}
+
 var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
 var model = Environment.GetEnvironmentVariable("OPENAI_MODEL");
 
