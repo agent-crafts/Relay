@@ -76,3 +76,9 @@ Tool registration and authorization contracts must be agreed before runtime chan
 The common ToolDefinition carries a stable name and semantic description. NativeToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
 Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs), [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/NativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+
+### Step 02 — Tool resolution and validation
+
+The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Tests cover metadata, deferred invocation and invalid definitions. Runtime binding and CI verification remain pending.
+
+Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs).
