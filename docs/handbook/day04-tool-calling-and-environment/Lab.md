@@ -82,3 +82,7 @@ Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions
 The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
 Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs).
+
+### Step 03 — Runtime binding
+
+AgentRuntime resolves supplied definitions before creating the model client and binds the resulting tools through ChatOptions.Tools. No tools preserves the previous null option. Only trusted application code may supply delegates; binding does not authorize business operations. Public-contract tests exercise rejection before provider initialization, without friend assemblies or API credentials. Successful model-driven invocation, cancellation and business authorization still require verification. No business tools are exposed by the application in this increment.
