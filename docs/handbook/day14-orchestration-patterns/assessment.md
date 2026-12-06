@@ -1,26 +1,25 @@
-# Day 14 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 14. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+Implementation depends on an approved design. What should the engineering team do?
 
-Forge depends on Atlas while independent checks can run concurrently.
+A. Allow implementation before approval.
+B. Use handoffs without tracking prerequisites.
+C. Sequence dependent tasks and parallelize independent checks.
+D. Start every task concurrently.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Define failure propagation
+B. Ignore prerequisite failures
+C. Retry indefinitely
+D. Represent dependencies
 
-1. Select orchestration patterns and explain dependencies.
-2. How should a failed prerequisite affect downstream execution?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

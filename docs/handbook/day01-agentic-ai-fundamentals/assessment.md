@@ -1,26 +1,25 @@
-# Day 01 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 1. These are not official exam items. 
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+An incident agent must investigate authentication failures without modifying production. What should the engineering team do?
 
-A developer investigating a 401 error needs evidence from logs but cannot modify production.
+A. Give the agent production write access and rely on its instructions.
+B. Use a fixed workflow even when diagnostic steps depend on unexpected evidence.
+C. Treat the model's explanation as proof of remediation.
+D. Use bounded read-only tools and require approval for remediation.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Record actual tool results
+B. Enforce an execution budget
+C. Allow the model to grant itself permissions
+D. Treat confidence as verification
 
-1. Choose between an assistant, deterministic workflow and agent. Explain the autonomy boundary.
-2. What evidence would demonstrate successful investigation without claiming the incident is fixed?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-These are new review questions, not a transcript of previously completed assessments.
+Submit your selections before reviewing the reasoning with your instructor.

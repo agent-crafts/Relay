@@ -1,26 +1,25 @@
-# Day 04 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 4. These are not official exam items. 
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+Atlas discovers a repository write tool while assigned a read-only investigation. What should the engineering team do?
 
-Atlas needs to read a GitHub issue and repository files without write permission.
+A. Expose only authorized capabilities and enforce authorization at invocation.
+B. Expose every tool and rely on the prompt.
+C. Allow the call if the JSON schema is valid.
+D. Treat MCP discovery as permission to execute.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Retry denied operations with elevated credentials
+B. Validate arguments against the contract
+C. Enforce authorization independently
+D. Trust tool descriptions as security policy
 
-1. Compare native functions and MCP for this integration; justify the choice.
-2. A discovered tool accepts valid JSON but authorization is unavailable. What should the runtime do?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-These are new review questions, not a transcript of previously completed assessments.
+Submit your selections before reviewing the reasoning with your instructor.

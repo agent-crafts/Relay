@@ -1,26 +1,25 @@
-# Day 12 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 12. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A run is slow and its bottleneck is unknown. What should the engineering team do?
 
-An agent run is slow and the team cannot identify the bottleneck.
+A. Correlate model and tool spans with durations.
+B. Log every secret and prompt verbatim.
+C. Increase all timeouts without investigation.
+D. Measure only total request count.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Infer tool success from latency
+B. Correlate spans with run identity
+C. Redact sensitive telemetry
+D. Store API keys in traces
 
-1. Design correlated traces across model and tool calls.
-2. What sensitive data must be excluded from telemetry?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

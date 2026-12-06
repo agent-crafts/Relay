@@ -1,26 +1,25 @@
-# Day 19 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 19. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+Relay must demonstrate an issue-to-reviewed-change workflow. What should the engineering team do?
 
-Relay must demonstrate an approved issue-to-reviewed-change workflow.
+A. Skip negative tests to meet the deadline.
+B. Choose bounded scope and verify each required outcome.
+C. Declare success when the model says done.
+D. Include unimplemented capabilities in the demonstration.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Hide failed runs
+B. Assume planned features exist
+C. Define acceptance criteria
+D. Verify external outcomes independently
 
-1. Choose a bounded capstone scope and acceptance criteria.
-2. Identify failure cases and independent verification required before declaring success.
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

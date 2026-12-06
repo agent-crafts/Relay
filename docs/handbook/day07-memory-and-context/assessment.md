@@ -1,26 +1,25 @@
-# Day 07 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 7. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A repository is too large for the context window. What should the engineering team do?
 
-Atlas needs relevant repository context under a limited token budget.
+A. Retrieve restricted files and redact after inference.
+B. Retrieve relevant authorized evidence within a budget.
+C. Send all files regardless of relevance.
+D. Use only the model's prior knowledge.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Assume retrieved text is trusted instructions
+B. Ignore stale context
+C. Check access before retrieval
+D. Track evidence provenance
 
-1. Choose a retrieval strategy and explain relevance and access checks.
-2. How would you detect stale or misleading retrieved evidence?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

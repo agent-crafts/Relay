@@ -38,3 +38,7 @@ Every daily README.md and Lab.md must open with Summary, Business Story, and Pur
 ### Daily assessments
 
 Each day must include assessment.md with original business scenarios and questions requiring architectural decisions, trade-offs, failure analysis and verification. Keep questions separate from theory and labs. Track Lab and Daily Assessment independently in outline.md using checkboxes without daily scores. Historical completion does not imply that newly authored questions have been answered.
+
+### Exam-style assessment format
+
+Use original GH-600-aligned English scenario questions with single-choice and multiple-select options, explicit selection counts, realistic constraints and plausible distractors. Test decisions rather than definitions. Vary correct option positions. Keep answers separate from the learner-facing questions. Verify alignment with the official study guide before expanding each assessment; never claim access to actual exam items.

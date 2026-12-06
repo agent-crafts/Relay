@@ -1,26 +1,25 @@
-# Day 21 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 21. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A lead asks whether the agent platform is production-ready. What should the engineering team do?
 
-An engineering lead asks which Relay capabilities are ready for real use.
+A. Count documentation as successful execution.
+B. Treat passing unit tests as proof of all integrations.
+C. Claim readiness from model confidence.
+D. Separate implemented, verified and planned capabilities.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Review actual verification evidence
+B. Identify remaining risks
+C. Hide known limitations
+D. Mark planned work complete
 
-1. Distinguish implemented, verified and planned capabilities.
-2. Propose a mastery review and prioritized next steps based on evidence.
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

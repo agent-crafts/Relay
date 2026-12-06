@@ -1,26 +1,25 @@
-# Day 02 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 2. These are not official exam items. 
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A remote write times out during an agent run. What should the engineering team do?
 
-An architecture agent must support multiple providers and recover from a timed-out remote write.
+A. Mark the operation failed solely because of the timeout.
+B. Ask the model to infer whether the write succeeded.
+C. Reconcile remote state before deciding whether to retry.
+D. Retry immediately with a new operation identifier.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Check authorization independently
+B. Accept valid JSON as authorization
+C. Let the model bypass runtime gates
+D. Validate business invariants
 
-1. Design the runtime boundary and identify who controls retries.
-2. How would you validate a structured plan that targets an unauthorized repository?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-These are new review questions, not a transcript of previously completed assessments.
+Submit your selections before reviewing the reasoning with your instructor.

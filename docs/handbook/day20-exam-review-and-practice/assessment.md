@@ -1,26 +1,25 @@
-# Day 20 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 20. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A team needs reliable execution under cost and security constraints. What should the engineering team do?
 
-A team must choose an architecture under cost, reliability and security constraints.
+A. Compare architectures against explicit constraints and evidence.
+B. Choose the most complex architecture.
+C. Optimize only token cost.
+D. Grant unrestricted autonomy to reduce latency.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Treat one pattern as universally best
+B. Identify trade-offs
+C. Test critical assumptions
+D. Ignore authorization costs
 
-1. Compare plausible approaches and justify the trade-offs.
-2. Explain how your decision would change if a key constraint changed.
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

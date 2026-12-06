@@ -1,26 +1,25 @@
-# Day 08 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 8. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+An external operation may have succeeded before a crash. What should the engineering team do?
 
-A remote operation times out after possibly succeeding.
+A. Reconcile external state using a stable operation identity.
+B. Repeat the operation with a new identity.
+C. Discard all checkpoints.
+D. Assume a crash rolled back the remote system.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Equate timeout with rollback
+B. Persist recovery checkpoints
+C. Use idempotency where supported
+D. Retry every write blindly
 
-1. Design recovery and reconciliation before retrying.
-2. Which checkpoint and idempotency evidence would support safe continuation?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

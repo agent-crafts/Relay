@@ -1,26 +1,25 @@
-# Day 11 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 11. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A cheaper model sometimes omits requirements. What should the engineering team do?
 
-A cheaper model reduces cost but sometimes omits requirements.
+A. Evaluate only the best output.
+B. Compare against a baseline using representative cases.
+C. Adopt it solely because cost is lower.
+D. Change model and prompt simultaneously without tracking.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Ignore latency
+B. Exclude difficult cases
+C. Measure quality and cost
+D. Control experimental variables
 
-1. Design a controlled tuning experiment.
-2. What quality, latency and cost evidence would justify adopting the change?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

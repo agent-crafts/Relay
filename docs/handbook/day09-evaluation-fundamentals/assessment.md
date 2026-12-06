@@ -1,26 +1,25 @@
-# Day 09 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 9. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+Two proposals appear equally persuasive. What should the engineering team do?
 
-Two proposals sound convincing but differ in requirement coverage.
+A. Select the longer proposal.
+B. Use model confidence as the only score.
+C. Choose the cheapest output without quality checks.
+D. Evaluate against representative requirements and explicit criteria.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Use representative cases
+B. Record independent evidence
+C. Change the rubric after seeing results
+D. Ignore failed cases
 
-1. Design an evaluation rubric and representative cases.
-2. How would you distinguish model self-evaluation from independent evidence?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

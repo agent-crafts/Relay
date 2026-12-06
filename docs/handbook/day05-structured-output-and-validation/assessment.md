@@ -1,26 +1,25 @@
-# Day 05 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 5. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A structured plan passes schema validation but violates a business invariant. What should the engineering team do?
 
-Forge consumes an architecture proposal containing a valid schema but contradictory requirements.
+A. Execute because the schema passed.
+B. Silently rewrite the requirement.
+C. Treat serialization as approval.
+D. Reject the plan at semantic validation.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Validate required fields
+B. Check business constraints
+C. Infer permission from valid JSON
+D. Skip validation for confident outputs
 
-1. Design validation gates and explain which failures should block execution.
-2. How should invalid model output be handled without silently changing requirements?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

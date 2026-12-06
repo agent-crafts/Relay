@@ -1,26 +1,25 @@
-# Day 10 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 10. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+An agent repeatedly omits a required constraint. What should the engineering team do?
 
-An agent repeatedly misses a security constraint.
+A. Remove the constraint from evaluation.
+B. Retry until an acceptable answer appears.
+C. Reproduce the failure and isolate contributing factors.
+D. Increase temperature without a baseline.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Create a regression case
+B. Discard unsuccessful runs
+C. Assume every failure is a model defect
+D. Capture relevant execution evidence
 
-1. Classify possible failure causes and design a reproducible investigation.
-2. What regression case would demonstrate that a fix works?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

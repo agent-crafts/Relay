@@ -1,26 +1,25 @@
-# Day 13 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 13. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+One agent designs, implements and reviews its own work. What should the engineering team do?
 
-One agent designs, implements and approves its own work.
+A. Always create one agent per function.
+B. Give all agents identical unrestricted permissions.
+C. Treat additional agents as proof of correctness.
+D. Separate responsibilities where independent verification adds value.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Define role boundaries
+B. Use independent verification
+C. Share all credentials
+D. Assume more agents always improve quality
 
-1. Propose specialized roles and boundaries.
-2. When would a single agent be preferable to a multi-agent design?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

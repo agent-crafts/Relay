@@ -1,26 +1,25 @@
-# Day 15 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 15. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A handoff omits approval evidence. What should the engineering team do?
 
-Forge receives a plan without its approval or constraints.
+A. Replace missing constraints with defaults.
+B. Reject or request missing required handoff information.
+C. Infer approval from the sender's role.
+D. Proceed if the text sounds complete.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Trust arbitrary shared state
+B. Discard version metadata
+C. Validate handoff contracts
+D. Preserve provenance and approval scope
 
-1. Design a validated handoff contract.
-2. How would you prevent stale shared state from authorizing work?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

@@ -1,26 +1,25 @@
-# Day 06 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 6. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A user resumes a session after an agent version changes. What should the engineering team do?
 
-A user resumes a conversation after the agent configuration changes.
+A. Use the newest instructions without checking compatibility.
+B. Use a global session identifier shared by users.
+C. Bind history to the authorized user and compatible agent version.
+D. Replay all available histories.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Track relevant version metadata
+B. Mix histories across users
+C. Treat session IDs as authorization
+D. Isolate session ownership
 
-1. Decide how to associate history with the correct version and user.
-2. What state must be preserved and what must be isolated?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

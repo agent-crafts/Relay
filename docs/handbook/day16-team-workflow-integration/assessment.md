@@ -1,26 +1,25 @@
-# Day 16 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 16. These are not official exam items. Provisional: review after the lesson is completed.
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A team wants automated issue-to-PR delivery. What should the engineering team do?
 
-Three agents collaborate on an issue with human supervision.
+A. Use bounded orchestration with independent gates and human authorization.
+B. Give all agents merge rights.
+C. Treat a generated PR as proof of completion.
+D. Remove review to improve throughput.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Ignore failed dependencies
+B. Record execution evidence
+C. Enforce quality gates
+D. Allow self-approved merges
 
-1. Design the end-to-end workflow and quality gates.
-2. What evidence establishes that the workflow completed rather than merely reported success?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-This assessment is planned; review it against the completed lesson before use.
+Submit your selections before reviewing the reasoning with your instructor.

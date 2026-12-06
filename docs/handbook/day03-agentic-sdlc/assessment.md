@@ -1,26 +1,25 @@
-# Day 03 — Daily Assessment
+# Daily Assessment
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-## Summary
+Original GH-600-style practice questions for Day 3. These are not official exam items. 
 
-Apply the day's concepts to engineering decisions. These are original learning scenarios, not official exam questions.
+## Question 1 — Single choice
 
-## Business Story
+A pull request has an approving agent review but failing CI. What should the engineering team do?
 
-A pull request has an approving agent review but failing CI.
+A. Ask the implementation agent to certify its own code.
+B. Block merge and investigate the failing checks.
+C. Merge because the reviewer approved.
+D. Disable the failing tests without investigating.
 
-## Purpose of the Day
+## Question 2 — Multiple select
 
-Explain a defensible solution, its trade-offs, and the evidence needed to verify it.
+In the same business scenario, which two controls should the team apply? **Select two.**
 
-## Scenario-based questions
+A. Treat reviewer confidence as test evidence
+B. Allow agents to approve their own exceptions
+C. Require CI evidence for the relevant revision
+D. Preserve human merge authorization
 
-1. Decide whether delivery may proceed and explain the quality gates.
-2. How should Atlas, Forge and Sentinel divide responsibility and preserve evidence?
-
-## Response guidance
-
-Explain your decision, alternatives, risks and verification evidence. Do not assume unverified capabilities exist.
-
-These are new review questions, not a transcript of previously completed assessments.
+Submit your selections before reviewing the reasoning with your instructor.
