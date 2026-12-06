@@ -13,6 +13,11 @@ public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Out
 public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime,
     IEnumerable<INativeToolDefinition> nativeTools)
 {
+    private static readonly Dictionary<AgentRole, HashSet<string>> RoleTools = new()
+    {
+        [AgentRole.Architect] = new(StringComparer.Ordinal) { "get_engineering_team" }
+    };
+
     public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(prompt) || prompt.Length > 12000)
@@ -38,9 +43,9 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
-        IReadOnlyList<ToolDefinition> tools = agent.Role == AgentRole.Architect
+        IReadOnlyList<ToolDefinition> tools = RoleTools.TryGetValue(agent.Role, out var allowedTools)
             ? nativeTools.Select(tool => tool.GetDefinition())
-                .Where(tool => string.Equals(tool.Name, "get_engineering_team", StringComparison.Ordinal))
+                .Where(tool => allowedTools.Contains(tool.Name))
                 .ToArray()
             : [];
 
