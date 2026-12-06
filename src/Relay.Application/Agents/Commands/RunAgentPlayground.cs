@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
-using Relay.Application.Tools.Native;
+using Relay.Application.Tools;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
@@ -39,9 +39,9 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
-        IReadOnlyList<ToolDefinition> tools = NativeToolPermissions.HasPermissions(agent.Role)
+        IReadOnlyList<ToolDefinition> tools = ToolPermissions.HasPermissions(agent.Role)
             ? nativeTools.Select(tool => tool.GetDefinition())
-                .Where(tool => NativeToolPermissions.IsAllowed(agent.Role, tool.Name))
+                .Where(tool => ToolPermissions.IsAllowed(agent.Role, tool.Name))
                 .ToArray()
             : [];
 

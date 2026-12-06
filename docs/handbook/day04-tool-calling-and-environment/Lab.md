@@ -101,4 +101,4 @@ The existing OwnerPolicy protects the HTTP entry point. After existing agent eli
 
 The Playground role policy is expressed as a private role-to-tool-name allowlist. Roles absent from the map receive no tools; names are matched ordinally. This refactoring preserves the approved policy and existing regression tests.
 
-NativeToolPermissions centralizes the current Owner Playground role allowlist in Tools/Native. The handler queries the policy rather than owning the map. Other execution contexts must explicitly establish their own authorization before exposing tools.
+ToolPermissions centralizes the current Owner Playground role allowlist in Tools/Native. The handler queries the policy rather than owning the map. Other execution contexts must explicitly establish their own authorization before exposing tools.

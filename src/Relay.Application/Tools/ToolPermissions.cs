@@ -1,9 +1,9 @@
 using Relay.Application.Tools.Native.AgentManagement;
 using Relay.Domain.Enums;
 
-namespace Relay.Application.Tools.Native;
+namespace Relay.Application.Tools;
 
-internal static class NativeToolPermissions
+internal static class ToolPermissions
 {
     private static readonly Dictionary<AgentRole, HashSet<string>> RoleTools = new()
     {
