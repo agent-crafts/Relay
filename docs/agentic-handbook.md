@@ -108,6 +108,7 @@ This living handbook covers Days 1–4 and evolves alongside Relay. Architectura
     - [Tool execution context](#tool-execution-context)
     - [Automatic versus manual function invocation](#automatic-versus-manual-function-invocation)
     - [Framework integration and next practical step](#framework-integration-and-next-practical-step)
+  - [Native function anatomy — framework deep dive](#native-function-anatomy--framework-deep-dive)
 - [Glossary](#glossary)
 - [Milestone progress](#milestone-progress)
 - [References](#references)
@@ -1121,6 +1122,60 @@ Automatic invocation reduces boilerplate and maintenance; manual invocation may 
 #### Framework integration and next practical step
 
 Inspect the installed Microsoft Agent Framework and Microsoft.Extensions.AI APIs before choosing interception mechanisms. Distinguish model-call interception, agent-run interception and individual function-invocation interception: they have different scopes. A model-call interceptor alone is not a reliable per-tool authorization boundary. The next practical step is a small native function in the existing console sample, with actual invocation evidence, cancellation and denied-operation tests, before extending the generic Relay runtime. No Day 4 implementation or verification has yet occurred.
+
+
+### Native function anatomy — framework deep dive
+
+**Native function:** A function implemented in the host language and exposed as an executable AI capability.
+
+Microsoft Agent Framework manages agent execution; Microsoft.Extensions.AI supplies common AI and function abstractions; provider adapters translate those abstractions into provider-specific requests. Relay owns application policies and capabilities. This is a conceptual responsibility separation, not a literal dependency graph.
+
+- **AITool:** Base abstraction for a capability exposed to an AI system.
+- **AIFunction:** Invocable function abstraction combining descriptive metadata and executable behavior.
+- **AIFunctionFactory:** Creates function instances from .NET methods or delegates, deriving metadata and providing an invocation mechanism.
+- **Reflection:** Runtime inspection of types, members, signatures and attributes.
+- **AIFunctionArguments:** Named argument values supplied to an AI function invocation.
+
+A method's name, parameter names and types, descriptions and default values inform generated metadata. The exact generated schema depends on framework and serializer configuration. Inspect the actual schema rather than assuming that a hand-written example matches it.
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+[Description("Adds two integer numbers.")]
+static int Add(
+    [Description("The first integer.")] int first,
+    [Description("The second integer.")] int second)
+{
+    return checked(first + second);
+}
+
+var function = AIFunctionFactory.Create(Add, name: "add");
+
+Console.WriteLine(function.Name);
+Console.WriteLine(function.Description);
+Console.WriteLine(function.JsonSchema.GetRawText());
+```
+
+Creating a function does not invoke its implementation, call a model or automatically register it with an agent. A delegate bound to an instance can access that instance's state.
+
+Direct invocation separates function behavior from probabilistic model selection:
+
+```csharp
+var arguments = new AIFunctionArguments
+{
+    ["first"] = System.Text.Json.JsonSerializer.SerializeToElement(17),
+    ["second"] = System.Text.Json.JsonSerializer.SerializeToElement(25)
+};
+
+var result = await function.InvokeAsync(arguments);
+```
+
+The framework binds named values to typed parameters and invokes the implementation. The expected result is 42; checked arithmetic throws on integer overflow. Direct invocation requires no language model or API credentials. Successful direct invocation would not establish that a model can select the function or generate correct arguments.
+
+> **Important note:** Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.
+
+The experimental implementation is tracked in [PR #16](https://github.com/agent-crafts/Relay/pull/16). Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
 
 
 ## Glossary
