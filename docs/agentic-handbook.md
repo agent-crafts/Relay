@@ -598,50 +598,6 @@ The planner produces a design and acceptance criteria; the executor implements t
 
 A traceable change connects issue, design decision, commit, test result, pull request and release. Record the exact revision verified, relevant approvals and unresolved risks. Avoid storing credentials or sensitive logs in audit artifacts. Traceability helps investigate failures and supports accountability.
 
-### Lab 3 — Manual agent handoff in Relay
-
-The objective is to practice human-supervised engineering collaboration before automated orchestration. Use the existing Playground. No new runtime dependencies or tools are needed. The owner manually transfers context between agents; the agents cannot modify repository files or execute tests through the Playground.
-
-| Agent | Responsibility | Suggested model | Temperature |
-|---|---|---|---|
-| Atlas | Software architect | gpt-4.1-mini | 0.3 |
-| Forge | .NET developer | gpt-4.1-mini | 0.2 |
-| Sentinel | Code reviewer | gpt-4.1-mini | 0.1 |
-
-Model availability and exact configured roles should be checked in the application.
-
-**Forge instructions**
-
-```text
-You are Forge, a senior .NET software engineer.
-Implement approved requirements using clean, maintainable and testable C#.
-Preserve architectural boundaries and avoid unnecessary abstractions.
-Identify missing requirements. Include tests for behavioral changes.
-Consider cancellation, error handling, security and performance.
-Never claim file modifications, command execution or passing tests without evidence.
-Distinguish proposed implementation from verified implementation.
-Provide implementation, test cases and known limitations.
-```
-
-**Sentinel instructions**
-
-```text
-You are Sentinel, an independent senior .NET engineering reviewer.
-Review against requirements and acceptance criteria.
-Evaluate correctness, architecture, security, reliability and test coverage.
-Classify findings as Critical, High, Medium or Low.
-Explain evidence, impact and remediation. Distinguish defects from risks.
-Never invent execution results.
-Recommend Approve, Request Changes or Insufficient Evidence.
-Do not modify code unless explicitly requested.
-```
-
-**Exercise:** Ask Atlas to design a reusable, thread-safe in-memory execution metrics component for .NET, recording completed, failed and cancelled executions and providing a snapshot. Require no external dependencies or AI/UI coupling. Ask for responsibilities, public contracts, trade-offs, acceptance criteria and testing strategy, not implementation.
-
-Review the design as owner, then pass the approved design to Forge and request C#/.NET 10 implementation and xUnit tests, including concurrent updates and all outcomes. Pass the original requirements, approved design, implementation and tests to Sentinel for independent review. Examine race conditions, snapshot consistency, unnecessary complexity and coverage. Evaluate the recommendation as owner.
-
-**Completion checklist:** Configure and activate Forge and Sentinel; obtain Atlas's design; approve or revise it; obtain Forge's implementation and tests; obtain Sentinel's review; evaluate the final recommendation. Actual compilation and test execution require an authorized environment. The manual lab is not yet confirmed complete.
-
 ### Day 3 takeaways
 
 Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
