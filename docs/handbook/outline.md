@@ -47,6 +47,9 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] ReAct, planning, evaluation and autonomy
 - [x] Human oversight and GitHub Copilot fundamentals
 - [ ] Independently verify introductory code examples
+- [ ] [Lab](day01-agentic-ai-fundamentals/Lab.md)
+- [x] [Daily Assessment](day01-agentic-ai-fundamentals/assessment.md)
+
 
 ### Day 2
 - [x] Runtime controller, control/data planes and lifecycle
@@ -55,6 +58,9 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] Relay runtime foundation and OpenAI sample (PRs #7–8)
 - [x] Owner-confirmed live inference
 - [ ] Revisit structured plan validation error
+- [x] [Lab](day02-agentic-ai-architecture/Lab.md)
+- [x] [Daily Assessment](day02-agentic-ai-architecture/assessment.md)
+
 
 ### Day 3
 - [x] Agentic SDLC, decomposition, acceptance criteria and quality gates
@@ -63,6 +69,9 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] CI evidence — 59 passed, zero skipped, seven PostgreSQL repository tests
 - [x] Practical lab documented (PR #14)
 - [ ] Independently verify branch protection enforcement and final merged revision
+- [x] [Lab](day03-agentic-sdlc/Lab.md)
+- [x] [Daily Assessment](day03-agentic-sdlc/assessment.md)
+
 
 ### Day 4
 - [x] Part 1 — Environment, tools, discovery and selection
@@ -78,6 +87,94 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [ ] Part 9 — Atlas reads real GitHub issue and repository context
 - [ ] Part 10 — Integrated verification and mastery assessment
 - [ ] Synchronize PR #15 with main and verify CI before authorized merge
+- [ ] [Lab](day04-tool-calling-and-environment/Lab.md)
+- [ ] [Daily Assessment](day04-tool-calling-and-environment/assessment.md)
+
+
+### Day 5
+- [ ] [Theory](day05-structured-output-and-validation/README.md)
+- [ ] [Lab](day05-structured-output-and-validation/Lab.md)
+- [ ] [Daily Assessment](day05-structured-output-and-validation/assessment.md)
+
+### Day 6
+- [ ] [Theory](day06-sessions-and-execution-state/README.md)
+- [ ] [Lab](day06-sessions-and-execution-state/Lab.md)
+- [ ] [Daily Assessment](day06-sessions-and-execution-state/assessment.md)
+
+### Day 7
+- [ ] [Theory](day07-memory-and-context/README.md)
+- [ ] [Lab](day07-memory-and-context/Lab.md)
+- [ ] [Daily Assessment](day07-memory-and-context/assessment.md)
+
+### Day 8
+- [ ] [Theory](day08-durable-execution-and-recovery/README.md)
+- [ ] [Lab](day08-durable-execution-and-recovery/Lab.md)
+- [ ] [Daily Assessment](day08-durable-execution-and-recovery/assessment.md)
+
+### Day 9
+- [ ] [Theory](day09-evaluation-fundamentals/README.md)
+- [ ] [Lab](day09-evaluation-fundamentals/Lab.md)
+- [ ] [Daily Assessment](day09-evaluation-fundamentals/assessment.md)
+
+### Day 10
+- [ ] [Theory](day10-error-analysis/README.md)
+- [ ] [Lab](day10-error-analysis/Lab.md)
+- [ ] [Daily Assessment](day10-error-analysis/assessment.md)
+
+### Day 11
+- [ ] [Theory](day11-agent-tuning/README.md)
+- [ ] [Lab](day11-agent-tuning/Lab.md)
+- [ ] [Daily Assessment](day11-agent-tuning/assessment.md)
+
+### Day 12
+- [ ] [Theory](day12-observability-and-tracing/README.md)
+- [ ] [Lab](day12-observability-and-tracing/Lab.md)
+- [ ] [Daily Assessment](day12-observability-and-tracing/assessment.md)
+
+### Day 13
+- [ ] [Theory](day13-multi-agent-fundamentals/README.md)
+- [ ] [Lab](day13-multi-agent-fundamentals/Lab.md)
+- [ ] [Daily Assessment](day13-multi-agent-fundamentals/assessment.md)
+
+### Day 14
+- [ ] [Theory](day14-orchestration-patterns/README.md)
+- [ ] [Lab](day14-orchestration-patterns/Lab.md)
+- [ ] [Daily Assessment](day14-orchestration-patterns/assessment.md)
+
+### Day 15
+- [ ] [Theory](day15-handoffs-and-shared-state/README.md)
+- [ ] [Lab](day15-handoffs-and-shared-state/Lab.md)
+- [ ] [Daily Assessment](day15-handoffs-and-shared-state/assessment.md)
+
+### Day 16
+- [ ] [Theory](day16-team-workflow-integration/README.md)
+- [ ] [Lab](day16-team-workflow-integration/Lab.md)
+- [ ] [Daily Assessment](day16-team-workflow-integration/assessment.md)
+
+### Day 17
+- [ ] [Theory](day17-guardrails-and-security/README.md)
+- [ ] [Lab](day17-guardrails-and-security/Lab.md)
+- [ ] [Daily Assessment](day17-guardrails-and-security/assessment.md)
+
+### Day 18
+- [ ] [Theory](day18-human-oversight-and-accountability/README.md)
+- [ ] [Lab](day18-human-oversight-and-accountability/Lab.md)
+- [ ] [Daily Assessment](day18-human-oversight-and-accountability/assessment.md)
+
+### Day 19
+- [ ] [Theory](day19-integrated-relay-capstone/README.md)
+- [ ] [Lab](day19-integrated-relay-capstone/Lab.md)
+- [ ] [Daily Assessment](day19-integrated-relay-capstone/assessment.md)
+
+### Day 20
+- [ ] [Theory](day20-exam-review-and-practice/README.md)
+- [ ] [Lab](day20-exam-review-and-practice/Lab.md)
+- [ ] [Daily Assessment](day20-exam-review-and-practice/assessment.md)
+
+### Day 21
+- [ ] [Theory](day21-final-assessment-and-retrospective/README.md)
+- [ ] [Lab](day21-final-assessment-and-retrospective/Lab.md)
+- [ ] [Daily Assessment](day21-final-assessment-and-retrospective/assessment.md)
 
 ## Relay milestone tracking
 
@@ -111,4 +208,4 @@ The following study-day mapping is provisional; official exam objectives take pr
 
 ## Tracking rules
 
-Update the tracker after each lesson, lab, assessment or verified milestone. Mark theory, implementation and verification separately. Record actual assessment scores, PRs and evidence; never infer successful execution from code creation. Keep future days explicitly planned until work begins. Keep quiz questions outside the handbook; scores belong here. Do not merge changes before successful CI and owner authorization.
+Update the tracker after each lesson, lab, assessment or verified milestone. Mark theory, implementation and verification separately. Record actual assessment scores, PRs and evidence; never infer successful execution from code creation. Keep future days explicitly planned until work begins. Keep scenario-based questions in daily assessment.md files; track completion without daily scores. Do not merge changes before successful CI and owner authorization.

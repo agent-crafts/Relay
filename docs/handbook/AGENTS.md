@@ -34,3 +34,7 @@ Begin every Lab.md with Summary, Business story, and Purpose of the day, before 
 ### Story-driven theory chapters
 
 Every daily README.md and Lab.md must open with Summary, Business Story, and Purpose of the Day. Introduce the business need before terminology. Carry a concrete scenario through the chapter, using natural transitions that explain why the next section follows from the previous one. Teach the reader to reason rather than memorize: motivate each concept, define it precisely, explain how it works, show an example, discuss trade-offs and connect it to the next concept. Use short readable paragraphs, meaningful diagrams, selective SVG alerts and worked scenarios; avoid repetitive definitions, filler and abrupt topic changes. Preserve technical depth and verified evidence. Close with a natural link to the corresponding Lab.md. Planned chapters must remain explicitly marked as planned.
+
+### Daily assessments
+
+Each day must include assessment.md with original business scenarios and questions requiring architectural decisions, trade-offs, failure analysis and verification. Keep questions separate from theory and labs. Track Lab and Daily Assessment independently in outline.md using checkboxes without daily scores. Historical completion does not imply that newly authored questions have been answered.
