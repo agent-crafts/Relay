@@ -602,6 +602,48 @@ A traceable change connects issue, design decision, commit, test result, pull re
 
 Prefer goals with explicit constraints, read repository context before acting, define verifiable acceptance criteria, enforce least privilege and quality gates outside the model, and keep evidence separate from claims. Humans retain accountability. Manual handoff is not automated orchestration.
 
+## Day 3 practical lab — Continuous integration and engineering quality gates
+
+### Objective and actual execution
+
+[Issue #11](https://github.com/agent-crafts/Relay/issues/11) defined the requirements and acceptance criteria for automated validation of Relay. [PR #13](https://github.com/agent-crafts/Relay/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
+
+Atlas, Forge and Sentinel were configured as specialized architect, developer and reviewer agents. The actual repository changes were performed through ChatGPT's GitHub integration under human direction, not by autonomous Relay agents. This distinction matters: role configuration does not establish tool access or automated orchestration.
+
+### Implementation and isolation
+
+The implemented workflow is [ci.yml](../.github/workflows/ci.yml). It runs on pull requests targeting main, uses Ubuntu 24.04 and .NET 10, grants contents read permission, cancels superseded runs for the same PR and limits execution to 20 minutes. A disposable PostgreSQL 17 service is provisioned for each job. Both database connection variables target that service; no production credentials are required.
+
+The following commands are excerpts from the implemented workflow:
+
+```bash
+dotnet restore Relay.slnx
+dotnet tool restore --tool-manifest dotnet-tools.json
+dotnet build Relay.slnx --no-restore
+dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
+dotnet test Relay.slnx --no-build --logger trx
+```
+
+The workflow also generates an idempotent migration script before applying migrations, checks that both connection variables match, verifies at least seven repository tests passed, and uploads TRX reports even on failure. The service container is removed after execution. Database isolation is a job-level boundary; individual repository tests also use transactions and independent test data where applicable.
+
+### Evidence-driven regression analysis
+
+| Run | Passed | Failed | Skipped |
+|---|---:|---:|---:|
+| [1](https://github.com/agent-crafts/Relay/actions/runs/47638046352) | 56 | 3 | 0 |
+| [2](https://github.com/agent-crafts/Relay/actions/runs/47638426064) | 58 | 1 | 0 |
+| [3](https://github.com/agent-crafts/Relay/actions/runs/47639376178) | 59 | 0 | 0 |
+
+The first run exposed obsolete toast selectors after consolidation into the shared notification component. Tests were updated to expect the actual data-toast attribute while retaining role and message checks. The second run exposed obsolete roster edit/delete links after management actions moved to the agent profile. The corrected test verifies the profile link, absence of edit/delete links on cards, presence of those links on the profile, and playground entry points on both surfaces. Existing lifecycle operations remain tested.
+
+The final run verified all 59 tests, including seven PostgreSQL repository tests, and published results. PR #13 was squash merged as commit 198abc7 and issue #11 was closed. The merged revision itself has not been independently rerun.
+
+### Governance and remaining risks
+
+A required Build and test status check on main, with no bypass and up-to-date branches, was recommended to the owner. Ruleset enforcement was not independently verified. CI is implemented; continuous deployment is outside this lab. The logs also reported known vulnerabilities in HtmlSanitizer 9.0.892 and AngleSharp 0.17.1, plus deprecated action runtime warnings. These remain outstanding and passing tests do not establish security.
+
+**Key lesson:** Agents propose, systems verify, and humans govern. Execution evidence is stronger than an unverified model claim, but a passing suite establishes only the checks actually performed.
+
 ## Day 4 — Tool calling and environment interaction
 
 ### Agent environment
@@ -749,6 +791,133 @@ Keep Relay.Agentic.Abstractions independent of external AI framework types. Keep
 Distinguish the model from its execution host, tool descriptions from implementations, discovery from authorization, and requested actions from observed results. Prefer bounded execution and least privilege. Subsequent lessons will cover schemas, invocation middleware, MCP, security, reliability and the practical implementation.
 
 
+### Part 2 — Tool contracts, JSON Schema and structured arguments
+
+#### Tool contract
+
+**Definition:** A formal agreement defining how a tool can be invoked, its inputs and outputs, and constraints governing execution.
+
+Unlike a conventional method consumer, a model selects arguments probabilistically. A contract therefore needs both model-readable metadata and executable checks. Names, descriptions and schemas describe the capability; output semantics, preconditions, postconditions, error semantics and execution policy define the wider application contract. Not all of these elements are transmitted to the model. For example, a merge operation can accept a simple PR number while requiring passing CI, current branch state and human authorization.
+
+> **Important note:** A description is not an implementation or an enforcement mechanism.
+
+#### JSON Schema
+
+**Definition:** A declarative language describing JSON structure, types and validation constraints.
+
+```json
+{
+  "name": "get_github_issue",
+  "description": "Retrieve an existing GitHub issue.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "owner": {"type": "string", "minLength": 1},
+      "repository": {"type": "string", "minLength": 1},
+      "issueNumber": {"type": "integer", "minimum": 1}
+    },
+    "required": ["owner", "repository", "issueNumber"],
+    "additionalProperties": false
+  }
+}
+```
+
+The outer tool envelope and supported schema subset vary by provider. Common keywords include type, properties, required, enum, minimum, maximum, minLength, maxLength, pattern, items, additionalProperties and description. A required property must be present; its value must separately satisfy type and other constraints. Descriptions explain meaning rather than enforce rules. Schema validation cannot establish resource existence or permission.
+
+#### Structured arguments and binding
+
+**Definition:** Machine-readable parameter values generated according to a tool's declared input contract.
+
+For a request to analyze issue 11 in agent-crafts/Relay, the model may produce owner=agent-crafts, repository=Relay and issueNumber=11. Argument binding converts JSON values into typed .NET parameters, such as string, int, bool, arrays and records. Nullability and conversion failures require explicit handling. The host supplies execution context and cancellation rather than trusting the model to provide identity or credentials.
+
+#### Three validation concerns
+
+![Validation gates](images/agentic/day4-validation.svg)
+
+**Schema validation** verifies structure, types and declared constraints. **Semantic validation** verifies meaningful domain values and business rules. **Authorization** determines whether an authenticated principal may perform an operation on a resource.
+
+| Scenario | Schema | Semantic | Authorization |
+|---|---|---|---|
+| Issue number abc | Fail | Not evaluated | Not evaluated |
+| Issue number -5 | Fail | Not evaluated | Not evaluated |
+| Missing issue 99999 | Pass | Fail | Depends |
+| Existing issue in forbidden repository | Pass | Potentially valid | Fail |
+| Merge with failed CI | Pass | Policy fails | Not sufficient |
+| Read authorized existing issue | Pass | Pass | Pass |
+
+These are independent concerns, not a mandatory order of all checks. Authorize before sensitive lookups to prevent resource-existence leaks. Some semantic checks require external reads; enforce mutable preconditions at the actual operation boundary to avoid stale decisions.
+
+> **Important note:** Valid arguments do not imply a valid business operation or an authorized operation.
+
+#### Native C# functions and generated metadata
+
+Microsoft.Extensions.AI can derive function metadata from .NET method signatures and descriptions.
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed record GitHubIssue(
+    int Number,
+    string Title,
+    string State,
+    string Url);
+
+internal sealed class GitHubTools
+{
+    [Description("Retrieves an existing GitHub issue.")]
+    public Task<GitHubIssue> GetIssueAsync(
+        [Description("Repository owner.")] string owner,
+        [Description("Repository name.")] string repository,
+        [Description("Positive issue number.")] int issueNumber,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(owner);
+        ArgumentException.ThrowIfNullOrWhiteSpace(repository);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueNumber);
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        // Delegate to an authorized integration.
+        throw new NotImplementedException();
+    }
+}
+```
+
+```csharp
+var githubTools = new GitHubTools();
+
+var tool = AIFunctionFactory.Create(
+    githubTools.GetIssueAsync,
+    name: "get_github_issue");
+```
+
+The cancellation token belongs to host execution control. A description of a positive number does not enforce positivity. A real implementation must authorize the trusted execution identity against the target repository before calling the GitHub integration. These excerpts are illustrative, not compiled or executed, and the method intentionally has no live implementation.
+
+#### Tool result contracts
+
+**Definition:** A defined representation of an execution outcome, including returned data and relevant failure information.
+
+A success envelope may contain status=success and issue data; a failure envelope may contain status=error, a stable error code, safe message and retryability indication. These are application design examples rather than mandatory framework or MCP formats.
+
+| Failure | Appropriate response |
+|---|---|
+| Invalid arguments | Correct arguments |
+| Access denied | Stop or request authorized access |
+| Resource not found | Verify reference |
+| Rate limit | Respect retry guidance and budget |
+| Timeout | Evaluate whether retry is safe |
+| Unexpected failure | Report safely and collect diagnostics |
+
+Keep raw exceptions, credentials and sensitive internal details out of model-visible results. Preserve useful diagnostic evidence in access-controlled logs.
+
+#### Tool calling versus structured output
+
+Tool calling requests an external capability and may produce side effects when executed. Structured output produces machine-readable response data for an application or other consumer; generation alone does not invoke code. Atlas could retrieve issue #11 using a tool and then return a typed architecture assessment. Structured output is covered more deeply in M4.
+
+> **Important note:** Neither schema-constrained tool arguments nor structured responses establish factual correctness, authorization or successful external execution.
+
+
 ## Glossary
 
 | Term | Definition |
@@ -784,7 +953,7 @@ Distinguish the model from its execution host, tool descriptions from implementa
 | Milestone | Status |
 |---|---|
 | M1 — Architectural foundation | Merged in PR #7 |
-| M2 — Agent execution | Foundation in PR #7; Playground and rich responses merged in PR #9; console live execution owner-confirmed; full regression verification pending |
+| M2 — Agent execution | Foundation in PR #7; Playground and rich responses merged in PR #9; console live execution owner-confirmed; 59 automated tests passed in CI run #3; browser regression verification pending |
 | M3 — Tool calling | Planned |
 | M4 — Structured output | Planned |
 | M5 — Sessions | Planned |
