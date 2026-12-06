@@ -6,7 +6,7 @@ internal static class NativeToolPermissions
 {
     private static readonly Dictionary<AgentRole, HashSet<string>> RoleTools = new()
     {
-        [AgentRole.Architect] = new(StringComparer.Ordinal) { EngineeringTeamTool.ToolName }
+        [AgentRole.Architect] = new(StringComparer.Ordinal) { ListEngineeringAgentsTool.ToolName }
     };
 
     public static bool HasPermissions(AgentRole role) =>

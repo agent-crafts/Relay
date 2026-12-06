@@ -3,16 +3,16 @@ using Relay.Application.Agents.Queries;
 
 namespace Relay.Application.Agents.NativeTools;
 
-internal sealed class EngineeringTeamTool(ListAgentsHandler listAgents) : INativeToolDefinition
+internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : INativeToolDefinition
 {
-    public const string ToolName = "get_engineering_team";
+    public const string ToolName = "list_engineering_agents";
 
     public NativeToolDefinition GetDefinition() => new(
         Name: ToolName,
         Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
-        Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)GetEngineeringTeamAsync);
+        Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
 
-    private async Task<IReadOnlyList<EngineeringTeamMember>> GetEngineeringTeamAsync(CancellationToken token)
+    private async Task<IReadOnlyList<EngineeringTeamMember>> ListEngineeringAgentsAsync(CancellationToken token)
     {
         var agents = await listAgents.HandleAsync(token);
 

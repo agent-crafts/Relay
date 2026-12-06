@@ -71,3 +71,18 @@ Write repository documentation, code-facing content and PRs in English. Distingu
 Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
 
 Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application agent native tool implementations in `Agents/NativeTools`.
+
+### Native tool naming convention
+
+Name each native tool provider after its business operation: `<Verb><Resource>Tool` in PascalCase, with a corresponding stable lower snake_case tool identifier. Use List for collections, Get for a single resource, Create/Update/Delete for mutations, and a precise domain verb for other actions. Use plural resources for collection operations and singular resources for individual operations. Avoid generic provider names that hide the operation.
+
+| Operation | Provider class | Tool identifier |
+| --- | --- | --- |
+| Read collection | ListEngineeringAgentsTool | list_engineering_agents |
+| Read individual | GetAgentProfileTool | get_agent_profile |
+| Create | CreateAgentDraftTool | create_agent_draft |
+| Update | UpdateAgentDraftTool | update_agent_draft |
+| Delete | DeleteAgentTool | delete_agent |
+| Business action | ActivateAgentVersionTool | activate_agent_version |
+
+Examples other than ListEngineeringAgentsTool are naming examples, not approved or implemented capabilities. Match the file name to the provider class. Define the identifier once as a ToolName constant on the provider; reuse it in GetDefinition and permission mappings. Do not duplicate production identifier literals. Keep names and descriptions aligned with actual behavior; naming alone does not establish read-only semantics or authorization. Treat identifier changes as contract changes and update consumers, permissions, tests and documentation together. Do not rename published identifiers without reviewing compatibility.

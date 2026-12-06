@@ -26,14 +26,14 @@ public class RunAgentPlaygroundTests
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("get_engineering_team"), new TestTool("create_agent_draft")]);
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")]);
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
         Assert.Equal(PlaygroundResultStatus.Completed, result.Status);
         var request = Assert.IsType<AgentRunRequest>(runtime.Request);
         if (allowed)
-            Assert.Equal("get_engineering_team", Assert.Single(request.Tools!).Name);
+            Assert.Equal("list_engineering_agents", Assert.Single(request.Tools!).Name);
         else
             Assert.Empty(request.Tools!);
     }
@@ -46,7 +46,7 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("get_engineering_team")]);
+            [new TestTool("list_engineering_agents")]);
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
