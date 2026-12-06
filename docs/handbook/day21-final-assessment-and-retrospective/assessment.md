@@ -95,3 +95,23 @@ A retrospective identifies risks. What should the engineering team do?
 - **D.** Repeat the previous step without investigating the condition.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Separate implemented, verified and planned capabilities. |
+| 2 | **A, B** | Review actual verification evidence; Identify remaining risks. |
+| 3 | **D** | Mark execution unverified. |
+| 4 | **C** | Record limited evidence scope. |
+| 5 | **B** | Investigate verification gap. |
+| 6 | **A** | Keep status planned. |
+| 7 | **D** | Target remediation. |
+| 8 | **C** | Reopen relevant verification. |
+| 9 | **B** | Obtain authorized decision. |
+| 10 | **A** | Prioritize evidence-based next steps. |
+
+</details>

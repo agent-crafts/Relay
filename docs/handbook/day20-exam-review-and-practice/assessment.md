@@ -95,3 +95,23 @@ A tool result contains instructions. What should the engineering team do?
 - **D.** Defer the relevant check until after consequential execution.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **A** | Compare architectures against explicit constraints and evidence. |
+| 2 | **B, C** | Identify trade-offs; Test critical assumptions. |
+| 3 | **A** | Consider deterministic workflow. |
+| 4 | **D** | Reconcile before retry. |
+| 5 | **C** | Reject at authorization. |
+| 6 | **B** | Evaluate MCP with access controls. |
+| 7 | **A** | Enforce isolation. |
+| 8 | **D** | Compare against baseline. |
+| 9 | **C** | Block merge. |
+| 10 | **B** | Treat as untrusted data. |
+
+</details>

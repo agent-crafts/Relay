@@ -95,3 +95,23 @@ A workflow needs predictable ordering. What should the engineering team do?
 - **D.** Use explicit sequential orchestration.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **C** | Sequence dependent tasks and parallelize independent checks. |
+| 2 | **A, D** | Define failure propagation; Represent dependencies. |
+| 3 | **C** | Coordinate conflicting writes. |
+| 4 | **B** | Enforce prerequisite completion. |
+| 5 | **A** | Use bounded concurrency. |
+| 6 | **D** | Track delegated execution state. |
+| 7 | **C** | Enforce iteration limits. |
+| 8 | **B** | Apply failure propagation policy. |
+| 9 | **A** | Record ownership transfer. |
+| 10 | **D** | Use explicit sequential orchestration. |
+
+</details>

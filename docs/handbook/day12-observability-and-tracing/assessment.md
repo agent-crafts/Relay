@@ -95,3 +95,23 @@ A metric shows rising cost. What should the engineering team do?
 - **D.** Defer the relevant check until after consequential execution.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **A** | Correlate model and tool spans with durations. |
+| 2 | **B, C** | Correlate spans with run identity; Redact sensitive telemetry. |
+| 3 | **A** | Propagate correlation identifiers. |
+| 4 | **D** | Redact sensitive fields. |
+| 5 | **C** | Measure provider-specific durations. |
+| 6 | **B** | Record the failure stage. |
+| 7 | **A** | Apply deliberate sampling. |
+| 8 | **D** | Locate the correlated run. |
+| 9 | **C** | Record outcome separately from duration. |
+| 10 | **B** | Measure token and tool usage. |
+
+</details>

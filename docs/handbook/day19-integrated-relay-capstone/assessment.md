@@ -95,3 +95,23 @@ A final report lists capabilities. What should the engineering team do?
 - **D.** Proceed based on the agent's confidence alone.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **B** | Choose bounded scope and verify each required outcome. |
+| 2 | **C, D** | Define acceptance criteria; Verify external outcomes independently. |
+| 3 | **B** | Reconfirm scope. |
+| 4 | **A** | Label it as planned. |
+| 5 | **D** | Verify acceptance criteria. |
+| 6 | **C** | Block and record denial. |
+| 7 | **B** | Demonstrate recovery behavior. |
+| 8 | **A** | Verify the relevant revision. |
+| 9 | **D** | Block release. |
+| 10 | **C** | Separate verified and unverified claims. |
+
+</details>

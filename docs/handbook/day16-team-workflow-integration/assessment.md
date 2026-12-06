@@ -95,3 +95,23 @@ A team changes its roles. What should the engineering team do?
 - **D.** Defer the relevant check until after consequential execution.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **A** | Use bounded orchestration with independent gates and human authorization. |
+| 2 | **B, C** | Record execution evidence; Enforce quality gates. |
+| 3 | **A** | Clarify acceptance criteria. |
+| 4 | **D** | Block progression to merge. |
+| 5 | **C** | Return for correction. |
+| 6 | **B** | Stop or escalate. |
+| 7 | **A** | Require scoped authorization. |
+| 8 | **D** | Verify actual outcome. |
+| 9 | **C** | Restore validated execution state. |
+| 10 | **B** | Review responsibility boundaries. |
+
+</details>

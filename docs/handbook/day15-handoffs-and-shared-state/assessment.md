@@ -95,3 +95,23 @@ An approval is stale. What should the engineering team do?
 - **D.** Proceed based on the agent's confidence alone.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **B** | Reject or request missing required handoff information. |
+| 2 | **C, D** | Validate handoff contracts; Preserve provenance and approval scope. |
+| 3 | **B** | Validate the contract. |
+| 4 | **A** | Check version compatibility. |
+| 5 | **D** | Enforce recipient access. |
+| 6 | **C** | Control concurrent updates. |
+| 7 | **B** | Deduplicate by stable identity. |
+| 8 | **A** | Return a typed failure. |
+| 9 | **D** | Require evidence references. |
+| 10 | **C** | Revalidate approval scope. |
+
+</details>

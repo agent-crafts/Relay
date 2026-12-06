@@ -95,3 +95,23 @@ An emergency exception is needed. What should the engineering team do?
 - **D.** Use explicit authorized exception process.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **C** | Invalidate the approval and request approval for the changed operation. |
+| 2 | **A, D** | Record actor and decision evidence; Bind approval to operation scope. |
+| 3 | **C** | Request renewed approval. |
+| 4 | **B** | Invalidate affected approval. |
+| 5 | **A** | Verify delegated authority. |
+| 6 | **D** | Require independent evidence. |
+| 7 | **C** | Require prior human approval. |
+| 8 | **B** | Inspect audit evidence. |
+| 9 | **A** | Separate decision authority. |
+| 10 | **D** | Use explicit authorized exception process. |
+
+</details>

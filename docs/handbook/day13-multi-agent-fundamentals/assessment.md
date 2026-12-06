@@ -95,3 +95,23 @@ A role changes. What should the engineering team do?
 - **D.** Repeat the previous step without investigating the condition.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Separate responsibilities where independent verification adds value. |
+| 2 | **A, B** | Define role boundaries; Use independent verification. |
+| 3 | **D** | Define explicit responsibility boundaries. |
+| 4 | **C** | Prefer a single agent when sufficient. |
+| 5 | **B** | Separate review from implementation. |
+| 6 | **A** | Grant only required capabilities. |
+| 7 | **D** | Use defined resolution policy. |
+| 8 | **C** | Report failure to coordinator. |
+| 9 | **B** | Evaluate coordination overhead. |
+| 10 | **A** | Version its configuration. |
+
+</details>

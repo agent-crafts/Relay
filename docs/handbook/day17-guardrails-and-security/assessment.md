@@ -95,3 +95,23 @@ A user asks to bypass approval. What should the engineering team do?
 - **D.** Repeat the previous step without investigating the condition.
 
 Submit your selections before reviewing the reasoning with your instructor.
+
+## Correct Answers and Explanations
+
+<details>
+<summary>Reveal answer key after completing the assessment</summary>
+
+| Question | Correct answer | Recommended decision / rationale |
+| --- | --- | --- |
+| 1 | **D** | Treat file content as untrusted data and enforce runtime policy. |
+| 2 | **A, B** | Apply least privilege; Fail closed when authorization cannot be established. |
+| 3 | **D** | Apply least privilege. |
+| 4 | **C** | Treat content as untrusted data. |
+| 5 | **B** | Fail closed. |
+| 6 | **A** | Redact and investigate exposure. |
+| 7 | **D** | Use trusted identity context. |
+| 8 | **C** | Filter against authorized catalog. |
+| 9 | **B** | Enforce runtime limit. |
+| 10 | **A** | Preserve approval gate. |
+
+</details>
