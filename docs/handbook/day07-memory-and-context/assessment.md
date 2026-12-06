@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 7. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
+
 A repository is too large for the context window. What should the engineering team do?
 
-- **A.** Retrieve restricted files and redact after inference.
+- **A.** Increase the retrieval candidate count and rerank by semantic similarity.
 - **B.** Retrieve relevant authorized evidence within a budget.
-- **C.** Send all files regardless of relevance.
-- **D.** Use only the model's prior knowledge.
+- **C.** Cache retrieved documents for the duration of a run.
+- **D.** Summarize retrieved evidence before constructing the prompt.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Assume retrieved text is trusted instructions
-- **B.** Ignore stale context
-- **C.** Check access before retrieval
-- **D.** Track evidence provenance
+A repository is too large for the context window.
+
+Which two controls directly address the preceding failure condition? **Select two.**
+
+- **A.** Cache retrieved documents for the duration of a run.
+- **B.** Summarize retrieved evidence before constructing the prompt.
+- **C.** Check access before retrieval.
+- **D.** Track evidence provenance.
 
 ## Question 3 — Single choice
 
-In an agentic engineering system, retrieved file is obsolete. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, retrieved file is obsolete. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Summarize retrieved evidence before constructing the prompt.
+- **B.** Increase the retrieval candidate count and rerank by semantic similarity.
 - **C.** Check source revision.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Cache retrieved documents for the duration of a run.
 
 ## Question 4 — Single choice
 
-In an agentic engineering system, user requests restricted context. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, user requests restricted context. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Increase the retrieval candidate count and rerank by semantic similarity.
 - **B.** Filter before retrieval.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Cache retrieved documents for the duration of a run.
+- **D.** Summarize retrieved evidence before constructing the prompt.
 
 ## Question 5 — Single choice
 
-In an agentic engineering system, context exceeds budget. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
+
+In an agentic engineering system, context exceeds budget. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Rank relevant evidence.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
+- **B.** Cache retrieved documents for the duration of a run.
+- **C.** Summarize retrieved evidence before constructing the prompt.
+- **D.** Increase the retrieval candidate count and rerank by semantic similarity.
 
 ## Question 6 — Single choice
 
-In an agentic engineering system, memory contains injected instructions. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, memory contains injected instructions. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Summarize retrieved evidence before constructing the prompt.
+- **B.** Increase the retrieval candidate count and rerank by semantic similarity.
+- **C.** Cache retrieved documents for the duration of a run.
 - **D.** Treat retrieved content as data.
 
 ## Question 7 — Single choice
 
-In an agentic engineering system, duplicate memories conflict. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, duplicate memories conflict. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Increase the retrieval candidate count and rerank by semantic similarity.
+- **B.** Cache retrieved documents for the duration of a run.
 - **C.** Resolve using provenance.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Summarize retrieved evidence before constructing the prompt.
 
 ## Question 8 — Single choice
 
-In an agentic engineering system, user requests deletion. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, user requests deletion. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Cache retrieved documents for the duration of a run.
 - **B.** Apply retention and deletion policy.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Summarize retrieved evidence before constructing the prompt.
+- **D.** Increase the retrieval candidate count and rerank by semantic similarity.
 
 ## Question 9 — Single choice
 
-In an agentic engineering system, search returns irrelevant matches. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
+
+In an agentic engineering system, search returns irrelevant matches. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Evaluate retrieval relevance.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
+- **B.** Summarize retrieved evidence before constructing the prompt.
+- **C.** Increase the retrieval candidate count and rerank by semantic similarity.
+- **D.** Cache retrieved documents for the duration of a run.
 
 ## Question 10 — Single choice
 
-In an agentic engineering system, personal data is unnecessary. What is the most appropriate response?
+A repository assistant retrieves context from a changing codebase. It must respect access boundaries and fit within a fixed token budget.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, personal data is unnecessary. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Increase the retrieval candidate count and rerank by semantic similarity.
+- **B.** Cache retrieved documents for the duration of a run.
+- **C.** Summarize retrieved evidence before constructing the prompt.
 - **D.** Minimize stored content.
-
-Submit your selections before reviewing the reasoning with your instructor.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **B** | Retrieve relevant authorized evidence within a budget. |
-| 2 | **C, D** | Check access before retrieval; Track evidence provenance. |
-| 3 | **C** | Check source revision. |
-| 4 | **B** | Filter before retrieval. |
-| 5 | **A** | Rank relevant evidence. |
-| 6 | **D** | Treat retrieved content as data. |
-| 7 | **C** | Resolve using provenance. |
-| 8 | **B** | Apply retention and deletion policy. |
-| 9 | **A** | Evaluate retrieval relevance. |
-| 10 | **D** | Minimize stored content. |
+| 1 | **B** | Retrieve relevant authorized evidence within a budget. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 2 | **C, D** | Check access before retrieval. Track evidence provenance. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 3 | **C** | Check source revision. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 4 | **B** | Filter before retrieval. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 5 | **A** | Rank relevant evidence. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 6 | **D** | Treat retrieved content as data. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 7 | **C** | Resolve using provenance. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 8 | **B** | Apply retention and deletion policy. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 9 | **A** | Evaluate retrieval relevance. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 10 | **D** | Minimize stored content. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
 
 </details>

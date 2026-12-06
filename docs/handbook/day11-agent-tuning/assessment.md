@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 11. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
+
 A cheaper model sometimes omits requirements. What should the engineering team do?
 
-- **A.** Evaluate only the best output.
+- **A.** Deploy the candidate configuration to a limited canary.
 - **B.** Compare against a baseline using representative cases.
-- **C.** Adopt it solely because cost is lower.
-- **D.** Change model and prompt simultaneously without tracking.
+- **C.** Measure aggregate cost and latency against the existing configuration.
+- **D.** Run repeated evaluations on a representative workload.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Ignore latency
-- **B.** Exclude difficult cases
-- **C.** Measure quality and cost
-- **D.** Control experimental variables
+A cheaper model sometimes omits requirements.
+
+Which two controls directly address the preceding failure condition? **Select two.**
+
+- **A.** Measure aggregate cost and latency against the existing configuration.
+- **B.** Run repeated evaluations on a representative workload.
+- **C.** Measure quality and cost.
+- **D.** Control experimental variables.
 
 ## Question 3 — Single choice
 
-In an agentic engineering system, prompt change improves one example. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, prompt change improves one example. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Run repeated evaluations on a representative workload.
+- **B.** Deploy the candidate configuration to a limited canary.
 - **C.** Evaluate representative cases.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Measure aggregate cost and latency against the existing configuration.
 
 ## Question 4 — Single choice
 
-In an agentic engineering system, temperature change increases variance. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, temperature change increases variance. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Deploy the candidate configuration to a limited canary.
 - **B.** Compare repeated runs.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Measure aggregate cost and latency against the existing configuration.
+- **D.** Run repeated evaluations on a representative workload.
 
 ## Question 5 — Single choice
 
-In an agentic engineering system, latency rises after retrieval change. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
+
+In an agentic engineering system, latency rises after retrieval change. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Measure component latency.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
+- **B.** Measure aggregate cost and latency against the existing configuration.
+- **C.** Run repeated evaluations on a representative workload.
+- **D.** Deploy the candidate configuration to a limited canary.
 
 ## Question 6 — Single choice
 
-In an agentic engineering system, model upgrade changes outputs. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, model upgrade changes outputs. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Run repeated evaluations on a representative workload.
+- **B.** Deploy the candidate configuration to a limited canary.
+- **C.** Measure aggregate cost and latency against the existing configuration.
 - **D.** Run regression suite.
 
 ## Question 7 — Single choice
 
-In an agentic engineering system, cost falls but failures rise. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, cost falls but failures rise. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Deploy the candidate configuration to a limited canary.
+- **B.** Measure aggregate cost and latency against the existing configuration.
 - **C.** Evaluate quality-cost tradeoff.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Run repeated evaluations on a representative workload.
 
 ## Question 8 — Single choice
 
-In an agentic engineering system, two changes made together. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, two changes made together. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Measure aggregate cost and latency against the existing configuration.
 - **B.** Isolate experimental variables.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Run repeated evaluations on a representative workload.
+- **D.** Deploy the candidate configuration to a limited canary.
 
 ## Question 9 — Single choice
 
-In an agentic engineering system, training examples overlap test set. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
+
+In an agentic engineering system, training examples overlap test set. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Use held-out evaluation.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
+- **B.** Run repeated evaluations on a representative workload.
+- **C.** Deploy the candidate configuration to a limited canary.
+- **D.** Measure aggregate cost and latency against the existing configuration.
 
 ## Question 10 — Single choice
 
-In an agentic engineering system, new configuration wins narrowly. What is the most appropriate response?
+A platform team is optimizing agent cost and latency while preserving acceptance criteria. Changes must be attributable and measurable.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, new configuration wins narrowly. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Deploy the candidate configuration to a limited canary.
+- **B.** Measure aggregate cost and latency against the existing configuration.
+- **C.** Run repeated evaluations on a representative workload.
 - **D.** Assess uncertainty.
-
-Submit your selections before reviewing the reasoning with your instructor.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **B** | Compare against a baseline using representative cases. |
-| 2 | **C, D** | Measure quality and cost; Control experimental variables. |
-| 3 | **C** | Evaluate representative cases. |
-| 4 | **B** | Compare repeated runs. |
-| 5 | **A** | Measure component latency. |
-| 6 | **D** | Run regression suite. |
-| 7 | **C** | Evaluate quality-cost tradeoff. |
-| 8 | **B** | Isolate experimental variables. |
-| 9 | **A** | Use held-out evaluation. |
-| 10 | **D** | Assess uncertainty. |
+| 1 | **B** | Compare against a baseline using representative cases. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 2 | **C, D** | Measure quality and cost. Control experimental variables. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 3 | **C** | Evaluate representative cases. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 4 | **B** | Compare repeated runs. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 5 | **A** | Measure component latency. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 6 | **D** | Run regression suite. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 7 | **C** | Evaluate quality-cost tradeoff. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 8 | **B** | Isolate experimental variables. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 9 | **A** | Use held-out evaluation. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 10 | **D** | Assess uncertainty. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
 
 </details>

@@ -2,116 +2,136 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 6. These are not official exam items. Provisional: review after the lesson is completed.
+Original GH-600-style practice questions, provisional until the lesson is completed and reviewed. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
+
 A user resumes a session after an agent version changes. What should the engineering team do?
 
-- **A.** Use the newest instructions without checking compatibility.
-- **B.** Use a global session identifier shared by users.
+- **A.** Persist the entire conversation as an immutable transcript.
+- **B.** Use a versioned session snapshot at the start of each run.
 - **C.** Bind history to the authorized user and compatible agent version.
-- **D.** Replay all available histories.
+- **D.** Serialize requests through a per-session queue.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Track relevant version metadata
-- **B.** Mix histories across users
-- **C.** Treat session IDs as authorization
-- **D.** Isolate session ownership
+A user resumes a session after an agent version changes.
+
+Which two controls directly address the preceding failure condition? **Select two.**
+
+- **A.** Track relevant version metadata.
+- **B.** Use a versioned session snapshot at the start of each run.
+- **C.** Serialize requests through a per-session queue.
+- **D.** Isolate session ownership.
 
 ## Question 3 — Single choice
 
-In an agentic engineering system, two users share a session identifier. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, two users share a session identifier. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Serialize requests through a per-session queue.
+- **B.** Persist the entire conversation as an immutable transcript.
+- **C.** Use a versioned session snapshot at the start of each run.
 - **D.** Enforce ownership checks.
 
 ## Question 4 — Single choice
 
-In an agentic engineering system, agent version changes. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, agent version changes. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Persist the entire conversation as an immutable transcript.
+- **B.** Use a versioned session snapshot at the start of each run.
 - **C.** Check compatibility before replay.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Serialize requests through a per-session queue.
 
 ## Question 5 — Single choice
 
-In an agentic engineering system, conversation grows. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, conversation grows. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Use a versioned session snapshot at the start of each run.
 - **B.** Bound retained history.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Serialize requests through a per-session queue.
+- **D.** Persist the entire conversation as an immutable transcript.
 
 ## Question 6 — Single choice
 
-In an agentic engineering system, concurrent messages arrive. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
+
+In an agentic engineering system, concurrent messages arrive. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Control state updates.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
+- **B.** Serialize requests through a per-session queue.
+- **C.** Persist the entire conversation as an immutable transcript.
+- **D.** Use a versioned session snapshot at the start of each run.
 
 ## Question 7 — Single choice
 
-In an agentic engineering system, user starts new chat. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Proceed using the model's confidence without an independent check.
-- **B.** Repeat the previous operation without examining its outcome.
-- **C.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, user starts new chat. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Persist the entire conversation as an immutable transcript.
+- **B.** Use a versioned session snapshot at the start of each run.
+- **C.** Serialize requests through a per-session queue.
 - **D.** Create isolated session.
 
 ## Question 8 — Single choice
 
-In an agentic engineering system, run interrupted. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Repeat the previous operation without examining its outcome.
-- **B.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, run interrupted. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Use a versioned session snapshot at the start of each run.
+- **B.** Serialize requests through a per-session queue.
 - **C.** Preserve execution state separately.
-- **D.** Proceed using the model's confidence without an independent check.
+- **D.** Persist the entire conversation as an immutable transcript.
 
 ## Question 9 — Single choice
 
-In an agentic engineering system, session expires. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
 
-- **A.** Disable the relevant runtime control to reduce friction.
+In an agentic engineering system, session expires. Which action most directly addresses this specific condition before further processing?
+
+- **A.** Serialize requests through a per-session queue.
 - **B.** Apply retention policy.
-- **C.** Proceed using the model's confidence without an independent check.
-- **D.** Repeat the previous operation without examining its outcome.
+- **C.** Persist the entire conversation as an immutable transcript.
+- **D.** Use a versioned session snapshot at the start of each run.
 
 ## Question 10 — Single choice
 
-In an agentic engineering system, history contains tool output. What is the most appropriate response?
+A multi-tenant engineering assistant supports resumable conversations and concurrent requests. The service must preserve ownership and reproducibility.
+
+In an agentic engineering system, history contains tool output. Which action most directly addresses this specific condition before further processing?
 
 - **A.** Preserve provenance.
-- **B.** Proceed using the model's confidence without an independent check.
-- **C.** Repeat the previous operation without examining its outcome.
-- **D.** Disable the relevant runtime control to reduce friction.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **B.** Persist the entire conversation as an immutable transcript.
+- **C.** Use a versioned session snapshot at the start of each run.
+- **D.** Serialize requests through a per-session queue.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **C** | Bind history to the authorized user and compatible agent version. |
-| 2 | **A, D** | Track relevant version metadata; Isolate session ownership. |
-| 3 | **D** | Enforce ownership checks. |
-| 4 | **C** | Check compatibility before replay. |
-| 5 | **B** | Bound retained history. |
-| 6 | **A** | Control state updates. |
-| 7 | **D** | Create isolated session. |
-| 8 | **C** | Preserve execution state separately. |
-| 9 | **B** | Apply retention policy. |
-| 10 | **A** | Preserve provenance. |
+| 1 | **C** | Bind history to the authorized user and compatible agent version. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 2 | **A, D** | Track relevant version metadata. Isolate session ownership. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 3 | **D** | Enforce ownership checks. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 4 | **C** | Check compatibility before replay. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 5 | **B** | Bound retained history. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 6 | **A** | Control state updates. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 7 | **D** | Create isolated session. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 8 | **C** | Preserve execution state separately. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 9 | **B** | Apply retention policy. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
+| 10 | **A** | Preserve provenance. The decision must address the specific failure or requirement, rather than merely improve the surrounding process. |
 
 </details>
