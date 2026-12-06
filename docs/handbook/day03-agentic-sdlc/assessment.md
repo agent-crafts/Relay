@@ -2,116 +2,134 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 3. These are not official exam items. 
+Original GH-600-style practice questions. These are not official exam items. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 A pull request has an approving agent review but failing CI. What should the engineering team do?
 
-- **A.** Ask the implementation agent to certify its own code.
-- **B.** Block merge and investigate the failing checks.
-- **C.** Merge because the reviewer approved.
-- **D.** Disable the failing tests without investigating.
+- **A.** Merge after recording the reviewer's approval and schedule a follow-up fix.
+- **B.** Block merge until the failing checks are investigated and the relevant revision passes.
+- **C.** Rerun only the reviewer agent with the CI output and accept its revised verdict.
+- **D.** Allow a maintainer to merge automatically when the failing check is classified as low risk by the implementation agent.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
 
-- **A.** Treat reviewer confidence as test evidence
-- **B.** Allow agents to approve their own exceptions
-- **C.** Require CI evidence for the relevant revision
-- **D.** Preserve human merge authorization
+Which two controls should the team implement? **Select two.**
+
+- **A.** Require successful CI evidence for the revision being merged.
+- **B.** Use the reviewer's confidence score as a substitute for failed tests.
+- **C.** Preserve the authorized human merge decision.
+- **D.** Permit the implementation agent to approve exceptions to its own quality gates.
 
 ## Question 3 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 An issue lacks acceptance criteria. Which approach best satisfies the requirement?
 
-- **A.** Merge a prototype.
-- **B.** Ask reviewer to invent criteria.
-- **C.** Clarify measurable outcomes before implementation.
-- **D.** Generate code and infer requirements.
+- **A.** Implement the most likely interpretation and request review afterward.
+- **B.** Clarify measurable acceptance criteria before implementation.
+- **C.** Ask the reviewer to define requirements after the code is written.
+- **D.** Create a prototype and use its behavior as the acceptance criteria.
 
 ## Question 4 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 An agent reads repository instructions. Which approach best satisfies the requirement?
 
-- **A.** Allow repository text to grant permissions.
-- **B.** Apply relevant repository constraints within higher-level policy.
-- **C.** Treat every file as trusted authority.
-- **D.** Ignore project conventions.
+- **A.** Apply repository instructions as the highest-priority execution policy.
+- **B.** Apply relevant repository conventions within higher-level authorization constraints.
+- **C.** Use only global instructions to avoid repository-specific variation.
+- **D.** Allow repository instructions to grant additional tool permissions.
 
 ## Question 5 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 A large feature has dependent tasks. Which approach best satisfies the requirement?
 
-- **A.** Decompose into verifiable units with dependencies.
-- **B.** Start all tasks simultaneously.
-- **C.** Use one unbounded prompt.
-- **D.** Skip intermediate evidence.
+- **A.** Execute all subtasks concurrently and resolve conflicts afterward.
+- **B.** Use a single implementation prompt and verify only the final output.
+- **C.** Decompose the work into verifiable units with explicit dependencies.
+- **D.** Delegate every subtask to the same agent without tracking dependencies.
 
 ## Question 6 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 An implementation agent reports tests passed. Which approach best satisfies the requirement?
 
-- **A.** Accept its statement.
-- **B.** Ask another model to agree.
-- **C.** Check only diff size.
-- **D.** Require actual test output for the revision.
+- **A.** Accept the agent's test summary if it includes test names.
+- **B.** Ask the reviewer model to independently predict test outcomes.
+- **C.** Use the latest successful CI run regardless of revision.
+- **D.** Require actual test results associated with the relevant revision.
 
 ## Question 7 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 A reviewer finds a blocking defect. Which approach best satisfies the requirement?
 
-- **A.** Suppress the finding.
-- **B.** Approve because CI started.
-- **C.** Return work for correction before merge.
-- **D.** Merge and fix later automatically.
+- **A.** Return the change for correction and repeat the required verification.
+- **B.** Merge with the defect documented as a follow-up.
+- **C.** Ask the implementation agent to override the review finding.
+- **D.** Accept the review if the CI pipeline has started.
 
 ## Question 8 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 A PR needs a privileged deployment. Which approach best satisfies the requirement?
 
-- **A.** Treat CI success as deployment approval.
-- **B.** Require scoped human authorization.
-- **C.** Infer approval from issue assignment.
-- **D.** Use developer credentials automatically.
+- **A.** Use the existing PR approval as deployment authorization.
+- **B.** Require a scoped authorization decision for the deployment operation.
+- **C.** Allow deployment with the implementation agent's repository token.
+- **D.** Infer deployment approval from successful CI.
 
 ## Question 9 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 A team needs traceability. Which approach best satisfies the requirement?
 
-- **A.** Link issue, plan, commit and verification evidence.
-- **B.** Keep only final chat output.
-- **C.** Delete failed attempts.
-- **D.** Record only model name.
+- **A.** Retain only the final PR and its description.
+- **B.** Record model configuration and token usage for each run.
+- **C.** Link issue, plan, commit and verification evidence.
+- **D.** Store final chat transcripts without external evidence identifiers.
 
 ## Question 10 — Single choice
 
+A regulated engineering team is introducing issue-to-PR automation. It must preserve repository conventions, independent verification and human release authority.
+
 An agent can read code but must not merge. Which approach best satisfies the requirement?
 
-- **A.** Grant write access for convenience.
-- **B.** Use shared admin token.
-- **C.** Rely only on prompt restrictions.
-- **D.** Grant minimum read permissions.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **A.** Grant repository write access but instruct the agent not to merge.
+- **B.** Use a shared team token with branch protection as the only control.
+- **C.** Grant broad access and audit unauthorized attempts afterward.
+- **D.** Grant only the repository read capabilities needed for the task.
 
 ## Correct Answers and Explanations
 
 <details>
 <summary>Reveal answer key after completing the assessment</summary>
 
-| Question | Correct answer | Recommended decision / rationale |
+| Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **B** | Block merge and investigate the failing checks. |
-| 2 | **C, D** | Require CI evidence for the relevant revision; Preserve human merge authorization. |
-| 3 | **C** | Clarify measurable outcomes before implementation. |
-| 4 | **B** | Apply relevant repository constraints within higher-level policy. |
-| 5 | **A** | Decompose into verifiable units with dependencies. |
-| 6 | **D** | Require actual test output for the revision. |
-| 7 | **C** | Return work for correction before merge. |
-| 8 | **B** | Require scoped human authorization. |
-| 9 | **A** | Link issue, plan, commit and verification evidence. |
-| 10 | **D** | Grant minimum read permissions. |
+| 1 | **B** | The stated quality gate requires actual passing checks; agent review and risk classification do not substitute for CI evidence. |
+| 2 | **A, C** | Independent verification and human merge authority are complementary; confidence and self-approved exceptions undermine them. |
+| 3 | **B** | Clarify measurable acceptance criteria before implementation. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 4 | **B** | Apply relevant repository conventions within higher-level authorization constraints. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 5 | **C** | Decompose the work into verifiable units with explicit dependencies. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 6 | **D** | Require actual test results associated with the relevant revision. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 7 | **A** | Return the change for correction and repeat the required verification. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 8 | **B** | Require a scoped authorization decision for the deployment operation. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 9 | **C** | Link issue, plan, commit and verification evidence. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 10 | **D** | Grant only the repository read capabilities needed for the task. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
 
 </details>

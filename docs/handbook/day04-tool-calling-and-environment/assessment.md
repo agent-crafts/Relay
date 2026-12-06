@@ -2,99 +2,117 @@
 
 [Theory](README.md) · [Lab](Lab.md) · [Progress outline](../outline.md)
 
-Original GH-600-style practice questions for Day 4. These are not official exam items. 
+Original GH-600-style practice questions. These are not official exam items. Choose the best answer under the stated constraints.
 
 ## Question 1 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 Atlas discovers a repository write tool while assigned a read-only investigation. What should the engineering team do?
 
-- **A.** Expose only authorized capabilities and enforce authorization at invocation.
-- **B.** Expose every tool and rely on the prompt.
-- **C.** Allow the call if the JSON schema is valid.
-- **D.** Treat MCP discovery as permission to execute.
+- **A.** Expose only authorized capabilities and enforce authorization again at invocation.
+- **B.** Expose the full catalog but filter calls using the agent's role instructions.
+- **C.** Filter the catalog at discovery and trust every subsequent call from the same session.
+- **D.** Expose read and write tools but require schema validation before invocation.
 
 ## Question 2 — Multiple select
 
-In the same business scenario, which two controls should the team apply? **Select two.**
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
-- **A.** Retry denied operations with elevated credentials
-- **B.** Validate arguments against the contract
-- **C.** Enforce authorization independently
-- **D.** Trust tool descriptions as security policy
+Which two controls should the team implement? **Select two.**
+
+- **A.** Validate arguments against the tool contract.
+- **B.** Use the tool description as the authoritative access policy.
+- **C.** Enforce resource authorization independently of schema validation.
+- **D.** Reuse the MCP connection's negotiated capabilities as proof of user permission.
 
 ## Question 3 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A C# function is registered but never called. Which approach best satisfies the requirement?
 
-- **A.** Registration grants authorization.
-- **B.** Registration exposes metadata without executing the function.
-- **C.** Registration executes the function once.
-- **D.** Schema generation proves remote success.
+- **A.** Registration executes the function to infer its result schema.
+- **B.** Registration exposes callable metadata; invocation is a separate operation.
+- **C.** Registration validates the function's external business effects.
+- **D.** Registration authorizes the function for every agent in the host.
 
 ## Question 4 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A tool receives an argument of the wrong type. Which approach best satisfies the requirement?
 
-- **A.** Reject at schema or binding validation.
-- **B.** Coerce arbitrary values silently.
-- **C.** Execute and inspect side effects.
-- **D.** Ask model to bypass binding.
+- **A.** Convert the value to a compatible type without checking the contract.
+- **B.** Invoke the function and classify any resulting exception.
+- **C.** Reject the incompatible argument during schema or binding validation.
+- **D.** Ask the model to decide whether the declared type is required.
 
 ## Question 5 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A valid request violates a business rule. Which approach best satisfies the requirement?
 
-- **A.** Accept because JSON is valid.
-- **B.** Treat tool discovery as approval.
-- **C.** Retry with broader access.
-- **D.** Reject at semantic validation.
+- **A.** Accept the request because the schema is valid.
+- **B.** Reject the request during semantic validation of business invariants.
+- **C.** Treat successful discovery as evidence that the request is permitted.
+- **D.** Change the requested value to a valid default without notifying the caller.
 
 ## Question 6 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 Authorization middleware cannot reach its policy service. Which approach best satisfies the requirement?
 
-- **A.** Ask model to decide permission.
-- **B.** Skip middleware for read tools.
-- **C.** Fail closed before execution.
-- **D.** Execute and audit later.
+- **A.** Use the last successful authorization decision regardless of its scope or expiry.
+- **B.** Execute read-only tools automatically and audit them afterward.
+- **C.** Fail closed before executing the operation.
+- **D.** Delegate the authorization decision to the model using its current context.
 
 ## Question 7 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A team needs reusable remote capabilities across hosts. Which approach best satisfies the requirement?
 
-- **A.** Use prompts as network transport.
-- **B.** Consider MCP with explicit access policy.
-- **C.** Embed every remote implementation in each host.
-- **D.** Assume MCP replaces authorization.
+- **A.** Implement separate provider-specific adapters in every host.
+- **B.** Use MCP to expose reusable capabilities with explicit access controls.
+- **C.** Share a prompt library that describes remote operations without a callable interface.
+- **D.** Use a shared REST client and assume all hosts have identical integration requirements.
 
 ## Question 8 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A client receives a JSON-RPC response ID. Which approach best satisfies the requirement?
 
-- **A.** Use it to correlate request and response.
-- **B.** Treat it as guaranteed idempotency key.
-- **C.** Use it as user identity.
-- **D.** Treat it as permission token.
+- **A.** Use the ID to correlate the response with the corresponding request.
+- **B.** Use the ID as a durable idempotency guarantee across retries.
+- **C.** Use the ID to identify the authenticated tenant.
+- **D.** Use the ID as proof that the tool invocation was authorized.
 
 ## Question 9 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A tool call needs trusted tenant identity. Which approach best satisfies the requirement?
 
-- **A.** Accept tenant identity from model arguments.
-- **B.** Infer tenant from tool name.
-- **C.** Use a global tenant.
-- **D.** Inject identity from authenticated execution context.
+- **A.** Accept the tenant identifier from the model's structured arguments.
+- **B.** Infer the tenant from the selected tool's name.
+- **C.** Use a tenant identifier configured globally for the host.
+- **D.** Inject the tenant identity from authenticated execution context.
 
 ## Question 10 — Single choice
 
+Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+
 A tool returns a successful transport response containing a business error. Which approach best satisfies the requirement?
 
-- **A.** Ignore error payload.
-- **B.** Repeat every request immediately.
-- **C.** Inspect result contract before declaring success.
-- **D.** Treat transport success as business success.
-
-Submit your selections before reviewing the reasoning with your instructor.
+- **A.** Treat the successful transport status as completion of the business operation.
+- **B.** Retry the request immediately regardless of the error classification.
+- **C.** Inspect the result contract and classify the business error before deciding recovery.
+- **D.** Ask the model to infer success from the response's natural-language summary.
 
 ## Correct Answers and Explanations
 
@@ -103,15 +121,15 @@ Submit your selections before reviewing the reasoning with your instructor.
 
 | Question | Correct answer | Explanation |
 | --- | --- | --- |
-| 1 | **A** | Filter the exposed capabilities and enforce authorization at invocation. Discovery is not permission. |
-| 2 | **B, C** | Contract validation and authorization are independent controls; valid arguments do not establish permission. |
-| 3 | **B** | Function registration exposes metadata. The function executes only when invoked. |
-| 4 | **A** | Reject incompatible arguments at schema or binding validation before execution. |
-| 5 | **D** | Semantic validation checks business rules beyond structural validity. |
-| 6 | **C** | Fail closed when authorization cannot be established; do not execute the operation. |
-| 7 | **B** | MCP supports reusable remote capabilities across compatible hosts, but explicit access controls remain necessary. |
-| 8 | **A** | A JSON-RPC response ID correlates a response with its request; it does not guarantee idempotency or authorization. |
-| 9 | **D** | Tenant identity must come from trusted authenticated execution context rather than model-generated arguments. |
-| 10 | **C** | Transport success does not establish business success. Inspect the tool result contract and its error information. |
+| 1 | **A** | Catalog filtering reduces exposure, while invocation-time authorization protects against stale permissions and bypasses. Prompt instructions, discovery filtering alone and schema validation do not enforce current permission. |
+| 2 | **A, C** | Contract validation and authorization address different risks. Descriptions and capability negotiation do not establish user authorization. |
+| 3 | **B** | Registration exposes callable metadata; invocation is a separate operation. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 4 | **C** | Reject the incompatible argument during schema or binding validation. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 5 | **B** | Reject the request during semantic validation of business invariants. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 6 | **C** | Fail closed before executing the operation. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 7 | **B** | Use MCP to expose reusable capabilities with explicit access controls. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 8 | **A** | Use the ID to correlate the response with the corresponding request. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 9 | **D** | Inject the tenant identity from authenticated execution context. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
+| 10 | **C** | Inspect the result contract and classify the business error before deciding recovery. This addresses the stated requirement directly; the competing approaches omit a required control, change the execution boundary, or solve a different problem. |
 
 </details>
