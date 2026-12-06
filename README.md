@@ -76,7 +76,7 @@ Later milestones will enable approved implementation, independent review, determ
 
 Relay also serves as a practical project for GH-600 (Developing in Agentic AI Systems). Concepts are translated into reusable engineering capabilities rather than relying on repeated manual agent handoffs.
 
-See the [Agentic AI Engineering Handbook](docs/agentic-handbook.md) for detailed study material, and [repository engineering instructions](AGENTS.md) for contribution and validation requirements.
+See the [Agentic AI Engineering Handbook](docs/handbook/README.md) for detailed study material, the [21-day progress tracker](docs/handbook/outline.md), and [repository engineering instructions](AGENTS.md) for contribution and validation requirements.
 
 ## Development
 
