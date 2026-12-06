@@ -17,24 +17,7 @@ Write an English professional reference for engineers, architects, technical lea
 
 ## GitHub Markdown formatting
 
-Use native GitHub alerts, with a meaningful heading and concise explanation:
-
-> [!CAUTION]
-> **Critical risk:** Security violations, unauthorized actions, irreversible effects or unsafe assumptions.
-
-> [!WARNING]
-> **Operational risk:** Reliability hazards, failure modes, compatibility issues or production pitfalls.
-
-> [!IMPORTANT]
-> **Key principle:** Essential architecture rules and exam distinctions.
-
-> [!NOTE]
-> **Clarification:** Technical context, version details or limitations.
-
-> [!TIP]
-> **Best practice:** Practical engineering recommendations.
-
-Use CAUTION for danger cards; do not rely on custom HTML/CSS for colored boxes. Do not overuse alerts or use color alone to communicate meaning. Use consistent heading levels, fenced code with language identifiers, blank lines between logical code blocks, descriptive links and accessible SVG diagrams. Keep assets inside the corresponding zero-padded day folder.
+Use actual SVG callout cards embedded as Markdown images, not native GitHub alerts. Store cards in the corresponding day folder under images/callouts/. Use a solid pale background, rounded border, accent stripe, clear severity label, bold heading and readable wrapped body text. Use red for CAUTION/DANGER, amber for WARNING, purple for IMPORTANT, blue for NOTE and green for TIP. Include the full message in image alt text and SVG title/description for accessibility; keep the text editable in the SVG source. Use CAUTION for critical security or irreversible risks, WARNING for operational hazards, IMPORTANT for essential principles, NOTE for clarifications and TIP for best practices. Do not rely on custom HTML/CSS or renderer-specific alerts. Check wrapping and contrast when rendering; avoid overuse. Use consistent heading levels, fenced code with language identifiers, blank lines between logical code blocks, descriptive links and accessible SVG diagrams. Keep assets inside the corresponding zero-padded day folder.
 
 ## Progress and verification
 

@@ -2,11 +2,9 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
-> [!IMPORTANT]
-> **Evidence over confidence:** An agent's explanation is not proof that a tool ran or an external state changed.
+![IMPORTANT: Evidence over confidence: An agent's explanation is not proof that a tool ran or an external state changed.](images/callouts/01-important.svg)
 
-> [!CAUTION]
-> **Bounded autonomy:** Do not grant production write permissions merely because an agent can reason about a problem.
+![DANGER: Bounded autonomy: Do not grant production write permissions merely because an agent can reason about a problem.](images/callouts/02-caution.svg)
 
 ## Contents
 

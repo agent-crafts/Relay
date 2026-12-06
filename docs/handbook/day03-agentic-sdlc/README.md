@@ -2,11 +2,9 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
-> [!CAUTION]
-> **Quality gates:** Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.
+![DANGER: Quality gates: Never merge on the basis of agent confidence or reviewer agreement alone. Require verified CI for the relevant revision.](images/callouts/01-caution.svg)
 
-> [!WARNING]
-> **Evidence scope:** A passing PR run does not independently establish that a later merged revision was tested.
+![WARNING: Evidence scope: A passing PR run does not independently establish that a later merged revision was tested.](images/callouts/02-warning.svg)
 
 ## Contents
 

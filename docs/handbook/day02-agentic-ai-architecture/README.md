@@ -2,11 +2,9 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md)
 
-> [!WARNING]
-> **Recovery:** A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.
+![WARNING: Recovery: A timeout does not establish whether a remote operation completed. Reconcile before retrying writes.](images/callouts/01-warning.svg)
 
-> [!CAUTION]
-> **Independent gates:** Schema validity, business validity and authorization are separate checks.
+![DANGER: Independent gates: Schema validity, business validity and authorization are separate checks.](images/callouts/02-caution.svg)
 
 ## Contents
 
