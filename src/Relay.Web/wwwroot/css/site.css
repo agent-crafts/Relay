@@ -1019,7 +1019,7 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     .shell > header { background:var(--paper); color:var(--ink); padding-inline:16px; }
     .shell > header .crumb, .desktop-signout { display:none; }
     .mobile-brand.brand { display:flex; margin:0; font-size:26px; color:var(--ink); }
-    .mobile-brand .mark i { background:var(--green); }
+    .mobile-brand-logo { box-sizing:content-box; flex-shrink:0; padding:5px; background:#13231d; border-radius:8px; }
     .mobile-brand .os { color:var(--green); border-color:var(--green); }
     .mobile-account { display:grid; place-items:center; }
     #open-signout { background:transparent; color:var(--green); border:0; padding:4px; min-width:44px; min-height:44px; }
