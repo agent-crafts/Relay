@@ -37,10 +37,7 @@
             {
                 <li class="panel studio-agent-card">
                     <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "users")</span><div><h3>@member.DisplayName</h3><p>@member.Email</p></div></div>
-                    <form asp-action="Remove" asp-route-id="@Model.Project.Id" method="post" data-agent-save>
-                        <input type="hidden" name="userId" value="@member.UserId" />
-                        <button class="btn studio-danger-link" type="submit" aria-label="Remove @member.DisplayName">Remove</button>
-                    </form>
+                    <button class="btn studio-danger-link" type="button" data-project-dialog="project-remove-@member.UserId" aria-label="Remove @member.DisplayName" aria-haspopup="dialog" aria-controls="project-remove-@member.UserId">Remove</button>
                 </li>
             }
         </ul>
@@ -68,6 +65,27 @@
             </section>
         </div>
     </div>
+    @foreach (var member in Model.Members)
+    {
+        <dialog class="studio-profile-dialog" id="project-remove-@member.UserId" aria-labelledby="project-remove-title-@member.UserId">
+            <form class="studio-form" asp-action="Remove" asp-route-id="@project.Id" method="post" data-agent-save>
+                <input type="hidden" name="userId" value="@member.UserId" />
+                <div class="studio-dialog-heading"><h2 id="project-remove-title-@member.UserId">Remove member?</h2></div>
+                <div class="studio-delete-message">
+                    <p>Removes this member's assignment to @project.Name. Their user account and other project assignments are retained.</p>
+                    <dl class="studio-metadata studio-confirmation-details">
+                        <div><dt>Name</dt><dd>@member.DisplayName</dd></div>
+                        <div><dt>Email</dt><dd>@member.Email</dd></div>
+                    </dl>
+                </div>
+                @await Html.PartialAsync("_DeleteNameConfirmation", ($"project-remove-confirmation-{member.UserId}", member.DisplayName, "member"))
+                <div class="studio-footer">
+                    <button type="button" class="btn" data-close-project-dialog>Cancel</button>
+                    <button type="submit" class="btn studio-danger"><partial name="_SaveButtonIndicator" /> Remove member</button>
+                </div>
+            </form>
+        </dialog>
+    }
     <dialog class="studio-profile-dialog" id="project-assign" aria-labelledby="available-heading" data-open-on-load="@(ViewData["OpenAssignMembers"] is true ? "true" : "false")">
         <div class="studio-dialog-heading"><h2 id="available-heading">Assign members</h2></div>
         <form method="get" asp-action="Profile" asp-route-id="@Model.Project.Id" class="studio-form">

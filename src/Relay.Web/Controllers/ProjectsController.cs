@@ -55,8 +55,8 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     }
 
     [HttpPost]
-    public async Task<IActionResult> Remove(Guid id, Guid userId, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId), token), "Member removed.", id);
+    public async Task<IActionResult> Remove(Guid id, Guid userId, [FromForm] string? confirmationName, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
+        id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId, confirmationName), token), "Member removed.", id);
 
     private async Task<IActionResult> EditProfileAsync(Guid id, ProjectForm form, UpdateProjectHandler handler, CancellationToken token)
     {

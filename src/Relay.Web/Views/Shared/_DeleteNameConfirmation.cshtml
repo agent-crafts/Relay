@@ -1,6 +1,6 @@
 @model (string Id, string Name, string Entity)
 <div class="studio-field studio-confirmation-field">
     <label for="@Model.Id">Type the @Model.Entity’s exact name to confirm</label>
-    <input id="@Model.Id" name="confirmationName" required maxlength="100" autocomplete="off" spellcheck="false"
+    <input id="@Model.Id" name="confirmationName" required maxlength="@Math.Max(100, Model.Name.Length)" autocomplete="off" spellcheck="false"
            data-expected-name="@Model.Name" autofocus />
 </div>
