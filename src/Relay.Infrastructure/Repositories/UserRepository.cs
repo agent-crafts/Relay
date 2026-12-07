@@ -32,7 +32,8 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(user => user.Role, role)
                     .SetProperty(user => user.IsActive, active)
-                    .SetProperty(user => user.UpdatedAtUtc, now), cancellationToken);
+                    .SetProperty(user => user.UpdatedAtUtc, now)
+                    .SetProperty(user => user.UpdatedBy, (Guid?)ownerId), cancellationToken);
         return updated == 1;
     }
 

@@ -25,7 +25,8 @@ internal sealed class AgentRepository(RelayDbContext context) : IAgentRepository
         if (previous is null) return true;
         var changed = await context.AgentVersions.Where(v => v.Id == previous.Id && v.Status == AgentVersionStatus.Active)
             .ExecuteUpdateAsync(set => set.SetProperty(v => v.Status, AgentVersionStatus.Archived)
-                .SetProperty(v => v.UpdatedAtUtc, previous.UpdatedAtUtc), token);
+                .SetProperty(v => v.UpdatedAtUtc, previous.UpdatedAtUtc)
+                .SetProperty(v => v.UpdatedBy, context.CurrentUserId), token);
         if (changed != 1) return false;
         await context.Entry(previous).ReloadAsync(token);
         return true;

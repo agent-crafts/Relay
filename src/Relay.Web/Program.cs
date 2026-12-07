@@ -1,11 +1,14 @@
 using Relay.Agentic;
 using Relay.Application;
 using Relay.Infrastructure;
+using Relay.Domain.Repositories;
 using Relay.Web.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddAgenticAI(options =>
 {
     options.UseOpenAI(
