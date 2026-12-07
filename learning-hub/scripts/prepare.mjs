@@ -6,11 +6,34 @@ cpSync(source,target,{recursive:true,filter:p=>!p.endsWith('AGENTS.md')});
 const outline=readFileSync(join(source,'outline.md'),'utf8');
 const days=[];
 const lessonTarget=resolve('static/lesson-content');rmSync(lessonTarget,{recursive:true,force:true});mkdirSync(lessonTarget,{recursive:true});
+// The standalone handbook uses cross-page navigation below its H1 title.
+// The Learning Studio has its own persistent tabs: omit only those standalone
+// navigation paragraphs from the projected content, preserving source docs.
+const navLabels=new Set(['theory','lab','handbook index','progress outline','progress tracker']);
+const navTargets=new Set(['README.md','Lab.md','assessment.md','../README.md','../outline.md']);
+function removeLessonNavigation(markdown){
+ const lines=markdown.split(/\r?\n/);
+ const result=[];
+ let removed=0;
+ for(const line of lines){
+  const trimmed=line.trim();
+  // Match complete standalone paragraphs composed solely of known navigation
+  // links separated by middot delimiters. Do not alter links in prose/lists.
+  const links=[...trimmed.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+  const remainder=trimmed.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'').replace(/[·\s]/g,'');
+  if(links.length>0&&remainder===''&&links.every(([,label,target])=>navLabels.has(label.toLowerCase())&&navTargets.has(target))){
+   removed++;
+   continue;
+  }
+  result.push(line);
+ }
+ return {markdown:result.join('\n'),removed};
+}
 for(const match of outline.matchAll(/^\| (\d\d) \| \[([^\]]+)\]\((day[^/]+)\/README\.md\).*?\| ([^|]+) \|/gm)){
  const [,number,title,slug,status]=match;const dir=join(source,slug);const mapPath=join(dir,'knowledge-map.json');const map=existsSync(mapPath)?JSON.parse(readFileSync(mapPath,'utf8')):null;
  if(map){const ids=new Set();for(const g of map.groups)for(const c of g.concepts){if(ids.has(c.id)||!c.definition||!existsSync(join(dir,c.source.file)))throw Error('Invalid concept '+c.id);ids.add(c.id);if(c.source.anchor){const headings=readFileSync(join(dir,c.source.file),'utf8').split('\n').filter(l=>/^#+ /.test(l)).map(l=>l.replace(/^#+ /,'').toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replace(/ /g,'-'));if(!headings.includes(c.source.anchor))throw Error('Missing anchor '+c.source.anchor);}}for(const e of map.relationships)if(!ids.has(e.from)||!ids.has(e.to))throw Error('Invalid edge');for(const v of map.visuals)if(!existsSync(join(dir,v.file))||v.concepts.some(id=>!ids.has(id)))throw Error('Invalid visual');}
  days.push({number,title,slug,status:status.trim(),map});
- for(const [file,id] of [['README.md','theory'],['Lab.md','lab'],['assessment.md','assessment']]){const p=join(target,slug,file);if(existsSync(p)){let body=readFileSync(p,'utf8');body=body.replace(/^---\n[\s\S]*?\n---\n/,'');writeFileSync(p,'---\nid: '+id+'\nslug: /'+slug+'/'+id+'\n---\n'+body);const lessonDir=join(lessonTarget,slug);mkdirSync(lessonDir,{recursive:true});writeFileSync(join(lessonDir,id+'.md'),body.replace(/^(?:\[[^\]\n]+\]\([^\)\n]+\)(?:\s*·\s*\[[^\]\n]+\]\([^\)\n]+\))*\s*\n)+/m,match=>{const links=[...match.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];return links.length>0&&links.every(([,label,href])=>/^(theory|lab|handbook index|progress outline|progress tracker)$/i.test(label)&&/^(?:\.\.\/outline\.md|\.\.\/README\.md|README\.md|Lab\.md|assessment\.md)$/.test(href))?'':match}));}}
+ for(const [file,id] of [['README.md','theory'],['Lab.md','lab'],['assessment.md','assessment']]){const p=join(target,slug,file);if(existsSync(p)){let body=readFileSync(p,'utf8');body=body.replace(/^---\n[\s\S]*?\n---\n/,'');writeFileSync(p,'---\nid: '+id+'\nslug: /'+slug+'/'+id+'\n---\n'+body);const lessonDir=join(lessonTarget,slug);mkdirSync(lessonDir,{recursive:true});const projected=removeLessonNavigation(body);writeFileSync(join(lessonDir,id+'.md'),projected.markdown);if(slug==='day01-agentic-ai-fundamentals'&&projected.removed!==1)throw Error('Expected one standalone navigation row in Day 01 '+id+', found '+projected.removed);}}
  if(existsSync(join(dir,'images')))cpSync(join(dir,'images'),join(lessonTarget,slug,'images'),{recursive:true});
  if(map)for(const v of map.visuals){const dest=resolve('static/visuals',slug,v.file);mkdirSync(resolve(dest,'..'),{recursive:true});cpSync(join(dir,v.file),dest);}
 }
