@@ -128,3 +128,5 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .lesson-code-block :is(.hljs-title,.hljs-function,.hljs-type,.hljs-built_in){color:var(--syntax-name)}
 .studio .lesson-code-block :is(.hljs-number,.hljs-symbol,.hljs-attr,.hljs-variable,.hljs-attribute){color:var(--syntax-number)}
 .studio .lesson-code-block :is(.hljs-comment,.hljs-quote){color:var(--syntax-comment);font-style:italic}
+
+.studio .lesson-code-header .lesson-copy-icon{display:grid;place-items:center;width:30px;height:30px;padding:0;color:var(--muted)}.studio .lesson-copy-icon:hover{color:var(--ink)}.studio .lesson-copy-toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 18px;box-shadow:0 4px 18px #0003;font-size:14px;pointer-events:none}
