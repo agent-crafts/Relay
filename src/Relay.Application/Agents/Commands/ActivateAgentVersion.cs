@@ -1,4 +1,4 @@
-using Relay.Application.Persistence;
+using Relay.Domain.Extensions;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
 
