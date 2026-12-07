@@ -147,3 +147,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Keep the studio brand with the curriculum navigation. */
 .studio .days .brand{min-width:0;padding:0 8px 18px;margin-bottom:8px;gap:12px}.studio .days .brand-mark{flex-shrink:0}.studio .studio-header .studio-breadcrumb{flex:1}.studio .days .brand strong{font-size:16px}.studio .days .brand small{font-size:10px}
+
+/* Sidebar spans the viewport; header belongs to the main workspace column. */
+.studio .hub{min-height:0;grid-template-rows:minmax(0,1fr)}.studio .studio-main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.studio .studio-main .workspace{flex:1;min-height:0}.studio .studio-main .studio-header{flex:0 0 68px}.studio .days{height:100%;max-height:none}@media(max-width:720px){.studio .hub{grid-template-rows:minmax(0,150px) minmax(0,1fr)}}
