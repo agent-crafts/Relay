@@ -184,3 +184,55 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 @media (display-mode:standalone){.studio-pwa-splash{display:flex;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b101a;color:#e6edf8}.studio-pwa-splash strong{font-size:28px}.studio-pwa-splash span{color:#a0aec4}.studio-pwa-progress{width:100px;height:3px;background:#283346;border-radius:4px;overflow:hidden}.studio-pwa-progress i{display:block;width:45%;height:100%;background:#ceef90;animation:studio-pwa-load 1s ease-in-out infinite alternate}}
 @keyframes studio-pwa-load{from{transform:translateX(0)}to{transform:translateX(122%)}}
 @media(prefers-reduced-motion:reduce){.studio-pwa-progress i{animation:none}}
+
+/* Relay HQ visual identity — keep learning interactions and semantic colors intact. */
+.studio {
+    --surface:#fff; --canvas:#f5f7f2; --line:#dce3dc; --ink:#192923;
+    --muted:#61726b; --accent:#256e4b; --raised:#e6ebe3;
+    --reading-body:#40534a; --reading-title:#192923; --reading-section:#256e4b;
+    --reading-subheading:#314b39; --scroll-thumb:#829b89; --scroll-thumb-hover:#256e4b;
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+[data-theme=dark] .studio {
+    --surface:#203128; --canvas:#13231d; --line:#384a40; --ink:#eef3eb;
+    --muted:#b6c7ba; --accent:#ceef90; --raised:#2c4034;
+    --reading-body:#c0cec5; --reading-title:#eef3eb; --reading-section:#ceef90;
+    --reading-subheading:#d9e8d7; --scroll-thumb:#718c79; --scroll-thumb-hover:#ceef90;
+}
+.studio-page {background:#f5f7f2}
+[data-theme=dark] .studio-page {background:#13231d}
+.studio .studio-main .studio-header {flex-basis:63px;height:63px;background:var(--canvas)}
+.studio .days {
+    --surface:#13231d; --canvas:#13231d; --ink:#eef3eb; --muted:#b6c7ba;
+    --line:#384a40; --raised:#203128; --accent:#ceef90;
+    --day-complete:#aaca7e; --day-progress:#e4bc78; --day-pending:#b6c7ba;
+    --scroll-thumb:#718c79; --scroll-thumb-hover:#ceef90;
+    background:#13231d;color:var(--ink);padding:16px 8px 12px 12px;
+}
+[data-theme=dark] .studio .days {--surface:#13231d;--ink:#eef3eb;--muted:#b6c7ba;--line:#384a40;--raised:#203128;--accent:#ceef90;--day-progress:#e4bc78;--day-pending:#b6c7ba}
+.studio .days .brand strong {font-size:26px;letter-spacing:-1.3px;color:#fff}
+.studio .days .brand small {color:#b6c7ba;letter-spacing:.6px}
+.studio .days .brand-mark {background:#203128;color:#ceef90;border-radius:8px}
+.studio .days .path-heading h3,.studio .days .path-heading span {color:#a7b7ab}
+.studio .days button[aria-current],.studio .days .toc-heading[aria-current=location] {background:#ceef90;color:#192923;border-color:transparent}
+.studio .days button[aria-current] .day-number {background:#214c36;color:#ceef90}
+.studio .days button[aria-current] .day-status {color:#314b39}
+.studio .lesson-tabs button[aria-current] {background:#13231d;color:#ceef90;border-color:#13231d}
+.studio .node-root {background:#13231d;color:#ceef90;border-color:#718c79}
+.studio .node-root small {color:#c0cec5}
+.studio .handbook-hero,[data-theme=dark] .studio .handbook-hero {
+    --hero-node:#203128;background:#193b2a;color:#f8fbf3;border-color:#384a40;border-radius:13px;
+}
+.studio .handbook-hero .eyebrow,.studio .handbook-hero-art {color:#ceef90}
+.studio .handbook-hero p {color:#cfdfd0}
+.studio .handbook-hero-actions button {background:#ceef90;color:#13231d;border-color:#ceef90}
+.studio .handbook-hero-actions a {background:#203128;color:#eef3eb;border-color:#506a54}
+.studio .handbook-sections .day-number {background:var(--raised);color:var(--accent)}
+.studio .theme-toggle {background:var(--raised);border:0;color:var(--ink)}
+.studio .lesson-document,.studio .concept-panels .details,.studio .concept-index {border-radius:11px}
+[data-theme=dark] .studio .exam-option input:is([type="radio"],[type="checkbox"]) {accent-color:#256e4b}
+@media(display-mode:standalone) {
+    .studio-pwa-splash {background:#13231d;color:#eef3eb}
+    .studio-pwa-splash span {color:#b6c7ba}
+    .studio-pwa-progress {background:#384a40}
+}
