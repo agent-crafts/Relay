@@ -34,3 +34,6 @@ Read root AGENTS.md, docs/handbook/AGENTS.md, outline.md and this file. Inspect 
 
 ## Local development
 From learning-hub run `npm install`, `npm run start`, and `npm run build`. Commit the generated lockfile before switching CI to npm ci. No deployment is authorized.
+
+## Startup compatibility
+Reported startup failure: Webpack ProgressPlugin rejects webpackbar options on Node 24.15.0. Pin webpack 5.99.9 as a compatibility mitigation pending verification. CI also reported missing Docusaurus ambient types and unknown React child; explicit type packages and boolean guard added. Verify clean install, typecheck, build and start; lockfile still pending.

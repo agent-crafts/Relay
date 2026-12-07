@@ -9,7 +9,7 @@ import '@xyflow/react/dist/style.css';
 type Concept={id:string;title:string;definition:string;example:string;source:{file:string;anchor?:string};status:string};
 type MapData={groups:{id:string;title:string;concepts:Concept[]}[];relationships:{from:string;to:string;type:string}[];visuals:{file:string;concepts:string[];alt:string}[]};
 const colors=['#7199ef','#b195e8','#56bfc9','#e4b65f','#d58cb7','#65b994','#a0aec0','#e58c75'];
-function ConceptNode({data}:NodeProps){return <div className="concept-node" style={{borderColor:String(data.color)}}><Handle type="target" position={Position.Left}/><span>{String(data.label)}</span>{data.definition&&<span className="concept-tip" role="tooltip">{String(data.definition)}</span>}<Handle type="source" position={Position.Right}/></div>}
+function ConceptNode({data}:NodeProps){return <div className="concept-node" style={{borderColor:String(data.color)}}><Handle type="target" position={Position.Left}/><span>{String(data.label)}</span>{Boolean(data.definition)&&<span className="concept-tip" role="tooltip">{String(data.definition)}</span>}<Handle type="source" position={Position.Right}/></div>}
 const nodeTypes={concept:ConceptNode};
 function Explorer({map,slug}:{map:MapData;slug:string}){
  const base=useBaseUrl('/');const [query,setQuery]=useState('');const [closed,setClosed]=useState<string[]>([]);const [selected,setSelected]=useState(map.groups[0].concepts[0]);const [cross,setCross]=useState(false);const [nodes,setNodes]=useState<Node[]>([]);const [edges,setEdges]=useState<Edge[]>([]);
