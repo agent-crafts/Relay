@@ -97,3 +97,10 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Compact accessible theme switch. */
 .studio .theme-toggle{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;color:var(--muted)}.studio .theme-toggle:hover{color:var(--ink)}
+
+/* Curriculum theory status: retain text labels and use semantic theme colors. */
+.studio{--day-complete:#23734f;--day-progress:#80601f;--day-pending:#627086}
+[data-theme=dark] .studio{--day-complete:#86c9ad;--day-progress:#e4bc78;--day-pending:#a0aec4}
+.studio .days .day-status{color:var(--day-pending)}
+.studio .days .day-status[data-status="complete"]{color:var(--day-complete)}
+.studio .days .day-status[data-status="in progress"]{color:var(--day-progress)}
