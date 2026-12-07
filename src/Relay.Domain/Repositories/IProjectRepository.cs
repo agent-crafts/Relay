@@ -16,7 +16,7 @@ public interface IProjectRepository : IGenericRepository<Project>
 }
 
 public sealed record ProjectSummary(Guid Id, string Name, string? Description, string? LogoUrl);
-public sealed record ProjectMemberSummary(Guid UserId, string DisplayName, string Email);
+public sealed record ProjectMemberSummary(Guid UserId, string DisplayName, string Email, string? PictureUrl = null);
 
 public enum ProjectSaveResult
 {

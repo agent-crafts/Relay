@@ -36,7 +36,7 @@
             @foreach (var member in Model.Members)
             {
                 <li class="project-member-row">
-                    <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(member.DisplayName, null))<div><strong>@member.DisplayName</strong><small>@member.Email</small></div></div>
+                    <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(member.DisplayName, member.PictureUrl))<div><strong>@Relay.Web.Formatting.AccountName.ForDisplay(member.DisplayName)</strong><small>@member.Email</small></div></div>
                     <button class="btn studio-icon-button studio-danger-link" type="button" data-project-dialog="project-remove-@member.UserId" aria-label="Remove @member.DisplayName" aria-haspopup="dialog" aria-controls="project-remove-@member.UserId" title="Remove member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
                 </li>
             }
@@ -103,7 +103,7 @@
                 @foreach (var user in results.Results.Items)
                 {
                     <li class="project-member-row">
-                        <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@user.DisplayName</strong><small>@user.Email</small></div></div>
+                        <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@Relay.Web.Formatting.AccountName.ForDisplay(user.DisplayName)</strong><small>@user.Email</small></div></div>
                         @if (assigned.Contains(user.Id)) { <span class="studio-pill" data-status="Active">Assigned</span> }
                         else if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
                         else

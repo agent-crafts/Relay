@@ -50,7 +50,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : GenericReposit
                join u in context.Users on m.UserId equals u.Id
                where p.Id == projectId
                orderby u.DisplayName, u.Id
-               select new ProjectMemberSummary(u.Id, u.DisplayName, u.Email)).ToListAsync(token);
+               select new ProjectMemberSummary(u.Id, u.DisplayName, u.Email, u.PictureUrl)).ToListAsync(token);
 
     public Task<bool> IsAssignedAsync(Guid projectId, Guid userId, CancellationToken token) =>
         context.ProjectMembers.AnyAsync(m => m.ProjectId == projectId && m.UserId == userId
