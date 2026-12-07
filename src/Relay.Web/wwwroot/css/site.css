@@ -1021,7 +1021,6 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     .mobile-brand.brand { display:flex; margin:0; font-size:26px; color:var(--ink); gap:8px; min-width:0; }
     .mobile-brand-copy { display:flex; flex-direction:column; min-width:0; gap:2px; }
     .mobile-brand-name { display:flex; align-items:center; gap:6px; line-height:1; }
-    .mobile-brand-subtitle { font-size:11px; font-weight:400; letter-spacing:0; line-height:1.3; color:var(--muted); }
     .mobile-brand-logo { box-sizing:content-box; flex-shrink:0; padding:5px; background:#13231d; border-radius:8px; }
     .mobile-brand .os { background:#13231d; color:var(--lime); border-color:#13231d; }
     .mobile-account { display:grid; place-items:center; }
