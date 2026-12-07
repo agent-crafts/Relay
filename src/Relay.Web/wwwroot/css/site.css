@@ -1015,7 +1015,7 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 /* Adaptive mobile navigation; desktop retains the existing sidebar and header. */
 .mobile-brand, .mobile-account, .mobile-bottom-nav { display:none; }
 @media (max-width:720px) {
-    .shell { padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px)); }
+    .shell { padding-bottom:calc(69px + env(safe-area-inset-bottom, 0px)); }
     .shell > header { background:var(--paper); color:var(--ink); padding-inline:16px; }
     .shell > header .crumb, .desktop-signout { display:none; }
     .mobile-brand.brand { display:flex; margin:0; font-size:26px; color:var(--ink); }
@@ -1023,11 +1023,11 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     .mobile-brand .os { background:#13231d; color:var(--lime); border-color:#13231d; }
     .mobile-account { display:grid; place-items:center; }
     #open-signout { background:transparent; color:#13231d; border:0; padding:4px; min-width:44px; min-height:44px; }
-    .mobile-bottom-nav { display:flex; position:fixed; inset:auto 0 0; z-index:90; background:#13231d; color:#c0cec5; padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap:4px; }
+    .mobile-bottom-nav { display:flex; position:fixed; inset:auto 0 0; z-index:90; background:var(--paper); color:#13231d; border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap:4px; }
     .mobile-bottom-nav > a, .mobile-bottom-nav > button#menu { flex:1; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:none; border:0; color:inherit; font:inherit; font-size:11px; padding:0; }
-    .mobile-tab-icon { display:grid; place-items:center; width:48px; height:30px; border-radius:12px; }
-    .mobile-bottom-nav [aria-current=page], .mobile-bottom-nav #menu[aria-expanded=true], .mobile-bottom-nav #menu.mobile-more-current { color:var(--lime); font-weight:600; }
-    .mobile-bottom-nav [aria-current=page] .mobile-tab-icon, .mobile-bottom-nav #menu[aria-expanded=true] .mobile-tab-icon, .mobile-bottom-nav #menu.mobile-more-current .mobile-tab-icon { background:var(--lime); color:#13231d; }
+    .mobile-tab-icon { display:grid; place-items:center; width:48px; height:32px; border-radius:12px; }
+    .mobile-bottom-nav [aria-current=page], .mobile-bottom-nav #menu[aria-expanded=true], .mobile-bottom-nav #menu.mobile-more-current { color:#13231d; font-weight:600; }
+    .mobile-bottom-nav [aria-current=page] .mobile-tab-icon, .mobile-bottom-nav #menu[aria-expanded=true] .mobile-tab-icon, .mobile-bottom-nav #menu.mobile-more-current .mobile-tab-icon { background:#13231d; color:var(--lime); }
 }
 
 /* Keep the loader mark legible over the translucent page overlay. */
