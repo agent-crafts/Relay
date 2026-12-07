@@ -6,7 +6,6 @@ public interface IProjectRepository : IGenericRepository<Project>
 {
     Task<IReadOnlyList<ProjectSummary>> ListAsync(CancellationToken token);
     Task<IReadOnlyList<ProjectSummary>> ListAssignedAsync(Guid userId, CancellationToken token);
-    Task<Project?> GetAsync(Guid id, CancellationToken token);
     Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token);
     Task<ProjectSaveResult> UpdateAsync(Guid id, string name, string? description, string? logoUrl, CancellationToken token);
     Task<ProjectSaveResult> DeleteAsync(Guid id, CancellationToken token);

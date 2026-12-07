@@ -10,7 +10,7 @@ public sealed class UpdateAgentHandler(IAgentRepository agents, IUnitOfWork work
 {
     public Task<AgentSaveResult> HandleAsync(UpdateAgentCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, ct);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         if (agent is null) return AgentSaveResult.NotFound;
         agent.Update(command.Name, command.Role, command.Description, agent.Status);
         return AgentSaveResult.Saved;

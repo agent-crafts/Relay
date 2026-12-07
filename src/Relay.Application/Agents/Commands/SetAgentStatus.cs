@@ -10,7 +10,7 @@ public sealed class SetAgentStatusHandler(IAgentRepository agents, IUnitOfWork w
 {
     public Task<AgentSaveResult> HandleAsync(SetAgentStatusCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, ct);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         if (agent is null) return AgentSaveResult.NotFound;
         if (!string.Equals(agent.Name, command.ConfirmationName, StringComparison.Ordinal))
             return AgentSaveResult.ConfirmationMismatch;

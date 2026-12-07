@@ -15,7 +15,7 @@ internal sealed class AgentRepository(RelayDbContext context) : GenericRepositor
                 a.Versions.Where(v => v.Status == AgentVersionStatus.Active).Select(v => v.Model).FirstOrDefault()))
             .ToListAsync(token);
 
-    public Task<Agent?> GetAsync(Guid id, CancellationToken token) =>
+    public override Task<Agent?> GetByIdAsync(Guid id, CancellationToken token = default) =>
         context.Agents.Include(a => a.Versions).SingleOrDefaultAsync(a => a.Id == id, token);
 
     public async Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token)

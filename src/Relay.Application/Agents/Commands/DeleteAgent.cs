@@ -9,7 +9,7 @@ public sealed class DeleteAgentHandler(IAgentRepository agents, IUnitOfWork work
 {
     public Task<AgentSaveResult> HandleAsync(DeleteAgentCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, ct);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         if (agent is null) return AgentSaveResult.NotFound;
         if (!string.Equals(agent.Name, command.ConfirmationName, StringComparison.Ordinal)) return AgentSaveResult.ConfirmationMismatch;
         agent.SoftDelete();

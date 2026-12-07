@@ -34,11 +34,11 @@ public class AgentRepositoryTests
         var draftSummary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
         Assert.Null(draftSummary.ActiveVersionNumber);
         Assert.Null(draftSummary.ActiveModel);
-        var loaded = Assert.IsType<Agent>(await repository.GetAsync(agent.Id, default));
+        var loaded = Assert.IsType<Agent>(await repository.GetByIdAsync(agent.Id, default));
         loaded.Update(loaded.Name, AgentRole.Planner, "Review the plan.", AgentStatus.Disabled);
         Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
         db.ChangeTracker.Clear();
-        loaded = Assert.IsType<Agent>(await repository.GetAsync(agent.Id, default));
+        loaded = Assert.IsType<Agent>(await repository.GetByIdAsync(agent.Id, default));
         Assert.Equal(AgentStatus.Disabled, loaded.Status);
         Assert.Equal(AgentRole.Planner, loaded.Role);
         Assert.Equal("Review the plan.", loaded.Description);
@@ -50,7 +50,7 @@ public class AgentRepositoryTests
         loaded.SoftDelete();
         Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
         db.ChangeTracker.Clear();
-        Assert.Null(await repository.GetAsync(agent.Id, default));
+        Assert.Null(await repository.GetByIdAsync(agent.Id, default));
         Assert.DoesNotContain(await repository.ListAsync(default), a => a.Id == agent.Id);
         var retained = await db.Agents.IgnoreQueryFilters().SingleAsync(a => a.Id == agent.Id);
         Assert.NotNull(retained.DeletedAtUtc);

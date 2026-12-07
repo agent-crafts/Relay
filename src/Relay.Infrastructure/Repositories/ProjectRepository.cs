@@ -19,7 +19,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : GenericReposit
         await Summaries(context.Projects.Where(p => context.ProjectMembers.Any(m => m.ProjectId == p.Id && m.UserId == userId)
             && context.Users.Any(u => u.Id == userId && u.IsActive))).ToListAsync(token);
 
-    public Task<Project?> GetAsync(Guid id, CancellationToken token) =>
+    public override Task<Project?> GetByIdAsync(Guid id, CancellationToken token = default) =>
         context.Projects.AsNoTracking().SingleOrDefaultAsync(p => p.Id == id, token);
 
     public Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token) =>

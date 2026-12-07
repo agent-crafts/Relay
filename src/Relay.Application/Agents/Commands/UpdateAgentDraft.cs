@@ -10,7 +10,7 @@ public sealed class UpdateAgentDraftHandler(IAgentRepository agents, IUnitOfWork
 {
     public Task<AgentSaveResult> HandleAsync(UpdateAgentDraftCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, ct);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         var version = agent?.Versions.SingleOrDefault(v => v.Id == command.VersionId);
         if (agent is null || version is null) return AgentSaveResult.NotFound;
         if (version.Status != AgentVersionStatus.Draft) return AgentSaveResult.InvalidTransition;

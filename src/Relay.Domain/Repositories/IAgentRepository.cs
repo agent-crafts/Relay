@@ -6,7 +6,6 @@ namespace Relay.Domain.Repositories;
 public interface IAgentRepository : IGenericRepository<Agent>
 {
     Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token);
-    Task<Agent?> GetAsync(Guid id, CancellationToken token);
     Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token);
 }
 

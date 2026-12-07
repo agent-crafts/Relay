@@ -9,7 +9,7 @@ public sealed class AddAgentDraftHandler(IAgentRepository agents, IUnitOfWork wo
 {
     public Task<AgentSaveResult> HandleAsync(AddAgentDraftCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, ct);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         if (agent is null) return AgentSaveResult.NotFound;
         agent.AddDraft(command.Instructions, command.Model, command.Temperature);
         return AgentSaveResult.Saved;
