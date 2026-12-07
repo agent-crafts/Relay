@@ -1045,8 +1045,8 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
         }
     }
     .mobile-bottom-nav > #menu { grid-column:5; }
-    .mobile-bottom-nav > .mobile-approvals { grid-column:3; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-width:0; min-height:56px; padding:0 0 4px; border:0; background:transparent; color:#13231d; font:inherit; font-size:11px; font-weight:600; opacity:1; }
-    .mobile-approval-circle { position:absolute; top:-33px; left:50%; transform:translateX(-50%); width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:#13231d; color:var(--lime); border:3px solid var(--paper); box-sizing:border-box; }
+    .mobile-bottom-nav > .mobile-approvals { grid-column:3; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-width:0; min-height:56px; padding:0 0 4px; border:0; background:transparent; color:#13231d; font:inherit; font-size:11px; font-weight:400; opacity:1; }
+    .mobile-approval-circle { position:absolute; top:-33px; left:50%; transform:translateX(-50%); width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:#e6ebe3; color:#13231d; border:3px solid var(--paper); box-sizing:border-box; }
     .mobile-approval-badge:not([hidden]) { position:absolute; top:-4px; right:-6px; min-width:20px; height:20px; padding:0 4px; display:grid; place-items:center; border:2px solid var(--paper); border-radius:999px; background:#b45309; color:#fff; font-size:10px; line-height:1; }
     .mobile-approval-badge[hidden] { display:none; }
 }
