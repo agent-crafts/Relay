@@ -1,0 +1,16 @@
+@model (string Prefix, string Name, string? Description, string? LogoUrl)
+@using Relay.Domain.Entities
+<div class="studio-fields">
+    <div class="studio-field studio-wide">
+        <label for="@(Model.Prefix)-name">Project name</label>
+        <input id="@(Model.Prefix)-name" name="Name" value="@Model.Name" required maxlength="@Project.NameLimit" autofocus />
+    </div>
+    <div class="studio-field studio-wide">
+        <label for="@(Model.Prefix)-description">Description</label>
+        <textarea id="@(Model.Prefix)-description" name="Description" maxlength="@Project.DescriptionLimit">@Model.Description</textarea>
+    </div>
+    <div class="studio-field studio-wide">
+        <label for="@(Model.Prefix)-logo">Logo URL (HTTPS)</label>
+        <input id="@(Model.Prefix)-logo" name="LogoUrl" type="url" maxlength="@Project.LogoUrlLimit" value="@Model.LogoUrl" />
+    </div>
+</div>

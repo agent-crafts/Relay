@@ -59,8 +59,7 @@
 <dialog class="studio-profile-dialog" id="project-create" aria-labelledby="project-create-title">
     <form class="studio-form" asp-action="Create" method="post" data-agent-save>
         <div class="studio-dialog-heading"><h2 id="project-create-title">Add project</h2></div>
-        <div class="studio-fields"><div class="studio-field studio-wide"><label for="project-name">Project name</label>
-        <input id="project-name" name="Name" required maxlength="100" autofocus /></div><div class="studio-field studio-wide"><label for="project-description">Description</label><textarea id="project-description" name="Description" maxlength="2000"></textarea></div><div class="studio-field studio-wide"><label for="project-logo">Logo URL (HTTPS)</label><input id="project-logo" name="LogoUrl" type="url" maxlength="2048" /></div></div>
+        @await Html.PartialAsync("_ProjectFields", ("project-create", "", (string?)null, (string?)null))
         <div class="studio-footer">
             <button type="button" class="btn" data-close-project-dialog>Cancel</button>
             <button type="submit" class="btn primary">
@@ -75,8 +74,7 @@
     <dialog class="studio-profile-dialog" id="project-edit-@project.Id" aria-labelledby="project-edit-title-@project.Id">
         <form class="studio-form" asp-action="Edit" asp-route-id="@project.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="project-edit-title-@project.Id">Edit project</h2></div>
-            <div class="studio-fields"><div class="studio-field studio-wide"><label for="project-name-@project.Id">Project name</label>
-            <input id="project-name-@project.Id" name="Name" value="@project.Name" required maxlength="100" autofocus /></div></div>
+            @await Html.PartialAsync("_ProjectFields", ($"project-edit-{project.Id}", project.Name, project.Description, project.LogoUrl))
             <div class="studio-footer">
                 <button type="button" class="btn" data-close-project-dialog>Cancel</button>
                 <button type="submit" class="btn primary">
