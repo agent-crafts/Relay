@@ -18,7 +18,7 @@ public class ResolveGoogleUserTests
         var first = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command));
         var next = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command));
         Assert.True(first.WasCreated);
-        Assert.Equal(UserRole.Member, first.Role);
+        Assert.Equal(UserRole.User, first.Role);
         Assert.Equal(first with { WasCreated = false }, next);
         Assert.Equal(1, users.Saves);
     }
@@ -34,7 +34,7 @@ public class ResolveGoogleUserTests
         Assert.Equal(new ResolveGoogleUserResult.Resolved(owner.Id, command.Email, "Updated", UserRole.Owner, false), updated);
         var other = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command with { GoogleSubject = "ABC" }));
         Assert.NotEqual(owner.Id, other.UserId);
-        Assert.Equal(UserRole.Member, other.Role);
+        Assert.Equal(UserRole.User, other.Role);
         Assert.Equal(2, users.Saves);
     }
 

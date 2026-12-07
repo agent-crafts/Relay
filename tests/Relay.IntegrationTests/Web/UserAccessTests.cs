@@ -19,15 +19,15 @@ public class UserAccessTests
 {
     [Theory]
     [InlineData("Guest", "/settings/users", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/settings/users", HttpStatusCode.Forbidden)]
     [InlineData("Owner", "/settings/users", HttpStatusCode.OK)]
     [InlineData("Inactive", "/settings/users", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/Home/Index", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/studio/agents", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/studio/agents", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Inactive", "/studio/agents", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/", HttpStatusCode.OK)]
+    [InlineData("User", "/", HttpStatusCode.OK)]
     [InlineData("Guest", "/account/login", HttpStatusCode.OK)]
     [InlineData("Guest", "/css/sign-in.css", HttpStatusCode.OK)]
     public async Task Workspace_enforces_local_account_and_role(string scenario, string path, HttpStatusCode expected)
@@ -60,7 +60,7 @@ public class UserAccessTests
             Assert.Equal(HttpStatusCode.Forbidden, rejectedPost.StatusCode);
             Assert.Contains("Access denied", await rejectedPost.Content.ReadAsStringAsync());
         }
-        if (expected == HttpStatusCode.OK && (scenario == "Member" || scenario == "Owner"))
+        if (expected == HttpStatusCode.OK && (scenario == "User" || scenario == "Owner"))
         {
             var html = await response.Content.ReadAsStringAsync();
             var sidebar = html.Split("</aside>", 2);
@@ -78,7 +78,7 @@ public class UserAccessTests
         }
         if (scenario == "Owner" && expected == HttpStatusCode.OK)
             Assert.Contains("src=\"https://lh3.googleusercontent.com/test-avatar\"", await response.Content.ReadAsStringAsync());
-        if (scenario == "Member" && expected == HttpStatusCode.OK)
+        if (scenario == "User" && expected == HttpStatusCode.OK)
         {
             var html = await response.Content.ReadAsStringAsync();
             Assert.Matches(@"class=""avatar user-avatar""[^>]*>\s*RT\s*</span>", html);
@@ -121,7 +121,7 @@ public class UserAccessTests
     }
 
     [Theory]
-    [InlineData("Member", "status", "Account access saved.")]
+    [InlineData("User", "status", "Account access saved.")]
     [InlineData("Owner", "alert", "Owners must be active.")]
     public async Task Saving_access_renders_a_one_time_toast(string requestedRole, string toastRole, string message)
     {
@@ -155,7 +155,7 @@ public class UserAccessTests
     internal sealed class DirectoryStub(User user, User? member = null) : IUserRepository
     {
         public Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken token = default) =>
-            Task.FromResult(ownerId == user.Id && userId == member?.Id && role == UserRole.Member && !active);
+            Task.FromResult(ownerId == user.Id && userId == member?.Id && role == UserRole.User && !active);
         public Task<PagedResult<User>> SearchAsync(UserDirectoryQuery query, CancellationToken token = default)
         {
             Assert.Equal(10, query.PageSize);

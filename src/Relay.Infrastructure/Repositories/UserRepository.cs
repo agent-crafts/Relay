@@ -47,7 +47,8 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
             var term = request.Search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = $"%{term}%";
             var owner = nameof(UserRole.Owner).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
-            var member = nameof(UserRole.Member).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var manager = nameof(UserRole.ProjectManager).Contains(request.Search, StringComparison.OrdinalIgnoreCase) || "Project Manager".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var member = nameof(UserRole.User).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
             // A complete status label wins over a substring match ("Active" is part of "Inactive").
             var active = "Active".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
             var inactive = !request.Search.Equals("Active", StringComparison.OrdinalIgnoreCase) &&
@@ -56,7 +57,7 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
                 query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\"));
             else
                 query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
-                (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.Member) ||
+                (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.User) || (manager && u.Role == UserRole.ProjectManager) ||
                 (active && u.IsActive) || (inactive && !u.IsActive));
         }
 

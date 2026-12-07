@@ -12,6 +12,7 @@ namespace Relay.Web.Authentication;
 public static class RelayAuthentication
 {
     public const string OwnerPolicy = "WorkspaceOwner";
+    public const string TeamDirectoryPolicy = "TeamDirectoryAccess";
     public const string PictureClaim = "relay:google-picture";
 
     public static IServiceCollection AddRelayAuthentication(this IServiceCollection services, IConfiguration configuration)
@@ -80,7 +81,11 @@ public static class RelayAuthentication
                     return Task.CompletedTask;
                 };
             });
-        services.AddAuthorization(options => options.AddPolicy(OwnerPolicy, policy => policy.RequireAuthenticatedUser().RequireRole(nameof(UserRole.Owner))));
+        services.AddAuthorization(options =>
+        {
+            options.AddPolicy(OwnerPolicy, policy => policy.RequireAuthenticatedUser().RequireRole(nameof(UserRole.Owner)));
+            options.AddPolicy(TeamDirectoryPolicy, policy => policy.RequireAuthenticatedUser().RequireRole(nameof(UserRole.Owner), nameof(UserRole.ProjectManager)));
+        });
         return services;
     }
 }

@@ -26,16 +26,16 @@ public class UserRepositoryTests
         db.Users.AddRange(owner, member);
         await db.SaveChangesAsync();
 
-        Assert.False(await users.SetAccessAsync(owner.Id, owner.Id, UserRole.Member, true));
-        Assert.False(await users.SetAccessAsync(member.Id, owner.Id, UserRole.Member, true));
+        Assert.False(await users.SetAccessAsync(owner.Id, owner.Id, UserRole.User, true));
+        Assert.False(await users.SetAccessAsync(member.Id, owner.Id, UserRole.User, true));
         Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Owner, false));
         Assert.True(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Owner, true));
-        Assert.True(await users.SetAccessAsync(member.Id, owner.Id, UserRole.Member, false));
-        Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Member, false));
+        Assert.True(await users.SetAccessAsync(member.Id, owner.Id, UserRole.User, false));
+        Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.User, false));
         db.ChangeTracker.Clear();
         var saved = await users.GetByIdAsync(owner.Id);
         Assert.NotNull(saved);
-        Assert.Equal(UserRole.Member, saved.Role);
+        Assert.Equal(UserRole.User, saved.Role);
         Assert.False(saved.IsActive);
         await transaction.RollbackAsync();
     }
@@ -59,7 +59,7 @@ public class UserRepositoryTests
             {
                 await using var request = provider.CreateAsyncScope();
                 return await request.ServiceProvider.GetRequiredService<IUserRepository>()
-                    .SetAccessAsync(actor, target, UserRole.Member, false);
+                    .SetAccessAsync(actor, target, UserRole.User, false);
             }
 
             Assert.Single((await Task.WhenAll(Demote(first.Id, second.Id), Demote(second.Id, first.Id))).Where(saved => saved));

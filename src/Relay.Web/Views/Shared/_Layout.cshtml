@@ -1,6 +1,7 @@
 @using System.Security.Claims
 @{
     var title = ViewData["Title"] as string ?? "Workspace";
+    var canManageTeam = User.IsInRole("Owner") || User.IsInRole("ProjectManager");
     var role = User.FindFirst(ClaimTypes.Role)?.Value;
     var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
     var isHome = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
@@ -69,7 +70,10 @@
             {
                 <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", item.Icon)<span>@item.Label</span></span>
             }
+            @if (canManageTeam)
+            {
             <a asp-controller="TeamDirectory" asp-action="Index" class="@navLink" aria-current="@(isTeamDirectory ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Team directory</span></a>
+            }
         </nav>
         @if (User.IsInRole("Owner"))
         {
@@ -141,7 +145,10 @@
         <main id="main" class="@(isAgents || isProjects || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
         <nav class="mobile-bottom-nav" aria-label="Mobile workspace navigation">
             <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "office")</span><span>HQ</span></a>
+            @if (canManageTeam)
+            {
             <a asp-controller="TeamDirectory" asp-action="Index" aria-current="@(isTeamDirectory ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "directory")</span><span>Team</span></a>
+            }
             <button type="button" class="mobile-approvals" disabled aria-label="Approvals (coming soon)"><span class="mobile-approval-circle">@await Html.PartialAsync("_SidebarIcon", "approvals")<span class="mobile-approval-badge" aria-hidden="true">0</span></span><span>Approvals</span></button>
             @if (User.IsInRole("Owner"))
             {
