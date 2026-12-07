@@ -32,7 +32,7 @@
     <section class="panel studio-profile-panel" aria-labelledby="assigned-heading">
         <div class="studio-profile-panel-heading"><h2 id="assigned-heading">Assigned members</h2><div class="studio-row-actions"><span class="project-member-count">@Model.Members.Count members</span><button class="btn primary studio-icon-button" type="button" data-project-dialog="project-assign" aria-label="Assign members" title="Assign members" aria-haspopup="dialog" aria-controls="project-assign">@await Html.PartialAsync("_SidebarIcon", "plus")</button></div></div>
         @if (Model.Members.Count == 0) { <p>No members assigned yet.</p> }
-        <ul class="project-member-list" role="list">
+        <ul class="project-member-list project-assigned-list" role="list" tabindex="0" aria-label="Assigned members list">
             @foreach (var member in Model.Members)
             {
                 <li class="project-member-row">

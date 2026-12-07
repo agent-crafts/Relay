@@ -12,3 +12,10 @@
 .project-member-search .studio-field { flex: 1; }
 .project-member-pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .project-assign-body .studio-footer { margin-top: 16px; }
+
+.project-assigned-list {
+    max-height: min(360px, 50vh);
+    overflow-y: auto;
+    padding-inline-end: 8px;
+    scrollbar-width: thin;
+}
