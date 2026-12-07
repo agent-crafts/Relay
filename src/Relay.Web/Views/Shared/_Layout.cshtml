@@ -110,7 +110,7 @@
             <div class="headright"><span class="header-date">ENGINEERING HQ</span>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <button type="button" id="open-signout" class="btn" aria-label="Account — sign out" aria-haspopup="dialog" aria-controls="signout-dialog"><span class="desktop-signout">Sign out</span><span class="mobile-account"><partial name="_UserAvatar" model="@Relay.Web.ViewModels.AvatarViewModel.FromSession(User)" /></span></button>
+                    <button type="button" id="open-signout" class="btn" aria-label="Sign out" aria-haspopup="dialog" aria-controls="signout-dialog"><span class="desktop-signout">Sign out</span><span class="mobile-account"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span></button>
                     <dialog id="signout-dialog" aria-labelledby="signout-title" aria-describedby="signout-description">
                         <h2 id="signout-title">Sign out of Relay?</h2>
                         <p id="signout-description">You’ll return to the sign-in page.</p>
