@@ -40,6 +40,8 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
     public async Task<PagedResult<User>> SearchAsync(UserDirectoryQuery request, CancellationToken cancellationToken = default)
     {
         var query = context.Users.AsNoTracking();
+        if (request.UnassignedToProjectId is Guid projectId)
+            query = query.Where(u => !context.ProjectMembers.Any(m => m.ProjectId == projectId && m.UserId == u.Id));
         if (request.Search.Length > 0)
         {
             var term = request.Search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
@@ -50,7 +52,10 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
             var active = "Active".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
             var inactive = !request.Search.Equals("Active", StringComparison.OrdinalIgnoreCase) &&
                 "Inactive".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
-            query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
+            if (request.UnassignedToProjectId.HasValue)
+                query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\"));
+            else
+                query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
                 (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.Member) ||
                 (active && u.IsActive) || (inactive && !u.IsActive));
         }

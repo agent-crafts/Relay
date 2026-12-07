@@ -1,7 +1,6 @@
 @model Relay.Web.ViewModels.ProjectProfileViewModel
 @{
     var project = Model.Project;
-    var assigned = Model.Members.Select(m => m.UserId).ToHashSet();
 
     ViewData["Title"] = project.Name;
     ViewData["ShowProjectsBreadcrumb"] = true;
@@ -100,14 +99,13 @@
         @if (Model.Users is { } results)
         {
             var pagination = results.Results.Pagination;
-            @if (results.Results.Items.Count == 0) { <p>No matching accounts.</p> }
+            @if (results.Results.Items.Count == 0) { <p>No matching unassigned accounts.</p> }
             <ul class="project-member-list" role="list">
                 @foreach (var user in results.Results.Items)
                 {
                     <li class="project-member-row">
                         <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@Relay.Web.Formatting.AccountName.ForDisplay(user.DisplayName)</strong><small>@user.Email</small></div></div>
-                        @if (assigned.Contains(user.Id)) { <span class="studio-pill" data-status="Active">Assigned</span> }
-                        else if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
+                        @if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
                         else
                         {
                             <form asp-action="Assign" asp-route-id="@Model.Project.Id" method="post" data-agent-save>

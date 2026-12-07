@@ -26,7 +26,7 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         if (item is null) return NotFound();
         var assigned = await members.HandleAsync(id, token);
         var candidates = assignMembers && !string.IsNullOrWhiteSpace(search)
-            ? await users.HandleAsync(search.Trim(), UserSort.Account, false, page, token)
+            ? await users.HandleAsync(search.Trim(), UserSort.Account, false, page, token, unassignedToProjectId: id)
             : null;
         ViewData["OpenAssignMembers"] = assignMembers;
         return View(new ProjectProfileViewModel(item, assigned, candidates));
