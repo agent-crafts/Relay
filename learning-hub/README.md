@@ -73,3 +73,6 @@ Preparation generates static/search-index.json from projected Theory and Lab Mar
 
 ## Context-aware Theory sidebar
 Theory replaces the curriculum with an outline of the rendered lesson H2–H4 headings, preserving actual renderer-generated IDs (including duplicate heading suffixes). A MutationObserver synchronizes the outline when asynchronous Markdown renders; workspace scrolling highlights the current heading. Clicking a heading updates the existing anchor route and scrolls to it. Back to curriculum switches to the current day's Knowledge Map. Other tabs and home retain curriculum navigation. No new dependency or authored outline is needed. Browser verification pending.
+
+## Public tab routes
+The workspace labels and query values are Explore (`tab=explore`), Learn (`tab=learn`), Lab (`tab=lab`) and Assessment (`tab=assessment`). Legacy `map` and `theory` query values remain readable for bookmarks. Generated Markdown filenames and standalone Docusaurus handbook routes retain their existing theory naming; the embedded renderer translates Learn to the theory content file. Search categories and navigation use the new public labels.

@@ -20,20 +20,20 @@ export function buildSearchIndex({days,source,lessonTarget,output}){
  const add=d=>docs.push({...d,id:String(docs.length)});
  for(const day of days){
   const common={day:day.number,slug:day.slug,status:day.status};
-  add({...common,type:'Chapter',tab:'map',title:day.title,body:day.title,anchor:''});
+  add({...common,type:'Chapter',tab:'explore',title:day.title,body:day.title,anchor:''});
   for(const tab of ['theory','lab']){
    const file=join(lessonTarget,day.slug,tab+'.md');
    if(!existsSync(file))continue;
-   for(const s of sections(readFileSync(file,'utf8')))add({...common,...s,title:s.title||day.title,type:tab==='theory'?'Theory':'Lab',tab});
+   for(const s of sections(readFileSync(file,'utf8')))add({...common,...s,title:s.title||day.title,type:tab==='theory'?'Learn':'Lab',tab:tab==='theory'?'learn':tab});
   }
   for(const group of day.map?.groups??[])for(const concept of group.concepts){
-   const tab=concept.source.file==='Lab.md'?'lab':'theory';
-   add({...common,type:'Knowledge Map',title:concept.title,body:[concept.definition,concept.example,group.title].filter(Boolean).join(' '),tab,anchor:concept.source.anchor??''});
+   const tab=concept.source.file==='Lab.md'?'lab':'learn';
+   add({...common,type:'Explore',title:concept.title,body:[concept.definition,concept.example,group.title].filter(Boolean).join(' '),tab,anchor:concept.source.anchor??''});
   }
  }
  for(const file of ['glossary.md','references.md']){
   const path=join(source,file);if(!existsSync(path))continue;
-  for(const s of sections(readFileSync(path,'utf8')))add({...s,title:s.title||file.replace('.md',''),type:'Resource',day:'',slug:'',status:'',tab:'theory',resource:file});
+  for(const s of sections(readFileSync(path,'utf8')))add({...s,title:s.title||file.replace('.md',''),type:'Resource',day:'',slug:'',status:'',tab:'learn',resource:file});
  }
  writeFileSync(output,JSON.stringify(docs));console.log('Indexed '+docs.length+' search records (assessments excluded)');
 }
