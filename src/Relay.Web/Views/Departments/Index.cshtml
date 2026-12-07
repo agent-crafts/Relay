@@ -10,7 +10,7 @@
                     <p class="studio-roster-description">Manage your engineering departments.</p>
                 </div>
             </div>
-            <button class="btn primary studio-add-agent" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus") Add department</button>
+            <button class="btn primary studio-add-agent studio-icon-button" aria-label="Add department" title="Add department" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus")</button>
         </div>
     </div>
     @if (TempData["DepartmentNotice"] is string notice)
@@ -30,7 +30,7 @@
     {
         <section class="studio-roster" aria-labelledby="department-roster-heading">
             <div class="studio-group-heading">
-                <h2 id="department-roster-heading">Workspace departments</h2>
+                <h2 id="department-roster-heading">Workspace Departments</h2>
                 <div class="studio-roster-controls"><span>@Model.Count departments</span></div>
             </div>
             <ul class="studio-card-grid" role="list">

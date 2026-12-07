@@ -174,3 +174,13 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .theory-contents{padding:0 8px 16px 0}.studio .theory-contents .toc-back{display:block;width:100%;text-align:left;font-size:12px;color:var(--muted);margin-bottom:18px;padding:8px}.studio .theory-contents .path-heading{margin:0 0 10px;padding:0 8px}.studio .theory-contents .path-heading h3{font-size:11px;font-weight:500}.studio .theory-contents .toc-heading{display:block;width:100%;text-align:left;font-size:12px;font-weight:400;line-height:1.5;white-space:normal;overflow-wrap:anywhere;color:var(--muted);padding:7px 8px;background:transparent;border:1px solid transparent;border-radius:6px}.studio .theory-contents .toc-heading[data-level="3"]{padding-left:20px}.studio .theory-contents .toc-heading[data-level="4"]{padding-left:32px}.studio .theory-contents .toc-heading:hover,.studio .theory-contents .toc-heading[aria-current="location"]{background:var(--raised);color:var(--ink);border-color:var(--line)}.studio .theory-contents .toc-empty{font-size:12px;color:var(--muted);padding:8px}.studio .lesson-document :is(h2,h3,h4)[id]{scroll-margin-top:16px}
 
 .studio .concept-index .concept-index-title{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 12px}
+
+/* Keep the initial static render and hydrated studio on the same canvas. */
+.studio-page{background:#f4f6fa;min-height:100vh}
+[data-theme=dark] .studio-page{background:#0b101a}
+.studio-startup{min-height:100vh}
+
+.studio-pwa-splash{display:none}
+@media (display-mode:standalone){.studio-pwa-splash{display:flex;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b101a;color:#e6edf8}.studio-pwa-splash strong{font-size:28px}.studio-pwa-splash span{color:#a0aec4}.studio-pwa-progress{width:100px;height:3px;background:#283346;border-radius:4px;overflow:hidden}.studio-pwa-progress i{display:block;width:45%;height:100%;background:#ceef90;animation:studio-pwa-load 1s ease-in-out infinite alternate}}
+@keyframes studio-pwa-load{from{transform:translateX(0)}to{transform:translateX(122%)}}
+@media(prefers-reduced-motion:reduce){.studio-pwa-progress i{animation:none}}
