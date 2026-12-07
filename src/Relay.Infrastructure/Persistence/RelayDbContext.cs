@@ -5,7 +5,7 @@ using Relay.Infrastructure.Persistence.Configurations;
 
 namespace Relay.Infrastructure.Persistence;
 
-public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, ICurrentUser? currentUser = null) : DbContext(options)
+public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IApplicationContext? applicationContext = null) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Agent> Agents => Set<Agent>();
@@ -17,7 +17,7 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, ICu
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<ProjectMember> ProjectMembers => Set<ProjectMember>();
 
-    internal Guid? CurrentUserId => currentUser?.UserId;
+    internal Guid? CurrentUserId => applicationContext?.UserId;
 
     private void ApplyAudit()
     {

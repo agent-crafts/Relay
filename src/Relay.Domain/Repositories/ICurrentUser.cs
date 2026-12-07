@@ -1,6 +1,6 @@
 namespace Relay.Domain.Repositories;
 
-public interface ICurrentUser
+public interface IApplicationContext
 {
     Guid? UserId { get; }
 }
