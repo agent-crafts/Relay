@@ -29,3 +29,5 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .days{position:static;min-height:0;max-height:none;height:100%;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .studio .workspace{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
 @media(max-width:720px){.studio .hub{grid-template-rows:minmax(0,150px) minmax(0,1fr)}.studio .days{max-height:none}}
+
+.studio .path-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 8px}.studio .path-heading h3{font-size:13px;line-height:1.3;margin:0;font-weight:650}.studio .path-heading span{font-size:10px;white-space:nowrap}.studio .days{padding-top:12px}
