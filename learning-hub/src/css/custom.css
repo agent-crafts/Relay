@@ -110,3 +110,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Keep native assessment controls light against the dark reading surface. */
 [data-theme=dark] .studio .exam-option input:is([type="radio"],[type="checkbox"]){color-scheme:light;accent-color:#345fce;width:16px;height:16px}
+
+/* Keep the lesson subtitle directly below its title, beside the tabs. */
+.studio .lesson-heading-copy{flex:1;min-width:200px}.studio .lesson-heading-copy .subtitle{margin:4px 0 0}.studio .lesson-heading{margin-bottom:20px}
