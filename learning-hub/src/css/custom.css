@@ -53,3 +53,11 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Avoid extra top spacing when a lesson starts with a section heading. */
 .studio .lesson-document > :is(h1,h2):first-child{margin-top:0}
+
+/* Interactive daily assessment */
+.studio .exam-document>h1:first-child{margin-top:0}
+.exam-progress{margin:24px 0}.exam-progress>div{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.exam-progress progress{width:100%;height:8px;accent-color:var(--accent)}
+.exam-question{min-width:0;border:1px solid var(--line);border-radius:10px;padding:18px;margin:24px 0}.exam-question legend{font-weight:650;padding:0 8px;color:var(--ink)}.exam-question legend small{font-weight:400;color:var(--muted);margin-left:10px}
+.exam-option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0;cursor:pointer;line-height:1.5}.exam-option input{margin-top:4px;accent-color:var(--accent);flex-shrink:0}.exam-option span{flex:1}.exam-option.selected{background:var(--raised);border-color:var(--accent)}.exam-option.correct{border-color:#27834c}.exam-option.incorrect{border-color:#c74d4d}.exam-option small{color:var(--muted)}.exam-option:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.exam-feedback{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.exam-feedback p{margin:6px 0}.exam-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}.exam-actions span{color:var(--muted);font-size:13px}.studio .exam-actions button{background:var(--accent);color:var(--canvas);font-weight:650;padding:10px 20px}.studio .exam-actions button:disabled{opacity:.5;cursor:not-allowed}.exam-results{border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}.exam-results h2{margin-top:0}.exam-score{font-size:42px;font-weight:700;color:var(--accent)}.exam-history{margin-top:20px}
+@media(max-width:720px){.exam-question{padding:12px}.exam-option{flex-wrap:wrap}.exam-option small{flex-basis:100%;padding-left:24px}}

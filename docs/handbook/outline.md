@@ -14,6 +14,7 @@
 ## Learning Hub engineering track
 
 - Foundation: [specification and agent handoff](../../learning-hub/README.md) and [Day 01 pilot data](day01-agentic-ai-fundamentals/knowledge-map.json) authored; initial UI implementation authored; build/browser/deployment pending.
+- Interactive assessment engine authored: Markdown projection, deterministic scoring, feedback and browser-local attempts; verification pending. No learner scores changed.
 - Next: generate lockfile, validate build and pilot browser behavior, then review before scaling maps. No change to lesson completion, lab verification or mastery.
 
 ## 21-day tracker
