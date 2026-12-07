@@ -104,3 +104,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .days .day-status{color:var(--day-pending)}
 .studio .days .day-status[data-status="complete"]{color:var(--day-complete)}
 .studio .days .day-status[data-status="in progress"]{color:var(--day-progress)}
+
+/* Neutral engineering example heading in the knowledge inspector. */
+.studio .concept-panels .details .example h3{color:var(--ink)}
