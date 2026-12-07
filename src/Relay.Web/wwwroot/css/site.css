@@ -1036,10 +1036,10 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 #relay-page-loader > svg { box-sizing:content-box; flex-shrink:0; padding:12px; background:#13231d; border-radius:20px; }
 
 @media (max-width:720px) {
-    .mobile-bottom-nav::before { content:""; position:absolute; inset:0; z-index:-1; background:#fff; mask-image:radial-gradient(circle 34px at 50% 0, transparent 33px, #000 34px); pointer-events:none; }
+    .mobile-bottom-nav::before { content:""; position:absolute; inset:0; z-index:-1; background:#e6ebe3; mask-image:radial-gradient(circle 34px at 50% 0, transparent 33px, #000 34px); pointer-events:none; }
     @supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
         .mobile-bottom-nav::before {
-            background:rgba(255,255,255,.35);
+            background:rgba(230,235,227,.8);
             -webkit-backdrop-filter:blur(20px) saturate(180%);
             backdrop-filter:blur(20px) saturate(180%);
         }
