@@ -13,9 +13,11 @@
         recovery = setTimeout(hide, 30000);
     };
     show();
-    document.addEventListener('DOMContentLoaded', hide, { once:true });
-    window.addEventListener('pageshow', hide);
-    window.addEventListener('pagehide', hide);
+    // Keep the outgoing overlay visible until the browser replaces the document.
+    // Reveal the incoming document after its load event and a rendering opportunity.
+    const ready = () => requestAnimationFrame(() => requestAnimationFrame(hide));
+    window.addEventListener('load', ready, { once:true });
+    window.addEventListener('pageshow', event => { if (event.persisted) hide(); });
     window.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
             event.metaKey || event.shiftKey || event.altKey) return;
