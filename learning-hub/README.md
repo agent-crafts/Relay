@@ -76,3 +76,6 @@ Theory replaces the curriculum with an outline of the rendered lesson H2–H4 he
 
 ## Public tab routes
 The workspace labels and query values are Explore (`tab=explore`), Learn (`tab=learn`), Lab (`tab=lab`) and Assessment (`tab=assessment`). Legacy `map` and `theory` query values remain readable for bookmarks. Generated Markdown filenames and standalone Docusaurus handbook routes retain their existing theory naming; the embedded renderer translates Learn to the theory content file. Search categories and navigation use the new public labels.
+
+### Repository link projection
+`prepare.mjs` resolves repository-only Markdown links against their original source location before generating standalone and embedded content. Published handbook links and images remain unchanged; missing relative link destinations fail validation. Repository references default to `main` (override with `HUB_REPOSITORY_REF` for previews). Strict Docusaurus broken-link checks remain enabled. Run `npm run test:links` to verify the resolver.

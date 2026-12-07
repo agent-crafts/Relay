@@ -1,3 +1,4 @@
+import {resolveRepositoryLinks} from './link-resolver.mjs';
 import {buildSearchIndex} from './search-index.mjs';
 import {cpSync,readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync,rmSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -5,6 +6,18 @@ import {parseAssessment} from './assessment.mjs';
 const source=resolve('../docs/handbook'),target=resolve('.generated/handbook');
 rmSync(target,{recursive:true,force:true});mkdirSync(target,{recursive:true});
 cpSync(source,target,{recursive:true,filter:p=>!p.endsWith('AGENTS.md')});
+// Project repository-only references before Docusaurus interprets them as routes.
+function projectLinks(dir){
+ for(const entry of readdirSync(dir,{withFileTypes:true})){
+  const path=join(dir,entry.name);
+  if(entry.isDirectory())projectLinks(path);
+  else if(entry.name.endsWith('.md')){
+   const file=join(source,path.slice(target.length+1));
+   writeFileSync(path,resolveRepositoryLinks(readFileSync(path,'utf8'),{file,source,repoRoot:resolve('..'),repositoryRef:process.env.HUB_REPOSITORY_REF||'main'}));
+  }
+ }
+}
+projectLinks(target);
 const outline=readFileSync(join(source,'outline.md'),'utf8');
 const days=[];
 const lessonTarget=resolve('static/lesson-content');rmSync(lessonTarget,{recursive:true,force:true});mkdirSync(lessonTarget,{recursive:true});
