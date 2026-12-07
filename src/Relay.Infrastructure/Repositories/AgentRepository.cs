@@ -20,14 +20,14 @@ internal sealed class AgentRepository(RelayDbContext context) : IAgentRepository
 
     public void Add(Agent agent) => context.Agents.Add(agent);
 
-    public async Task<bool> ArchivePreviousAsync(AgentVersion? previous, CancellationToken token)
+    public async Task<bool> TryArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token)
     {
         if (previous is null) return true;
         var changed = await context.AgentVersions.Where(v => v.Id == previous.Id && v.Status == AgentVersionStatus.Active)
             .ExecuteUpdateAsync(set => set.SetProperty(v => v.Status, AgentVersionStatus.Archived)
                 .SetProperty(v => v.UpdatedAtUtc, previous.UpdatedAtUtc), token);
         if (changed != 1) return false;
-        context.Entry(previous).State = EntityState.Unchanged;
+        await context.Entry(previous).ReloadAsync(token);
         return true;
     }
 }

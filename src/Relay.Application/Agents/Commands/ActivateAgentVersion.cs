@@ -17,6 +17,6 @@ public sealed class ActivateAgentVersionHandler(IAgentRepository agents, IUnitOf
         if (!string.Equals(agent.Name, command.ConfirmationName, StringComparison.Ordinal)) return AgentSaveResult.ConfirmationMismatch;
         var previous = agent.Versions.SingleOrDefault(v => v.Status == AgentVersionStatus.Active);
         agent.Activate(version);
-        return await agents.ArchivePreviousAsync(previous, ct) ? AgentSaveResult.Saved : AgentSaveResult.Conflict;
+        return await agents.TryArchiveActiveVersionAsync(previous, ct) ? AgentSaveResult.Saved : AgentSaveResult.Conflict;
     }, AgentSaveResult.Saved, failure => failure == PersistenceFailure.DuplicateAgentName ? AgentSaveResult.DuplicateName : AgentSaveResult.Conflict, token);
 }
