@@ -39,8 +39,8 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         SaveAsync(form, () => handler.HandleAsync(new(id, form.Name, form.Description, form.LogoUrl), token), "Project updated successfully.");
 
     [HttpPost]
-    public async Task<IActionResult> Delete(Guid id, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id), token), "Project deleted successfully.");
+    public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, confirmationName), token), "Project deleted successfully.");
 
     [HttpPost]
     public async Task<IActionResult> Assign(Guid id, Guid userId, [FromServices] AssignProjectMemberHandler handler, CancellationToken token) =>
@@ -62,7 +62,8 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         Message(result switch
         {
             ProjectSaveResult.Saved => success,
-            ProjectSaveResult.NotFound => "Project not found.",
+            ProjectSaveResult.ConfirmationMismatch => "The name must match exactly.",
+        ProjectSaveResult.NotFound => "Project not found.",
             ProjectSaveResult.UserNotFound => "User not found.",
             ProjectSaveResult.InactiveUser => "Inactive users cannot be assigned.",
             ProjectSaveResult.AlreadyAssigned => "User is already assigned.",

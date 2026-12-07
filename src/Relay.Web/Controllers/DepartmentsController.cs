@@ -27,9 +27,9 @@ public sealed class DepartmentsController(ListDepartmentsHandler departments) : 
         id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(() => handler.HandleAsync(new(id, form.Name), token), "Department updated successfully.");
 
     [HttpPost]
-    public async Task<IActionResult> Delete(Guid id,
+    public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName,
         [FromServices] DeleteDepartmentHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id), token), "Department deleted successfully.");
+        id == Guid.Empty ? BadRequest() : DepartmentResult(await handler.HandleAsync(new(id, confirmationName), token), "Department deleted successfully.");
 
     private async Task<IActionResult> SaveDepartmentAsync(Func<Task<DepartmentSaveResult>> save, string success)
     {
@@ -41,6 +41,7 @@ public sealed class DepartmentsController(ListDepartmentsHandler departments) : 
     private IActionResult DepartmentResult(DepartmentSaveResult result, string success) => result switch
     {
         DepartmentSaveResult.Saved => Notice(success, false),
+        DepartmentSaveResult.ConfirmationMismatch => DirectoryError("The name must match exactly."),
         DepartmentSaveResult.NotFound => DirectoryError("Department not found."),
         DepartmentSaveResult.HasMembers => DirectoryError("Reassign active members before deleting this department."),
         _ => DirectoryError("The department changed. Reload and try again.")

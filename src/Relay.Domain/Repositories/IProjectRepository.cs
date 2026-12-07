@@ -27,5 +27,5 @@ public enum ProjectSaveResult
     UserNotFound,
     InactiveUser,
     AlreadyAssigned,
-    NotAssigned
+    NotAssigned, ConfirmationMismatch
 }

@@ -69,9 +69,9 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     [HttpPost]
     [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> Delete(Guid id,
+    public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName,
         [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
+        id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id, confirmationName), token));
 
     private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
     {
@@ -110,6 +110,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     private static string MemberError(TeamMemberSaveResult result) => result switch
     {
+        TeamMemberSaveResult.ConfirmationMismatch => "The name must match exactly.",
         TeamMemberSaveResult.NotFound => "Team member not found.",
         TeamMemberSaveResult.InvalidAgent => "Select an available agent.",
         TeamMemberSaveResult.InvalidDepartment => "Select an active department.",

@@ -10,4 +10,4 @@ public interface IDepartmentRepository : IGenericRepository<Department>
     Task<DepartmentSaveResult> DeleteAsync(Guid id, CancellationToken token);
 }
 
-public enum DepartmentSaveResult { Saved, NotFound, HasMembers, Conflict }
+public enum DepartmentSaveResult { Saved, NotFound, HasMembers, Conflict, ConfirmationMismatch }
