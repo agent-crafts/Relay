@@ -51,3 +51,7 @@ Build-time parser projects existing assessment.md questions and explicit answer 
 
 ## Reading design system
 Theory, Lab and Assessment use scoped theme-aware reading tokens: muted body text, blue section headings, brighter subheadings and emphasis, violet inline code, amber quotations, and semantic green/red exam feedback. Preserve the existing workspace shell, first-heading spacing, source content and exam behavior. Limit prose line length, separate major sections, and style tables and code for readability. Embedded code blocks remain plain text without a syntax-highlighting integration. Browser and accessibility verification pending.
+
+
+## Curriculum expansion
+Days 02–04 have curated knowledge maps linked to existing theory headings and diagrams. Days 05–21 remain planned; do not invent completed theory or mastery. Existing lesson and assessment projection applies to all 21 days. Expand curated maps when each chapter is authored. Browser/build verification pending.
