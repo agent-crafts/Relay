@@ -40,3 +40,6 @@ Reported startup failure: Webpack ProgressPlugin rejects webpackbar options on N
 
 ## Learning Studio design revision
 Owner requested a dedicated redesign. Use a scoped slate/indigo workspace, compact curriculum navigation, full-size dotted canvas, balanced two-sided branch layout, progressive disclosure (collapsed by default), concept inspector, and theme-aware tokens. The pilot now uses deterministic branch layout rather than ELK for the overview; retain React Flow and existing content. Browser review at desktop/mobile widths, keyboard interaction, theme contrast, graph fit and startup/build remain required. Do not treat authored CSS as visual verification.
+
+## Unified lesson workspace
+Owner approved in-place Knowledge Map, Theory, Lab and Assessment navigation. Query parameters day/tab/anchor preserve deep links and browser history. Markdown is projected from the handbook at build time and loaded on demand with GFM and sanitized HTML; existing standalone Docusaurus routes remain available. The Day 01 simulation belongs only to Lab. Verify Markdown parity (including diagrams, code and answer disclosure), links, refresh/back, mobile and both themes before merging. Mermaid fences in the embedded renderer currently display as code; standalone docs retain Mermaid support.
