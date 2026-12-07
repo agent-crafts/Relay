@@ -1,11 +1,12 @@
+using Relay.Application.Persistence;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Departments.Commands;
 
 public sealed record UpdateDepartmentCommand(Guid DepartmentId, string Name);
 
-public sealed class UpdateDepartmentHandler(IDepartmentRepository departments)
+public sealed class UpdateDepartmentHandler(IDepartmentRepository departments, IUnitOfWork work)
 {
     public Task<DepartmentSaveResult> HandleAsync(UpdateDepartmentCommand command, CancellationToken token = default) =>
-        departments.UpdateAsync(command.DepartmentId, command.Name, token);
+        work.ExecuteAsync(ct => departments.UpdateAsync(command.DepartmentId, command.Name, ct), DepartmentSaveResult.Saved, _ => DepartmentSaveResult.Conflict, token);
 }
