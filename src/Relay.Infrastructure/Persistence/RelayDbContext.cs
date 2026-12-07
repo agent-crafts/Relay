@@ -13,6 +13,9 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options) : D
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<TeamMember> TeamMembers => Set<TeamMember>();
 
+    public DbSet<Project> Projects => Set<Project>();
+    public DbSet<ProjectMember> ProjectMembers => Set<ProjectMember>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -20,5 +23,7 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options) : D
         modelBuilder.ApplyConfiguration(new AgentVersionConfiguration());
         modelBuilder.ApplyConfiguration(new DepartmentConfiguration());
         modelBuilder.ApplyConfiguration(new TeamMemberConfiguration());
+        modelBuilder.ApplyConfiguration(new ProjectConfiguration());
+        modelBuilder.ApplyConfiguration(new ProjectMemberConfiguration());
     }
 }

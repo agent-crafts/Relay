@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IAgentRepository, AgentRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+        services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<ITeamDirectoryRepository, TeamDirectoryRepository>();
         return services.AddDbContext<RelayDbContext>(options => options.UseNpgsql(
             configuration.GetConnectionString("Relay") ?? throw new InvalidOperationException(
