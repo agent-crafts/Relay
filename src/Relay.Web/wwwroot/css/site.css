@@ -1036,7 +1036,12 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 #relay-page-loader > svg { box-sizing:content-box; flex-shrink:0; padding:12px; background:#13231d; border-radius:20px; }
 
 @media (max-width:720px) {
-    .mobile-bottom-nav::after { content:""; position:absolute; inset:-12px 0 auto; height:12px; z-index:-2; pointer-events:none; background:linear-gradient(to bottom, transparent, rgba(19,35,29,.08)); mask-image:radial-gradient(circle 34px at 50% 12px, transparent 33px, #000 34px); }
+    .mobile-bottom-nav::after {
+        content:""; position:absolute; inset:-12px 0 auto; height:46px; z-index:-2; pointer-events:none;
+        background:rgba(19,35,29,.08);
+        mask-image:radial-gradient(circle 34px at 50% 12px, transparent 22px, #000 33px, transparent 34px), linear-gradient(to bottom, transparent, #000 12px, transparent 13px), radial-gradient(circle 34px at 50% 12px, #000 33px, transparent 34px);
+        mask-composite:add, subtract;
+    }
     .mobile-bottom-nav::before { content:""; position:absolute; inset:0; z-index:-1; background:#fff; mask-image:radial-gradient(circle 34px at 50% 0, transparent 33px, #000 34px); pointer-events:none; }
     @supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
         .mobile-bottom-nav::before {
