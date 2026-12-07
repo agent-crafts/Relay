@@ -67,7 +67,7 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 [data-theme=dark] .studio{--reading-body:#b6c2d2;--reading-title:#e2e8f0;--reading-section:#93b4ff;--reading-subheading:#dbe4f0;--reading-code:#c4b5fd;--reading-note:#e4bc78;--reading-success:#86c9ad;--reading-error:#f09a9a;--reading-code-bg:#202437}
 .studio .lesson-document,.studio .simulation{color:var(--reading-body);font-size:15px;line-height:1.8}
 .studio .lesson-document h1{color:var(--reading-title)}
-.studio .lesson-document h2,.studio .simulation h2{color:var(--reading-section);line-height:1.4}
+.studio .lesson-document h2,.studio .simulation h2{color:var(--reading-title);line-height:1.4}
 .studio .lesson-document :is(h3,h4,h5,h6){color:var(--reading-subheading);line-height:1.45}
 .studio .lesson-document :is(p,li,td,dd),.studio .simulation p{color:var(--reading-body)}
 .studio .lesson-document :is(strong,b,dt),.studio .simulation strong{color:var(--reading-title);font-weight:650}
