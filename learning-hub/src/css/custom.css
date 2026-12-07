@@ -50,3 +50,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .lesson-document h2{color:var(--lesson-heading);font-weight:650}
 .studio .lesson-document :is(h3,h4,h5,h6){color:var(--lesson-subheading);font-weight:600}
 .studio .simulation h2{color:var(--lesson-heading);font-weight:650}
+
+/* Avoid extra top spacing when a lesson starts with a section heading. */
+.studio .lesson-document > h2:first-child{margin-top:0}
