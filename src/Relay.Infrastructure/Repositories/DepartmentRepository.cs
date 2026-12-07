@@ -1,6 +1,4 @@
-using System.Data;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using Relay.Domain.Entities;
 using Z.EntityFramework.Plus;
 using Relay.Domain.Repositories;
@@ -18,7 +16,7 @@ internal sealed class DepartmentRepository(RelayDbContext context) : IDepartment
         SaveDepartmentAsync(department, token);
 
     public Task<DepartmentSaveResult> UpdateAsync(Guid id, string name, CancellationToken token) =>
-        WriteDepartmentAsync(async () =>
+        StageAsync(async () =>
         {
             var department = await context.Departments.SingleOrDefaultAsync(d => d.Id == id, token);
             if (department is null) return DepartmentSaveResult.NotFound;
@@ -27,14 +25,14 @@ internal sealed class DepartmentRepository(RelayDbContext context) : IDepartment
         }, token);
 
     private Task<DepartmentSaveResult> SaveDepartmentAsync(Department department, CancellationToken token) =>
-        WriteDepartmentAsync(() =>
+        StageAsync(() =>
         {
             context.Departments.Add(department);
             return Task.FromResult(DepartmentSaveResult.Saved);
         }, token);
 
     public Task<DepartmentSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
-        WriteDepartmentAsync(async () =>
+        StageAsync(async () =>
         {
             var departments = context.Departments.Where(d => d.Id == id).Future();
             var members = context.TeamMembers.Where(m => m.DepartmentId == id).DeferredAny().FutureValue();
@@ -45,20 +43,5 @@ internal sealed class DepartmentRepository(RelayDbContext context) : IDepartment
             return DepartmentSaveResult.Saved;
         }, token);
 
-    private async Task<DepartmentSaveResult> WriteDepartmentAsync(Func<Task<DepartmentSaveResult>> action, CancellationToken token)
-    {
-        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, token);
-        try
-        {
-            var result = await action();
-            if (result != DepartmentSaveResult.Saved) return result;
-            await context.SaveChangesAsync(token);
-            await transaction.CommitAsync(token);
-            return result;
-        }
-        catch (DbUpdateConcurrencyException) { return DepartmentSaveResult.Conflict; }
-        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.SerializationFailure) { return DepartmentSaveResult.Conflict; }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation or PostgresErrorCodes.SerializationFailure }) { return DepartmentSaveResult.Conflict; }
-    }
-
+    private static Task<DepartmentSaveResult> StageAsync(Func<Task<DepartmentSaveResult>> action, CancellationToken token) => action();
 }

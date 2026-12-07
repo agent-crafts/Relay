@@ -1,7 +1,6 @@
 using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Npgsql;
 using Z.EntityFramework.Plus;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
@@ -25,13 +24,8 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
         if (current is not null && current.GetDbTransaction().IsolationLevel != IsolationLevel.Serializable)
             throw new InvalidOperationException("Updating user access requires a serializable transaction.");
 
-        // Prevent concurrent owners from demoting each other based on the same snapshot.
-        await using var transaction = current is null
-            ? await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
-            : null;
-        try
-        {
-            var now = DateTimeOffset.UtcNow;
+        if (current is null) throw new InvalidOperationException("A command transaction is required.");
+        var now = DateTimeOffset.UtcNow;
             var updated = await context.Users
                 .Where(user => user.Id == userId && context.Users.Any(owner =>
                     owner.Id == ownerId && owner.Role == UserRole.Owner && owner.IsActive))
@@ -39,13 +33,7 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
                     .SetProperty(user => user.Role, role)
                     .SetProperty(user => user.IsActive, active)
                     .SetProperty(user => user.UpdatedAtUtc, now), cancellationToken);
-            if (transaction is not null) await transaction.CommitAsync(cancellationToken);
-            return updated == 1;
-        }
-        catch (PostgresException ex) when (transaction is not null && ex.SqlState == PostgresErrorCodes.SerializationFailure)
-        {
-            return false;
-        }
+        return updated == 1;
     }
 
     public async Task<PagedResult<User>> SearchAsync(UserDirectoryQuery request, CancellationToken cancellationToken = default)

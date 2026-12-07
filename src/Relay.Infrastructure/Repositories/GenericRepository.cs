@@ -27,5 +27,4 @@ internal class GenericRepository<TEntity>(RelayDbContext context) : IGenericRepo
     public void Add(TEntity entity) => entities.Add(entity);
     public void Update(TEntity entity) => entities.Update(entity);
     public void Remove(TEntity entity) => entities.Remove(entity);
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => context.SaveChangesAsync(cancellationToken);
 }

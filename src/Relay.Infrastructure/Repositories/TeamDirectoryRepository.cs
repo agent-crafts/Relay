@@ -1,6 +1,4 @@
-using System.Data;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using Relay.Domain.Entities;
 using Z.EntityFramework.Plus;
 using Relay.Domain.Repositories;
@@ -29,7 +27,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
         SaveMemberAsync(member, id, reportsToId, token);
 
     private Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var agents = context.Agents.Where(a => a.Id == member.AgentId).Select(a => a.Id).Future();
             var departments = context.Departments.Where(d => d.Id == member.DepartmentId).Select(d => d.Id).Future();
@@ -48,7 +46,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
         }, token);
 
     public Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var members = context.TeamMembers.Where(m => m.Id == id).Future();
             var reports = context.TeamMembers.Where(m => m.ReportsToId == id).DeferredAny().FutureValue();
@@ -59,19 +57,5 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
             return TeamMemberSaveResult.Saved;
         }, token);
 
-    private async Task<TeamMemberSaveResult> WriteAsync(Func<Task<TeamMemberSaveResult>> action, CancellationToken token)
-    {
-        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, token);
-        try
-        {
-            var result = await action();
-            if (result != TeamMemberSaveResult.Saved) return result;
-            await context.SaveChangesAsync(token);
-            await transaction.CommitAsync(token);
-            return result;
-        }
-        catch (DbUpdateConcurrencyException) { return TeamMemberSaveResult.Conflict; }
-        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.SerializationFailure) { return TeamMemberSaveResult.Conflict; }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.ForeignKeyViolation }) { return TeamMemberSaveResult.Conflict; }
-    }
+    private static Task<TeamMemberSaveResult> StageAsync(Func<Task<TeamMemberSaveResult>> action, CancellationToken token) => action();
 }

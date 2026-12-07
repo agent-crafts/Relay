@@ -1,6 +1,4 @@
-using System.Data;
 using Microsoft.EntityFrameworkCore;
-using Npgsql;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 using Relay.Infrastructure.Persistence;
@@ -25,10 +23,10 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
         context.Projects.AsNoTracking().SingleOrDefaultAsync(p => p.Id == id, token);
 
     public Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token) =>
-        WriteAsync(() => { context.Projects.Add(project); return Task.FromResult(ProjectSaveResult.Saved); }, token);
+        StageAsync(() => { context.Projects.Add(project); return Task.FromResult(ProjectSaveResult.Saved); }, token);
 
     public Task<ProjectSaveResult> UpdateAsync(Guid id, string name, string? description, string? logoUrl, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var project = await context.Projects.SingleOrDefaultAsync(p => p.Id == id, token);
             if (project is null) return ProjectSaveResult.NotFound;
@@ -37,7 +35,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
         }, token);
 
     public Task<ProjectSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var project = await context.Projects.SingleOrDefaultAsync(p => p.Id == id, token);
             if (project is null) return ProjectSaveResult.NotFound;
@@ -59,7 +57,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
             && context.Users.Any(u => u.Id == userId && u.IsActive), token);
 
     public Task<ProjectSaveResult> AssignMemberAsync(Guid projectId, Guid userId, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var projects = context.Projects.Where(p => p.Id == projectId).Future();
             var users = context.Users.Where(u => u.Id == userId).Future();
@@ -74,7 +72,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
         }, token);
 
     public Task<ProjectSaveResult> RemoveMemberAsync(Guid projectId, Guid userId, CancellationToken token) =>
-        WriteAsync(async () =>
+        StageAsync(async () =>
         {
             var projects = context.Projects.Where(p => p.Id == projectId).Future();
             var memberships = context.ProjectMembers.Where(m => m.ProjectId == projectId && m.UserId == userId).Future();
@@ -85,20 +83,5 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
             return ProjectSaveResult.Saved;
         }, token);
 
-    private async Task<ProjectSaveResult> WriteAsync(Func<Task<ProjectSaveResult>> action, CancellationToken token)
-    {
-        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, token);
-        try
-        {
-            var result = await action();
-            if (result != ProjectSaveResult.Saved) return result;
-            await context.SaveChangesAsync(token);
-            await transaction.CommitAsync(token);
-            return result;
-        }
-        catch (DbUpdateConcurrencyException) { return ProjectSaveResult.Conflict; }
-        catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.SerializationFailure) { return ProjectSaveResult.Conflict; }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "ux_project_members_project_user" }) { return ProjectSaveResult.AlreadyAssigned; }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation or PostgresErrorCodes.SerializationFailure }) { return ProjectSaveResult.Conflict; }
-    }
+    private static Task<ProjectSaveResult> StageAsync(Func<Task<ProjectSaveResult>> action, CancellationToken token) => action();
 }
