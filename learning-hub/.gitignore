@@ -7,3 +7,5 @@ build/
 
 /static/visuals/
 package-lock.json
+
+/static/search-index.json

@@ -1,3 +1,4 @@
+import {buildSearchIndex} from './search-index.mjs';
 import {cpSync,readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync,rmSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {parseAssessment} from './assessment.mjs';
@@ -47,3 +48,5 @@ if(assigned.size!==known.size)throw Error('Sidebar must include every handbook d
 writeFileSync('.generated/sidebar.json',JSON.stringify(sidebar.sections));
 
 const handbookIntro=readFileSync(join(source,'README.md'),'utf8').split(/^## /m)[0].trim();const introLines=handbookIntro.split(/\r?\n/);writeFileSync('.generated/handbook-home.json',JSON.stringify({title:introLines[0].replace(/^# /,''),description:introLines.slice(1).find(line=>line.trim())??''}));
+
+buildSearchIndex({days,source,lessonTarget,output:resolve('static/search-index.json')});

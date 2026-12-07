@@ -10,10 +10,10 @@ import rehypeSanitize,{defaultSchema} from 'rehype-sanitize';
 
 export type LessonTab='map'|'theory'|'lab'|'assessment';
 const schema={...defaultSchema,tagNames:[...(defaultSchema.tagNames??[]),'details','summary'],attributes:{...defaultSchema.attributes,details:['open']},clobberPrefix:''};
-export default function LessonContent({slug,tab,onNavigate}:{slug:string;tab:Exclude<LessonTab,'map'>;onNavigate:(tab:LessonTab,anchor?:string)=>void}){
+export default function LessonContent({slug,tab,onNavigate,anchor}:{anchor?:string|null;slug:string;tab:Exclude<LessonTab,'map'>;onNavigate:(tab:LessonTab,anchor?:string)=>void}){
  const base=useBaseUrl('/');const [body,setBody]=useState<string|null>(null);const [error,setError]=useState(false);
  useEffect(()=>{const controller=new AbortController();setBody(null);setError(false);fetch(base+'lesson-content/'+slug+'/'+tab+'.md',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Content unavailable');return r.text()}).then(setBody).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[base,slug,tab]);
- useEffect(()=>{if(body){const anchor=new URLSearchParams(window.location.search).get('anchor');if(anchor)document.getElementById(anchor)?.scrollIntoView()}},[body]);
+ useEffect(()=>{if(body){if(anchor)document.getElementById(anchor)?.scrollIntoView()}},[body,anchor]);
  if(error)return <p role="alert">This lesson content is not available. <a href={base+'handbook/'+slug+'/'+tab}>Open handbook page</a>.</p>;
  if(body===null)return <p role="status">Loading lesson…</p>;
  return <article className="lesson-document"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw,rehypeSlug,[rehypeSanitize,schema],rehypeHighlight]} components={{

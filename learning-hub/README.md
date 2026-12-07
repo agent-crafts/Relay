@@ -67,3 +67,6 @@ The Handbook is the sole authored image source. Docusaurus serves `../docs/handb
 
 ## Handbook home
 The default Studio route is the Handbook overview; the brand and first sidebar item return home. Existing day/tab deep links and browser history remain supported. The introduction is projected from handbook README.md, sections from sidebar.json, and chapter status from outline.md. Shared Markdown resources open separately; the Relay foundation links to main. Theory completion is not mastery. Build and browser verification pending.
+
+## Global handbook search
+Preparation generates static/search-index.json from projected Theory and Lab Markdown sections, chapter titles, curated map definitions/examples, glossary and references. Assessments are excluded entirely. MiniSearch runs locally in the browser with lazy loading, title boosting, prefix and fuzzy matching. Ctrl/Cmd+K opens a native modal with category filters, keyboard navigation and theme-aware styling. Concept results open their source Theory/Lab anchor; shared resources open separately as raw Markdown. Planned status is preserved. No service or API key is required. Run npm run test:search, validate, typecheck and build; verify same-page anchor navigation, keyboard and mobile behavior in browser.

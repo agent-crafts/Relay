@@ -1,0 +1,1 @@
+export type SearchEntry={id:string;title:string;body:string;type:'Chapter'|'Theory'|'Lab'|'Knowledge Map'|'Resource';day:string;slug:string;status:string;tab:'map'|'theory'|'lab';anchor:string;resource?:string};
