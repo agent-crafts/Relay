@@ -67,7 +67,7 @@ public class AgentManagementTests
         Assert.Contains("class=\"panel studio-roster-header\"", emptyList);
         Assert.Contains("class=\"panelhead flex-wrap border-0\"", emptyList);
         Assert.Contains("id=\"agents-heading\" class=\"m-0 text-[18px] tracking-tight\"", emptyList);
-        Assert.Matches($"</p>\\s*</div>\\s*</div>\\s*<a class=\"btn primary studio-add-agent\"(?=[^>]*data-agent-dialog-link)[^>]*href=\"{create}\"[^>]*>[^<]*<svg[\\s\\S]*?</svg> Add agent</a>\\s*</div>\\s*</div>", emptyList);
+        Assert.Matches($"</p>\\s*</div>\\s*</div>\\s*<a class=\"btn primary studio-add-agent studio-icon-button\"(?=[^>]*aria-label=\"Add agent\")(?=[^>]*title=\"Add agent\")(?=[^>]*data-agent-dialog-link)(?=[^>]*href=\"{create}\")[^>]*>\\s*<svg[^>]*aria-hidden=\"true\"[^>]*>[\\s\\S]*?</svg>\\s*</a>\\s*</div>\\s*</div>", emptyList);
         Assert.Contains(".studio-card-grid", await client.GetStringAsync("/css/agents.css"));
         Assert.DoesNotContain("data-agent-role-filter", emptyList);
         Assert.Contains("id=\"agent-profile-dialog\"", emptyList);
