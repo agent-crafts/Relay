@@ -45,3 +45,5 @@ if(!Array.isArray(sidebar.sections)||!sidebar.sections.length)throw Error('Missi
 for(const section of sidebar.sections){if(typeof section.id!=='string'||!section.id||sectionIds.has(section.id)||typeof section.title!=='string'||!section.title.trim()||!Array.isArray(section.days)||!section.days.length)throw Error('Invalid sidebar section');sectionIds.add(section.id);for(const number of section.days){if(!known.has(number)||assigned.has(number))throw Error('Invalid or duplicate sidebar day '+number);assigned.add(number);}}
 if(assigned.size!==known.size)throw Error('Sidebar must include every handbook day');
 writeFileSync('.generated/sidebar.json',JSON.stringify(sidebar.sections));
+
+const handbookIntro=readFileSync(join(source,'README.md'),'utf8').split(/^## /m)[0].trim();const introLines=handbookIntro.split(/\r?\n/);writeFileSync('.generated/handbook-home.json',JSON.stringify({title:introLines[0].replace(/^# /,''),description:introLines.slice(1).find(line=>line.trim())??''}));
