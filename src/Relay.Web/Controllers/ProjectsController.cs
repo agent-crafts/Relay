@@ -19,13 +19,14 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     [HttpGet]
     public async Task<IActionResult> Profile(Guid id, [FromServices] GetProjectHandler project,
         [FromServices] ListProjectMembersHandler members, [FromServices] ListUsersHandler users,
-        CancellationToken token, string search = "", int page = 1)
+        CancellationToken token, string search = "", int page = 1, bool assignMembers = false)
     {
         if (id == Guid.Empty || page < 1) return BadRequest();
         var item = await project.HandleAsync(id, token);
         if (item is null) return NotFound();
         var assigned = await members.HandleAsync(id, token);
         var candidates = await users.HandleAsync(search ?? "", UserSort.Account, false, page, token);
+        ViewData["OpenAssignMembers"] = assignMembers;
         return View(new ProjectProfileViewModel(item, assigned, candidates));
     }
 
@@ -43,8 +44,15 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, confirmationName), token), "Project deleted successfully.");
 
     [HttpPost]
-    public async Task<IActionResult> Assign(Guid id, Guid userId, [FromServices] AssignProjectMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId), token), "Member assigned.", id);
+    public async Task<IActionResult> Assign(Guid id, Guid userId, [FromServices] AssignProjectMemberHandler handler, CancellationToken token,
+        string search = "", int page = 1)
+    {
+        if (id == Guid.Empty || userId == Guid.Empty || page < 1) return BadRequest();
+        var result = await handler.HandleAsync(new(id, userId), token);
+        var response = Notice(result, "Member assigned.", id);
+        return result == ProjectSaveResult.NotFound ? response :
+            RedirectToAction(nameof(Profile), new { id, search, page, assignMembers = true });
+    }
 
     [HttpPost]
     public async Task<IActionResult> Remove(Guid id, Guid userId, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
