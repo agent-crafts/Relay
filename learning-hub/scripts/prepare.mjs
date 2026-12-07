@@ -40,3 +40,10 @@ for(const match of outline.matchAll(/^\| (\d\d) \| \[([^\]]+)\]\((day[^/]+)\/REA
 }
 if(days.length!==21)throw Error('Expected 21 handbook days');
 mkdirSync('.generated',{recursive:true});writeFileSync('.generated/days.json',JSON.stringify(days));console.log('Validated '+days.length+' days');
+
+const sidebar=JSON.parse(readFileSync(join(source,'sidebar.json'),'utf8'));
+const assigned=new Set(),sectionIds=new Set(),known=new Set(days.map(d=>d.number));
+if(!Array.isArray(sidebar.sections)||!sidebar.sections.length)throw Error('Missing sidebar sections');
+for(const section of sidebar.sections){if(typeof section.id!=='string'||!section.id||sectionIds.has(section.id)||typeof section.title!=='string'||!section.title.trim()||typeof section.collapsed!=='boolean'||!Array.isArray(section.days)||!section.days.length)throw Error('Invalid sidebar section');sectionIds.add(section.id);for(const number of section.days){if(!known.has(number)||assigned.has(number))throw Error('Invalid or duplicate sidebar day '+number);assigned.add(number);}}
+if(assigned.size!==known.size)throw Error('Sidebar must include every handbook day');
+writeFileSync('.generated/sidebar.json',JSON.stringify(sidebar.sections));
