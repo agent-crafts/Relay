@@ -16,13 +16,15 @@ function ExamForm({exam,slug}:{exam:Exam;slug:string}){
  const [submitted,setSubmitted]=useState(false);
  const [attempts,setAttempts]=useState(()=>readAttempts(key));
  const [storageError,setStorageError]=useState(false);
+ const [historyMessage,setHistoryMessage]=useState('');
  const resultRef=useRef<HTMLDivElement>(null);
  const answered=exam.questions.filter(q=>(answers[q.id]?.length??0)>0).length;
  const score=exam.questions.filter(q=>correct(q,answers)).length;
  const percent=Math.round(score/exam.questions.length*100);
  useEffect(()=>{if(submitted)resultRef.current?.focus()},[submitted]);
  function select(q:Question,id:string){if(submitted)return;setAnswers(prev=>{const old=prev[q.id]??[];return {...prev,[q.id]:q.type==='single'?[id]:old.includes(id)?old.filter(v=>v!==id):[...old,id]}})}
- function submit(){if(submitted||answered!==exam.questions.length)return;const next=[{date:new Date().toISOString(),score,total:exam.questions.length},...attempts].slice(0,20);setAttempts(next);try{localStorage.setItem(key,JSON.stringify(next))}catch{setStorageError(true)}setSubmitted(true)}
+ function clearHistory(){if(!window.confirm('Clear all saved attempts for this day? This cannot be undone.'))return;try{localStorage.removeItem(key);setAttempts([]);setHistoryMessage('Attempt history cleared.');}catch{setHistoryMessage('Could not clear saved history. Please try again.');}}
+ function submit(){if(submitted||answered!==exam.questions.length)return;const next=[{date:new Date().toISOString(),score,total:exam.questions.length},...attempts].slice(0,20);setAttempts(next);setHistoryMessage('');try{localStorage.setItem(key,JSON.stringify(next))}catch{setStorageError(true)}setSubmitted(true)}
  return <article className="lesson-document exam-document">
  <h1>Daily Assessment</h1><Markdown remarkPlugins={[remarkGfm]}>{exam.intro}</Markdown>
  <div className="exam-progress"><div><strong>Exam progress</strong><span>{answered} / {exam.questions.length} answered</span></div><progress aria-label="Questions answered" value={answered} max={exam.questions.length}/></div>
@@ -30,7 +32,8 @@ function ExamForm({exam,slug}:{exam:Exam;slug:string}){
  {exam.questions.map(q=><fieldset className="exam-question" key={q.id}><legend>Question {q.id} <small>{q.type==='single'?'Single choice':'Multiple select'}</small></legend><Markdown remarkPlugins={[remarkGfm]}>{q.prompt}</Markdown>{q.options.map(o=>{const selected=(answers[q.id]??[]).includes(o.id);const state=submitted?(q.correct.includes(o.id)?'correct':selected?'incorrect':''):selected?'selected':'';return <label key={o.id} className={'exam-option '+state}><input type={q.type==='single'?'radio':'checkbox'} name={'question-'+q.id} checked={selected} disabled={submitted} onChange={()=>select(q,o.id)}/><span><strong>{o.id}.</strong> {o.text}</span>{submitted&&q.correct.includes(o.id)&&<small>Correct answer</small>}{submitted&&selected&&!q.correct.includes(o.id)&&<small>Incorrect selection</small>}</label>})}{submitted&&<div className="exam-feedback" data-correct={correct(q,answers)}><strong>{correct(q,answers)?'Correct':'Incorrect'}</strong><p>Your answer: {(answers[q.id]??[]).join(', ')||'None'} · Correct: {q.correct.join(', ')}</p><Markdown>{q.explanation}</Markdown></div>}</fieldset>)}
  <div className="exam-actions">{submitted?<button onClick={()=>{setAnswers({});setSubmitted(false);document.querySelector('.workspace')?.scrollTo(0,0)}}>Retake Exam</button>:<><span>{answered===exam.questions.length?'Ready to submit':'Answer every question to submit'}</span><button disabled={answered!==exam.questions.length} onClick={submit}>Submit Exam</button></>}</div>
  {storageError&&<p role="status">Browser storage unavailable. This attempt is available only until you leave the page.</p>}
- {attempts.length>0&&<details className="exam-history"><summary>Attempt history ({attempts.length})</summary><ul>{attempts.map((a,i)=><li key={i}>{new Date(a.date).toLocaleString()} — {a.score}/{a.total} ({Math.round(a.score/a.total*100)}%)</li>)}</ul></details>}
+ {historyMessage&&<p role="status">{historyMessage}</p>}
+ {attempts.length>0&&<div className="exam-history-row"><details className="exam-history"><summary>Attempt history ({attempts.length})</summary><ul>{attempts.map((a,i)=><li key={i}>{new Date(a.date).toLocaleString()} — {a.score}/{a.total} ({Math.round(a.score/a.total*100)}%)</li>)}</ul></details><button type="button" className="clear-history" onClick={clearHistory}>Clear history</button></div>}
  </article>
 }
 export default function Assessment({slug}:{slug:string}){

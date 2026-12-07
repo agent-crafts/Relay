@@ -55,3 +55,5 @@ Theory, Lab and Assessment use scoped theme-aware reading tokens: muted body tex
 
 ## Curriculum expansion
 Days 02–04 have curated knowledge maps linked to existing theory headings and diagrams. Days 05–21 remain planned; do not invent completed theory or mastery. Existing lesson and assessment projection applies to all 21 days. Expand curated maps when each chapter is authored. Browser/build verification pending.
+
+Assessment history can be cleared per day with explicit confirmation. Only that day's browser-local saved attempts are removed; current answers and displayed results remain intact. Storage failures are reported.
