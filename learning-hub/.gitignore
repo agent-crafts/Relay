@@ -6,3 +6,4 @@ build/
 /static/lesson-content/
 
 /static/visuals/
+package-lock.json
