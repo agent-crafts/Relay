@@ -430,7 +430,7 @@ namespace Relay.Infrastructure.Migrations
 
                     b.ToTable("users", null, t =>
                         {
-                            t.HasCheckConstraint("ck_users_role", "role IN (0, 1)");
+                            t.HasCheckConstraint("ck_users_role", "role IN (0, 1, 2)");
                         });
                 });
 

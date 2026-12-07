@@ -4,11 +4,11 @@ BEGIN;
 
 INSERT INTO users (id, google_subject, display_name, email, role, is_active, created_at_utc)
 SELECT md5('relay-demo-user-' || n)::uuid, 'relay-demo-subject-' || n,
-       names[n], 'demo.user' || n || '@example.com', 1, true,
+       names[n], 'demo.user' || n || '@example.com', CASE WHEN n IN (1, 6, 11) THEN 2 ELSE 1 END, true,
        now() - interval '5 months' + n * interval '2 days'
 FROM generate_series(1,15) AS n
 CROSS JOIN (SELECT ARRAY['Adam Morgan','Sarah Mitchell','Omar Hassan','Emma Wilson','Daniel Brooks','Lina Ahmed','James Carter','Sophia Clark','Youssef Ali','Olivia Parker','Noah Bennett','Maya Ibrahim','Lucas Reed','Nora Khaled','Ethan Cooper'] AS names) data
-ON CONFLICT DO NOTHING;
+ON CONFLICT (id) DO UPDATE SET role = EXCLUDED.role WHERE users.google_subject = EXCLUDED.google_subject AND users.role <> 0;
 
 INSERT INTO departments (id,name,is_active,created_at_utc)
 SELECT md5('relay-demo-department-' || n)::uuid,name,true,
