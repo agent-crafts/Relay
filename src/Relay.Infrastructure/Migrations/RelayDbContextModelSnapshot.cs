@@ -184,6 +184,74 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("departments");
                 });
 
+            modelBuilder.Entity("Relay.Domain.Entities.Project", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("LogoUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)")
+                        .HasColumnName("logo_url");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.HasKey("Id").HasName("pk_projects");
+                    b.ToTable("projects");
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.ProjectMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at_utc");
+
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("project_id");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id").HasName("pk_project_members");
+                    b.HasIndex("UserId");
+                    b.HasIndex("ProjectId", "UserId").IsUnique().HasDatabaseName("ux_project_members_project_user");
+                    b.ToTable("project_members");
+                });
+
             modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
                 {
                     b.Property<Guid>("Id")
@@ -312,6 +380,12 @@ namespace Relay.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_users_role", "role IN (0, 1)");
                         });
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.ProjectMember", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("Relay.Domain.Entities.User", null).WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Restrict).IsRequired();
                 });
 
             modelBuilder.Entity("Relay.Domain.Entities.AgentVersion", b =>
