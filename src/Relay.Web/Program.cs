@@ -1,7 +1,7 @@
 using Relay.Agentic;
 using Relay.Application;
 using Relay.Infrastructure;
-using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 using Relay.Web.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);

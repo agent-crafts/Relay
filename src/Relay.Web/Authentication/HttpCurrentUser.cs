@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 
 namespace Relay.Web.Authentication;
 

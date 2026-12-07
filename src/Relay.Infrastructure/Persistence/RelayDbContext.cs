@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 using Relay.Infrastructure.Persistence.Configurations;
 
 namespace Relay.Infrastructure.Persistence;
