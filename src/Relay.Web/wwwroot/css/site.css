@@ -1029,3 +1029,6 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     .mobile-bottom-nav [aria-current=page], .mobile-bottom-nav #menu[aria-expanded=true], .mobile-bottom-nav #menu.mobile-more-current { color:var(--lime); font-weight:600; }
     .mobile-bottom-nav [aria-current=page] .mobile-tab-icon, .mobile-bottom-nav #menu[aria-expanded=true] .mobile-tab-icon, .mobile-bottom-nav #menu.mobile-more-current .mobile-tab-icon { background:var(--lime); color:#13231d; }
 }
+
+/* Keep the loader mark legible over the translucent page overlay. */
+#relay-page-loader > svg { box-sizing:content-box; flex-shrink:0; padding:12px; background:#13231d; border-radius:20px; }
