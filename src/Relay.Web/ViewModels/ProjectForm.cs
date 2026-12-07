@@ -19,3 +19,5 @@ public sealed class ProjectForm
 }
 
 public sealed record ProjectMembersViewModel(Project Project, IReadOnlyList<ProjectMemberSummary> Members, UserPage Users);
+
+public sealed record ProjectProfileViewModel(Project Project, IReadOnlyList<ProjectMemberSummary> Members);

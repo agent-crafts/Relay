@@ -17,6 +17,16 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     public async Task<IActionResult> Index(CancellationToken token) => View(await projects.HandleAsync(token));
 
     [HttpGet]
+    public async Task<IActionResult> Profile(Guid id, [FromServices] GetProjectHandler project,
+        [FromServices] ListProjectMembersHandler members, CancellationToken token)
+    {
+        if (id == Guid.Empty) return BadRequest();
+        var item = await project.HandleAsync(id, token);
+        if (item is null) return NotFound();
+        return View(new ProjectProfileViewModel(item, await members.HandleAsync(id, token)));
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Members(Guid id, [FromServices] GetProjectHandler project,
         [FromServices] ListProjectMembersHandler members, [FromServices] ListUsersHandler users,
         CancellationToken token, string search = "", int page = 1)
@@ -34,9 +44,9 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         SaveAsync(form, () => handler.HandleAsync(new(form.Name, form.Description, form.LogoUrl), token), "Project created successfully.");
 
     [HttpPost]
-    public Task<IActionResult> Edit(Guid id, [FromForm] ProjectForm form, [FromServices] UpdateProjectHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) :
-        SaveAsync(form, () => handler.HandleAsync(new(id, form.Name, form.Description, form.LogoUrl), token), "Project updated successfully.");
+    public async Task<IActionResult> Edit(Guid id, [FromForm] ProjectForm form, [FromServices] UpdateProjectHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() :
+        await EditProfileAsync(id, form, handler, token);
 
     [HttpPost]
     public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
@@ -49,6 +59,12 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     [HttpPost]
     public async Task<IActionResult> Remove(Guid id, Guid userId, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId), token), "Member removed.", id);
+
+    private async Task<IActionResult> EditProfileAsync(Guid id, ProjectForm form, UpdateProjectHandler handler, CancellationToken token)
+    {
+        await SaveAsync(form, () => handler.HandleAsync(new(id, form.Name, form.Description, form.LogoUrl), token), "Project updated successfully.");
+        return RedirectToAction(nameof(Profile), new { id });
+    }
 
     private async Task<IActionResult> SaveAsync(ProjectForm form, Func<Task<ProjectSaveResult>> save, string success)
     {

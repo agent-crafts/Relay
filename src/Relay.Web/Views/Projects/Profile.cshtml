@@ -1,0 +1,92 @@
+@model Relay.Web.ViewModels.ProjectProfileViewModel
+@{
+    var project = Model.Project;
+    ViewData["Title"] = project.Name;
+    ViewData["ShowProjectsBreadcrumb"] = true;
+}
+<section class="agent-studio studio-profile" aria-labelledby="project-heading">
+    @if (TempData["ProjectNotice"] is string notice)
+    {
+        var error = TempData["ProjectNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
+    }
+    <div class="panel">
+        <div class="panelhead studio-profile-hero flex-wrap border-0">
+            <div class="studio-person">
+                <span class="studio-icon">
+                    @if (!string.IsNullOrWhiteSpace(project.LogoUrl) && Relay.Web.ViewModels.ProjectForm.IsSafeLogo(project.LogoUrl))
+                    { <img src="@project.LogoUrl" alt="" width="32" height="32" referrerpolicy="no-referrer" /> }
+                    else { @await Html.PartialAsync("_SidebarIcon", "overview") }
+                </span>
+                <div><h1 id="project-heading">@project.Name</h1><span class="studio-pill" data-status="Active">Active</span></div>
+            </div>
+            <div class="studio-row-actions">
+                <button class="btn studio-icon-button" type="button" data-project-dialog="project-edit-@project.Id" aria-label="Edit project" title="Edit project" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
+        </div>
+    </div>
+    <div class="studio-profile-grid">
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="members-heading">
+                <div class="studio-profile-panel-heading">
+                    <h2 id="members-heading">Project members</h2>
+                    <span class="studio-pill">@Model.Members.Count assigned</span>
+                </div>
+                @if (Model.Members.Count == 0) { <p>No members assigned yet.</p> }
+                @foreach (var member in Model.Members.Take(5))
+                {
+                    <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "users")</span><div><h3>@member.DisplayName</h3><p>@member.Email</p></div></div>
+                }
+                <div class="studio-profile-history"><a class="studio-link" asp-action="Members" asp-route-id="@project.Id">Manage members →</a></div>
+            </section>
+        </div>
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+                <h2 id="about-heading">About</h2>
+                <p class="studio-profile-description">@(project.Description ?? "No description added.")</p>
+                <dl class="studio-metadata">
+                    <div><dt>Created (UTC)</dt><dd><time datetime="@project.CreatedAtUtc.ToString("O")">@project.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                    @if (project.UpdatedAtUtc is { } updated)
+                    { <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div> }
+                </dl>
+            </section>
+            <section class="panel studio-profile-panel" aria-labelledby="manage-heading">
+                <h2 id="manage-heading">Manage project</h2>
+                <div class="studio-profile-management"><div>
+                    <p>Remove the project from available projects. Its record is retained.</p>
+                    <button class="btn studio-danger-link" type="button" data-project-dialog="project-delete-@project.Id" aria-haspopup="dialog">Delete project</button>
+                </div></div>
+            </section>
+        </div>
+    </div>
+    <dialog class="studio-profile-dialog" id="project-edit-@project.Id" aria-labelledby="project-edit-title-@project.Id">
+        <form class="studio-form" asp-action="Edit" asp-route-id="@project.Id" method="post" data-agent-save>
+            <div class="studio-dialog-heading"><h2 id="project-edit-title-@project.Id">Edit project</h2></div>
+            @await Html.PartialAsync("_ProjectFields", ($"project-edit-{project.Id}", project.Name, project.Description, project.LogoUrl))
+            <div class="studio-footer">
+                <button type="button" class="btn" data-close-project-dialog>Cancel</button>
+                <button type="submit" class="btn primary">
+                    <partial name="_SaveButtonIndicator" />
+                    Save changes
+                </button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="studio-profile-dialog" id="project-delete-@project.Id" aria-labelledby="project-delete-title-@project.Id">
+        <form class="studio-form" asp-action="Delete" asp-route-id="@project.Id" method="post" data-agent-save>
+            <div class="studio-dialog-heading"><h2 id="project-delete-title-@project.Id">Delete project?</h2></div>
+            <div class="studio-delete-message"><p>Delete @project.Name? This project will no longer be available.</p></div>
+                    @await Html.PartialAsync("_DeleteNameConfirmation", ($"project-confirmation-{project.Id}", project.Name, "project"))
+            <div class="studio-footer">
+                <button type="button" class="btn" data-close-project-dialog>Cancel</button>
+                <button type="submit" class="btn studio-danger">
+                    <partial name="_SaveButtonIndicator" />
+                    Delete project
+                </button>
+            </div>
+        </form>
+    </dialog>
+</section>
+@section Scripts {
+    <script defer src="~/js/projects.js" asp-append-version="true"></script>
+}

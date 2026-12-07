@@ -107,6 +107,14 @@
                 {
                     <a asp-controller="Agents" asp-action="Profile" asp-route-id="@agent.Id">@agent.Name</a><em aria-hidden="true">/</em>
                 }
+                @if (ViewData["ShowProjectsBreadcrumb"] is true)
+                {
+                    <a asp-controller="Projects" asp-action="Index" asp-route-id="">Projects</a><em aria-hidden="true">/</em>
+                }
+                @if (ViewData["ProjectProfileBreadcrumb"] is Relay.Domain.Entities.Project project)
+                {
+                    <a asp-controller="Projects" asp-action="Profile" asp-route-id="@project.Id">@project.Name</a><em aria-hidden="true">/</em>
+                }
                 <b aria-current="page">@title</b>
             </nav>
             <div class="headright"><span class="header-date">ENGINEERING HQ</span>

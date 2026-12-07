@@ -90,7 +90,7 @@
                 <form class="studio-form" asp-action="Delete" asp-route-id="@member.Id" method="post" data-agent-save>
                     <div class="studio-dialog-heading"><h2 id="member-delete-title-@member.Id">Delete member?</h2></div>
                     <div class="studio-delete-message"><p>Delete @member.Name? Members with active reports cannot be deleted.</p></div>
-                    <partial name="_DeleteNameConfirmation" model="($\"member-confirmation-{member.Id}\", member.Name, \"team member\")" />
+                    @await Html.PartialAsync("_DeleteNameConfirmation", ($"member-confirmation-{member.Id}", member.Name, "team member"))
                     <div class="studio-footer">
                         <button type="button" class="btn" data-close-member-dialog>Cancel</button>
                         <button type="submit" class="btn studio-danger"><partial name="_SaveButtonIndicator" /> Delete member</button>

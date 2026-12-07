@@ -43,13 +43,10 @@
                             { <img src="@project.LogoUrl" alt="" width="32" height="32" referrerpolicy="no-referrer" /> }
                             else { @await Html.PartialAsync("_SidebarIcon", "overview") }
                             </span>
-                            <div><h3>@project.Name</h3><p>@project.Description</p></div>
+                            <div><h3><a class="studio-link" asp-action="Profile" asp-route-id="@project.Id">@project.Name</a></h3><p>@project.Description</p></div>
                         </div>
                         <div class="studio-card-footer">
-                            <div class="studio-card-actions"><a class="btn" asp-action="Members" asp-route-id="@project.Id">Members</a>
-                                <button class="btn studio-icon-button" type="button" data-project-dialog="project-edit-@project.Id" aria-haspopup="dialog" aria-label="Edit @project.Name" title="Edit project">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
-                                <button class="btn studio-icon-button studio-danger-link" type="button" data-project-dialog="project-delete-@project.Id" aria-haspopup="dialog" aria-label="Delete @project.Name" title="Delete project">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
-                            </div>
+                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@project.Id">View project</a></div>
                         </div>
                     </li>
                 }
@@ -69,36 +66,6 @@
         </div>
     </form>
 </dialog>
-@foreach (var project in Model)
-{
-    <dialog class="studio-profile-dialog" id="project-edit-@project.Id" aria-labelledby="project-edit-title-@project.Id">
-        <form class="studio-form" asp-action="Edit" asp-route-id="@project.Id" method="post" data-agent-save>
-            <div class="studio-dialog-heading"><h2 id="project-edit-title-@project.Id">Edit project</h2></div>
-            @await Html.PartialAsync("_ProjectFields", ($"project-edit-{project.Id}", project.Name, project.Description, project.LogoUrl))
-            <div class="studio-footer">
-                <button type="button" class="btn" data-close-project-dialog>Cancel</button>
-                <button type="submit" class="btn primary">
-                    <partial name="_SaveButtonIndicator" />
-                    Save changes
-                </button>
-            </div>
-        </form>
-    </dialog>
-    <dialog class="studio-profile-dialog" id="project-delete-@project.Id" aria-labelledby="project-delete-title-@project.Id">
-        <form class="studio-form" asp-action="Delete" asp-route-id="@project.Id" method="post" data-agent-save>
-            <div class="studio-dialog-heading"><h2 id="project-delete-title-@project.Id">Delete project?</h2></div>
-            <div class="studio-delete-message"><p>Delete @project.Name? This project will no longer be available.</p></div>
-                    <partial name="_DeleteNameConfirmation" model="($\"project-confirmation-{project.Id}\", project.Name, \"project\")" />
-            <div class="studio-footer">
-                <button type="button" class="btn" data-close-project-dialog>Cancel</button>
-                <button type="submit" class="btn studio-danger">
-                    <partial name="_SaveButtonIndicator" />
-                    Delete project
-                </button>
-            </div>
-        </form>
-    </dialog>
-}
 </section>
 @section Scripts {
     <script defer src="~/js/projects.js" asp-append-version="true"></script>

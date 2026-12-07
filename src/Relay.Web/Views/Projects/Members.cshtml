@@ -1,10 +1,10 @@
 @model Relay.Web.ViewModels.ProjectMembersViewModel
-@{ ViewData["Title"] = "Project members"; var assigned = Model.Members.Select(m => m.UserId).ToHashSet(); var pagination = Model.Users.Results.Pagination; }
+@{ ViewData["Title"] = "Project members"; ViewData["ShowProjectsBreadcrumb"] = true; ViewData["ProjectProfileBreadcrumb"] = Model.Project; var assigned = Model.Members.Select(m => m.UserId).ToHashSet(); var pagination = Model.Users.Results.Pagination; }
 <section class="agent-studio" aria-labelledby="project-members-heading">
     <div class="panel studio-roster-header">
         <div class="panelhead flex-wrap border-0">
             <div><h1 id="project-members-heading">@Model.Project.Name</h1><p class="studio-roster-description">Manage assigned members.</p></div>
-            <a class="btn" asp-action="Index">Back to projects</a>
+            <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id">Back to project</a>
         </div>
     </div>
     @if (TempData["ProjectNotice"] is string notice)
