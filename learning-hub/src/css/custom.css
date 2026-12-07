@@ -85,7 +85,7 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .lesson-document blockquote{border-left:3px solid var(--reading-note);background:var(--raised);color:var(--reading-body);padding:12px 18px;border-radius:0 6px 6px 0}
 .studio .lesson-document blockquote p:last-child{margin-bottom:0}
 .studio .lesson-document figcaption,.studio .lesson-document summary{color:var(--muted)}
-.studio .exam-question legend{color:var(--reading-section)}
+.studio .exam-question legend{color:var(--reading-title)}
 .studio .exam-option{color:var(--reading-body)}
 .studio .exam-option.selected{color:var(--reading-title)}
 .studio .exam-option.correct{border-color:var(--reading-success)}
