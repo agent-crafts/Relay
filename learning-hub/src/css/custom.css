@@ -107,3 +107,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Neutral engineering example heading in the knowledge inspector. */
 .studio .concept-panels .details .example h3{color:var(--ink)}
+
+/* Keep native assessment controls light against the dark reading surface. */
+[data-theme=dark] .studio .exam-option input:is([type="radio"],[type="checkbox"]){color-scheme:light;accent-color:#345fce;width:16px;height:16px}
