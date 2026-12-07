@@ -11,3 +11,7 @@ public interface IUserRepository : IGenericRepository<User>
     Task<PagedResult<User>> SearchAsync(UserDirectoryQuery query, CancellationToken cancellationToken = default);
     Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken cancellationToken = default);
 }
+
+public enum UserSort { Account, Email, Role, Status }
+
+public sealed record UserDirectoryQuery(string Search, UserSort Sort, bool Descending, int Page, int PageSize);
