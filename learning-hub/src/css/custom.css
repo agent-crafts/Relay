@@ -116,3 +116,15 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 /* Assessment history controls */
 .studio .exam-history-row{display:flex;align-items:flex-start;gap:12px;margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:12px}.studio .exam-history-row .exam-history{flex:1;min-width:0;margin-top:0;border:0;padding:5px 0}.studio .clear-history{flex-shrink:0;color:var(--reading-error);padding:8px 12px}
+
+/* Theme-aware fenced code; inline code retains the reading palette. */
+.studio .lesson-code-block{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0;background:#f6f8fa;--syntax-fg:#24292f;--syntax-key:#cf222e;--syntax-string:#0a3069;--syntax-name:#8250df;--syntax-number:#0550ae;--syntax-comment:#57606a}
+[data-theme=dark] .studio .lesson-code-block{background:#0d1117;--syntax-fg:#c9d1d9;--syntax-key:#ff7b72;--syntax-string:#a5d6ff;--syntax-name:#d2a8ff;--syntax-number:#79c0ff;--syntax-comment:#8b949e}
+.studio .lesson-code-header{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.studio .lesson-code-header>span:first-child{margin-right:auto}.studio .lesson-code-header button{font-size:12px;padding:4px 8px}
+.studio .lesson-document .lesson-code-block pre{margin:0;border:0;border-radius:0;background:transparent;overflow-x:auto;padding:16px;color:var(--syntax-fg)}
+.studio .lesson-document .lesson-code-block pre code{background:transparent;color:var(--syntax-fg);padding:0;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.studio .lesson-code-block :is(.hljs-keyword,.hljs-selector-tag,.hljs-literal){color:var(--syntax-key)}
+.studio .lesson-code-block :is(.hljs-string,.hljs-regexp,.hljs-addition){color:var(--syntax-string)}
+.studio .lesson-code-block :is(.hljs-title,.hljs-function,.hljs-type,.hljs-built_in){color:var(--syntax-name)}
+.studio .lesson-code-block :is(.hljs-number,.hljs-symbol,.hljs-attr,.hljs-variable,.hljs-attribute){color:var(--syntax-number)}
+.studio .lesson-code-block :is(.hljs-comment,.hljs-quote){color:var(--syntax-comment);font-style:italic}

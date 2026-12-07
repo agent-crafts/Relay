@@ -3,6 +3,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import rehypeHighlight from 'rehype-highlight';
+import CodeBlock from './CodeBlock';
 import rehypeSlug from 'rehype-slug';
 import rehypeSanitize,{defaultSchema} from 'rehype-sanitize';
 
@@ -14,7 +16,8 @@ export default function LessonContent({slug,tab,onNavigate}:{slug:string;tab:Exc
  useEffect(()=>{if(body){const anchor=new URLSearchParams(window.location.search).get('anchor');if(anchor)document.getElementById(anchor)?.scrollIntoView()}},[body]);
  if(error)return <p role="alert">This lesson content is not available. <a href={base+'handbook/'+slug+'/'+tab}>Open handbook page</a>.</p>;
  if(body===null)return <p role="status">Loading lesson…</p>;
- return <article className="lesson-document"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw,rehypeSlug,[rehypeSanitize,schema]]} components={{
+ return <article className="lesson-document"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw,rehypeSlug,[rehypeSanitize,schema],rehypeHighlight]} components={{
+ pre:({node,children,...props})=><CodeBlock {...props}>{children}</CodeBlock>,
  img:({node,src,...props})=><img {...props} src={src&& !/^(https?:|\/|data:)/i.test(src)?base+'lesson-content/'+slug+'/'+src:src}/>,
  a:({node,href,children,...props})=>{const match=href?.match(/^(?:\.\/)?(README\.md|Lab\.md|assessment\.md)(?:#(.*))?$/i);if(match){const target=match[1].toLowerCase()==='readme.md'?'theory':match[1].toLowerCase()==='lab.md'?'lab':'assessment';return <a {...props} href={base+'?day='+slug+'&tab='+target+(match[2]?'&anchor='+encodeURIComponent(match[2]):'')} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onNavigate(target,match[2])}}}>{children}</a>}if(href?.startsWith('#'))return <a {...props} href={href} onClick={e=>{e.preventDefault();onNavigate(tab,decodeURIComponent(href.slice(1)));document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView()}}>{children}</a>;const resolved=href&&!/^(https?:|mailto:|\/)/i.test(href)?new URL(href,'https://github.com/agent-crafts/Relay/blob/feat/learning-hub-foundation/docs/handbook/'+slug+'/').href:href;return <a {...props} href={resolved}>{children}</a>}
  }}>{body}</Markdown></article>
