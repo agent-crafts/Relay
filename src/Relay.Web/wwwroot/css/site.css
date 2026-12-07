@@ -1010,3 +1010,6 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 .relay-loader-dots i:nth-child(3) { animation-delay:.3s; }
 @keyframes relay-loader-pulse { 0%,80%,100% { transform:scale(.75); opacity:.45; } 40% { transform:scale(1.15); opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .relay-loader-dots i { animation:none; } }
+
+.relay-loader-brand { display:flex; align-items:center; gap:8px; color:#fff; font-size:30px; font-weight:700; letter-spacing:-1.8px; line-height:1.2; margin-top:-12px; }
+.relay-loader-brand .os { letter-spacing:1px; }
