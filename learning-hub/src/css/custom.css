@@ -35,3 +35,5 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 /* Subdued curriculum heading in both themes. */
 .studio .path-heading h3,.studio .path-heading span{color:#657184}
 [data-theme=dark] .studio .path-heading h3,[data-theme=dark] .studio .path-heading span{color:#8994a7}
+
+.studio .studio-breadcrumb{display:flex;align-items:center;gap:9px;flex:1;min-width:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden}.studio-breadcrumb [aria-current=page]{overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}.studio-breadcrumb>span:not(:last-child){flex-shrink:0}@media(max-width:720px){.studio .studio-breadcrumb>span:not(:last-child){display:none}.studio .studio-breadcrumb{font-size:11px}}
