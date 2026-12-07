@@ -6,7 +6,7 @@ using Relay.Infrastructure.Persistence;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class AgentRepository(RelayDbContext context) : IAgentRepository
+internal sealed class AgentRepository(RelayDbContext context) : GenericRepository<Agent>(context), IAgentRepository
 {
     public async Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token) =>
         await context.Agents.AsNoTracking().OrderBy(a => a.Name).ThenBy(a => a.Id)
@@ -17,8 +17,6 @@ internal sealed class AgentRepository(RelayDbContext context) : IAgentRepository
 
     public Task<Agent?> GetAsync(Guid id, CancellationToken token) =>
         context.Agents.Include(a => a.Versions).SingleOrDefaultAsync(a => a.Id == id, token);
-
-    public void Add(Agent agent) => context.Agents.Add(agent);
 
     public async Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token)
     {

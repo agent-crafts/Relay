@@ -2,7 +2,7 @@ using Relay.Domain.Entities;
 
 namespace Relay.Domain.Repositories;
 
-public interface IProjectRepository
+public interface IProjectRepository : IGenericRepository<Project>
 {
     Task<IReadOnlyList<ProjectSummary>> ListAsync(CancellationToken token);
     Task<IReadOnlyList<ProjectSummary>> ListAssignedAsync(Guid userId, CancellationToken token);

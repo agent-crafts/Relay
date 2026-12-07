@@ -6,7 +6,7 @@ using Relay.Infrastructure.Persistence;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDirectoryRepository
+internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericRepository<TeamMember>(context), ITeamDirectoryRepository
 {
     public Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token) =>
         context.TeamMembers.AsNoTracking().Where(m => m.Id == id).Select(m => m.AdditionalInstructions).SingleOrDefaultAsync(token);
@@ -35,12 +35,12 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : ITeamDir
             if ((await agents.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidAgent;
             if ((await departments.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidDepartment;
             var lines = (await hierarchy.ToListAsync(token)).ToDictionary(m => m.Id, m => m.ReportsToId);
-            var target = existingId is Guid id ? await context.TeamMembers.SingleOrDefaultAsync(m => m.Id == id, token) : member;
+            var target = existingId is Guid id ? await SingleOrDefaultAsync(m => m.Id == id, token) : member;
             if (target is null) return TeamMemberSaveResult.NotFound;
             try { target.SetReportingLine(reportsToId, lines); }
             catch (ArgumentException) { return TeamMemberSaveResult.InvalidReportingLine; }
             catch (InvalidOperationException) { return TeamMemberSaveResult.InvalidReportingLine; }
-            if (existingId is null) context.TeamMembers.Add(target);
+            if (existingId is null) Add(target);
             else target.Update(member.Name, member.Icon, member.JobTitle, member.AgentId, member.DepartmentId, member.Description, member.AdditionalInstructions);
             return TeamMemberSaveResult.Saved;
         }, token);

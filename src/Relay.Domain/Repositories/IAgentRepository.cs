@@ -3,11 +3,10 @@ using Relay.Domain.Enums;
 
 namespace Relay.Domain.Repositories;
 
-public interface IAgentRepository
+public interface IAgentRepository : IGenericRepository<Agent>
 {
     Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token);
     Task<Agent?> GetAsync(Guid id, CancellationToken token);
-    void Add(Agent agent);
     Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token);
 }
 

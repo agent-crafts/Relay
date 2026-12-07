@@ -6,7 +6,7 @@ using Relay.Infrastructure.Persistence;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class DepartmentRepository(RelayDbContext context) : IDepartmentRepository
+internal sealed class DepartmentRepository(RelayDbContext context) : GenericRepository<Department>(context), IDepartmentRepository
 {
     public async Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token) =>
         await context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)
@@ -18,7 +18,7 @@ internal sealed class DepartmentRepository(RelayDbContext context) : IDepartment
     public Task<DepartmentSaveResult> UpdateAsync(Guid id, string name, CancellationToken token) =>
         StageAsync(async () =>
         {
-            var department = await context.Departments.SingleOrDefaultAsync(d => d.Id == id, token);
+            var department = await SingleOrDefaultAsync(d => d.Id == id, token);
             if (department is null) return DepartmentSaveResult.NotFound;
             department.Rename(name);
             return DepartmentSaveResult.Saved;
@@ -27,7 +27,7 @@ internal sealed class DepartmentRepository(RelayDbContext context) : IDepartment
     private Task<DepartmentSaveResult> SaveDepartmentAsync(Department department, CancellationToken token) =>
         StageAsync(() =>
         {
-            context.Departments.Add(department);
+            Add(department);
             return Task.FromResult(DepartmentSaveResult.Saved);
         }, token);
 

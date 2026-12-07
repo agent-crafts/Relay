@@ -3,7 +3,7 @@ using Relay.Domain.Entities;
 
 namespace Relay.Domain.Repositories;
 
-public interface ITeamDirectoryRepository
+public interface ITeamDirectoryRepository : IGenericRepository<TeamMember>
 {
     Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
     Task<TeamDirectoryResult> ListAsync(CancellationToken token);

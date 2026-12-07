@@ -6,7 +6,7 @@ using Z.EntityFramework.Plus;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class ProjectRepository(RelayDbContext context) : IProjectRepository
+internal sealed class ProjectRepository(RelayDbContext context) : GenericRepository<Project>(context), IProjectRepository
 {
     private IQueryable<ProjectSummary> Summaries(IQueryable<Project> projects) =>
         projects.AsNoTracking().OrderBy(p => p.Name).ThenBy(p => p.Id)
@@ -23,12 +23,12 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
         context.Projects.AsNoTracking().SingleOrDefaultAsync(p => p.Id == id, token);
 
     public Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token) =>
-        StageAsync(() => { context.Projects.Add(project); return Task.FromResult(ProjectSaveResult.Saved); }, token);
+        StageAsync(() => { Add(project); return Task.FromResult(ProjectSaveResult.Saved); }, token);
 
     public Task<ProjectSaveResult> UpdateAsync(Guid id, string name, string? description, string? logoUrl, CancellationToken token) =>
         StageAsync(async () =>
         {
-            var project = await context.Projects.SingleOrDefaultAsync(p => p.Id == id, token);
+            var project = await SingleOrDefaultAsync(p => p.Id == id, token);
             if (project is null) return ProjectSaveResult.NotFound;
             project.Update(name, description, logoUrl);
             return ProjectSaveResult.Saved;
@@ -37,7 +37,7 @@ internal sealed class ProjectRepository(RelayDbContext context) : IProjectReposi
     public Task<ProjectSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
         StageAsync(async () =>
         {
-            var project = await context.Projects.SingleOrDefaultAsync(p => p.Id == id, token);
+            var project = await SingleOrDefaultAsync(p => p.Id == id, token);
             if (project is null) return ProjectSaveResult.NotFound;
             project.SoftDelete();
             return ProjectSaveResult.Saved;

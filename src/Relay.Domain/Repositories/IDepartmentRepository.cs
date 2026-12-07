@@ -2,7 +2,7 @@ using Relay.Domain.Entities;
 
 namespace Relay.Domain.Repositories;
 
-public interface IDepartmentRepository
+public interface IDepartmentRepository : IGenericRepository<Department>
 {
     Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token);
     Task<DepartmentSaveResult> CreateAsync(Department department, CancellationToken token);
