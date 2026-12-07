@@ -86,8 +86,9 @@
         <form class="studio-form" asp-action="Delete" asp-route-id="@department.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="department-delete-title-@department.Id">Delete department?</h2></div>
             <div class="studio-delete-message"><p>Delete @department.Name? Departments with active members cannot be deleted.</p></div>
+                    <partial name="_DeleteNameConfirmation" model="($\"department-confirmation-{department.Id}\", department.Name, \"department\")" />
             <div class="studio-footer">
-                <button type="button" class="btn" data-close-department-dialog autofocus>Cancel</button>
+                <button type="button" class="btn" data-close-department-dialog>Cancel</button>
                 <button type="submit" class="btn studio-danger">
                     <partial name="_SaveButtonIndicator" />
                     Delete department

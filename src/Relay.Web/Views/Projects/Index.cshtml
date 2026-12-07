@@ -88,8 +88,9 @@
         <form class="studio-form" asp-action="Delete" asp-route-id="@project.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="project-delete-title-@project.Id">Delete project?</h2></div>
             <div class="studio-delete-message"><p>Delete @project.Name? This project will no longer be available.</p></div>
+                    <partial name="_DeleteNameConfirmation" model="($\"project-confirmation-{project.Id}\", project.Name, \"project\")" />
             <div class="studio-footer">
-                <button type="button" class="btn" data-close-project-dialog autofocus>Cancel</button>
+                <button type="button" class="btn" data-close-project-dialog>Cancel</button>
                 <button type="submit" class="btn studio-danger">
                     <partial name="_SaveButtonIndicator" />
                     Delete project
