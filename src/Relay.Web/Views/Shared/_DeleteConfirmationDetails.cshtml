@@ -1,0 +1,11 @@
+@model (string Effect, string Name, string? Description, bool ShowDescription)
+<div class="studio-delete-message">
+    <p>@Model.Effect</p>
+    <dl class="studio-metadata studio-confirmation-details">
+        <div><dt>Name</dt><dd>@Model.Name</dd></div>
+        @if (Model.ShowDescription)
+        {
+            <div><dt>Description</dt><dd class="studio-profile-description">@(Model.Description ?? "No description added.")</dd></div>
+        }
+    </dl>
+</div>
