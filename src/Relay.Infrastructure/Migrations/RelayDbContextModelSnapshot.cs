@@ -335,6 +335,8 @@ namespace Relay.Infrastructure.Migrations
                         .HasColumnType("character varying(20000)")
                         .HasColumnName("additional_instructions");
 
+                    b.Property<Guid?>("ProjectId").HasColumnType("uuid").HasColumnName("project_id");
+
                     b.Property<Guid>("AgentId")
                         .HasColumnType("uuid")
                         .HasColumnName("agent_id");
@@ -359,6 +361,7 @@ namespace Relay.Infrastructure.Migrations
                     b.HasIndex("AgentId");
                     b.HasIndex("DepartmentId");
                     b.HasIndex("ReportsToId");
+                    b.HasIndex("ProjectId");
                     b.ToTable("team_members", null, t =>
                         {
                             t.HasCheckConstraint("ck_team_members_status", "status IN (0,1,2,3,4,5)");
@@ -450,6 +453,7 @@ namespace Relay.Infrastructure.Migrations
 
             modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
                 {
+                    b.HasOne("Relay.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict);
                     b.HasOne("Relay.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
                     b.HasOne("Relay.Domain.Entities.Department", null).WithMany().HasForeignKey("DepartmentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
                     b.HasOne("Relay.Domain.Entities.TeamMember", null).WithMany().HasForeignKey("ReportsToId").OnDelete(DeleteBehavior.Restrict);

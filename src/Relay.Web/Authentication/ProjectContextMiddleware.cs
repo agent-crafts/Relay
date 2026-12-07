@@ -24,6 +24,15 @@ public sealed class ProjectContextMiddleware(RequestDelegate next)
             selected ??= projects.FirstOrDefault();
             if (selected is not null) context.Items[SelectedKey] = selected.Id;
         }
+        var controller = context.GetRouteValue("controller")?.ToString();
+        if ((controller == "Home" || controller == "TeamDirectory") && application.ProjectId is null && context.User.Identity?.IsAuthenticated == true)
+        {
+            if (context.User.IsInRole("Owner") && HttpMethods.IsGet(context.Request.Method))
+                context.Response.Redirect("/Projects");
+            else
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
         await next(context);
     }
 }

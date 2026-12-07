@@ -17,6 +17,8 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
     public DbSet<Project> Projects => Set<Project>();
     public DbSet<ProjectMember> ProjectMembers => Set<ProjectMember>();
 
+    internal Guid? CurrentProjectId => applicationContext?.ProjectId;
+
     internal Guid? CurrentUserId => applicationContext?.UserId;
 
     private void ApplyAudit()

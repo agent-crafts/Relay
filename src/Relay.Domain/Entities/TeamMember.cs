@@ -26,6 +26,13 @@ public sealed class TeamMember : Base
     public string JobTitle { get; private set; }
     public string? Description { get; private set; }
     public string? AdditionalInstructions { get; private set; }
+    public Guid? ProjectId { get; private set; }
+    public void AssignProject(Guid projectId)
+    {
+        if (ProjectId.HasValue) throw new InvalidOperationException("Project cannot be changed.");
+        ProjectId = RequiredId(projectId, nameof(projectId));
+    }
+
     public Guid AgentId { get; private set; }
     public Guid DepartmentId { get; private set; }
     public Guid? ReportsToId { get; private set; }
