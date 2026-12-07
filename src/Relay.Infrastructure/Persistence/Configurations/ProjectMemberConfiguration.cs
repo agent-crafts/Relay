@@ -9,6 +9,8 @@ internal sealed class ProjectMemberConfiguration : BaseEntityConfiguration<Proje
     public override void Configure(EntityTypeBuilder<ProjectMember> builder)
     {
         base.Configure(builder);
+        builder.Ignore(a => a.UpdatedAtUtc);
+        builder.Ignore(a => a.UpdatedBy);
         builder.ToTable("project_members");
         builder.HasKey(a => a.Id).HasName("pk_project_members");
         builder.Property(a => a.ProjectId).HasColumnName("project_id");

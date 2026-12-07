@@ -29,7 +29,8 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
             else if (entry.State == EntityState.Modified)
             {
                 entry.Property(e => e.CreatedBy).IsModified = false;
-                entry.Property(e => e.UpdatedBy).CurrentValue = actor;
+                if (entry.Metadata.FindProperty(nameof(Base.UpdatedBy)) is not null)
+                    entry.Property(e => e.UpdatedBy).CurrentValue = actor;
             }
         }
     }
