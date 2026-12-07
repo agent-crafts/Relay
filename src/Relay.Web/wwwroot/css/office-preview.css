@@ -176,3 +176,11 @@
 .office-summary-footer .btn { display:grid; place-items:center; }
 
 .office-summary-department { display:inline-block; max-width:100%; margin-top:4px; padding:3px 6px; border-radius:4px; background:#e8efe3; color:#355b40; font-size:11px; line-height:1.3; overflow-wrap:anywhere; }
+
+@media (max-width:720px) {
+    .office-status-overview { grid-template-columns:repeat(3,minmax(0,1fr)); overflow-x:visible; }
+    .office-status-card { padding:10px 8px; gap:4px; flex-wrap:wrap; }
+    .office-status-label { font-size:12px; gap:4px; white-space:normal; }
+    .office-status-label .relay-status-dot { width:9px; height:9px; }
+    .office-status-card strong { font-size:22px; }
+}
