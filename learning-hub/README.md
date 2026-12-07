@@ -37,3 +37,6 @@ From learning-hub run `npm install`, `npm run start`, and `npm run build`. Commi
 
 ## Startup compatibility
 Reported startup failure: Webpack ProgressPlugin rejects webpackbar options on Node 24.15.0. Pin webpack 5.99.9 as a compatibility mitigation pending verification. CI also reported missing Docusaurus ambient types and unknown React child; explicit type packages and boolean guard added. Verify clean install, typecheck, build and start; lockfile still pending.
+
+## Learning Studio design revision
+Owner requested a dedicated redesign. Use a scoped slate/indigo workspace, compact curriculum navigation, full-size dotted canvas, balanced two-sided branch layout, progressive disclosure (collapsed by default), concept inspector, and theme-aware tokens. The pilot now uses deterministic branch layout rather than ELK for the overview; retain React Flow and existing content. Browser review at desktop/mobile widths, keyboard interaction, theme contrast, graph fit and startup/build remain required. Do not treat authored CSS as visual verification.
