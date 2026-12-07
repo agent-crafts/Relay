@@ -11,6 +11,11 @@
 - Practical mastery is tracked independently from theory and quiz completion. A day is not fully mastered merely because its theory is complete.
 - Study cadence: 90–120 minutes per study day; mastery takes priority over calendar deadlines.
 
+## Learning Hub engineering track
+
+- Foundation: [specification and agent handoff](../../learning-hub/README.md) and [Day 01 pilot data](day01-agentic-ai-fundamentals/knowledge-map.json) authored; UI/build/deployment pending.
+- Next: obtain required UI skill, scaffold independent static hub, validate pilot graph and visual assets. No change to lesson completion, lab verification or mastery.
+
 ## 21-day tracker
 
 | Day | Topic | Theory | Practical / verification |

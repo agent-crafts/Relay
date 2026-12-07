@@ -4,6 +4,10 @@ From fundamentals to production-grade agentic systems with C# and .NET.
 
 Start with the [21-day outline and progress tracker](outline.md). Relay is the practical business project; architectural examples remain proposals unless explicitly verified.
 
+## Interactive Learning Hub
+
+See the [Learning Hub specification and agent handoff](../../learning-hub/README.md) and [Day 01 knowledge map data](day01-agentic-ai-fundamentals/knowledge-map.json). The interactive website is planned; the pilot data is available for implementation.
+
 ## Daily chapters
 
 - [Day 1 — Agentic AI Fundamentals](day01-agentic-ai-fundamentals/README.md) · [Practice](day01-agentic-ai-fundamentals/Lab.md)

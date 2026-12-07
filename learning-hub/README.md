@@ -1,0 +1,33 @@
+# Relay Learning Hub — approved direction and implementation handoff
+
+Status: foundation specification and Day 01 content only. UI implementation, dependencies, build and deployment are pending.
+
+## Product intent
+Build an independent static educational website in this repository, not a feature of the .NET agent runtime. The owner approved the interactive graph-first V2 direction: hover for a definition, click for deeper explanation and practical examples, and meaningful pictures and shapes to make difficult concepts easier. The hub connects scientific knowledge, architecture, engineering practice and mastery across the 21-day handbook. Keep docs/handbook authoritative; do not fork the curriculum. Optionally add a navigation link from Relay later, as a separately reviewed change.
+
+## Architecture
+Use learning-hub/ for Docusaurus, React and TypeScript; React Flow for interactive nodes/edges and ELK.js for automatic layout; MDX for embedded components, Mermaid and accessible SVG for diagrams. These are selected directions, not installed dependencies. Verify compatible supported versions, pin a lockfile, and keep Node tooling independent of normal .NET builds. Read existing Markdown directly or generate a build-time projection with stable routes and working relative assets; do not maintain duplicate prose. No database, LLM API, credentials or backend dependency in the first release. GitHub Pages is a candidate only: verify repository visibility, Pages eligibility, access policy and base URL before publishing. Never expose private handbook content without authorization.
+
+## UX requirements
+- Desktop: persistent day navigation, central spacious graph canvas, selected concept detail panel; mobile: responsive canvas and accessible stacked details. Dark and light themes, consistent typography, semantic branch colors, visible focus and sufficient contrast.
+- Use real graph nodes and labeled relationships, not a grid of buttons. Support expand/collapse, search, zoom, pan, fit view, minimap and selection. Avoid overlapping nodes and clipped text. Start with a readable overview; reveal details progressively.
+- Hover/focus reveals concise definition without navigation; click/tap opens definition, practical example, key distinction, related concepts, diagrams and deep links to theory, lab, assessment and actual code when verified. Provide keyboard equivalent and accessible text/tree fallback.
+- Tabs or equivalent navigation: Knowledge Map, Theory, Lab, Assessment. Preserve existing handbook content and distinguish planned lessons.
+- Visual learning: reuse existing day SVGs; add original architecture, process, comparison and sequence diagrams when they explain a concept. Include alt text, captions and accessible equivalents. Avoid decorative or misleading images.
+- Interactive simulations: deterministic step-through Observe → Decide → Act → Evaluate → Adapt/Stop; use the illustrative HTTP 401 scenario, display simulated observations and approval boundaries. Never imply a real agent or production action executed.
+- Do not equate self-checks, quiz scores or a merged PR with demonstrated mastery.
+
+## Data contract
+Each day owns knowledge-map.json next to README.md, Lab.md, assessment.md and images/. Day 01 is the pilot. schemaVersion, day, title, groups (stable group id/title and concepts), relationships (from/to/type), visuals (relative file, concept IDs, alt). Each concept has stable unique id, title, definition, example, source (day-relative file and optional anchor), status. Extend with keyDistinction, verified code references and assessment references as needed; validate references, IDs, source anchors, asset existence and schema at build time. Use typed relationships across branches, not only hierarchy. Preserve provenance and distinguish illustrative vs verified. Do not invent missing theory: the outline mentions GitHub Copilot fundamentals but Day 01 theory does not currently explain it; reconcile with the owner before adding content.
+
+## Delivery sequence and acceptance
+1. Foundation (this change): durable requirements, pilot data and discoverable agent handoff.
+2. UI foundation: obtain mandatory ui-ux-pro-max skill per root AGENTS.md before designing or implementing UI; if unavailable report blocker. Scaffold Docusaurus, integrate handbook without copying content, establish navigation and independent build.
+3. Knowledge Explorer: reusable graph, tooltip, detail panel, search, keyboard/touch and layout. Verify Day 01 coverage, related edges, source links, responsive behavior and both themes.
+4. Visual learning: render existing diagrams, add missing diagrams where helpful, validate assets and accessibility.
+5. Day 01 pilot: integrate theory, lab, assessment and deterministic simulation; review with owner before scaling.
+6. CI: reproducible npm ci, type checking, data/link validation, static build, focused component tests and desktop/mobile browser smoke tests. Test deployment base path. Do not claim checks that did not run.
+7. Scale to remaining days incrementally; preserve planned status, link verified Relay implementation, and track knowledge, engineering and mastery separately.
+
+## Next-agent handoff
+Read root AGENTS.md, docs/handbook/AGENTS.md, outline.md and this file. Inspect current main and this feature branch/PR before changes. First unresolved dependency is the mandatory UI skill; then implement step 2 in a focused branch or continue the reviewed branch. Use English for repository artifacts. Do not merge or deploy without owner approval. Do not modify Relay runtime, authentication or persistence for this feature. Record actual verification and update the handbook outline after meaningful milestones. Day 01 lab remains illustrative; no new learner assessment or mastery evidence exists.
