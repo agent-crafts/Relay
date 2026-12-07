@@ -79,3 +79,6 @@ The workspace labels and query values are Explore (`tab=explore`), Learn (`tab=l
 
 ### Repository link projection
 `prepare.mjs` resolves repository-only Markdown links against their original source location before generating standalone and embedded content. Published handbook links and images remain unchanged; missing relative link destinations fail validation. Repository references default to `main` (override with `HUB_REPOSITORY_REF` for previews). Strict Docusaurus broken-link checks remain enabled. Run `npm run test:links` to verify the resolver.
+
+## Unified Learning Hub routes
+Standalone Docusaurus docs are disabled. Preparation projects lessons directly from authoritative handbook Markdown without generating a second docs tree. Legacy day theory/lab/assessment routes render redirect-only pages into the unified workspace; the handbook root redirects home. Existing shared raw resources remain available. Browser and hosting verification pending.
