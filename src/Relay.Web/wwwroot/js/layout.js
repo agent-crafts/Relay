@@ -12,7 +12,7 @@ function setNavigation(open) {
     if (mobile.matches && open) sidebarClose.focus();
 }
 menu.addEventListener('click', () => setNavigation(menu.getAttribute('aria-expanded') !== 'true'));
-document.getElementById('sidebar-backdrop')?.addEventListener('click', () => { setNavigation(false); menu.focus(); });
+sidebarClose.addEventListener('click', () => { setNavigation(false); menu.focus(); });
 sidebar.addEventListener('click', event => { if (event.target.closest('a')) setNavigation(false); });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !document.querySelector('dialog[open]') && document.body.classList.contains('open')) {
