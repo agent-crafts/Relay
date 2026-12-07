@@ -3,7 +3,6 @@
     {
       "id": "foundations",
       "title": "Agent Architecture & SDLC",
-      "collapsed": false,
       "days": [
         "01",
         "02",
@@ -13,7 +12,6 @@
     {
       "id": "tools",
       "title": "Tool Use & Environment",
-      "collapsed": false,
       "days": [
         "04",
         "05"
@@ -22,7 +20,6 @@
     {
       "id": "memory",
       "title": "Memory, State & Execution",
-      "collapsed": true,
       "days": [
         "06",
         "07",
@@ -32,7 +29,6 @@
     {
       "id": "evaluation",
       "title": "Evaluation & Observability",
-      "collapsed": true,
       "days": [
         "09",
         "10",
@@ -43,7 +39,6 @@
     {
       "id": "multi-agent",
       "title": "Multi-Agent Orchestration",
-      "collapsed": true,
       "days": [
         "13",
         "14",
@@ -54,7 +49,6 @@
     {
       "id": "governance",
       "title": "Security & Governance",
-      "collapsed": true,
       "days": [
         "17",
         "18",
@@ -64,7 +58,6 @@
     {
       "id": "review",
       "title": "Review & Assessment",
-      "collapsed": true,
       "days": [
         "20",
         "21"

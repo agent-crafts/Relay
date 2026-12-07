@@ -60,4 +60,4 @@ Assessment history can be cleared per day with explicit confirmation. Only that 
 
 Fenced Markdown code in Theory and Lab uses rehype-highlight after sanitization, with a reusable CodeBlock wrapper, theme-aware tokens, language labels and clipboard copying. Unknown languages remain plain text; no automatic language detection or line numbers. Browser/build verification pending.
 
-Sidebar structure is configured in `docs/handbook/sidebar.json`; preparation validates unique section IDs and exactly one membership per handbook day. Sections collapse independently, persist locally, and expand when navigating to their active lesson. Day numbers and total counts are intentionally hidden in the sidebar; progress statuses remain sourced from outline.md.
+Sidebar structure is configured in `docs/handbook/sidebar.json`; preparation validates unique section IDs and exactly one membership per handbook day. Sections are always expanded with static headings matching Learning path and indented lesson items. Day numbers and total counts are intentionally hidden in the sidebar; progress statuses remain sourced from outline.md.

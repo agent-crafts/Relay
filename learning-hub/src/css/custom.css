@@ -131,4 +131,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 
 .studio .lesson-code-header .lesson-copy-icon{display:grid;place-items:center;width:30px;height:30px;padding:0;color:var(--muted)}.studio .lesson-copy-icon:hover{color:var(--ink)}.studio .lesson-copy-toast{position:fixed;right:24px;bottom:24px;z-index:1000;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 18px;box-shadow:0 4px 18px #0003;font-size:14px;pointer-events:none}
 
-.studio .sidebar-section{border-top:1px solid var(--line);padding:8px 0}.studio .days .sidebar-section-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:700;min-height:32px;text-transform:uppercase;letter-spacing:.35px}.studio .sidebar-section-toggle svg{flex-shrink:0}.studio .sidebar-section>div>button{padding-left:12px}.studio .sidebar-section>div[hidden]{display:none}
+.studio .sidebar-section{border-top:1px solid var(--line);padding:8px 0}
+
+.studio .sidebar-section .path-heading{margin-bottom:6px}.studio .sidebar-section .sidebar-items{padding-left:12px}.studio .sidebar-section .sidebar-items>button{padding-left:12px}
