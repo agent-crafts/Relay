@@ -134,3 +134,5 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .sidebar-section{padding:8px 0}
 
 .studio .sidebar-section .path-heading{margin-bottom:6px}.studio .sidebar-section .sidebar-items{padding-left:0}.studio .sidebar-section .sidebar-items>button{padding-left:8px}
+
+.studio .sidebar-section .path-heading h3{font-size:12px}
