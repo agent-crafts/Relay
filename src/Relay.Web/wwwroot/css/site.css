@@ -1003,7 +1003,7 @@ button:disabled {
 
 /* Branded page loader, enabled only when JavaScript is running. */
 #relay-page-loader { display:none; }
-html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z-index:1000; background:#13231d; align-items:center; justify-content:center; flex-direction:column; gap:20px; }
+html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.45); align-items:center; justify-content:center; flex-direction:column; gap:20px; }
 .relay-loader-dots { display:flex; gap:7px; }
 .relay-loader-dots i { width:8px; height:8px; border-radius:50%; background:var(--lime); animation:relay-loader-pulse 1.2s ease-in-out infinite; }
 .relay-loader-dots i:nth-child(2) { animation-delay:.15s; }

@@ -126,13 +126,13 @@
         </header>
         <main id="main" class="@(isAgents || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
         <nav class="mobile-bottom-nav" aria-label="Mobile workspace navigation">
-            <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "overview")</span><span>HQ</span></a>
-            <a asp-controller="TeamDirectory" asp-action="Index" aria-current="@(isTeamDirectory ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "users")</span><span>Team</span></a>
+            <button type="button" id="menu" aria-label="More workspace navigation" aria-controls="sidebar" aria-expanded="false" class="@( !isHome && !isTeamDirectory && !isAgents ? "mobile-more-current" : null)"><span class="mobile-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span>More</span></button>
             @if (User.IsInRole("Owner"))
             {
                 <a asp-controller="Agents" asp-action="Index" aria-current="@(isAgents ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "agents")</span><span>Agents</span></a>
             }
-            <button type="button" id="menu" aria-label="More workspace navigation" aria-controls="sidebar" aria-expanded="false" class="@( !isHome && !isTeamDirectory && !isAgents ? "mobile-more-current" : null)"><span class="mobile-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span>More</span></button>
+            <a asp-controller="TeamDirectory" asp-action="Index" aria-current="@(isTeamDirectory ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "users")</span><span>Team</span></a>
+            <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "overview")</span><span>HQ</span></a>
         </nav>
     </div>
     @await RenderSectionAsync("Scripts", required: false)
