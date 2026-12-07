@@ -1,6 +1,6 @@
 # Relay Learning Hub — approved direction and implementation handoff
 
-Status: foundation specification and Day 01 content only. UI implementation, dependencies, build and deployment are pending.
+Status: initial implementation committed; dependency installation, lockfile, build, browser verification and deployment pending. Owner approved the UI skill exception for this hub only.
 
 ## Product intent
 Build an independent static educational website in this repository, not a feature of the .NET agent runtime. The owner approved the interactive graph-first V2 direction: hover for a definition, click for deeper explanation and practical examples, and meaningful pictures and shapes to make difficult concepts easier. The hub connects scientific knowledge, architecture, engineering practice and mastery across the 21-day handbook. Keep docs/handbook authoritative; do not fork the curriculum. Optionally add a navigation link from Relay later, as a separately reviewed change.
@@ -22,7 +22,7 @@ Each day owns knowledge-map.json next to README.md, Lab.md, assessment.md and im
 
 ## Delivery sequence and acceptance
 1. Foundation (this change): durable requirements, pilot data and discoverable agent handoff.
-2. UI foundation: obtain mandatory ui-ux-pro-max skill per root AGENTS.md before designing or implementing UI; if unavailable report blocker. Scaffold Docusaurus, integrate handbook without copying content, establish navigation and independent build.
+2. UI foundation: apply the owner-approved hub-only UI skill exception. Scaffold Docusaurus, integrate handbook without copying content, establish navigation and independent build.
 3. Knowledge Explorer: reusable graph, tooltip, detail panel, search, keyboard/touch and layout. Verify Day 01 coverage, related edges, source links, responsive behavior and both themes.
 4. Visual learning: render existing diagrams, add missing diagrams where helpful, validate assets and accessibility.
 5. Day 01 pilot: integrate theory, lab, assessment and deterministic simulation; review with owner before scaling.
@@ -30,4 +30,7 @@ Each day owns knowledge-map.json next to README.md, Lab.md, assessment.md and im
 7. Scale to remaining days incrementally; preserve planned status, link verified Relay implementation, and track knowledge, engineering and mastery separately.
 
 ## Next-agent handoff
-Read root AGENTS.md, docs/handbook/AGENTS.md, outline.md and this file. Inspect current main and this feature branch/PR before changes. First unresolved dependency is the mandatory UI skill; then implement step 2 in a focused branch or continue the reviewed branch. Use English for repository artifacts. Do not merge or deploy without owner approval. Do not modify Relay runtime, authentication or persistence for this feature. Record actual verification and update the handbook outline after meaningful milestones. Day 01 lab remains illustrative; no new learner assessment or mastery evidence exists.
+Read root AGENTS.md, docs/handbook/AGENTS.md, outline.md and this file. Inspect current main and this feature branch/PR before changes. Next: generate and commit npm lockfile, run build and browser checks, fix findings, then review the Day 01 pilot before expanding maps. Use English for repository artifacts. Do not merge or deploy without owner approval. Do not modify Relay runtime, authentication or persistence for this feature. Record actual verification and update the handbook outline after meaningful milestones. Day 01 lab remains illustrative; no new learner assessment or mastery evidence exists.
+
+## Local development
+From learning-hub run `npm install`, `npm run start`, and `npm run build`. Commit the generated lockfile before switching CI to npm ci. No deployment is authorized.
