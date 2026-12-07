@@ -43,7 +43,7 @@
                             { <img src="@project.LogoUrl" alt="" width="32" height="32" referrerpolicy="no-referrer" /> }
                             else { @await Html.PartialAsync("_SidebarIcon", "overview") }
                             </span>
-                            <div><h3><a class="studio-link" asp-action="Profile" asp-route-id="@project.Id">@project.Name</a></h3><p>@project.Description</p></div>
+                            <div><h3><a asp-action="Profile" asp-route-id="@project.Id">@project.Name</a></h3><p>@project.Description</p></div>
                         </div>
                         <div class="studio-card-footer">
                             <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@project.Id">View project</a></div>
