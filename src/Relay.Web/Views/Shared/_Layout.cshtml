@@ -49,7 +49,7 @@
 <body>
     <a href="#main" class="skip">Skip to workspace</a>
     <aside id="sidebar">
-        <a class="brand -translate-y-[6px]" asp-controller="Home" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">OS</span></a>
+        <a class="brand -translate-y-[6px]" asp-controller="Home" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">HQ</span></a>
         <div id="workspace-heading" class="navlabel">WORKSPACE</div>
         <nav aria-labelledby="workspace-heading">
             <a asp-controller="Home" asp-action="Index" class="@navLink" aria-current="@(isHome ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
