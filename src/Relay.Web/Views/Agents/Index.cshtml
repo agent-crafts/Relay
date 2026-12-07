@@ -32,7 +32,7 @@
                     <p class="studio-roster-description">Manage Relay OS agents.</p>
                 </div>
             </div>
-            <a class="btn primary studio-add-agent" asp-action="Create" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add agent</a>
+            <a class="btn primary studio-add-agent studio-icon-button" aria-label="Add agent" title="Add agent" asp-action="Create" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus")</a>
         </div>
     </div>
     <partial name="_AgentToast" />

@@ -10,7 +10,7 @@
                     <p class="studio-roster-description">Manage your engineering departments.</p>
                 </div>
             </div>
-            <button class="btn primary studio-add-agent" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus") Add department</button>
+            <button class="btn primary studio-add-agent studio-icon-button" aria-label="Add department" title="Add department" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus")</button>
         </div>
     </div>
     @if (TempData["DepartmentNotice"] is string notice)

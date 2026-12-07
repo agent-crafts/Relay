@@ -32,7 +32,7 @@
             </div>
             @if (Model.CanManage)
             {
-                <a class="btn primary studio-add-agent" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add member</a>
+                <a class="btn primary studio-add-agent studio-icon-button" aria-label="Add member" title="Add member" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus")</a>
             }
         </div>
     </div>
