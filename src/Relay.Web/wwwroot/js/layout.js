@@ -8,6 +8,7 @@ function setNavigation(open) {
     sidebar.inert = mobile.matches && !open;
 }
 menu.addEventListener('click', () => setNavigation(menu.getAttribute('aria-expanded') !== 'true'));
+document.getElementById('sidebar-backdrop')?.addEventListener('click', () => { setNavigation(false); menu.focus(); });
 sidebar.addEventListener('click', event => { if (event.target.closest('a')) setNavigation(false); });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !document.querySelector('dialog[open]') && document.body.classList.contains('open')) {

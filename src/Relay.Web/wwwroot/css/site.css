@@ -991,3 +991,10 @@ button:disabled {
 @media (forced-colors: active) {
     * { scrollbar-color: auto; scrollbar-width: auto; }
 }
+
+/* Mobile navigation scrim, below the sidebar and above page content. */
+#sidebar-backdrop { display:none; }
+@media (max-width:720px) {
+    body.open #sidebar-backdrop { display:block; position:fixed; inset:56px 0 0; background:rgba(0,0,0,.45); z-index:2; touch-action:none; }
+    body.open { overflow:hidden; }
+}
