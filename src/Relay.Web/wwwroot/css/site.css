@@ -1037,10 +1037,11 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 
 @media (max-width:720px) {
     .mobile-bottom-nav::after {
-        content:""; position:absolute; inset:-12px 0 auto; height:46px; z-index:-2; pointer-events:none;
-        background:rgba(19,35,29,.08);
-        mask-image:radial-gradient(circle 34px at 50% 12px, transparent 22px, #000 33px, transparent 34px), linear-gradient(to bottom, transparent, #000 12px, transparent 13px), radial-gradient(circle 34px at 50% 12px, #000 33px, transparent 34px);
-        mask-composite:add, subtract;
+        content:""; position:absolute; inset:-12px 0 auto; height:58px; z-index:-2; pointer-events:none;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='58' viewBox='0 0 100 58'%3E%3Cdefs%3E%3Cfilter id='s' x='-50%25' y='-100%25' width='200%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-20 12 H16 A34 34 0 0 0 84 12 H120' fill='none' stroke='%2313231d' stroke-opacity='.18' stroke-width='3' filter='url(%23s)'/%3E%3C/svg%3E") center top / 100px 58px no-repeat,
+            linear-gradient(to bottom, transparent 3px, rgba(19,35,29,.018) 7px, rgba(19,35,29,.069) 12px, rgba(19,35,29,.018) 17px, transparent 21px) left top / calc(50% - 50px) 58px no-repeat,
+            linear-gradient(to bottom, transparent 3px, rgba(19,35,29,.018) 7px, rgba(19,35,29,.069) 12px, rgba(19,35,29,.018) 17px, transparent 21px) right top / calc(50% - 50px) 58px no-repeat;
     }
     .mobile-bottom-nav::before { content:""; position:absolute; inset:0; z-index:-1; background:#fff; mask-image:radial-gradient(circle 34px at 50% 0, transparent 33px, #000 34px); pointer-events:none; }
     @supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
