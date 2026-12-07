@@ -94,3 +94,6 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .exam-option.incorrect small,.studio .exam-feedback[data-correct=false]>strong{color:var(--reading-error)}
 .studio .exam-results>h2{border-top:0;padding-top:0;margin-top:0}
 @media(max-width:720px){.studio .lesson-document,.studio .simulation{font-size:14px;line-height:1.75}}
+
+/* Compact accessible theme switch. */
+.studio .theme-toggle{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;color:var(--muted)}.studio .theme-toggle:hover{color:var(--ink)}
