@@ -184,3 +184,7 @@
     .office-status-label .relay-status-dot { width:9px; height:9px; }
     .office-status-card strong { font-size:22px; }
 }
+
+@media (max-width:720px) {
+    .office-insights .office-dock strong { justify-self:end; text-align:right; }
+}
