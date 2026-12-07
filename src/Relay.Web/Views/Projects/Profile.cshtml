@@ -2,7 +2,7 @@
 @{
     var project = Model.Project;
     var assigned = Model.Members.Select(m => m.UserId).ToHashSet();
-    var pagination = Model.Users.Results.Pagination;
+
     ViewData["Title"] = project.Name;
     ViewData["ShowProjectsBreadcrumb"] = true;
 }
@@ -92,34 +92,39 @@
         <form method="get" asp-action="Profile" asp-route-id="@Model.Project.Id" class="project-member-search">
             <input type="hidden" name="assignMembers" value="true" />
             <input type="hidden" name="id" value="@Model.Project.Id" />
-            <div class="studio-field"><label for="member-search">Search accounts</label><input id="member-search" name="search" value="@Model.Users.Search" /></div>
+            <div class="studio-field"><label for="member-search">Search accounts</label><input id="member-search" name="search" value="@Model.Users?.Search" placeholder="Enter name or email" required /></div>
             <button class="btn" type="submit">Search</button>
         </form>
-        @if (Model.Users.Results.Items.Count == 0) { <p>No matching accounts.</p> }
-        <ul class="project-member-list" role="list">
-            @foreach (var user in Model.Users.Results.Items)
-            {
-                <li class="project-member-row">
-                    <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@user.DisplayName</strong><small>@user.Email</small></div></div>
-                    @if (assigned.Contains(user.Id)) { <span class="studio-pill" data-status="Active">Assigned</span> }
-                    else if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
-                    else
-                    {
-                        <form asp-action="Assign" asp-route-id="@Model.Project.Id" method="post" data-agent-save>
-                            <input type="hidden" name="userId" value="@user.Id" />
-                            <input type="hidden" name="search" value="@Model.Users.Search" />
-                            <input type="hidden" name="page" value="@pagination.Page" />
-                            <button class="btn primary" type="submit" aria-label="Assign @user.DisplayName">Assign</button>
-                        </form>
-                    }
-                </li>
-            }
-        </ul>
-        <div class="project-member-pagination">
-            @if (pagination.Page > 1) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-assignMembers="true" asp-route-search="@Model.Users.Search" asp-route-page="@(pagination.Page - 1)">Previous</a> }
-            <span>Page @pagination.Page of @pagination.LastPage</span>
-            @if (pagination.Page < pagination.LastPage) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-assignMembers="true" asp-route-search="@Model.Users.Search" asp-route-page="@(pagination.Page + 1)">Next</a> }
-        </div>
+        @if (Model.Users is { } results)
+        {
+            var pagination = results.Results.Pagination;
+            @if (results.Results.Items.Count == 0) { <p>No matching accounts.</p> }
+            <ul class="project-member-list" role="list">
+                @foreach (var user in results.Results.Items)
+                {
+                    <li class="project-member-row">
+                        <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@user.DisplayName</strong><small>@user.Email</small></div></div>
+                        @if (assigned.Contains(user.Id)) { <span class="studio-pill" data-status="Active">Assigned</span> }
+                        else if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
+                        else
+                        {
+                            <form asp-action="Assign" asp-route-id="@Model.Project.Id" method="post" data-agent-save>
+                                <input type="hidden" name="userId" value="@user.Id" />
+                                <input type="hidden" name="search" value="@results.Search" />
+                                <input type="hidden" name="page" value="@pagination.Page" />
+                                <button class="btn primary" type="submit" aria-label="Assign @user.DisplayName">Assign</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+            <div class="project-member-pagination">
+                @if (pagination.Page > 1) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-assignMembers="true" asp-route-search="@results.Search" asp-route-page="@(pagination.Page - 1)">Previous</a> }
+                <span>Page @pagination.Page of @pagination.LastPage</span>
+                @if (pagination.Page < pagination.LastPage) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-assignMembers="true" asp-route-search="@results.Search" asp-route-page="@(pagination.Page + 1)">Next</a> }
+            </div>
+    
+        }
         <div class="studio-footer"><button type="button" class="btn" data-close-project-dialog>Close</button></div>
         </div>
     </dialog>
