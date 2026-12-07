@@ -20,7 +20,7 @@ internal sealed class AgentRepository(RelayDbContext context) : IAgentRepository
 
     public void Add(Agent agent) => context.Agents.Add(agent);
 
-    public async Task<bool> TryArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token)
+    public async Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token)
     {
         if (previous is null) return true;
         var changed = await context.AgentVersions.Where(v => v.Id == previous.Id && v.Status == AgentVersionStatus.Active)
