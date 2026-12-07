@@ -1029,8 +1029,8 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     .mobile-bottom-nav { display:flex; position:fixed; inset:auto 0 0; z-index:90; background:var(--paper); color:#13231d; border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap:4px; }
     .mobile-bottom-nav > a, .mobile-bottom-nav > button#menu { flex:1; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:none; border:0; color:inherit; font:inherit; font-size:11px; padding:0; }
     .mobile-tab-icon { display:grid; place-items:center; width:48px; height:32px; border-radius:12px; }
-    .mobile-bottom-nav [aria-current=page], .mobile-bottom-nav #menu[aria-expanded=true], .mobile-bottom-nav #menu.mobile-more-current { color:#13231d; font-weight:600; }
-    .mobile-bottom-nav [aria-current=page] .mobile-tab-icon, .mobile-bottom-nav #menu[aria-expanded=true] .mobile-tab-icon, .mobile-bottom-nav #menu.mobile-more-current .mobile-tab-icon { background:#13231d; color:var(--lime); }
+    .mobile-bottom-nav [aria-current=page], .mobile-bottom-nav #menu.mobile-more-current { color:#13231d; font-weight:600; }
+    .mobile-bottom-nav [aria-current=page] .mobile-tab-icon, .mobile-bottom-nav #menu.mobile-more-current .mobile-tab-icon { background:#13231d; color:var(--lime); }
 }
 
 /* Keep the loader mark legible over the translucent page overlay. */
