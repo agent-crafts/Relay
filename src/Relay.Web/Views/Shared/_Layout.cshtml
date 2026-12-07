@@ -127,7 +127,7 @@
         <nav class="mobile-bottom-nav" aria-label="Mobile workspace navigation">
             <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "office")</span><span>HQ</span></a>
             <a asp-controller="TeamDirectory" asp-action="Index" aria-current="@(isTeamDirectory ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "directory")</span><span>Team</span></a>
-            <button type="button" class="mobile-approvals" disabled aria-label="Approvals (coming soon)"><span class="mobile-approval-circle">@await Html.PartialAsync("_SidebarIcon", "approvals")<span class="mobile-approval-badge" hidden></span></span><span>Approvals</span></button>
+            <button type="button" class="mobile-approvals" disabled aria-label="Approvals (coming soon)"><span class="mobile-approval-circle">@await Html.PartialAsync("_SidebarIcon", "approvals")<span class="mobile-approval-badge" aria-hidden="true">0</span></span><span>Approvals</span></button>
             @if (User.IsInRole("Owner"))
             {
                 <a asp-controller="Agents" asp-action="Index" aria-current="@(isAgents ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "agents")</span><span>Agents</span></a>
