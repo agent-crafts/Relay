@@ -1,6 +1,8 @@
 @model Relay.Web.ViewModels.ProjectProfileViewModel
 @{
     var project = Model.Project;
+    var assigned = Model.Members.Select(m => m.UserId).ToHashSet();
+    var pagination = Model.Users.Results.Pagination;
     ViewData["Title"] = project.Name;
     ViewData["ShowProjectsBreadcrumb"] = true;
 }
@@ -27,18 +29,55 @@
     </div>
     <div class="studio-profile-grid">
         <div class="studio-profile-stack">
-            <section class="panel studio-profile-panel" aria-labelledby="members-heading">
-                <div class="studio-profile-panel-heading">
-                    <h2 id="members-heading">Project members</h2>
-                    <span class="studio-pill">@Model.Members.Count assigned</span>
-                </div>
-                @if (Model.Members.Count == 0) { <p>No members assigned yet.</p> }
-                @foreach (var member in Model.Members.Take(5))
-                {
+    <section class="panel studio-profile-panel" aria-labelledby="assigned-heading">
+        <div class="studio-group-heading"><h2 id="assigned-heading">Assigned members</h2><span>@Model.Members.Count members</span></div>
+        @if (Model.Members.Count == 0) { <p>No members assigned yet.</p> }
+        <ul class="studio-profile-stack" role="list">
+            @foreach (var member in Model.Members)
+            {
+                <li class="panel studio-agent-card">
                     <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "users")</span><div><h3>@member.DisplayName</h3><p>@member.Email</p></div></div>
-                }
-                <div class="studio-profile-history"><a class="studio-link" asp-action="Members" asp-route-id="@project.Id">Manage members →</a></div>
-            </section>
+                    <form asp-action="Remove" asp-route-id="@Model.Project.Id" method="post" data-agent-save>
+                        <input type="hidden" name="userId" value="@member.UserId" />
+                        <button class="btn studio-danger-link" type="submit" aria-label="Remove @member.DisplayName">Remove</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="panel studio-profile-panel" aria-labelledby="available-heading">
+        <div class="studio-group-heading"><h2 id="available-heading">Assign members</h2></div>
+        <form method="get" asp-action="Profile" asp-route-id="@Model.Project.Id" class="studio-form">
+            <input type="hidden" name="id" value="@Model.Project.Id" />
+            <div class="studio-field"><label for="member-search">Search accounts</label><input id="member-search" name="search" value="@Model.Users.Search" /></div>
+            <button class="btn" type="submit">Search</button>
+        </form>
+        @if (Model.Users.Results.Items.Count == 0) { <p>No matching accounts.</p> }
+        <ul class="studio-profile-stack" role="list">
+            @foreach (var user in Model.Users.Results.Items)
+            {
+                <li class="panel studio-agent-card">
+                    <div class="studio-person"><div><h3>@user.DisplayName</h3><p>@user.Email</p></div></div>
+                    @if (assigned.Contains(user.Id)) { <span>Assigned</span> }
+                    else if (!user.IsActive) { <span>Inactive</span> }
+                    else
+                    {
+                        <form asp-action="Assign" asp-route-id="@Model.Project.Id" method="post" data-agent-save>
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <button class="btn primary" type="submit" aria-label="Assign @user.DisplayName">Assign</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+        <div class="studio-footer">
+            @if (pagination.Page > 1) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-search="@Model.Users.Search" asp-route-page="@(pagination.Page - 1)">Previous</a> }
+            <span>Page @pagination.Page of @pagination.LastPage</span>
+            @if (pagination.Page < pagination.LastPage) { <a class="btn" asp-action="Profile" asp-route-id="@Model.Project.Id" asp-route-search="@Model.Users.Search" asp-route-page="@(pagination.Page + 1)">Next</a> }
+        </div>
+    </section>
+
         </div>
         <div class="studio-profile-stack">
             <section class="panel studio-profile-panel" aria-labelledby="about-heading">

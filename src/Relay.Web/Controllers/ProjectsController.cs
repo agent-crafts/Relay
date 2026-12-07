@@ -18,16 +18,6 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
 
     [HttpGet]
     public async Task<IActionResult> Profile(Guid id, [FromServices] GetProjectHandler project,
-        [FromServices] ListProjectMembersHandler members, CancellationToken token)
-    {
-        if (id == Guid.Empty) return BadRequest();
-        var item = await project.HandleAsync(id, token);
-        if (item is null) return NotFound();
-        return View(new ProjectProfileViewModel(item, await members.HandleAsync(id, token)));
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> Members(Guid id, [FromServices] GetProjectHandler project,
         [FromServices] ListProjectMembersHandler members, [FromServices] ListUsersHandler users,
         CancellationToken token, string search = "", int page = 1)
     {
@@ -36,7 +26,7 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         if (item is null) return NotFound();
         var assigned = await members.HandleAsync(id, token);
         var candidates = await users.HandleAsync(search ?? "", UserSort.Account, false, page, token);
-        return View(new ProjectMembersViewModel(item, assigned, candidates));
+        return View(new ProjectProfileViewModel(item, assigned, candidates));
     }
 
     [HttpPost]
@@ -92,6 +82,6 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     {
         TempData["ProjectNotice"] = message;
         TempData["ProjectNoticeError"] = error;
-        return id.HasValue ? RedirectToAction(nameof(Members), new { id }) : RedirectToAction(nameof(Index));
+        return id.HasValue ? RedirectToAction(nameof(Profile), new { id }) : RedirectToAction(nameof(Index));
     }
 }
