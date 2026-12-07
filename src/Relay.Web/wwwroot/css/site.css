@@ -997,7 +997,7 @@ button:disabled {
 @media (max-width:720px) {
     body.open #sidebar-backdrop { display:block; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:100; touch-action:none; }
     body.open #sidebar { z-index:101; }
-    #sidebar-close { position:absolute; top:max(8px, env(safe-area-inset-top)); left:calc(min(222px, 100vw - 64px) + 6px); width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:white; }
+    #sidebar-close { position:absolute; top:max(8px, env(safe-area-inset-top)); right:max(8px, env(safe-area-inset-right)); width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:white; }
     body.open { overflow:hidden; }
 }
 
