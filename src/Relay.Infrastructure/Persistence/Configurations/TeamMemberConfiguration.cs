@@ -4,10 +4,11 @@ using Relay.Domain.Entities;
 
 namespace Relay.Infrastructure.Persistence.Configurations;
 
-internal sealed class TeamMemberConfiguration : IEntityTypeConfiguration<TeamMember>
+internal sealed class TeamMemberConfiguration : BaseEntityConfiguration<TeamMember>
 {
-    public void Configure(EntityTypeBuilder<TeamMember> builder)
+    public override void Configure(EntityTypeBuilder<TeamMember> builder)
     {
+        base.Configure(builder);
         builder.ToTable("team_members", table =>
         {
             table.HasCheckConstraint("ck_team_members_status", "status IN (0,1,2,3,4,5)");
@@ -15,9 +16,6 @@ internal sealed class TeamMemberConfiguration : IEntityTypeConfiguration<TeamMem
             table.HasCheckConstraint("ck_team_members_inactive", "is_active OR status = 0");
         });
         builder.HasKey(a => a.Id).HasName("pk_team_members");
-        builder.Property(a => a.Id).HasColumnName("id").ValueGeneratedNever();
-        builder.Property(a => a.CreatedAtUtc).HasColumnName("created_at_utc").HasColumnType("timestamp with time zone");
-        builder.Property(a => a.UpdatedAtUtc).HasColumnName("updated_at_utc").HasColumnType("timestamp with time zone").IsConcurrencyToken();
         builder.Property(a => a.Name).HasColumnName("name").HasMaxLength(TeamMember.NameLimit).IsRequired();
         builder.Property(a => a.Icon).HasColumnName("icon").HasMaxLength(TeamMember.IconLimit).IsRequired();
         builder.Property(a => a.JobTitle).HasColumnName("job_title").HasMaxLength(TeamMember.JobTitleLimit).IsRequired();

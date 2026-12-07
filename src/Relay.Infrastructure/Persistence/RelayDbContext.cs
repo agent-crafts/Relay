@@ -55,10 +55,5 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
         modelBuilder.ApplyConfiguration(new TeamMemberConfiguration());
         modelBuilder.ApplyConfiguration(new ProjectConfiguration());
         modelBuilder.ApplyConfiguration(new ProjectMemberConfiguration());
-        foreach (var entity in modelBuilder.Model.GetEntityTypes().Where(e => typeof(Base).IsAssignableFrom(e.ClrType)))
-        {
-            modelBuilder.Entity(entity.ClrType).Property(nameof(Base.CreatedBy)).HasColumnName("created_by");
-            modelBuilder.Entity(entity.ClrType).Property(nameof(Base.UpdatedBy)).HasColumnName("updated_by");
-        }
     }
 }

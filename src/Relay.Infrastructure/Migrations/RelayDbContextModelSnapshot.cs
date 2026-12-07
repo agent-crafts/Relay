@@ -139,6 +139,7 @@ namespace Relay.Infrastructure.Migrations
                         .HasColumnName("temperature");
 
                     b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at_utc");
 
@@ -422,6 +423,7 @@ namespace Relay.Infrastructure.Migrations
                         .HasColumnName("role");
 
                     b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                        .IsConcurrencyToken()
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at_utc");
 
