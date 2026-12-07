@@ -61,3 +61,36 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .exam-option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0;cursor:pointer;line-height:1.5}.exam-option input{margin-top:4px;accent-color:var(--accent);flex-shrink:0}.exam-option span{flex:1}.exam-option.selected{background:var(--raised);border-color:var(--accent)}.exam-option.correct{border-color:#27834c}.exam-option.incorrect{border-color:#c74d4d}.exam-option small{color:var(--muted)}.exam-option:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .exam-feedback{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.exam-feedback p{margin:6px 0}.exam-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}.exam-actions span{color:var(--muted);font-size:13px}.studio .exam-actions button{background:var(--accent);color:var(--canvas);font-weight:650;padding:10px 20px}.studio .exam-actions button:disabled{opacity:.5;cursor:not-allowed}.exam-results{border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}.exam-results h2{margin-top:0}.exam-score{font-size:42px;font-weight:700;color:var(--accent)}.exam-history{margin-top:20px}
 @media(max-width:720px){.exam-question{padding:12px}.exam-option{flex-wrap:wrap}.exam-option small{flex-basis:100%;padding-left:24px}}
+
+/* Reading design system: semantic contrast without changing the workspace shell. */
+.studio{--reading-body:#475569;--reading-title:#24354c;--reading-section:#345f9d;--reading-subheading:#334155;--reading-code:#6845a0;--reading-note:#80601f;--reading-success:#23734f;--reading-error:#a63242;--reading-code-bg:#f0edf7}
+[data-theme=dark] .studio{--reading-body:#b6c2d2;--reading-title:#e2e8f0;--reading-section:#93b4ff;--reading-subheading:#dbe4f0;--reading-code:#c4b5fd;--reading-note:#e4bc78;--reading-success:#86c9ad;--reading-error:#f09a9a;--reading-code-bg:#202437}
+.studio .lesson-document,.studio .simulation{color:var(--reading-body);font-size:15px;line-height:1.8}
+.studio .lesson-document h1{color:var(--reading-title)}
+.studio .lesson-document h2,.studio .simulation h2{color:var(--reading-section);line-height:1.4}
+.studio .lesson-document :is(h3,h4,h5,h6){color:var(--reading-subheading);line-height:1.45}
+.studio .lesson-document :is(p,li,td,dd),.studio .simulation p{color:var(--reading-body)}
+.studio .lesson-document :is(strong,b,dt),.studio .simulation strong{color:var(--reading-title);font-weight:650}
+.studio .lesson-document :is(p,ul,ol){max-width:92ch}
+.studio .lesson-document > h2:not(:first-child){padding-top:18px;border-top:1px solid var(--line)}
+.studio .lesson-document > :is(h1,h2):first-child{margin-top:0;padding-top:0;border-top:0}
+.studio .lesson-document li+li{margin-top:5px}
+.studio .lesson-document a{color:var(--reading-section);text-underline-offset:3px}
+.studio .lesson-document :not(pre)>code{color:var(--reading-code);background:var(--reading-code-bg);border:0;padding:2px 5px;border-radius:4px;font-size:.88em}
+.studio .lesson-document pre{background:var(--canvas);color:var(--reading-subheading);border:1px solid var(--line);border-radius:8px;padding:16px;line-height:1.65}
+.studio .lesson-document pre code{background:transparent;color:inherit;border:0;padding:0}
+.studio .lesson-document table{font-size:14px;line-height:1.6}
+.studio .lesson-document th{background:var(--raised);color:var(--reading-title);text-align:left}
+.studio .lesson-document :is(th,td){border-color:var(--line);padding:10px 14px}
+.studio .lesson-document blockquote{border-left:3px solid var(--reading-note);background:var(--raised);color:var(--reading-body);padding:12px 18px;border-radius:0 6px 6px 0}
+.studio .lesson-document blockquote p:last-child{margin-bottom:0}
+.studio .lesson-document figcaption,.studio .lesson-document summary{color:var(--muted)}
+.studio .exam-question legend{color:var(--reading-section)}
+.studio .exam-option{color:var(--reading-body)}
+.studio .exam-option.selected{color:var(--reading-title)}
+.studio .exam-option.correct{border-color:var(--reading-success)}
+.studio .exam-option.incorrect{border-color:var(--reading-error)}
+.studio .exam-option.correct small,.studio .exam-feedback[data-correct=true]>strong{color:var(--reading-success)}
+.studio .exam-option.incorrect small,.studio .exam-feedback[data-correct=false]>strong{color:var(--reading-error)}
+.studio .exam-results>h2{border-top:0;padding-top:0;margin-top:0}
+@media(max-width:720px){.studio .lesson-document,.studio .simulation{font-size:14px;line-height:1.75}}

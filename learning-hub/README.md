@@ -47,3 +47,7 @@ Owner approved in-place Knowledge Map, Theory, Lab and Assessment navigation. Qu
 
 ## Interactive assessment
 Build-time parser projects existing assessment.md questions and explicit answer keys into JSON. The reusable React exam supports single/multiple selection, progress, submission, exact-set scoring, explanations and retake. Up to 20 recent scores per day are stored in browser localStorage, not the handbook tracker. Static answer keys are inspectable; this is practice, not a secure exam or mastery certification. Planned content retains its provisional introduction. Build and browser verification pending.
+
+
+## Reading design system
+Theory, Lab and Assessment use scoped theme-aware reading tokens: muted body text, blue section headings, brighter subheadings and emphasis, violet inline code, amber quotations, and semantic green/red exam feedback. Preserve the existing workspace shell, first-heading spacing, source content and exam behavior. Limit prose line length, separate major sections, and style tables and code for readability. Embedded code blocks remain plain text without a syntax-highlighting integration. Browser and accessibility verification pending.
