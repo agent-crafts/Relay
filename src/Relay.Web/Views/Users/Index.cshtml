@@ -1,7 +1,7 @@
 @using Relay.Web.ViewModels
 @model Relay.Application.Users.Queries.UserPage
 @{
-    ViewData["Title"] = "Users";
+    ViewData["Title"] = "Members";
     var grid = new GridViewModel(Url.Action("Index", "Users")!, "accounts-heading", Model.Search, "Search all columns",
         Model.Sort.ToString().ToLowerInvariant(), Model.Descending, Model.Results.Pagination,
         [new("Account", "account"), new("Email", "email"), new("Role", "role"), new("Status", "status"), new("Actions")],
@@ -11,7 +11,7 @@
     <div class="panelhead flex-wrap border-0">
         <div class="flex items-center gap-[12px]">
             <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "users")</span>
-            <h1 id="accounts-heading" class="m-0 text-[18px] tracking-tight">Workspace accounts</h1>
+            <h1 id="accounts-heading" class="m-0 text-[18px] tracking-tight">Workspace Members</h1>
         </div>
         <partial name="_ServerGridSearch" model="grid" />
     </div>
