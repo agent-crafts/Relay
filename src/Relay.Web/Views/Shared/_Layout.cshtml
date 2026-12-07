@@ -45,8 +45,13 @@
     <link rel="manifest" href="~/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="~/images/pwa-192.png" />
     <script defer src="~/js/pwa.js" asp-append-version="true"></script>
+    <script src="~/js/page-loader.js" asp-append-version="true"></script>
 </head>
 <body>
+    <div id="relay-page-loader" role="status" aria-label="Loading workspace">
+        <img src="~/images/favicon.svg" width="72" height="72" alt="" />
+        <span class="relay-loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
     <a href="#main" class="skip">Skip to workspace</a>
     <div id="sidebar-backdrop"><button type="button" id="sidebar-close" aria-label="Close workspace navigation" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <aside id="sidebar">
