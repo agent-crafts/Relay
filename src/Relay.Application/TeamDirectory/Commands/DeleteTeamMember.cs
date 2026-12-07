@@ -1,4 +1,4 @@
-using Relay.Application.Persistence;
+using Relay.Domain.Extensions;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.TeamDirectory.Commands;
