@@ -1,0 +1,20 @@
+@using Relay.Domain.Repositories
+@using Relay.Web.Authentication
+@{
+    var projects = Context.Items[ProjectContextMiddleware.ProjectsKey] as IReadOnlyList<ProjectSummary> ?? Array.Empty<ProjectSummary>();
+    var selected = Context.Items[ProjectContextMiddleware.SelectedKey] as Guid?;
+}
+<form asp-controller="ProjectContext" asp-action="Select" method="post" class="sidebar-project-selector">
+    <label class="navlabel" for="sidebar-project">PROJECT</label>
+    <select id="sidebar-project" name="projectId" disabled="@(projects.Count == 0)" aria-label="Current project">
+        @if (projects.Count == 0)
+        {
+            <option>No available projects</option>
+        }
+        @foreach (var project in projects)
+        {
+            <option value="@project.Id" selected="@(selected == project.Id)">@project.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn" disabled="@(projects.Count == 0)">Switch</button>
+</form>

@@ -25,6 +25,7 @@ app.UseStatusCodePagesWithReExecute("/account/http-status/{0}");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<ProjectContextMiddleware>();
 app.MapStaticAssets();
 app.MapControllerRoute("hq", "hq", new { controller = "Home", action = "Index" });
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}")
