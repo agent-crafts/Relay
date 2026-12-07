@@ -22,26 +22,27 @@ internal sealed class ProjectRepository(RelayDbContext context) : GenericReposit
     public override Task<Project?> GetByIdAsync(Guid id, CancellationToken token = default) =>
         context.Projects.AsNoTracking().SingleOrDefaultAsync(p => p.Id == id, token);
 
-    public Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token) =>
-        StageAsync(() => { Add(project); return Task.FromResult(ProjectSaveResult.Saved); }, token);
+    public Task<ProjectSaveResult> CreateAsync(Project project, CancellationToken token)
+    {
+        Add(project);
+        return Task.FromResult(ProjectSaveResult.Saved);
+    }
 
-    public Task<ProjectSaveResult> UpdateAsync(Guid id, string name, string? description, string? logoUrl, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var project = await SingleOrDefaultAsync(p => p.Id == id, token);
-            if (project is null) return ProjectSaveResult.NotFound;
-            project.Update(name, description, logoUrl);
-            return ProjectSaveResult.Saved;
-        }, token);
+    public async Task<ProjectSaveResult> UpdateAsync(Guid id, string name, string? description, string? logoUrl, CancellationToken token)
+    {
+        var project = await SingleOrDefaultAsync(p => p.Id == id, token);
+        if (project is null) return ProjectSaveResult.NotFound;
+        project.Update(name, description, logoUrl);
+        return ProjectSaveResult.Saved;
+    }
 
-    public Task<ProjectSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var project = await SingleOrDefaultAsync(p => p.Id == id, token);
-            if (project is null) return ProjectSaveResult.NotFound;
-            project.SoftDelete();
-            return ProjectSaveResult.Saved;
-        }, token);
+    public async Task<ProjectSaveResult> DeleteAsync(Guid id, CancellationToken token)
+    {
+        var project = await SingleOrDefaultAsync(p => p.Id == id, token);
+        if (project is null) return ProjectSaveResult.NotFound;
+        project.SoftDelete();
+        return ProjectSaveResult.Saved;
+    }
 
     public async Task<IReadOnlyList<ProjectMemberSummary>> ListMembersAsync(Guid projectId, CancellationToken token) =>
         await (from m in context.ProjectMembers.AsNoTracking()
@@ -56,32 +57,28 @@ internal sealed class ProjectRepository(RelayDbContext context) : GenericReposit
             && context.Projects.Any(p => p.Id == projectId)
             && context.Users.Any(u => u.Id == userId && u.IsActive), token);
 
-    public Task<ProjectSaveResult> AssignMemberAsync(Guid projectId, Guid userId, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var projects = context.Projects.Where(p => p.Id == projectId).Future();
-            var users = context.Users.Where(u => u.Id == userId).Future();
-            var memberships = context.ProjectMembers.Where(m => m.ProjectId == projectId && m.UserId == userId).Future();
-            if (!(await projects.ToListAsync(token)).Any()) return ProjectSaveResult.NotFound;
-            var user = users.ToList().SingleOrDefault();
-            if (user is null) return ProjectSaveResult.UserNotFound;
-            if (!user.IsActive) return ProjectSaveResult.InactiveUser;
-            if (memberships.ToList().Any()) return ProjectSaveResult.AlreadyAssigned;
-            context.ProjectMembers.Add(ProjectMember.Create(projectId, userId));
-            return ProjectSaveResult.Saved;
-        }, token);
+    public async Task<ProjectSaveResult> AssignMemberAsync(Guid projectId, Guid userId, CancellationToken token)
+    {
+        var projects = context.Projects.Where(p => p.Id == projectId).Future();
+        var users = context.Users.Where(u => u.Id == userId).Future();
+        var memberships = context.ProjectMembers.Where(m => m.ProjectId == projectId && m.UserId == userId).Future();
+        if (!(await projects.ToListAsync(token)).Any()) return ProjectSaveResult.NotFound;
+        var user = users.ToList().SingleOrDefault();
+        if (user is null) return ProjectSaveResult.UserNotFound;
+        if (!user.IsActive) return ProjectSaveResult.InactiveUser;
+        if (memberships.ToList().Any()) return ProjectSaveResult.AlreadyAssigned;
+        context.ProjectMembers.Add(ProjectMember.Create(projectId, userId));
+        return ProjectSaveResult.Saved;
+    }
 
-    public Task<ProjectSaveResult> RemoveMemberAsync(Guid projectId, Guid userId, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var projects = context.Projects.Where(p => p.Id == projectId).Future();
-            var memberships = context.ProjectMembers.Where(m => m.ProjectId == projectId && m.UserId == userId).Future();
-            if (!(await projects.ToListAsync(token)).Any()) return ProjectSaveResult.NotFound;
-            var member = memberships.ToList().SingleOrDefault();
-            if (member is null) return ProjectSaveResult.NotAssigned;
-            context.ProjectMembers.Remove(member);
-            return ProjectSaveResult.Saved;
-        }, token);
-
-    private static Task<ProjectSaveResult> StageAsync(Func<Task<ProjectSaveResult>> action, CancellationToken token) => action();
+    public async Task<ProjectSaveResult> RemoveMemberAsync(Guid projectId, Guid userId, CancellationToken token)
+    {
+        var projects = context.Projects.Where(p => p.Id == projectId).Future();
+        var memberships = context.ProjectMembers.Where(m => m.ProjectId == projectId && m.UserId == userId).Future();
+        if (!(await projects.ToListAsync(token)).Any()) return ProjectSaveResult.NotFound;
+        var member = memberships.ToList().SingleOrDefault();
+        if (member is null) return ProjectSaveResult.NotAssigned;
+        context.ProjectMembers.Remove(member);
+        return ProjectSaveResult.Saved;
+    }
 }

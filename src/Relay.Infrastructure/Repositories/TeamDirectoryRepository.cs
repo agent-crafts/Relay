@@ -26,36 +26,32 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericR
     public Task<TeamMemberSaveResult> UpdateAsync(Guid id, TeamMember member, Guid? reportsToId, CancellationToken token) =>
         SaveMemberAsync(member, id, reportsToId, token);
 
-    private Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var agents = context.Agents.Where(a => a.Id == member.AgentId).Select(a => a.Id).Future();
-            var departments = context.Departments.Where(d => d.Id == member.DepartmentId).Select(d => d.Id).Future();
-            var hierarchy = context.TeamMembers.AsNoTracking().Select(m => new { m.Id, m.ReportsToId }).Future();
-            if ((await agents.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidAgent;
-            if ((await departments.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidDepartment;
-            var lines = (await hierarchy.ToListAsync(token)).ToDictionary(m => m.Id, m => m.ReportsToId);
-            var target = existingId is Guid id ? await SingleOrDefaultAsync(m => m.Id == id, token) : member;
-            if (target is null) return TeamMemberSaveResult.NotFound;
-            try { target.SetReportingLine(reportsToId, lines); }
-            catch (ArgumentException) { return TeamMemberSaveResult.InvalidReportingLine; }
-            catch (InvalidOperationException) { return TeamMemberSaveResult.InvalidReportingLine; }
-            if (existingId is null) Add(target);
-            else target.Update(member.Name, member.Icon, member.JobTitle, member.AgentId, member.DepartmentId, member.Description, member.AdditionalInstructions);
-            return TeamMemberSaveResult.Saved;
-        }, token);
+    private async Task<TeamMemberSaveResult> SaveMemberAsync(TeamMember member, Guid? existingId, Guid? reportsToId, CancellationToken token)
+    {
+        var agents = context.Agents.Where(a => a.Id == member.AgentId).Select(a => a.Id).Future();
+        var departments = context.Departments.Where(d => d.Id == member.DepartmentId).Select(d => d.Id).Future();
+        var hierarchy = context.TeamMembers.AsNoTracking().Select(m => new { m.Id, m.ReportsToId }).Future();
+        if ((await agents.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidAgent;
+        if ((await departments.ToListAsync(token)).Count == 0) return TeamMemberSaveResult.InvalidDepartment;
+        var lines = (await hierarchy.ToListAsync(token)).ToDictionary(m => m.Id, m => m.ReportsToId);
+        var target = existingId is Guid id ? await SingleOrDefaultAsync(m => m.Id == id, token) : member;
+        if (target is null) return TeamMemberSaveResult.NotFound;
+        try { target.SetReportingLine(reportsToId, lines); }
+        catch (ArgumentException) { return TeamMemberSaveResult.InvalidReportingLine; }
+        catch (InvalidOperationException) { return TeamMemberSaveResult.InvalidReportingLine; }
+        if (existingId is null) Add(target);
+        else target.Update(member.Name, member.Icon, member.JobTitle, member.AgentId, member.DepartmentId, member.Description, member.AdditionalInstructions);
+        return TeamMemberSaveResult.Saved;
+    }
 
-    public Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token) =>
-        StageAsync(async () =>
-        {
-            var members = context.TeamMembers.Where(m => m.Id == id).Future();
-            var reports = context.TeamMembers.Where(m => m.ReportsToId == id).DeferredAny().FutureValue();
-            var member = (await members.ToListAsync(token)).SingleOrDefault();
-            if (member is null) return TeamMemberSaveResult.NotFound;
-            if (reports.Value) return TeamMemberSaveResult.HasReports;
-            member.SoftDelete();
-            return TeamMemberSaveResult.Saved;
-        }, token);
-
-    private static Task<TeamMemberSaveResult> StageAsync(Func<Task<TeamMemberSaveResult>> action, CancellationToken token) => action();
+    public async Task<TeamMemberSaveResult> DeleteAsync(Guid id, CancellationToken token)
+    {
+        var members = context.TeamMembers.Where(m => m.Id == id).Future();
+        var reports = context.TeamMembers.Where(m => m.ReportsToId == id).DeferredAny().FutureValue();
+        var member = (await members.ToListAsync(token)).SingleOrDefault();
+        if (member is null) return TeamMemberSaveResult.NotFound;
+        if (reports.Value) return TeamMemberSaveResult.HasReports;
+        member.SoftDelete();
+        return TeamMemberSaveResult.Saved;
+    }
 }
