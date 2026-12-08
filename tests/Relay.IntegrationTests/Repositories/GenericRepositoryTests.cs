@@ -41,7 +41,7 @@ public class GenericRepositoryTests
         var loaded = await repo.SingleOrDefaultAsync(u => u.GoogleSubject == user.GoogleSubject);
         Assert.NotNull(loaded);
         Assert.Equal(user.Id, loaded.Id);
-        db.ChangeTracker.Clear();
+        // Keep the original concurrency token tracked while changing the entity.
         loaded.Deactivate();
         repo.Update(loaded);
         await work.SaveChangesAsync();
