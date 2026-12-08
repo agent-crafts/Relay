@@ -1,6 +1,7 @@
 using Markdig;
 using Ganss.Xss;
 using Relay.Application.Agents.Enums;
+using Relay.Application.Services;
 using Relay.Agentic.Abstractions.Runtime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,7 @@ namespace Relay.Web.Controllers;
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [AutoValidateAntiforgeryToken]
 [Route("studio/agents")]
-public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandler getAgent) : Controller
+public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandler getAgent, IConfigService configService) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token) => View(await listAgents.HandleAsync(token));
@@ -166,7 +167,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         ViewData["AgentId"] = id;
         ViewData["VersionId"] = versionId;
         if (sourceVersionId.HasValue) SetDraftSource(version);
-        var form = version is null ? new DraftForm() : new DraftForm
+        var form = version is null ? new DraftForm { Model = configService.DefaultModel ?? string.Empty } : new DraftForm
         {
             Instructions = version.Instructions, Model = version.HasConfiguredModel ? version.Model : "", Temperature = version.Temperature
         };
