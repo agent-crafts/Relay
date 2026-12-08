@@ -23,24 +23,6 @@ document.addEventListener('keydown', event => {
 mobile.addEventListener('change', () => setNavigation(false));
 setNavigation(false);
 
-// Compensate for scrollbar space only when navigation overflows vertically.
-const sidebarNavigation = sidebar.querySelector('.sidebar-navigation');
-if (sidebarNavigation) {
-    const updateSidebarOverflow = () => {
-        sidebarNavigation.classList.toggle(
-            'is-scrollable',
-            sidebarNavigation.scrollHeight > sidebarNavigation.clientHeight + 1
-        );
-    };
-
-    const sidebarResizeObserver = new ResizeObserver(updateSidebarOverflow);
-    sidebarResizeObserver.observe(sidebarNavigation);
-    for (const child of sidebarNavigation.children) {
-        sidebarResizeObserver.observe(child);
-    }
-    updateSidebarOverflow();
-}
-
 const signoutDialog = document.getElementById('signout-dialog');
 document.getElementById('open-signout')?.addEventListener('click', () => signoutDialog.showModal());
 
