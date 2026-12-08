@@ -56,12 +56,6 @@
 @container (min-width: 600px) {
     .studio-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container (min-width: 960px) {
-    .studio-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@container (min-width: 1280px) {
-    .studio-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 .studio-agent-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

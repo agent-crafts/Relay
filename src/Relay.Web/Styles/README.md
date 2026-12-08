@@ -10,4 +10,4 @@ Use the shared native `dialog` styles and `--modal-*` tokens in `site.css` for f
 
 ## Compact cards
 
-Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Card padding is 10px, grid gap 8px, icons 30px, and action controls 30px (44px on coarse pointers). The grid adapts from one to four columns based on available container width. Profile panels reuse the shared padding token. Specialized Office and organization chart layouts retain their own sizing.
+Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Card padding is 10px, grid gap 8px, icons 30px, and action controls 30px (44px on coarse pointers). The grid displays two columns at container widths of 600px or more and one column below 600px. Profile panels reuse the shared padding token. Specialized Office and organization chart layouts retain their own sizing.
