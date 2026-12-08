@@ -32,10 +32,8 @@
             <ul class="studio-card-grid" role="list">
                 @foreach (var tool in Model)
                 {
-                    var toolIcon = tool.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
                     <li class="panel studio-agent-card">
                         <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
                             <div>
                                 <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
                                 <p class="studio-card-role">@tool.Type Tool</p>
@@ -43,8 +41,8 @@
                         </div>
                         <span class="studio-pill" data-status="@tool.Status.ToString().ToLowerInvariant()">@tool.Status</span>
                         <div class="studio-card-footer">
-                            <span class="studio-model-badge">@tool.AllowedRoles.Count allowed roles</span>
-                            <a class="btn studio-icon-button" asp-action="Profile" asp-route-name="@tool.Name" aria-label="View tool @tool.Name" title="View tool">@await Html.PartialAsync("_SidebarIcon", "tools")</a>
+                            <span class="studio-model-badge" title="Agent tool assignments are not available yet">Agents: —</span>
+                            <a class="btn studio-icon-button" asp-action="Profile" asp-route-name="@tool.Name" aria-label="View tool @tool.Name" title="View tool"><span aria-hidden="true">›</span></a>
                         </div>
                     </li>
                 }
