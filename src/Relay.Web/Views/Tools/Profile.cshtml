@@ -97,7 +97,7 @@
             </div>
             <p>Authorized user roles</p>
             <div class="tool-permission-badges">
-                @foreach (var role in Model.AllowedUserRoles) { <span class="studio-pill">@role</span> }
+                @foreach (var role in Model.AllowedUserRoles) { <span class="studio-pill" data-status="Active">@role</span> }
                 @if (Model.AllowedUserRoles.Count == 0) { <p>No user roles authorized.</p> }
             </div>
         </section>
