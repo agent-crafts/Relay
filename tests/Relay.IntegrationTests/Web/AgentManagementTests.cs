@@ -428,6 +428,7 @@ public class AgentManagementTests
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.ConfigureServices(services =>
         {
             services.AddScoped<IUnitOfWork, TestUnitOfWork>();
+            services.AddScoped<IProjectRepository, TestProjects>();
             services.AddScoped<IUserRepository>(_ => new UserAccessTests.DirectoryStub(user));
             services.AddSingleton<IAgentRepository>(agents);
         }));

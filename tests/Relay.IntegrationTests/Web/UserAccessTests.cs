@@ -28,6 +28,7 @@ public class UserAccessTests
     [InlineData("User", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Inactive", "/studio/agents", HttpStatusCode.Redirect)]
     [InlineData("User", "/", HttpStatusCode.OK)]
+    [InlineData("User", "/TeamDirectory", HttpStatusCode.Forbidden)]
     [InlineData("Guest", "/account/login", HttpStatusCode.OK)]
     [InlineData("Guest", "/css/sign-in.css", HttpStatusCode.OK)]
     public async Task Workspace_enforces_local_account_and_role(string scenario, string path, HttpStatusCode expected)
@@ -36,7 +37,7 @@ public class UserAccessTests
         if (scenario == "Inactive") account.Deactivate();
         if (scenario == "Owner") account.SyncGoogleProfile(account.GoogleSubject, account.Email, account.DisplayName, "https://lh3.googleusercontent.com/directory-avatar");
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.ConfigureServices(services => services.AddScoped<IUserRepository>(_ => new DirectoryStub(account))));
+            builder.ConfigureServices(services => { services.AddScoped<IProjectRepository, TestProjects>(); services.AddScoped<ITeamDirectoryRepository, TestTeamDirectory>(); services.AddScoped<IUserRepository>(_ => new DirectoryStub(account)); }));
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
         if (scenario != "Guest")
         {
@@ -128,7 +129,7 @@ public class UserAccessTests
         var owner = User.CreateOwner("owner", "owner@example.org");
         var member = User.CreateMember("member", "member@example.org", "Demo Member");
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.ConfigureServices(services => services.AddScoped<IUserRepository>(_ => new DirectoryStub(owner, member))));
+            builder.ConfigureServices(services => { services.AddScoped<IProjectRepository, TestProjects>(); services.AddScoped<IUnitOfWork, TestUnitOfWork>(); services.AddScoped<IUserRepository>(_ => new DirectoryStub(owner, member)); }));
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
         const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
         var options = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(scheme);
