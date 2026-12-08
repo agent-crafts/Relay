@@ -370,6 +370,54 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Relay.Domain.Entities.Tool", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.Property<Guid?>("UpdatedBy").HasColumnType("uuid").HasColumnName("updated_by");
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("updated_at_utc");
+                    b.Property<DateTimeOffset?>("DeletedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("deleted_at_utc");
+                    b.Property<string>("Name").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)").HasColumnName("name");
+                    b.Property<string>("DisplayName").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)").HasColumnName("display_name");
+                    b.Property<string>("Description").IsRequired().HasMaxLength(2000).HasColumnType("character varying(2000)").HasColumnName("description");
+                    b.Property<int>("Type").HasColumnType("integer").HasColumnName("type");
+                    b.Property<int>("Status").HasColumnType("integer").HasColumnName("status");
+                    b.Property<string>("NormalizedName").ValueGeneratedOnAddOrUpdate().HasColumnType("text").HasColumnName("normalized_name").HasComputedColumnSql("lower(name)", true);
+                    b.HasKey("Id").HasName("pk_tools");
+                    b.HasIndex("NormalizedName").IsUnique().HasDatabaseName("ux_tools_name");
+                    b.ToTable("tools", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_tools_type", "type IN (0,1)");
+                            t.HasCheckConstraint("ck_tools_status", "status IN (0,1)");
+                        });
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.AgentTool", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
+                    b.Property<Guid>("AgentId").HasColumnType("uuid").HasColumnName("agent_id");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.HasKey("Id").HasName("pk_agent_tools");
+                    b.HasIndex("AgentId", "ToolId").IsUnique().HasDatabaseName("ux_agent_tools_agent_tool");
+                    b.HasIndex("ToolId");
+                    b.ToTable("agent_tools");
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
+                    b.Property<int>("Role").HasColumnType("integer").HasColumnName("role");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.HasKey("Id").HasName("pk_tool_permissions");
+                    b.HasIndex("ToolId", "Role").IsUnique().HasDatabaseName("ux_tool_permissions_tool_role");
+                    b.ToTable("tool_permissions", null, t => t.HasCheckConstraint("ck_tool_permissions_user_role", "role IN (0,1,2)"));
+                });
+
             modelBuilder.Entity("Relay.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -463,6 +511,16 @@ namespace Relay.Infrastructure.Migrations
                 {
                     b.Navigation("Versions");
                 });
+            modelBuilder.Entity("Relay.Domain.Entities.AgentTool", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("Permissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                });
+            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("UserPermissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                });
+            modelBuilder.Entity("Relay.Domain.Entities.Tool", b => { b.Navigation("Permissions"); b.Navigation("UserPermissions"); });
 #pragma warning restore 612, 618
         }
     }

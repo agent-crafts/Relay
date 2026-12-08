@@ -480,6 +480,8 @@ public class AgentManagementTests
     {
         public Dictionary<Guid, Agent> Records { get; } = new();
 
+        public Task<bool> ExistAllAsync(IReadOnlyCollection<Guid> ids, CancellationToken token = default) =>
+            Task.FromResult(ids.All(id => Records.TryGetValue(id, out var agent) && agent.DeletedAtUtc is null));
         public Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token) =>
             Task.FromResult<IReadOnlyList<AgentSummary>>(Records.Values.Where(a => a.DeletedAtUtc is null)
                 .Select(a => new AgentSummary(a.Id, a.Name, a.Role, a.Status,

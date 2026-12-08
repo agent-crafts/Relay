@@ -7,6 +7,7 @@ using Relay.Application.Agents.Queries;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 
 namespace Relay.Application.Tests.Agents;
 
@@ -14,6 +15,8 @@ public class RunAgentPlaygroundTests
 {
     [Theory]
     [InlineData(AgentRole.Architect, true)]
+    [InlineData(AgentRole.Architect, false)]
+    [InlineData(AgentRole.Coder, true)]
     [InlineData(AgentRole.Coder, false)]
     [InlineData(AgentRole.Reviewer, false)]
     [InlineData(AgentRole.Qa, false)]
@@ -21,13 +24,13 @@ public class RunAgentPlaygroundTests
     [InlineData(AgentRole.Docs, false)]
     [InlineData(AgentRole.DevOps, false)]
     [InlineData(AgentRole.Planner, false)]
-    public async Task Only_architects_receive_the_explicitly_allowed_tool(AgentRole role, bool allowed)
+    public async Task Only_assigned_agents_receive_the_explicitly_allowed_tool(AgentRole role, bool allowed)
     {
         var agent = Agent.Create("Test agent", role, null);
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")]);
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog(allowed ? agent.Id : Guid.NewGuid()), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -47,13 +50,24 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents")]);
+            [new TestTool("list_engineering_agents")], Catalog(agent.Id), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
         Assert.Equal(PlaygroundResultStatus.Unavailable, result.Status);
         Assert.Null(runtime.Request);
     }
+
+    private static IToolRepository Catalog(Guid agentId)
+    {
+        var tool = Tool.Create("list_engineering_agents", "List agents", "Description", ToolType.Native);
+        tool.Enable();
+        tool.GrantPermission(agentId);
+        tool.SetUserPermissions([UserRole.Owner]);
+        return new ListToolsTests.Repository(tool);
+    }
+
+    private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
     private sealed class TestTool(string name) : INativeToolDefinition
     {
@@ -76,6 +90,7 @@ public class RunAgentPlaygroundTests
         public Task<Agent?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
             Task.FromResult<Agent?>(agent.Id == id ? agent : null);
 
+        public Task<bool> ExistAllAsync(IReadOnlyCollection<Guid> ids, CancellationToken token = default) => throw new NotSupportedException();
         public Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token) => throw new NotSupportedException();
         public Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token) => throw new NotSupportedException();
         public Task<Agent?> SingleOrDefaultAsync(Expression<Func<Agent, bool>> predicate, CancellationToken cancellationToken = default) => throw new NotSupportedException();

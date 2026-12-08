@@ -1,0 +1,204 @@
+@model Relay.Application.Tools.Queries.ToolSummary
+@{
+    static string RoleIcon(Relay.Domain.Enums.AgentRole role) => role switch
+    {
+        Relay.Domain.Enums.AgentRole.Planner => "agent-planner",
+        Relay.Domain.Enums.AgentRole.Architect => "office",
+        Relay.Domain.Enums.AgentRole.Coder => "agent-coder",
+        Relay.Domain.Enums.AgentRole.Reviewer => "agent-reviewer",
+        _ => "agents"
+    };
+    var agents = ViewData["AvailableAgents"] as IReadOnlyList<Relay.Domain.Repositories.AgentSummary> ?? [];
+    var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();
+    var toolIcon = "tools";
+    ViewData["Title"] = "Tool profile";
+    ViewData["ShowToolsBreadcrumb"] = true;
+    var disabled = Model.Status == Relay.Domain.Enums.ToolStatus.Disabled;
+    var statusAction = disabled ? "Enable" : "Disable";
+    var tabs = new[] { "Overview", "Schema", "Activity" };
+    var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
+}
+<section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
+    @if (TempData["ToolNotice"] is string notice)
+    {
+        var error = TempData["ToolNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
+    }
+    <div class="panel">
+        <div class="panelhead studio-profile-hero flex-wrap border-0">
+            <div class="studio-person">
+                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
+                <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
+            </div>
+            <span class="studio-pill" data-status="@Model.Status">@Model.Status</span>
+        </div>
+        <nav class="tool-profile-tabs" aria-label="Tool profile sections">
+            @foreach (var tab in tabs)
+            {
+                <a asp-action="Profile" asp-route-name="@Model.Name" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
+            }
+        </nav>
+    </div>
+    @if (selected == "Overview")
+    {
+        <div class="studio-profile-grid tool-overview-grid">
+        <div class="studio-profile-stack">
+        <section class="panel studio-profile-panel" aria-labelledby="information-heading">
+            <h2 id="information-heading">Tool information</h2>
+            <dl class="studio-metadata">
+                <div><dt>Identifier</dt><dd><code>@Model.Name</code></dd></div>
+                <div><dt>Provider</dt><dd>@Model.Type</dd></div>
+            </dl>
+        </section>
+        <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
+            <div class="studio-profile-panel-heading">
+                <h2 id="permissions-heading">Assigned agents</h2>
+                <button type="button" class="btn studio-icon-button" data-tool-permissions-open aria-label="Edit assigned agents" title="Edit assigned agents" aria-haspopup="dialog" aria-controls="tool-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
+            <p>@assigned.Length agents assigned</p>
+            @if (assigned.Length == 0)
+            {
+                <p>No agents have access to this tool.</p>
+            }
+            else
+            {
+                <ul class="project-member-list project-assigned-list tool-assigned-agents" role="list" tabindex="0" aria-label="Assigned agents list">
+                    @foreach (var agent in assigned)
+                    {
+                        <li class="project-member-row">
+                            <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", RoleIcon(agent.Role))</span>
+                            <div class="tool-assigned-agent-details">
+                                <strong>@agent.Name</strong>
+                                <p class="studio-profile-description">@(string.IsNullOrWhiteSpace(agent.Description) ? "No description added." : agent.Description)</p>
+                            </div>
+                            <span class="studio-pill" data-status="@agent.Status">@agent.Status</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+        </div>
+        <div class="studio-profile-stack">
+        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p class="studio-profile-description">@Model.Description</p>
+            <dl class="studio-metadata">
+                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                @if (Model.UpdatedAtUtc is { } updated)
+                {
+                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
+                }
+            </dl>
+        </section>
+        <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
+            <div class="studio-profile-panel-heading">
+                <h2 id="user-permissions-heading">Permissions</h2>
+                <button type="button" class="btn studio-icon-button" data-user-permissions-open aria-label="Edit user permissions" aria-haspopup="dialog" aria-controls="user-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
+            <p>Authorized user roles</p>
+            <div class="tool-permission-badges">
+                @foreach (var role in Model.AllowedUserRoles) { <span class="studio-pill" data-status="Active">@role</span> }
+                @if (Model.AllowedUserRoles.Count == 0) { <p>No user roles authorized.</p> }
+            </div>
+        </section>
+        <section class="panel studio-profile-panel" aria-labelledby="manage-heading">
+            <h2 id="manage-heading">Manage Tool</h2>
+            <div class="studio-profile-management">
+                <div>
+                    <p>@(disabled ? "Allow authorized agents and users to access this tool again." : "Prevent tool execution while retaining assignments and permissions.")</p>
+                    <button type="button" class="btn" data-tool-manage-open aria-haspopup="dialog" aria-controls="tool-manage-@statusAction">@statusAction tool</button>
+                </div>
+                <div>
+                    <p>Delete this tool from the catalog.</p>
+                    <button type="button" class="btn studio-danger-link" data-tool-manage-open aria-haspopup="dialog" aria-controls="tool-manage-Delete">Delete tool</button>
+                </div>
+            </div>
+        </section>
+        </div>
+        </div>
+        @foreach (var operation in new[] { statusAction, "Delete" })
+        {
+            <dialog id="tool-manage-@operation" class="studio-profile-dialog" aria-labelledby="tool-manage-title-@operation">
+                <form class="studio-form" asp-action="Manage" asp-route-name="@Model.Name" method="post" data-tool-save>
+                    <input type="hidden" name="operation" value="@operation" />
+                    <div class="studio-dialog-heading"><h2 id="tool-manage-title-@operation">@operation @Model.DisplayName?</h2></div>
+                    <div class="@(operation == "Enable" ? "studio-enable-message" : "studio-delete-message")">
+                        <p>@(operation == "Delete" ? "This tool will be removed from the catalog and cannot be executed. Its record is retained." : operation == "Enable" ? "Existing assignments and user permissions will apply again." : "This tool will no longer be available for execution. Existing assignments and permissions are retained.")</p>
+                        <dl class="studio-metadata studio-confirmation-details">
+                            <div><dt>Name</dt><dd>@Model.DisplayName</dd></div>
+                            <div><dt>Description</dt><dd class="studio-profile-description">@Model.Description</dd></div>
+                        </dl>
+                    </div>
+                    <div class="studio-field studio-confirmation-field">
+                        <label for="tool-confirmation-@operation">Type the tool’s exact name to confirm</label>
+                        <input id="tool-confirmation-@operation" name="confirmationName" maxlength="100" required autocomplete="off" spellcheck="false" data-expected-name="@Model.DisplayName" autofocus />
+                    </div>
+                    <div class="studio-footer">
+                        <button type="button" class="btn" data-tool-manage-close>Cancel</button>
+                        <button type="submit" class="btn @(operation == "Enable" ? "primary" : "studio-danger")"><partial name="_SaveButtonIndicator" /> Confirm @operation.ToLowerInvariant()</button>
+                    </div>
+                </form>
+            </dialog>
+        }
+        <dialog id="user-permissions-dialog" class="studio-profile-dialog" aria-labelledby="user-permissions-title">
+            <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>
+                <fieldset class="studio-fieldset">
+                    <legend class="tool-secondary-legend">Allowed user roles</legend>
+                    <div class="tool-permissions-grid">
+                        @foreach (var role in Enum.GetValues<Relay.Domain.Enums.UserRole>())
+                        {
+                            <label class="tool-permission-option"><input type="checkbox" name="roles" value="@role" checked="@Model.AllowedUserRoles.Contains(role)" /><span>@role</span></label>
+                        }
+                    </div>
+                </fieldset>
+                <div class="studio-footer">
+                    <button type="button" class="btn" data-user-permissions-close>Cancel</button>
+                    <button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" /> Save changes</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
+            <form class="studio-form project-assign-body" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>
+                <div class="project-member-search">
+                    <div class="studio-field">
+                        <label class="tool-agent-search-label" for="tool-agent-search">Available agents</label>
+                        <input id="tool-agent-search" type="search" placeholder="Enter name or role" data-agent-search-input />
+                    </div>
+                    <button class="btn primary studio-icon-button" type="button" aria-label="Search" title="Search" data-agent-search-button>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+                    </button>
+                </div>
+                <div data-agent-selection>
+                    @foreach (var id in Model.AssignedAgentIds)
+                    {
+                        <input type="hidden" name="agentIds" value="@id" />
+                    }
+                </div>
+                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { name = Model.Name })" aria-live="polite">
+                    <p class="tool-search-message">Search by name or role to find agents.</p>
+                </div>
+                <div class="studio-footer">
+                    <button type="button" class="btn" data-tool-permissions-close>Cancel</button>
+                    <button class="btn primary" type="submit">
+                        <partial name="_SaveButtonIndicator" />
+                        Save changes
+                    </button>
+                </div>
+            </form>
+        </dialog>
+    }
+    else
+    {
+        <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Activity" ? "reports" : "tool-native")</span>
+            <h2 id="section-heading">@(selected == "Activity" ? "Execution history" : "Tool schema")</h2>
+            <p>@(selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+        </section>
+    }
+</section>
+
+@section Scripts {
+    <script defer src="~/js/tool-permissions.js" asp-append-version="true"></script>
+}

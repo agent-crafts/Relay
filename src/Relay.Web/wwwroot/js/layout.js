@@ -49,7 +49,7 @@ function setSaving(form, button, saving) {
     button.querySelector('.save-spinner').hidden = !saving;
 }
 
-const saveFormSelector = '[data-access-save], [data-agent-save]';
+const saveFormSelector = '[data-access-save], [data-agent-save], [data-tool-save]';
 document.addEventListener('submit', event => {
     const form = event.target;
     if (event.defaultPrevented || !form.matches(saveFormSelector)) return;

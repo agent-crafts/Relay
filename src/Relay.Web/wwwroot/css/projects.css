@@ -7,11 +7,11 @@
 .project-member-identity strong { font-size: 14px; color: var(--ink); }
 .project-member-identity small { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .project-member-row > :last-child { flex-shrink: 0; }
-.project-assign-body { padding: var(--studio-padding); }
+.project-assign-body { padding: var(--modal-padding, var(--studio-padding)); }
 .project-member-search { display: flex; align-items: end; gap: 8px; }
 .project-member-search .studio-field { flex: 1; }
 .project-member-pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-.project-assign-body .studio-footer { margin-top: 16px; }
+.project-assign-body .studio-footer { margin-top: 8px; }
 
 .project-assigned-list {
     max-height: min(360px, 50vh);
@@ -21,30 +21,31 @@
 }
 
 /* Keep the assignment controls visible while only the candidate list scrolls. */
-#project-assign {
+:is(#project-assign, #tool-permissions-dialog) {
     overflow: hidden;
     max-height: calc(100dvh - 24px);
 }
 
-#project-assign .project-assign-body {
+:is(#project-assign, #tool-permissions-dialog) .project-assign-body {
     display: flex;
     flex-direction: column;
+    gap: var(--modal-gap, 8px);
     box-sizing: border-box;
     max-height: calc(100dvh - 24px);
     min-height: 0;
 }
 
-#project-assign .project-assign-body > :not([data-member-search-results]) {
+:is(#project-assign, #tool-permissions-dialog) .project-assign-body > :not([data-member-search-results]) {
     flex-shrink: 0;
 }
 
-#project-assign [data-member-search-results] {
+:is(#project-assign, #tool-permissions-dialog) [data-member-search-results] {
     display: flex;
     flex-direction: column;
     min-height: 0;
 }
 
-#project-assign [data-member-search-results] > .project-member-list {
+:is(#project-assign, #tool-permissions-dialog) [data-member-search-results] > .project-member-list {
     min-height: 0;
     max-height: min(360px, 50dvh);
     overflow-y: auto;
@@ -53,6 +54,68 @@
     overscroll-behavior: contain;
 }
 
-#project-assign .project-member-pagination {
+:is(#project-assign, #tool-permissions-dialog) .project-member-pagination {
     flex-shrink: 0;
+}
+
+#tool-permissions-dialog .tool-agent-search-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+#tool-permissions-dialog .tool-agent-choice { width: 100%; cursor: pointer; }
+#tool-permissions-dialog .tool-agent-choice input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #174b39; }
+#tool-permissions-dialog [hidden] { display: none; }
+
+:is(#project-assign, #tool-permissions-dialog) .studio-dialog-heading { margin: 0; }
+:is(#project-assign, #tool-permissions-dialog) .studio-dialog-heading p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+:is(#project-assign, #tool-permissions-dialog) .project-member-search { margin: 0; }
+#tool-permissions-dialog .tool-agent-result-name strong { font-size: 12px; font-weight: 500; line-height: 1.25; }
+#tool-permissions-dialog .project-member-list { margin: 0; }
+#tool-permissions-dialog .project-member-row { padding: 0; gap: 6px; }
+#tool-permissions-dialog .tool-agent-choice { min-height: var(--modal-control-height, 34px); margin: 0; padding: 2px 0; box-sizing: border-box; gap: 6px; display: flex; align-items: center; }
+#tool-permissions-dialog .tool-agent-choice .studio-icon { width: 24px; height: 24px; border-radius: 6px; }
+#tool-permissions-dialog .tool-agent-choice .studio-icon svg { width: 14px; height: 14px; }
+#tool-permissions-dialog .tool-agent-result-name { flex: 1; min-width: 0; overflow-wrap: anywhere; display: grid; gap: 0; }
+#tool-permissions-dialog .tool-agent-result-name small { font-size: 11px; font-weight: 400; line-height: 1.2; margin: 0; color: var(--muted); }
+#tool-permissions-dialog .tool-search-message { margin: 8px 0; color: var(--muted); font-size: 13px; }
+#tool-permissions-dialog .studio-footer { margin-top: 8px; }
+#tool-permissions-dialog [data-agent-selection] { display: none; }
+
+/* Compact account rows in the project profile and assignment search. */
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) {
+    gap: 8px;
+    padding: 4px 0;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) {
+    gap: 8px;
+    flex: 1;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity .user-avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 10px;
+    font-weight: 500;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) strong {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) small {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0;
+}
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) .btn {
+    min-height: var(--modal-control-height, 34px);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) .btn.studio-icon-button {
+    width: var(--modal-control-height, 34px);
+    padding: 0;
+}
+#project-assign .project-member-list { margin: 0; }
+#project-assign .project-member-pagination { gap: 6px; padding-top: 6px; }
+@media (pointer: coarse) {
+    .project-assigned-list .project-member-row:has(.user-avatar) .btn { min-height: 44px; }
+    .project-assigned-list .project-member-row:has(.user-avatar) .btn.studio-icon-button { width: 44px; }
 }

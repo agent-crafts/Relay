@@ -72,7 +72,7 @@ Write repository documentation, code-facing content and PRs in English. Distingu
 
 Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
 
-Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application native tool implementations in `Tools/Native`, grouped by business capability (for example, `AgentManagement`). Keep centralized tool permissions in `Tools/ToolPermissions.cs`, shared across tool categories. Reuse existing application use cases; do not duplicate business logic in tool adapters.
+Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application native tool implementations in `Tools/Native`, grouped by business capability (for example, `AgentManagement`). Authorize tools through persisted direct agent assignments in `agent_tools`, shared across tool categories. Agent roles do not grant tool access. Reuse existing application use cases; do not duplicate business logic in tool adapters.
 
 ### Native tool naming convention
 

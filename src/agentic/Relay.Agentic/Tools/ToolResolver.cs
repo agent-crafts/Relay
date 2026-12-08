@@ -40,7 +40,17 @@ internal static class ToolResolver
     {
         ArgumentNullException.ThrowIfNull(definition.Handler);
 
-        return AIFunctionFactory.Create(definition.Handler,
+        var function = AIFunctionFactory.Create(definition.Handler,
             name: definition.Name, description: definition.Description);
+        return definition.Authorize is null ? function : new AuthorizedFunction(function, definition.Authorize);
+    }
+
+    private sealed class AuthorizedFunction(AIFunction inner, Func<CancellationToken, Task<bool>> authorize) : DelegatingAIFunction(inner)
+    {
+        protected override async ValueTask<object?> InvokeCoreAsync(AIFunctionArguments arguments, CancellationToken cancellationToken)
+        {
+            if (!await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
+            return await inner.InvokeAsync(arguments, cancellationToken);
+        }
     }
 }

@@ -1,0 +1,26 @@
+@model IReadOnlyList<Relay.Domain.Repositories.AgentSummary>
+@using Relay.Domain.Enums
+@if (Model.Count == 0)
+{
+    <p class="tool-search-message">No matching agents.</p>
+}
+else
+{
+    <ul class="project-member-list" role="list" aria-label="Matching agents">
+        @foreach (var agent in Model)
+        {
+            var icon = agent.Role switch { AgentRole.Planner => "agent-planner", AgentRole.Architect => "office", AgentRole.Coder => "agent-coder", AgentRole.Reviewer => "agent-reviewer", _ => "agents" };
+            <li class="project-member-row">
+                <label class="project-member-identity tool-agent-choice">
+                    <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", icon)</span>
+                    <span class="tool-agent-result-name"><strong>@agent.Name</strong><small>@agent.Role</small></span>
+                    <input type="checkbox" data-agent-id="@agent.Id" />
+                </label>
+            </li>
+        }
+    </ul>
+    @if (Model.Count == 30)
+    {
+        <p class="tool-search-message">Showing up to 30 matches. Refine your search for more specific results.</p>
+    }
+}

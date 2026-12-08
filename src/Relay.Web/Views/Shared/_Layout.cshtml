@@ -6,6 +6,7 @@
     var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
     var isHome = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
     var isAgents = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Agents", StringComparison.OrdinalIgnoreCase);
+    var isTools = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Tools", StringComparison.OrdinalIgnoreCase);
     var isProjects = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Projects", StringComparison.OrdinalIgnoreCase);
     var isDepartments = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Departments", StringComparison.OrdinalIgnoreCase);
     var isTeamDirectory = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "TeamDirectory", StringComparison.OrdinalIgnoreCase);
@@ -27,11 +28,11 @@
     <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
-    @if (isAgents || isProjects || isDepartments || isTeamDirectory || isHome)
+    @if (isAgents || isTools || isProjects || isDepartments || isTeamDirectory || isHome)
     {
         <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
     }
-    @if (isProjects)
+    @if (isProjects || isTools)
     {
         <link rel="stylesheet" href="~/css/projects.css" asp-append-version="true" />
     }
@@ -91,7 +92,7 @@
                 <div id="agent-studio-heading" class="navlabel">AGENT STUDIO</div>
                 <nav aria-labelledby="agent-studio-heading">
                     <a asp-controller="Agents" asp-action="Index" class="@navLink" aria-current="@(isAgents ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "agents")<span>Agents</span></a>
-                    <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", "tools")<span>Tools</span></span>
+                    <a asp-controller="Tools" asp-action="Index" class="@navLink" aria-current="@(isTools ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "tools")<span>Tools</span></a>
                 </nav>
             </div>
         }
@@ -121,6 +122,10 @@
             <a class="mobile-brand brand" asp-controller="Home" asp-action="Index" aria-label="Relay HQ home"><svg class="mobile-brand-logo" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><g fill="#ceef90" transform="translate(20 20) skewX(-18)"><rect x="-12" y="-8.5" width="6" height="17" rx="1"/><rect x="-3" y="-14" width="6" height="28" rx="1"/><rect x="6" y="-10.5" width="6" height="21" rx="1"/></g></svg><span class="mobile-brand-copy"><span class="mobile-brand-name">Relay<span class="os">HQ</span></span></span></a>
             <nav class="crumb" aria-label="Breadcrumb">
                 <span>Workspace</span><em aria-hidden="true">/</em>
+                @if (ViewData["ShowToolsBreadcrumb"] is true)
+                {
+                    <a asp-controller="Tools" asp-action="Index" asp-route-name="">Tools</a><em aria-hidden="true">/</em>
+                }
                 @if (ViewData["ShowAgentsBreadcrumb"] is true)
                 {
                     <a asp-controller="Agents" asp-action="Index" asp-route-id="">Agents</a><em aria-hidden="true">/</em>
@@ -155,7 +160,7 @@
                 else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
             </div>
         </header>
-        <main id="main" class="@(isAgents || isProjects || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+        <main id="main" class="@(isAgents || isTools || isProjects || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
         <nav class="mobile-bottom-nav" aria-label="Mobile workspace navigation">
             <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "office")</span><span>HQ</span></a>
             @if (canManageTeam)

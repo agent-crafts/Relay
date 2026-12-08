@@ -2,8 +2,9 @@
 
 .agent-studio {
     --studio-padding: clamp(16px, 3vw, 26px);
-    --studio-card-padding: 14px;
-    --studio-card-gap: 10px;
+    --studio-card-padding: 10px;
+    --studio-card-control-height: 30px;
+    --studio-card-gap: 8px;
     overflow-wrap: anywhere;
 }
 
@@ -59,7 +60,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: 6px 6px;
+    gap: 4px 6px;
     margin: 0;
     padding: var(--studio-card-padding);
 }
@@ -107,14 +108,18 @@
     gap: 3px;
     justify-content: center;
 }
-.studio-profile-dialog { width: min(calc(100% - 24px), 540px); max-height: calc(100% - 24px); padding: 0; overflow-wrap: anywhere; }
+.studio-profile-dialog { width: min(calc(100% - 24px), var(--modal-width)); max-height: calc(100% - 24px); padding: 0; overflow-wrap: anywhere; }
 .studio-profile-dialog:has(> .studio-draft-form) { width: min(calc(100% - 24px), 900px); }
 .studio-draft-form .studio-fields { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.studio-dialog-heading { margin-block-end: 16px; }
-.studio-dialog-heading h2 { margin: 0; font-size: 20px; }
+
+.studio-dialog-heading h2 { margin: 0; font-size: 18px; }
 .studio-profile-fallback { margin-block-end: 16px; }
 
 .studio-form { padding: var(--studio-padding); }
+dialog:not(.studio-playground) .studio-form { padding: var(--modal-padding); }
+dialog:not(.studio-playground) .studio-fields { gap: 10px 12px; }
+dialog:not(.studio-playground) .studio-fieldset + .studio-fieldset { margin-top: 12px; }
+dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin-block-end: 8px; padding-bottom: 5px; }
 .studio-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .studio-fieldset + .studio-fieldset { margin-top: 24px; }
 .studio-fieldset legend { width: 100%; margin-block-end: 12px; padding: 0 0 8px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 650; }
@@ -383,4 +388,106 @@
 .playground-image-viewport img { width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-out; }
 @media (max-width: 600px) {
     .playground-image-viewer { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
+}
+
+/* Tool profile workspace */
+.tool-profile-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-inline: var(--studio-card-padding);
+    border-top: 1px solid var(--line);
+}
+.tool-profile-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+}
+.tool-profile-tabs a[aria-current="page"] {
+    color: inherit;
+    border-bottom-color: currentColor;
+    font-weight: 600;
+}
+.tool-profile-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.tool-profile-description { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.tool-profile .studio-metadata dd { overflow-wrap: anywhere; }
+.tool-profile-empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding-block: 36px; }
+
+/* Tool role permissions */
+.tool-permissions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+}
+.tool-permission-option {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--modal-control-height, 34px);
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+.tool-permission-option:hover { border-color: #648c7b; }
+.tool-permission-option:has(input:checked) {
+    background: #edf5ef;
+    border-color: #648c7b;
+}
+.tool-permission-option:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.tool-permission-option input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #174b39;
+}
+
+.tool-overview-grid { align-items: start; }
+.tool-permission-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+
+.studio-fieldset legend.tool-secondary-legend { color: var(--muted); font-size: 13px; font-weight: 500; border-bottom: 0; padding-bottom: 0; }
+
+.tool-assigned-agents .project-member-row { align-items: flex-start; padding: 6px 0; gap: 8px; }
+.tool-assigned-agent-details { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.tool-assigned-agent-details strong { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.tool-assigned-agent-details .studio-profile-description { margin: 2px 0 0; font-size: 12px; line-height: 1.4; }
+
+#user-permissions-dialog .studio-fieldset { margin-top: 8px; }
+#user-permissions-dialog .studio-fieldset legend.tool-secondary-legend { font-size: 12px; font-weight: 500; margin-block-end: 6px; padding: 0; border: 0; }
+
+.tool-assigned-agents { margin-block-start: 8px; }
+.tool-assigned-agents .studio-icon { width: 28px; height: 28px; }
+.tool-assigned-agents .studio-icon svg { width: 16px; height: 16px; }
+.tool-assigned-agents .studio-pill { font-size: 11px; padding: 2px 6px; }
+
+/* Shared compact catalog cards; leave specialized workspaces unchanged. */
+.studio-agent-card .studio-person { gap: 8px; }
+.studio-agent-card .studio-person h3 { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.studio-agent-card .studio-person p { color: var(--muted); font-size: 12px; line-height: 1.3; margin: 1px 0 0; }
+.studio-agent-card .studio-icon { width: 30px; height: 30px; border-radius: 7px; }
+.studio-agent-card .studio-icon svg { width: 18px; height: 18px; }
+.studio-agent-card .studio-card-footer { gap: 4px 8px; align-items: center; }
+.studio-agent-card .studio-card-actions { gap: 6px; }
+.studio-agent-card .studio-pill, .studio-agent-card .studio-model-badge { font-size: 11px; padding: 2px 6px; }
+.studio-agent-card .studio-card-actions .btn { min-height: var(--studio-card-control-height); padding: 3px 8px; font-size: 12px; font-weight: 500; }
+.studio-agent-card .studio-card-actions .btn.studio-icon-button { width: var(--studio-card-control-height); height: var(--studio-card-control-height); flex-basis: var(--studio-card-control-height); padding: 0; }
+.studio-agent-card .studio-card-actions .btn.studio-version-button { height: var(--studio-card-control-height); padding: 0 3px; }
+.studio-agent-card .studio-card-actions .btn svg { width: 16px; height: 16px; }
+.studio-profile-panel h2 { font-size: 14px; }
+@media (pointer: coarse) {
+    .agent-studio { --studio-card-control-height: 44px; }
+}
+
+/* Separate confirmation headings from their message without expanding other dialogs. */
+.studio-dialog-heading + :is(.studio-delete-message, .studio-enable-message) {
+    margin-block-start: var(--modal-gap, 8px);
 }
