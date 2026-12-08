@@ -12,10 +12,10 @@ else
             var icon = agent.Role switch { AgentRole.Planner => "agent-planner", AgentRole.Architect => "office", AgentRole.Coder => "agent-coder", AgentRole.Reviewer => "agent-reviewer", _ => "agents" };
             <li class="project-member-row">
                 <label class="project-member-identity tool-agent-choice">
-                    <input type="checkbox" data-agent-id="@agent.Id" />
                     <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", icon)</span>
                     <span class="tool-agent-result-name"><strong>@agent.Name</strong><small>@agent.Role</small></span>
                     <span class="studio-pill" data-status="@agent.Status">@agent.Status</span>
+                    <input type="checkbox" data-agent-id="@agent.Id" />
                 </label>
             </li>
         }
