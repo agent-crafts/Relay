@@ -960,7 +960,7 @@ button:disabled {
 }
 /* Compact desktop workspace; keep mobile type and touch targets unchanged. */
 @media (min-width: 721px) {
-  :root { --sidebar-width: clamp(176px, 16vw, 200px); font-size: 13.5px; }
+  :root { --sidebar-width: clamp(200px, 16vw, 220px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
   .brand { font-size: 27px; }
