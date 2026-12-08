@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Commands;
@@ -72,12 +73,15 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestRepository(Agent agent) : IAgentRepository
     {
-        public Task<Agent?> GetAsync(Guid id, CancellationToken token) =>
+        public Task<Agent?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
             Task.FromResult<Agent?>(agent.Id == id ? agent : null);
 
         public Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token) => throw new NotSupportedException();
-        public Task<AgentSaveResult> AddAsync(Agent agent, CancellationToken token) => throw new NotSupportedException();
-        public Task<AgentSaveResult> TrySaveChangesAsync(CancellationToken token) => throw new NotSupportedException();
-        public Task<AgentSaveResult> SaveActivationAsync(AgentVersion? previous, CancellationToken token) => throw new NotSupportedException();
+        public Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token) => throw new NotSupportedException();
+        public Task<Agent?> SingleOrDefaultAsync(Expression<Func<Agent, bool>> predicate, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Agent>> ListAsync(int skip = 0, int take = 50, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public void Add(Agent entity) => throw new NotSupportedException();
+        public void Update(Agent entity) => throw new NotSupportedException();
+        public void Remove(Agent entity) => throw new NotSupportedException();
     }
 }
