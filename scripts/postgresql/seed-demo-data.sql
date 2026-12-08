@@ -92,4 +92,24 @@ ON CONFLICT (id) DO UPDATE SET project_id = COALESCE(team_members.project_id, EX
     icon = CASE WHEN team_members.icon = 'agent-coder' THEN EXCLUDED.icon ELSE team_members.icon END
 WHERE team_members.project_id IS NULL OR team_members.icon = 'agent-coder';
 
+-- Native tool catalog: Active=0, Native=0. Preserve existing catalog settings.
+INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc)
+VALUES ('e5c726a3-83df-49f0-82c1-fd2f97a1b501', 'list_engineering_agents',
+        'List Engineering Agents',
+        'Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.',
+        0, 0, CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;
+
+-- Assign only synthetic demo architects; never grant access to real agents.
+INSERT INTO agent_tools (id, agent_id, tool_id, created_at_utc)
+SELECT md5('relay-demo-agent-tool-' || a.id::text || '-' || t.id::text)::uuid,
+       a.id, t.id, CURRENT_TIMESTAMP
+FROM (VALUES (5), (13)) demo(n)
+JOIN agents a ON a.id = md5('relay-demo-agent-' || demo.n)::uuid
+JOIN tools t ON t.name = 'list_engineering_agents' AND t.type = 0
+WHERE a.role = 0 AND a.deleted_at_utc IS NULL AND t.deleted_at_utc IS NULL
+ON CONFLICT DO NOTHING;
+
+-- User-role permissions remain explicit; no automatic grants.
+
 COMMIT;

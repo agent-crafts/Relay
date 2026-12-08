@@ -50,23 +50,6 @@ public partial class AddTools : Migration
             );
             CREATE UNIQUE INDEX ux_tool_permissions_tool_role ON tool_permissions(tool_id, role);
             """);
-
-        migrationBuilder.Sql("""
-            INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc)
-            VALUES ('e5c726a3-83df-49f0-82c1-fd2f97a1b501', 'list_engineering_agents',
-                'List Engineering Agents',
-                'Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.',
-                0, 0, TIMESTAMPTZ '2026-12-08 19:00:00+00')
-            ON CONFLICT (normalized_name) DO NOTHING;
-            """);
-
-        migrationBuilder.Sql("""
-            INSERT INTO agent_tools (id, agent_id, tool_id, created_at_utc)
-            SELECT gen_random_uuid(), a.id, t.id, CURRENT_TIMESTAMP
-            FROM agents a CROSS JOIN tools t
-            WHERE a.role = 0 AND a.deleted_at_utc IS NULL
-                AND t.name = 'list_engineering_agents' AND t.type = 0 AND t.deleted_at_utc IS NULL;
-            """);
     }
 
     protected override void Down(MigrationBuilder migrationBuilder)
