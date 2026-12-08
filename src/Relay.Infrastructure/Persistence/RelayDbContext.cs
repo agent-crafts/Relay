@@ -8,6 +8,7 @@ namespace Relay.Infrastructure.Persistence;
 public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IApplicationContext? applicationContext = null) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
+    public DbSet<Tool> Tools => Set<Tool>();
     public DbSet<Agent> Agents => Set<Agent>();
     public DbSet<AgentVersion> AgentVersions => Set<AgentVersion>();
 
@@ -53,6 +54,7 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
     {
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new AgentConfiguration());
+        modelBuilder.ApplyConfiguration(new ToolConfiguration());
         modelBuilder.ApplyConfiguration(new AgentVersionConfiguration());
         modelBuilder.ApplyConfiguration(new DepartmentConfiguration());
         modelBuilder.ApplyConfiguration(new TeamMemberConfiguration());
