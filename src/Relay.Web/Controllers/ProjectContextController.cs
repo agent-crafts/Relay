@@ -11,7 +11,7 @@ namespace Relay.Web.Controllers;
 public sealed class ProjectContextController(IApplicationContext application) : Controller
 {
     [HttpPost]
-    public IActionResult Select(Guid projectId)
+    public IActionResult Select(Guid projectId, string? returnUrl)
     {
         if (application.UserId is not Guid userId ||
             HttpContext.Items[ProjectContextMiddleware.ProjectsKey] is not IReadOnlyList<ProjectSummary> projects ||
@@ -19,6 +19,6 @@ public sealed class ProjectContextController(IApplicationContext application) : 
 
         Response.Cookies.Append(ProjectContextMiddleware.CookieName(userId), projectId.ToString(),
             new CookieOptions { HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, MaxAge = TimeSpan.FromDays(90) });
-        return RedirectToAction("Index", "Home");
+        return Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl!) : RedirectToAction("Index", "Home");
     }
 }
