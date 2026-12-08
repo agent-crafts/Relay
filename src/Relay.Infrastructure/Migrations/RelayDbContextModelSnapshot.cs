@@ -400,8 +400,6 @@ namespace Relay.Infrastructure.Migrations
                     b.Property<Guid>("AgentId").HasColumnType("uuid").HasColumnName("agent_id");
                     b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
                     b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
-                    b.Property<Guid?>("UpdatedBy").HasColumnType("uuid").HasColumnName("updated_by");
-                    b.Property<DateTimeOffset?>("UpdatedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("updated_at_utc");
                     b.HasKey("Id").HasName("pk_agent_tools");
                     b.HasIndex("AgentId", "ToolId").IsUnique().HasDatabaseName("ux_agent_tools_agent_tool");
                     b.HasIndex("ToolId");

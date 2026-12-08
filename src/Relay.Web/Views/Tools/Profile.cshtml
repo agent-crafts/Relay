@@ -99,7 +99,7 @@
             <form class="studio-form" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>
                 <fieldset class="studio-fieldset">
-                    <legend>Available agents</legend>
+                    <legend class="tool-secondary-legend">Available agents</legend>
                     <div class="tool-permissions-grid">
                         @foreach (var agent in agents)
                         {
