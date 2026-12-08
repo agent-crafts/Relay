@@ -1,16 +1,17 @@
+using Relay.Domain.Extensions;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Agents.Commands;
 
 public sealed record AddAgentDraftCommand(Guid AgentId, string Instructions, string Model, decimal Temperature);
 
-public sealed class AddAgentDraftHandler(IAgentRepository agents)
+public sealed class AddAgentDraftHandler(IAgentRepository agents, IUnitOfWork work)
 {
-    public async Task<AgentSaveResult> HandleAsync(AddAgentDraftCommand command, CancellationToken token = default)
+    public Task<AgentSaveResult> HandleAsync(AddAgentDraftCommand command, CancellationToken token = default) => work.ExecuteAsync(async ct =>
     {
-        var agent = await agents.GetAsync(command.AgentId, token);
+        var agent = await agents.GetByIdAsync(command.AgentId, ct);
         if (agent is null) return AgentSaveResult.NotFound;
         agent.AddDraft(command.Instructions, command.Model, command.Temperature);
-        return await agents.TrySaveChangesAsync(token);
-    }
+        return AgentSaveResult.Saved;
+    }, AgentSaveResult.Saved, failure => failure == PersistenceFailure.DuplicateAgentName ? AgentSaveResult.DuplicateName : AgentSaveResult.Conflict, token);
 }

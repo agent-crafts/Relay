@@ -13,7 +13,7 @@ public sealed class TeamMember : Base
     private TeamMember(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
     {
         Name = Agent.ValidateText(name, NameLimit, nameof(name));
-        Icon = TeamMemberAvatars.IsValid(icon) ? icon : throw new ArgumentException("Select a valid avatar.", nameof(icon));
+        Icon = Agent.ValidateText(icon, IconLimit, nameof(icon));
         JobTitle = Agent.ValidateText(jobTitle, JobTitleLimit, nameof(jobTitle));
         AgentId = RequiredId(agentId, nameof(agentId));
         DepartmentId = RequiredId(departmentId, nameof(departmentId));
@@ -26,6 +26,13 @@ public sealed class TeamMember : Base
     public string JobTitle { get; private set; }
     public string? Description { get; private set; }
     public string? AdditionalInstructions { get; private set; }
+    public Guid? ProjectId { get; private set; }
+    public void AssignProject(Guid projectId)
+    {
+        if (ProjectId.HasValue) throw new InvalidOperationException("Project cannot be changed.");
+        ProjectId = RequiredId(projectId, nameof(projectId));
+    }
+
     public Guid AgentId { get; private set; }
     public Guid DepartmentId { get; private set; }
     public Guid? ReportsToId { get; private set; }

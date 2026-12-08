@@ -2,7 +2,7 @@
 @using Relay.Domain.Enums
 @{
     ViewData["Title"] = "Headquarters";
-    var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).ToArray();
+    var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).Where(room => room.People.Length > 0).ToArray();
     var statuses = new[] { TeamMemberStatus.Working, TeamMemberStatus.Idle, TeamMemberStatus.Waiting, TeamMemberStatus.Blocked, TeamMemberStatus.Error, TeamMemberStatus.Offline };
     var counts = Model.Members.ToLookup(m => m.Status);
 }
@@ -16,7 +16,6 @@
                     <p class="studio-roster-description">A shared workspace for your engineering team.</p>
                 </div>
             </div>
-            <span class="office-demo">Directory snapshot</span>
         </div>
     </div>
     <ul class="office-status-overview" aria-label="Operational status counts">
@@ -84,7 +83,7 @@
                         </div>
                     </section>
                 }
-                @if (rooms.Length == 0) { <p>Create a department in Settings to begin building your office.</p> }
+                @if (rooms.Length == 0) { <p>No team members assigned to departments in this project yet.</p> }
             </div>
         </section>
         <aside class="office-approvals panel" aria-labelledby="office-approvals-title">

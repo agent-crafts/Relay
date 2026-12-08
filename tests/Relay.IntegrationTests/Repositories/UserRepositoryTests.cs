@@ -26,16 +26,16 @@ public class UserRepositoryTests
         db.Users.AddRange(owner, member);
         await db.SaveChangesAsync();
 
-        Assert.False(await users.SetAccessAsync(owner.Id, owner.Id, UserRole.Member, true));
-        Assert.False(await users.SetAccessAsync(member.Id, owner.Id, UserRole.Member, true));
+        Assert.False(await users.SetAccessAsync(owner.Id, owner.Id, UserRole.User, true));
+        Assert.False(await users.SetAccessAsync(member.Id, owner.Id, UserRole.User, true));
         Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Owner, false));
         Assert.True(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Owner, true));
-        Assert.True(await users.SetAccessAsync(member.Id, owner.Id, UserRole.Member, false));
-        Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.Member, false));
+        Assert.True(await users.SetAccessAsync(member.Id, owner.Id, UserRole.User, false));
+        Assert.False(await users.SetAccessAsync(owner.Id, member.Id, UserRole.User, false));
         db.ChangeTracker.Clear();
         var saved = await users.GetByIdAsync(owner.Id);
         Assert.NotNull(saved);
-        Assert.Equal(UserRole.Member, saved.Role);
+        Assert.Equal(UserRole.User, saved.Role);
         Assert.False(saved.IsActive);
         await transaction.RollbackAsync();
     }
@@ -58,8 +58,9 @@ public class UserRepositoryTests
             async Task<bool> Demote(Guid actor, Guid target)
             {
                 await using var request = provider.CreateAsyncScope();
-                return await request.ServiceProvider.GetRequiredService<IUserRepository>()
-                    .SetAccessAsync(actor, target, UserRole.Member, false);
+                var repo = request.ServiceProvider.GetRequiredService<IUserRepository>();
+                var work = request.ServiceProvider.GetRequiredService<IUnitOfWork>();
+                return await work.ExecuteInTransactionAsync(ct => repo.SetAccessAsync(actor, target, UserRole.User, false, ct), saved => saved, _ => false);
             }
 
             Assert.Single((await Task.WhenAll(Demote(first.Id, second.Id), Demote(second.Id, first.Id))).Where(saved => saved));
@@ -84,7 +85,7 @@ public class UserRepositoryTests
         inactive.Deactivate();
         users.Add(inactive);
         users.Add(User.CreateMember(key+"c", $"c@{key}.test", key + " Alphabet"));
-        await users.SaveChangesAsync();
+        await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
         var page = await users.SearchAsync(new(key.ToUpperInvariant(), UserSort.Account, true, 2, 1));
         Assert.Equal(3, page.Pagination.Total);
         Assert.Equal(key+"c", Assert.Single(page.Items).GoogleSubject);
@@ -106,7 +107,7 @@ public class UserRepositoryTests
         }
 
         Assert.Equal(new[] { key + "a" }, await MatchingFixtures("OWNER"));
-        Assert.Equal(new[] { key + "b", key + "c" }, await MatchingFixtures("memb"));
+        Assert.Equal(new[] { key + "b", key + "c" }, await MatchingFixtures("user"));
         Assert.Equal(new[] { key + "a", key + "c" }, await MatchingFixtures("active"));
         Assert.Equal(new[] { key + "b" }, await MatchingFixtures("INACTIVE"));
     }
@@ -129,7 +130,7 @@ public class UserRepositoryTests
         member.Deactivate();
         users.Add(member);
         users.Add(other);
-        await users.SaveChangesAsync();
+        await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
         db.ChangeTracker.Clear();
 
         var found = await users.GetByGoogleSubjectAsync(subject);

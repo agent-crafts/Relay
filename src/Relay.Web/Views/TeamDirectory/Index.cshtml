@@ -32,7 +32,7 @@
             </div>
             @if (Model.CanManage)
             {
-                <a class="btn primary studio-add-agent" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus") Add member</a>
+                <a class="btn primary studio-add-agent studio-icon-button" aria-label="Add member" title="Add member" asp-action="MemberForm" data-member-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus")</a>
             }
         </div>
     </div>
@@ -52,7 +52,7 @@
             <div class="td-controls"><button type="button" class="btn" data-td-action="expand">Expand all</button><button type="button" class="btn" data-td-action="collapse">Collapse all</button></div>
         </div>
         <div class="td-canvas" tabindex="0" aria-label="Scrollable organization chart">
-            <div class="td-tree">
+            <div class="td-tree" data-chart-pending>
                 <div class="td-node td-root"><span class="td-avatar" aria-hidden="true">F</span><span><strong>Founder</strong><small>Human · Owner</small></span></div>
                 @if (roots.Count > 0)
                 {
@@ -89,9 +89,10 @@
             <dialog id="member-delete-@member.Id" class="studio-profile-dialog" aria-labelledby="member-delete-title-@member.Id">
                 <form class="studio-form" asp-action="Delete" asp-route-id="@member.Id" method="post" data-agent-save>
                     <div class="studio-dialog-heading"><h2 id="member-delete-title-@member.Id">Delete member?</h2></div>
-                    <div class="studio-delete-message"><p>Delete @member.Name? Members with active reports cannot be deleted.</p></div>
+                    @await Html.PartialAsync("_DeleteConfirmationDetails", ("Removes the team member from the directory. Its record is retained, but it can no longer be edited. Members with active reports cannot be deleted.", member.Name, member.Description, true))
+                    @await Html.PartialAsync("_DeleteNameConfirmation", ($"member-confirmation-{member.Id}", member.Name, "team member"))
                     <div class="studio-footer">
-                        <button type="button" class="btn" data-close-member-dialog autofocus>Cancel</button>
+                        <button type="button" class="btn" data-close-member-dialog>Cancel</button>
                         <button type="submit" class="btn studio-danger"><partial name="_SaveButtonIndicator" /> Delete member</button>
                     </div>
                 </form>

@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#173529" />
     <title>@ViewData["Title"] · Relay</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sign-in.css" asp-append-version="true" />
+    <link rel="manifest" href="~/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="~/images/pwa-192.png" />
+    <script defer src="~/js/pwa.js" asp-append-version="true"></script>
 </head>
 <body>
     <a class="skip" href="#@(ViewData["SkipTarget"] ?? "sign-in")">Skip to content</a>

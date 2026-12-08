@@ -1,3 +1,4 @@
+using Relay.Domain.Extensions;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 
@@ -5,8 +6,8 @@ namespace Relay.Application.Departments.Commands;
 
 public sealed record CreateDepartmentCommand(string Name);
 
-public sealed class CreateDepartmentHandler(IDepartmentRepository departments)
+public sealed class CreateDepartmentHandler(IDepartmentRepository departments, IUnitOfWork work)
 {
     public Task<DepartmentSaveResult> HandleAsync(CreateDepartmentCommand command, CancellationToken token = default) =>
-        departments.CreateAsync(Department.Create(command.Name), token);
+        work.ExecuteAsync(ct => departments.CreateAsync(Department.Create(command.Name), ct), DepartmentSaveResult.Saved, _ => DepartmentSaveResult.Conflict, token);
 }

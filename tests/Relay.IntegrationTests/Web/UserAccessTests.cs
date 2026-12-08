@@ -19,24 +19,31 @@ public class UserAccessTests
 {
     [Theory]
     [InlineData("Guest", "/settings/users", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/Projects", HttpStatusCode.Forbidden)]
+    [InlineData("ProjectManager", "/Projects", HttpStatusCode.OK)]
+    [InlineData("ProjectManager", "/Projects/Profile/22222222-2222-2222-2222-222222222222", HttpStatusCode.NotFound)]
+    [InlineData("ProjectManager", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("ProjectManager", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Owner", "/settings/users", HttpStatusCode.OK)]
     [InlineData("Inactive", "/settings/users", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/Home/Index", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/studio/agents", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/studio/agents", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Inactive", "/studio/agents", HttpStatusCode.Redirect)]
-    [InlineData("Member", "/", HttpStatusCode.OK)]
+    [InlineData("User", "/", HttpStatusCode.OK)]
+    [InlineData("User", "/TeamDirectory", HttpStatusCode.Forbidden)]
     [InlineData("Guest", "/account/login", HttpStatusCode.OK)]
     [InlineData("Guest", "/css/sign-in.css", HttpStatusCode.OK)]
     public async Task Workspace_enforces_local_account_and_role(string scenario, string path, HttpStatusCode expected)
     {
         var account = scenario == "Owner" ? User.CreateOwner("owner", "owner@example.org", "riley deVries") : User.CreateMember("member", "member@example.org");
+        if (scenario == "ProjectManager") typeof(User).GetField("<Role>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(account, UserRole.ProjectManager);
         if (scenario == "Inactive") account.Deactivate();
         if (scenario == "Owner") account.SyncGoogleProfile(account.GoogleSubject, account.Email, account.DisplayName, "https://lh3.googleusercontent.com/directory-avatar");
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.ConfigureServices(services => services.AddScoped<IUserRepository>(_ => new DirectoryStub(account))));
+            builder.ConfigureServices(services => { services.AddScoped<IProjectRepository, TestProjects>(); services.AddScoped<ITeamDirectoryRepository, TestTeamDirectory>(); services.AddScoped<IUserRepository>(_ => new DirectoryStub(account)); }));
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
         if (scenario != "Guest")
         {
@@ -60,7 +67,15 @@ public class UserAccessTests
             Assert.Equal(HttpStatusCode.Forbidden, rejectedPost.StatusCode);
             Assert.Contains("Access denied", await rejectedPost.Content.ReadAsStringAsync());
         }
-        if (expected == HttpStatusCode.OK && (scenario == "Member" || scenario == "Owner"))
+        if (scenario == "ProjectManager" && expected == HttpStatusCode.OK)
+        {
+            var html = await response.Content.ReadAsStringAsync();
+            Assert.Contains("Test project", html);
+            Assert.Contains("project-management-heading", html);
+            Assert.DoesNotContain("id=\"project-create\"", html);
+            Assert.DoesNotContain("id=\"agent-studio-heading\"", html);
+        }
+        if (expected == HttpStatusCode.OK && (scenario == "User" || scenario == "Owner"))
         {
             var html = await response.Content.ReadAsStringAsync();
             var sidebar = html.Split("</aside>", 2);
@@ -78,7 +93,7 @@ public class UserAccessTests
         }
         if (scenario == "Owner" && expected == HttpStatusCode.OK)
             Assert.Contains("src=\"https://lh3.googleusercontent.com/test-avatar\"", await response.Content.ReadAsStringAsync());
-        if (scenario == "Member" && expected == HttpStatusCode.OK)
+        if (scenario == "User" && expected == HttpStatusCode.OK)
         {
             var html = await response.Content.ReadAsStringAsync();
             Assert.Matches(@"class=""avatar user-avatar""[^>]*>\s*RT\s*</span>", html);
@@ -121,14 +136,14 @@ public class UserAccessTests
     }
 
     [Theory]
-    [InlineData("Member", "status", "Account access saved.")]
+    [InlineData("User", "status", "Account access saved.")]
     [InlineData("Owner", "alert", "Owners must be active.")]
     public async Task Saving_access_renders_a_one_time_toast(string requestedRole, string toastRole, string message)
     {
         var owner = User.CreateOwner("owner", "owner@example.org");
         var member = User.CreateMember("member", "member@example.org", "Demo Member");
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.ConfigureServices(services => services.AddScoped<IUserRepository>(_ => new DirectoryStub(owner, member))));
+            builder.ConfigureServices(services => { services.AddScoped<IProjectRepository, TestProjects>(); services.AddScoped<IUnitOfWork, TestUnitOfWork>(); services.AddScoped<IUserRepository>(_ => new DirectoryStub(owner, member)); }));
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
         const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
         var options = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(scheme);
@@ -155,7 +170,7 @@ public class UserAccessTests
     internal sealed class DirectoryStub(User user, User? member = null) : IUserRepository
     {
         public Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken token = default) =>
-            Task.FromResult(ownerId == user.Id && userId == member?.Id && role == UserRole.Member && !active);
+            Task.FromResult(ownerId == user.Id && userId == member?.Id && role == UserRole.User && !active);
         public Task<PagedResult<User>> SearchAsync(UserDirectoryQuery query, CancellationToken token = default)
         {
             Assert.Equal(10, query.PageSize);

@@ -55,8 +55,17 @@
     observer.observe(canvas);
     tree.querySelectorAll('.td-member-card, .td-department, .td-root').forEach(node => observer.observe(node));
     window.addEventListener('resize', scheduleEdges);
-    document.fonts?.ready.then(scheduleEdges);
     setZoom(zoom);
+    async function revealChart() {
+        try {
+            await document.fonts?.ready;
+            if (frame) cancelAnimationFrame(frame);
+            drawEdges();
+        } finally {
+            tree.removeAttribute('data-chart-pending');
+        }
+    }
+    revealChart();
     function setExpanded(button, expanded) {
         button.setAttribute('aria-expanded', String(expanded));
         document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;

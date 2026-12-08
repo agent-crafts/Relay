@@ -12,5 +12,4 @@ public interface IGenericRepository<TEntity> where TEntity : Base
     void Add(TEntity entity);
     void Update(TEntity entity);
     void Remove(TEntity entity);
-    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

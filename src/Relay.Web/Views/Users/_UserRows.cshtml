@@ -25,7 +25,8 @@
         else
         {
             <td class="@cell"><select class="access-select" form="@formId" name="role" aria-label="Role for @user.DisplayName">
-                <option value="Member" selected="@(user.Role == UserRole.Member)">Member</option>
+                <option value="User" selected="@(user.Role == UserRole.User)">User</option>
+                <option value="ProjectManager" selected="@(user.Role == UserRole.ProjectManager)">Project Manager</option>
                 <option value="Owner" selected="@(user.Role == UserRole.Owner)">Owner</option>
             </select></td>
             <td class="@cell"><select class="access-select" form="@formId" name="active" aria-label="Status for @user.DisplayName">

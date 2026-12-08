@@ -1,7 +1,6 @@
 using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Npgsql;
 using Z.EntityFramework.Plus;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
@@ -25,44 +24,40 @@ internal sealed class UserRepository : GenericRepository<User>, IUserRepository
         if (current is not null && current.GetDbTransaction().IsolationLevel != IsolationLevel.Serializable)
             throw new InvalidOperationException("Updating user access requires a serializable transaction.");
 
-        // Prevent concurrent owners from demoting each other based on the same snapshot.
-        await using var transaction = current is null
-            ? await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
-            : null;
-        try
-        {
-            var now = DateTimeOffset.UtcNow;
+        if (current is null) throw new InvalidOperationException("A command transaction is required.");
+        var now = DateTimeOffset.UtcNow;
             var updated = await context.Users
                 .Where(user => user.Id == userId && context.Users.Any(owner =>
                     owner.Id == ownerId && owner.Role == UserRole.Owner && owner.IsActive))
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(user => user.Role, role)
                     .SetProperty(user => user.IsActive, active)
-                    .SetProperty(user => user.UpdatedAtUtc, now), cancellationToken);
-            if (transaction is not null) await transaction.CommitAsync(cancellationToken);
-            return updated == 1;
-        }
-        catch (PostgresException ex) when (transaction is not null && ex.SqlState == PostgresErrorCodes.SerializationFailure)
-        {
-            return false;
-        }
+                    .SetProperty(user => user.UpdatedAtUtc, now)
+                    .SetProperty(user => user.UpdatedBy, (Guid?)ownerId), cancellationToken);
+        return updated == 1;
     }
 
     public async Task<PagedResult<User>> SearchAsync(UserDirectoryQuery request, CancellationToken cancellationToken = default)
     {
         var query = context.Users.AsNoTracking();
+        if (request.UnassignedToProjectId is Guid projectId)
+            query = query.Where(u => !context.ProjectMembers.Any(m => m.ProjectId == projectId && m.UserId == u.Id));
         if (request.Search.Length > 0)
         {
             var term = request.Search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = $"%{term}%";
             var owner = nameof(UserRole.Owner).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
-            var member = nameof(UserRole.Member).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var manager = nameof(UserRole.ProjectManager).Contains(request.Search, StringComparison.OrdinalIgnoreCase) || "Project Manager".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
+            var member = nameof(UserRole.User).Contains(request.Search, StringComparison.OrdinalIgnoreCase);
             // A complete status label wins over a substring match ("Active" is part of "Inactive").
             var active = "Active".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
             var inactive = !request.Search.Equals("Active", StringComparison.OrdinalIgnoreCase) &&
                 "Inactive".Contains(request.Search, StringComparison.OrdinalIgnoreCase);
-            query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
-                (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.Member) ||
+            if (request.UnassignedToProjectId.HasValue)
+                query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\"));
+            else
+                query = query.Where(u => EF.Functions.ILike(u.DisplayName, pattern, "\\") || EF.Functions.ILike(u.Email, pattern, "\\") ||
+                (owner && u.Role == UserRole.Owner) || (member && u.Role == UserRole.User) || (manager && u.Role == UserRole.ProjectManager) ||
                 (active && u.IsActive) || (inactive && !u.IsActive));
         }
 

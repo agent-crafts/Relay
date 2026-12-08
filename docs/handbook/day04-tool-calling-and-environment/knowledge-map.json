@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "day": 4,
+  "title": "Tool Calling And Environment",
+  "groups": [
+    {
+      "id": "group0",
+      "title": "Environment and discovery",
+      "concepts": [
+        {
+          "id": "concept0",
+          "title": "Agent environment",
+          "definition": "External systems and interfaces for observations and actions.",
+          "example": "Inspect repository and CI evidence.",
+          "source": {
+            "file": "README.md",
+            "anchor": "agent-environment"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept1",
+          "title": "Tool anatomy",
+          "definition": "Callable capability with metadata, implementation and result.",
+          "example": "Expose an issue-reading function.",
+          "source": {
+            "file": "README.md",
+            "anchor": "agent-tools-and-their-anatomy"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept2",
+          "title": "Tool classification",
+          "definition": "Categorizes capabilities by effect and risk.",
+          "example": "Distinguish reads from deployment.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-classification"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept3",
+          "title": "Discovery",
+          "definition": "Identifies available capabilities and metadata.",
+          "example": "Find relevant read tools.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-discovery"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept4",
+          "title": "Selection",
+          "definition": "Chooses a suitable available capability.",
+          "example": "Combine model proposals with policy filters.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-selection"
+          },
+          "status": "theory"
+        }
+      ]
+    },
+    {
+      "id": "group1",
+      "title": "Execution and contracts",
+      "concepts": [
+        {
+          "id": "concept5",
+          "title": "Tool calling",
+          "definition": "Model proposes a structured invocation; host executes it.",
+          "example": "Validate a requested issue read.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-calling-versus-tool-execution"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept6",
+          "title": "Tool lifecycle",
+          "definition": "Bounded cycle of requests, validation, execution and observations.",
+          "example": "Return actual issue data to the model.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-calling-lifecycle"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept7",
+          "title": "Tool contract",
+          "definition": "Defines inputs, outputs and execution constraints.",
+          "example": "Validate schema and authorization independently.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-contract"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept8",
+          "title": "Invocation pipeline",
+          "definition": "Trusted host resolves, binds and invokes capabilities.",
+          "example": "Record requested and executed separately.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-invocation-and-execution-host"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept9",
+          "title": "Native function",
+          "definition": "Host-language function exposed as an AI capability.",
+          "example": "Wrap a C# method with AIFunctionFactory.",
+          "source": {
+            "file": "README.md",
+            "anchor": "native-function-anatomy--framework-deep-dive"
+          },
+          "status": "theory"
+        }
+      ]
+    },
+    {
+      "id": "group2",
+      "title": "External integration",
+      "concepts": [
+        {
+          "id": "concept10",
+          "title": "MCP",
+          "definition": "Protocol for connecting AI applications to external capability providers.",
+          "example": "Discover GitHub capabilities through MCP.",
+          "source": {
+            "file": "README.md",
+            "anchor": "business-motivation-and-definition"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept11",
+          "title": "Authorization",
+          "definition": "Discovery and valid arguments do not grant permission.",
+          "example": "Filter and authorize every invocation.",
+          "source": {
+            "file": "README.md",
+            "anchor": "filtering-discovered-mcp-capabilities"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept12",
+          "title": "Fail closed",
+          "definition": "Deny or suspend when authorization cannot be established.",
+          "example": "Do not execute a write after policy timeout.",
+          "source": {
+            "file": "README.md",
+            "anchor": "authorization-service-unavailable"
+          },
+          "status": "theory"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "concept0",
+      "to": "concept1",
+      "type": "exposes"
+    },
+    {
+      "from": "concept3",
+      "to": "concept4",
+      "type": "informs"
+    },
+    {
+      "from": "concept4",
+      "to": "concept5",
+      "type": "proposes"
+    },
+    {
+      "from": "concept5",
+      "to": "concept6",
+      "type": "starts"
+    },
+    {
+      "from": "concept7",
+      "to": "concept8",
+      "type": "constrains"
+    },
+    {
+      "from": "concept8",
+      "to": "concept9",
+      "type": "invokes"
+    },
+    {
+      "from": "concept10",
+      "to": "concept3",
+      "type": "supports"
+    },
+    {
+      "from": "concept11",
+      "to": "concept12",
+      "type": "requires"
+    }
+  ],
+  "visuals": [
+    {
+      "file": "images/day4-environment.svg",
+      "concepts": [
+        "concept0"
+      ],
+      "alt": "day4 environment"
+    },
+    {
+      "file": "images/day4-tool-loop.svg",
+      "concepts": [
+        "concept6"
+      ],
+      "alt": "day4 tool loop"
+    },
+    {
+      "file": "images/day4-selection.svg",
+      "concepts": [
+        "concept4"
+      ],
+      "alt": "day4 selection"
+    },
+    {
+      "file": "images/day4-validation.svg",
+      "concepts": [
+        "concept7"
+      ],
+      "alt": "day4 validation"
+    },
+    {
+      "file": "images/day4-invocation.svg",
+      "concepts": [
+        "concept8"
+      ],
+      "alt": "day4 invocation"
+    },
+    {
+      "file": "images/day4-mcp-architecture.svg",
+      "concepts": [
+        "concept10"
+      ],
+      "alt": "day4 mcp architecture"
+    }
+  ]
+}

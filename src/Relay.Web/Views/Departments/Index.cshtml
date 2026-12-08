@@ -10,7 +10,7 @@
                     <p class="studio-roster-description">Manage your engineering departments.</p>
                 </div>
             </div>
-            <button class="btn primary studio-add-agent" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus") Add department</button>
+            <button class="btn primary studio-add-agent studio-icon-button" aria-label="Add department" title="Add department" type="button" data-department-dialog="department-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus")</button>
         </div>
     </div>
     @if (TempData["DepartmentNotice"] is string notice)
@@ -30,7 +30,7 @@
     {
         <section class="studio-roster" aria-labelledby="department-roster-heading">
             <div class="studio-group-heading">
-                <h2 id="department-roster-heading">Workspace departments</h2>
+                <h2 id="department-roster-heading">Workspace Departments</h2>
                 <div class="studio-roster-controls"><span>@Model.Count departments</span></div>
             </div>
             <ul class="studio-card-grid" role="list">
@@ -85,9 +85,10 @@
     <dialog class="studio-profile-dialog" id="department-delete-@department.Id" aria-labelledby="department-delete-title-@department.Id">
         <form class="studio-form" asp-action="Delete" asp-route-id="@department.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="department-delete-title-@department.Id">Delete department?</h2></div>
-            <div class="studio-delete-message"><p>Delete @department.Name? Departments with active members cannot be deleted.</p></div>
+            @await Html.PartialAsync("_DeleteConfirmationDetails", ("Removes the department from the directory. Its record is retained, but it can no longer be edited. Departments with active members cannot be deleted.", department.Name, (string?)null, false))
+                    @await Html.PartialAsync("_DeleteNameConfirmation", ($"department-confirmation-{department.Id}", department.Name, "department"))
             <div class="studio-footer">
-                <button type="button" class="btn" data-close-department-dialog autofocus>Cancel</button>
+                <button type="button" class="btn" data-close-department-dialog>Cancel</button>
                 <button type="submit" class="btn studio-danger">
                     <partial name="_SaveButtonIndicator" />
                     Delete department

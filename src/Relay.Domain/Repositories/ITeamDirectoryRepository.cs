@@ -3,7 +3,7 @@ using Relay.Domain.Entities;
 
 namespace Relay.Domain.Repositories;
 
-public interface ITeamDirectoryRepository
+public interface ITeamDirectoryRepository : IGenericRepository<TeamMember>
 {
     Task<string?> GetAdditionalInstructionsAsync(Guid id, CancellationToken token);
     Task<TeamDirectoryResult> ListAsync(CancellationToken token);
@@ -17,5 +17,5 @@ public sealed record TeamMemberSummary(Guid Id, string Name, string Icon, string
     Guid AgentId, Guid DepartmentId, Guid? ReportsToId, TeamMemberStatus Status);
 public sealed record TeamDirectoryResult(IReadOnlyList<DepartmentSummary> Departments, IReadOnlyList<TeamMemberSummary> Members);
 
-public enum TeamMemberSaveResult { Saved, NotFound, InvalidAgent, InvalidDepartment, InvalidReportingLine, HasReports, Conflict }
+public enum TeamMemberSaveResult { Saved, NotFound, InvalidAgent, InvalidDepartment, InvalidReportingLine, HasReports, Conflict, ConfirmationMismatch }
 

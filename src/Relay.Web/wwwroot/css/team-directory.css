@@ -176,3 +176,6 @@
 .td-member-action-delete { color: #dc2626; }
 .td-member-action-delete:hover { color: #991b1b; }
 .td-member-action:focus-visible { outline: 2px solid #dfab36; outline-offset: 3px; border-radius: 2px; }
+
+/* Preserve layout measurements while the initial connections are drawn. */
+.td-tree[data-chart-pending] { visibility: hidden; }

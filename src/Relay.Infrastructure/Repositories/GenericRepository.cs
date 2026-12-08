@@ -11,7 +11,7 @@ internal class GenericRepository<TEntity>(RelayDbContext context) : IGenericRepo
 {
     private readonly DbSet<TEntity> entities = context.Set<TEntity>();
 
-    public Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+    public virtual Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
         entities.FindAsync([id], cancellationToken).AsTask();
 
     public Task<TEntity?> SingleOrDefaultAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default) =>
@@ -27,5 +27,4 @@ internal class GenericRepository<TEntity>(RelayDbContext context) : IGenericRepo
     public void Add(TEntity entity) => entities.Add(entity);
     public void Update(TEntity entity) => entities.Update(entity);
     public void Remove(TEntity entity) => entities.Remove(entity);
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => context.SaveChangesAsync(cancellationToken);
 }

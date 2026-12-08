@@ -26,7 +26,7 @@ public sealed class User : Base
     public bool IsActive { get; private set; } = true;
 
     public static User CreateMember(string googleSubject, string email, string? displayName = null) =>
-        new(googleSubject, email, displayName, UserRole.Member);
+        new(googleSubject, email, displayName, UserRole.User);
 
     // For explicit workspace provisioning, never automatic first-login registration.
     public static User CreateOwner(string googleSubject, string email, string? displayName = null) =>

@@ -9,7 +9,7 @@ using Relay.Web.ViewModels;
 
 namespace Relay.Web.Controllers;
 
-[Authorize]
+[Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
 [AutoValidateAntiforgeryToken]
 public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, ListAgentsHandler agents) : Controller
 {
@@ -17,13 +17,13 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     public async Task<IActionResult> Index([FromServices] IAuthorizationService authorization,
         CancellationToken token)
     {
-        var canManage = (await authorization.AuthorizeAsync(User, RelayAuthentication.OwnerPolicy)).Succeeded;
+        var canManage = (await authorization.AuthorizeAsync(User, RelayAuthentication.TeamDirectoryPolicy)).Succeeded;
         var result = await directory.HandleAsync(token);
         return View(new TeamDirectoryPage(result, canManage));
     }
 
     [HttpGet]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    [Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
     public async Task<IActionResult> MemberForm(Guid? id, CancellationToken token)
     {
         var result = await directory.HandleAsync(token);
@@ -53,14 +53,14 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     }
 
     [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    [Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
     public Task<IActionResult> Create([FromForm] TeamMemberForm form,
         [FromServices] CreateTeamMemberHandler handler, CancellationToken token) =>
         SaveAsync(null, form, () => handler.HandleAsync(new(form.Name, form.Icon, form.JobTitle,
             form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    [Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
     public Task<IActionResult> Edit(Guid id, [FromForm] TeamMemberForm form,
         [FromServices] UpdateTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) :
@@ -68,14 +68,13 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
                 form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
-    public async Task<IActionResult> Delete(Guid id,
+    [Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
+    public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName,
         [FromServices] DeleteTeamMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id), token));
+        id == Guid.Empty ? BadRequest() : Result(await handler.HandleAsync(new(id, confirmationName), token));
 
     private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
     {
-        if (!Relay.Domain.Entities.TeamMemberAvatars.IsValid(form.Icon)) ModelState.AddModelError(nameof(form.Icon), "Select an avatar.");
         if (form.AgentId == Guid.Empty) ModelState.AddModelError(nameof(form.AgentId), "Select an agent.");
         if (form.DepartmentId == Guid.Empty) ModelState.AddModelError(nameof(form.DepartmentId), "Select a department.");
         if (!ModelState.IsValid) return await InvalidMemberFormAsync(id, form, token);
@@ -110,6 +109,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     private static string MemberError(TeamMemberSaveResult result) => result switch
     {
+        TeamMemberSaveResult.ConfirmationMismatch => "The name must match exactly.",
         TeamMemberSaveResult.NotFound => "Team member not found.",
         TeamMemberSaveResult.InvalidAgent => "Select an available agent.",
         TeamMemberSaveResult.InvalidDepartment => "Select an active department.",

@@ -1,13 +1,18 @@
 'use strict';
 const menu = document.getElementById('menu');
 const sidebar = document.getElementById('sidebar');
+const sidebarClose = document.getElementById('sidebar-close');
+const shell = document.querySelector('.shell');
 const mobile = window.matchMedia('(max-width: 720px)');
 function setNavigation(open) {
     document.body.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
     sidebar.inert = mobile.matches && !open;
+    shell.inert = mobile.matches && open;
+    if (mobile.matches && open) sidebarClose.focus();
 }
 menu.addEventListener('click', () => setNavigation(menu.getAttribute('aria-expanded') !== 'true'));
+sidebarClose.addEventListener('click', () => { setNavigation(false); menu.focus(); });
 sidebar.addEventListener('click', event => { if (event.target.closest('a')) setNavigation(false); });
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !document.querySelector('dialog[open]') && document.body.classList.contains('open')) {
@@ -64,4 +69,9 @@ document.querySelectorAll('[data-toast], [data-access-toast], [data-agent-toast]
     if (!toast.classList.contains('toast-error')) window.setTimeout(() => {
         if (!toast.contains(document.activeElement)) toast.remove();
     }, 5000);
+});
+
+const projectSelector = document.getElementById('sidebar-project');
+projectSelector?.addEventListener('change', () => {
+    if (projectSelector.value) projectSelector.form.requestSubmit();
 });
