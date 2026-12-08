@@ -27,7 +27,7 @@ Follow existing feature conventions, dependency injection, nullable reference ty
 
 ## UI
 
-For every UI or UX change, use the `ui-ux-pro-max` skill before designing or implementing the change, and apply its guidance within Relay's existing design system. If the skill is unavailable, report the blocker before proceeding.
+For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within Relay's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
 
 Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to Relay product UI.
 
@@ -67,3 +67,24 @@ For documentation-only changes, review accuracy, links and the diff; a runtime b
 5. Update relevant authoritative documentation when behavior or decisions change. Do not duplicate requirements in multiple documents or create tracking issues/boards without an agreed workflow.
 
 Write repository documentation, code-facing content and PRs in English. Distinguish implemented behavior, proposed requirements, and prototype behavior. A merged PR is not proof of deployment or release.
+
+## Native tools
+
+Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
+
+Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application native tool implementations in `Tools/Native`, grouped by business capability (for example, `AgentManagement`). Keep centralized tool permissions in `Tools/ToolPermissions.cs`, shared across tool categories. Reuse existing application use cases; do not duplicate business logic in tool adapters.
+
+### Native tool naming convention
+
+Name each native tool provider after its business operation: `<Verb><Resource>Tool` in PascalCase, with a corresponding stable lower snake_case tool identifier. Use List for collections, Get for a single resource, Create/Update/Delete for mutations, and a precise domain verb for other actions. Use plural resources for collection operations and singular resources for individual operations. Avoid generic provider names that hide the operation.
+
+| Operation | Provider class | Tool identifier |
+| --- | --- | --- |
+| Read collection | ListEngineeringAgentsTool | list_engineering_agents |
+| Read individual | GetAgentProfileTool | get_agent_profile |
+| Create | CreateAgentDraftTool | create_agent_draft |
+| Update | UpdateAgentDraftTool | update_agent_draft |
+| Delete | DeleteAgentTool | delete_agent |
+| Business action | ActivateAgentVersionTool | activate_agent_version |
+
+Examples other than ListEngineeringAgentsTool are naming examples, not approved or implemented capabilities. Match the file name to the provider class. Define the identifier once as a ToolName constant on the provider; reuse it in GetDefinition and permission mappings. Do not duplicate production identifier literals. Keep names and descriptions aligned with actual behavior; naming alone does not establish read-only semantics or authorization. Treat identifier changes as contract changes and update consumers, permissions, tests and documentation together. Do not rename published identifiers without reviewing compatibility.

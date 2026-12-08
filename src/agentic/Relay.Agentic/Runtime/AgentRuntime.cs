@@ -2,6 +2,7 @@ using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
+using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Runtime;
 
@@ -18,6 +19,8 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
+        var tools = ToolResolver.Resolve(request.Tools);
+
         var client = _chatClientFactory.Create(request.Agent.Model);
 
         var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -26,7 +29,8 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
             ChatOptions = new ChatOptions
             {
                 Instructions = request.Agent.Instructions,
-                Temperature = request.Agent.Temperature
+                Temperature = request.Agent.Temperature,
+                Tools = tools.Count == 0 ? null : tools.ToList()
             }
         });
 

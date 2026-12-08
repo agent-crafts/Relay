@@ -9,6 +9,6 @@ public interface IAgentRepository : IGenericRepository<Agent>
     Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token);
 }
 
-public sealed record AgentSummary(Guid Id, string Name, AgentRole Role, AgentStatus Status, int? ActiveVersionNumber, string? ActiveModel);
+public sealed record AgentSummary(Guid Id, string Name, AgentRole Role, AgentStatus Status, int? ActiveVersionNumber, string? ActiveModel, string? Description = null);
 
 public enum AgentSaveResult { Saved, NotFound, DuplicateName, Conflict, InvalidTransition, ConfirmationMismatch }

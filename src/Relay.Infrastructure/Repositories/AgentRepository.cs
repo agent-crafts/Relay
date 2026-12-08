@@ -12,7 +12,7 @@ internal sealed class AgentRepository(RelayDbContext context) : GenericRepositor
         await context.Agents.AsNoTracking().OrderBy(a => a.Name).ThenBy(a => a.Id)
             .Select(a => new AgentSummary(a.Id, a.Name, a.Role, a.Status,
                 a.Versions.Where(v => v.Status == AgentVersionStatus.Active).Select(v => (int?)v.VersionNumber).FirstOrDefault(),
-                a.Versions.Where(v => v.Status == AgentVersionStatus.Active).Select(v => v.Model).FirstOrDefault()))
+                a.Versions.Where(v => v.Status == AgentVersionStatus.Active).Select(v => v.Model).FirstOrDefault(), a.Description))
             .ToListAsync(token);
 
     public override Task<Agent?> GetByIdAsync(Guid id, CancellationToken token = default) =>

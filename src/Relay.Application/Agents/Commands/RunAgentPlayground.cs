@@ -2,14 +2,17 @@ using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Playground;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
+using Relay.Application.Tools;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
 
 public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Output = null, Guid? ActiveVersionId = null);
 
-public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime)
+public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime,
+    IEnumerable<INativeToolDefinition> nativeTools)
 {
     public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)
     {
@@ -36,8 +39,14 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
+        IReadOnlyList<ToolDefinition> tools = ToolPermissions.HasPermissions(agent.Role)
+            ? nativeTools.Select(tool => tool.GetDefinition())
+                .Where(tool => ToolPermissions.IsAllowed(agent.Role, tool.Name))
+                .ToArray()
+            : [];
+
         var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, instructions,
-            version.Model, (float)version.Temperature), prompt, history), token);
+            version.Model, (float)version.Temperature), prompt, history, tools), token);
 
         return new(PlaygroundResultStatus.Completed, result.Output, version.Id);
     }

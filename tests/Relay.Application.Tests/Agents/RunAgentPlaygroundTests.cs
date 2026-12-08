@@ -1,0 +1,87 @@
+using System.Linq.Expressions;
+using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Tools;
+using Relay.Application.Agents.Commands;
+using Relay.Application.Agents.Enums;
+using Relay.Application.Agents.Queries;
+using Relay.Domain.Entities;
+using Relay.Domain.Enums;
+using Relay.Domain.Repositories;
+
+namespace Relay.Application.Tests.Agents;
+
+public class RunAgentPlaygroundTests
+{
+    [Theory]
+    [InlineData(AgentRole.Architect, true)]
+    [InlineData(AgentRole.Coder, false)]
+    [InlineData(AgentRole.Reviewer, false)]
+    [InlineData(AgentRole.Qa, false)]
+    [InlineData(AgentRole.Researcher, false)]
+    [InlineData(AgentRole.Docs, false)]
+    [InlineData(AgentRole.DevOps, false)]
+    [InlineData(AgentRole.Planner, false)]
+    public async Task Only_architects_receive_the_explicitly_allowed_tool(AgentRole role, bool allowed)
+    {
+        var agent = Agent.Create("Test agent", role, null);
+        agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
+        var runtime = new CapturingRuntime();
+        var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")]);
+
+        var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
+
+        Assert.Equal(PlaygroundResultStatus.Completed, result.Status);
+        var request = Assert.IsType<AgentRunRequest>(runtime.Request);
+        if (allowed)
+            Assert.Equal("list_engineering_agents", Assert.Single(request.Tools!).Name);
+        else
+            Assert.Empty(request.Tools!);
+    }
+
+    [Fact]
+    public async Task Disabled_architect_cannot_run()
+    {
+        var agent = Agent.Create("Test architect", AgentRole.Architect, null);
+        agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
+        agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
+        var runtime = new CapturingRuntime();
+        var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
+            [new TestTool("list_engineering_agents")]);
+
+        var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
+
+        Assert.Equal(PlaygroundResultStatus.Unavailable, result.Status);
+        Assert.Null(runtime.Request);
+    }
+
+    private sealed class TestTool(string name) : INativeToolDefinition
+    {
+        public NativeToolDefinition GetDefinition() => new(name, "Test tool", (Func<string>)(() => "test"));
+    }
+
+    private sealed class CapturingRuntime : IAgentRuntime
+    {
+        public AgentRunRequest? Request { get; private set; }
+
+        public Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+        {
+            Request = request;
+            return Task.FromResult(new AgentRunResult("Test output"));
+        }
+    }
+
+    private sealed class TestRepository(Agent agent) : IAgentRepository
+    {
+        public Task<Agent?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+            Task.FromResult<Agent?>(agent.Id == id ? agent : null);
+
+        public Task<IReadOnlyList<AgentSummary>> ListAsync(CancellationToken token) => throw new NotSupportedException();
+        public Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token) => throw new NotSupportedException();
+        public Task<Agent?> SingleOrDefaultAsync(Expression<Func<Agent, bool>> predicate, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Agent>> ListAsync(int skip = 0, int take = 50, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public void Add(Agent entity) => throw new NotSupportedException();
+        public void Update(Agent entity) => throw new NotSupportedException();
+        public void Remove(Agent entity) => throw new NotSupportedException();
+    }
+}

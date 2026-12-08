@@ -1,4 +1,9 @@
+using Relay.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
+using Relay.Domain.Services;
+using Relay.Application.Services;
+using Relay.Agentic.Abstractions.Tools;
+using Relay.Application.Tools.Native;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;
 using Relay.Application.TeamDirectory.Queries;
@@ -16,8 +21,10 @@ namespace Relay.Application;
 public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services) =>
-        services.AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
+        services.AddSingleton<IConfigService, ConfigService>()
+            .AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
+            .AddScoped<INativeToolDefinition, ListEngineeringAgentsTool>()
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()

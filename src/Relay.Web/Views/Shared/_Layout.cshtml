@@ -76,6 +76,15 @@
             <a asp-controller="TeamDirectory" asp-action="Index" class="@navLink" aria-current="@(isTeamDirectory ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Team directory</span></a>
             }
         </nav>
+        @if (canManageTeam)
+        {
+            <div class="pt-[12px]">
+                <div id="project-management-heading" class="navlabel">PROJECT MANAGEMENT</div>
+                <nav aria-labelledby="project-management-heading">
+                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
+                </nav>
+            </div>
+        }
         @if (User.IsInRole("Owner"))
         {
             <div class="pt-[12px]">
@@ -83,15 +92,6 @@
                 <nav aria-labelledby="agent-studio-heading">
                     <a asp-controller="Agents" asp-action="Index" class="@navLink" aria-current="@(isAgents ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "agents")<span>Agents</span></a>
                     <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", "tools")<span>Tools</span></span>
-                </nav>
-            </div>
-        }
-        @if (canManageTeam)
-        {
-            <div class="pt-[12px]">
-                <div id="project-management-heading" class="navlabel">PROJECT MANAGEMENT</div>
-                <nav aria-labelledby="project-management-heading">
-                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
                 </nav>
             </div>
         }
