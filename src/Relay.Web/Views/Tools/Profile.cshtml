@@ -1,5 +1,6 @@
 @model Relay.Application.Tools.Queries.ToolSummary
 @{
+    var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
 }
@@ -7,7 +8,7 @@
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
             <div class="studio-person">
-                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
                 <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
             </div>
             <span class="studio-pill" data-status="@Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
