@@ -55,6 +55,8 @@
                     { <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div> }
                 </dl>
             </section>
+            @if (User.IsInRole("Owner"))
+            {
             <section class="panel studio-profile-panel" aria-labelledby="manage-heading">
                 <h2 id="manage-heading">Manage project</h2>
                 <div class="studio-profile-management"><div>
@@ -62,6 +64,7 @@
                     <button class="btn studio-danger-link" type="button" data-project-dialog="project-delete-@project.Id" aria-haspopup="dialog">Delete project</button>
                 </div></div>
             </section>
+            }
         </div>
     </div>
     @foreach (var member in Model.Members)
@@ -141,6 +144,8 @@
             </div>
         </form>
     </dialog>
+    @if (User.IsInRole("Owner"))
+    {
     <dialog class="studio-profile-dialog" id="project-delete-@project.Id" aria-labelledby="project-delete-title-@project.Id">
         <form class="studio-form" asp-action="Delete" asp-route-id="@project.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="project-delete-title-@project.Id">Delete project?</h2></div>
@@ -155,6 +160,7 @@
             </div>
         </form>
     </dialog>
+    }
 </section>
 @section Scripts {
     <script defer src="~/js/projects.js" asp-append-version="true"></script>

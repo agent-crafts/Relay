@@ -93,6 +93,15 @@
                 </nav>
             </div>
         }
+        @if (User.IsInRole("ProjectManager"))
+        {
+            <div class="pt-[12px]">
+                <div id="project-management-heading" class="navlabel">PROJECT MANAGEMENT</div>
+                <nav aria-labelledby="project-management-heading">
+                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
+                </nav>
+            </div>
+        }
         <div class="sidefoot">
             <div class="identity">
                 <partial name="_UserAvatar" model="@Relay.Web.ViewModels.AvatarViewModel.FromSession(User)" />

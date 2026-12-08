@@ -10,7 +10,10 @@
                     <p class="studio-roster-description">Manage projects and their assigned members.</p>
                 </div>
             </div>
+            @if (User.IsInRole("Owner"))
+            {
             <button class="btn primary studio-add-agent studio-icon-button" aria-label="Add project" title="Add project" type="button" data-project-dialog="project-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus")</button>
+            }
         </div>
     </div>
     @if (TempData["ProjectNotice"] is string notice)
@@ -23,7 +26,7 @@
         <div class="panel studio-empty">
             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "overview")</span>
             <h2>No projects yet</h2>
-            <p>Add a project to organize your engineering work.</p>
+            <p>@(User.IsInRole("Owner") ? "Add a project to organize your engineering work." : "No projects have been assigned to you.")</p>
         </div>
     }
     else
@@ -53,6 +56,8 @@
             </ul>
         </section>
     }
+@if (User.IsInRole("Owner"))
+{
 <dialog class="studio-profile-dialog" id="project-create" aria-labelledby="project-create-title">
     <form class="studio-form" asp-action="Create" method="post" data-agent-save>
         <div class="studio-dialog-heading"><h2 id="project-create-title">Add project</h2></div>
@@ -66,6 +71,7 @@
         </div>
     </form>
 </dialog>
+}
 </section>
 @section Scripts {
     <script defer src="~/js/projects.js" asp-append-version="true"></script>
