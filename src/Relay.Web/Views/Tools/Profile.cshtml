@@ -45,12 +45,7 @@
             <dl class="studio-metadata">
                 <div><dt>Identifier</dt><dd><code>@Model.Name</code></dd></div>
                 <div><dt>Provider</dt><dd>@Model.Type</dd></div>
-                <div><dt>Status</dt><dd>@Model.Status</dd></div>
             </dl>
-            <div class="tool-profile-description">
-                <h2>Description</h2>
-                <p class="studio-profile-description">@Model.Description</p>
-            </div>
         </section>
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <div class="studio-profile-panel-heading">
@@ -81,6 +76,17 @@
         </section>
         </div>
         <div class="studio-profile-stack">
+        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p class="studio-profile-description">@Model.Description</p>
+            <dl class="studio-metadata">
+                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                @if (Model.UpdatedAtUtc is { } updated)
+                {
+                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
+                }
+            </dl>
+        </section>
         <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="user-permissions-heading">Permissions</h2>
