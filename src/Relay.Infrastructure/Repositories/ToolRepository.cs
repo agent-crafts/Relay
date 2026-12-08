@@ -8,9 +8,9 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class ToolRepository(RelayDbContext context) : GenericRepository<Tool>(context), IToolRepository
 {
-    public async Task<IReadOnlyList<string>> ListAllowedNamesAsync(AgentRole role, ToolType type, CancellationToken token = default) =>
+    public async Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, ToolType type, CancellationToken token = default) =>
         await context.Tools
-            .Where(t => t.Type == type && t.Status == ToolStatus.Active && t.Permissions.Any(p => p.Role == role))
+            .Where(t => t.Type == type && t.Status == ToolStatus.Active && t.Permissions.Any(p => p.AgentId == agentId))
             .Select(t => t.Name)
             .ToListAsync(token);
 

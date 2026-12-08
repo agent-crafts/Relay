@@ -41,13 +41,14 @@ public class ToolTests
     public void Permissions_are_unique_revocable_and_blocked_after_deletion()
     {
         var tool = Tool.Create("test", "Test", "Description", ToolType.Native);
-        Assert.False(tool.IsAllowed(AgentRole.Architect));
-        tool.GrantPermission(AgentRole.Architect);
-        tool.GrantPermission(AgentRole.Architect);
+        var agentId = Guid.NewGuid();
+        Assert.False(tool.IsAllowed(agentId));
+        tool.GrantPermission(agentId);
+        tool.GrantPermission(agentId);
         Assert.Single(tool.Permissions);
-        tool.RevokePermission(AgentRole.Architect);
+        tool.RevokePermission(agentId);
         Assert.Empty(tool.Permissions);
         tool.SoftDelete();
-        Assert.Throws<InvalidOperationException>(() => tool.GrantPermission(AgentRole.Architect));
+        Assert.Throws<InvalidOperationException>(() => tool.GrantPermission(agentId));
     }
 }

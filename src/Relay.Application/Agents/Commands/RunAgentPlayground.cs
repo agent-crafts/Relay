@@ -39,7 +39,7 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
-        var allowedNames = (await catalog.ListAllowedNamesAsync(agent.Role, ToolType.Native, token))
+        var allowedNames = (await catalog.ListAllowedNamesAsync(agent.Id, ToolType.Native, token))
             .ToHashSet(StringComparer.Ordinal);
         IReadOnlyList<ToolDefinition> tools = nativeTools.Select(t => t.GetDefinition())
             .Where(t => allowedNames.Contains(t.Name)).ToArray();

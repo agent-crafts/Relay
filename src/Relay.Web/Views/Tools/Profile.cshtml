@@ -1,5 +1,7 @@
 @model Relay.Application.Tools.Queries.ToolSummary
 @{
+    var agents = ViewData["AvailableAgents"] as IReadOnlyList<Relay.Domain.Repositories.AgentSummary> ?? [];
+    var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();
     var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
@@ -43,20 +45,20 @@
         </section>
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <div class="studio-profile-panel-heading">
-                <h2 id="permissions-heading">Permissions</h2>
-                <button type="button" class="btn studio-icon-button" data-tool-permissions-open aria-label="Edit permissions" title="Edit permissions" aria-haspopup="dialog" aria-controls="tool-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+                <h2 id="permissions-heading">Assigned agents</h2>
+                <button type="button" class="btn studio-icon-button" data-tool-permissions-open aria-label="Edit assigned agents" title="Edit assigned agents" aria-haspopup="dialog" aria-controls="tool-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
             </div>
-            <p>@Model.AllowedRoles.Count of @Enum.GetValues<Relay.Domain.Enums.AgentRole>().Length roles allowed</p>
-            @if (Model.AllowedRoles.Count == 0)
+            <p>@assigned.Length agents assigned</p>
+            @if (assigned.Length == 0)
             {
-                <p>No agent roles have access to this tool.</p>
+                <p>No agents have access to this tool.</p>
             }
             else
             {
                 <div class="tool-permission-badges">
-                    @foreach (var role in Model.AllowedRoles)
+                    @foreach (var agent in assigned)
                     {
-                        <span class="studio-pill">@(role == Relay.Domain.Enums.AgentRole.Qa ? "QA" : role.ToString())</span>
+                        <span class="studio-pill">@agent.Name</span>
                     }
                 </div>
             }
@@ -64,15 +66,15 @@
         </div>
         <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
             <form class="studio-form" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
-                <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit permissions</h2><p>Choose which agent roles can access this tool.</p></div>
+                <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>
                 <fieldset class="studio-fieldset">
-                    <legend>Allowed roles</legend>
+                    <legend>Available agents</legend>
                     <div class="tool-permissions-grid">
-                        @foreach (var role in Enum.GetValues<Relay.Domain.Enums.AgentRole>())
+                        @foreach (var agent in agents)
                         {
                             <label class="tool-permission-option">
-                                <input type="checkbox" name="roles" value="@role" checked="@Model.AllowedRoles.Contains(role)" />
-                                <span>@(role == Relay.Domain.Enums.AgentRole.Qa ? "QA" : role.ToString())</span>
+                                <input type="checkbox" name="agentIds" value="@agent.Id" checked="@Model.AssignedAgentIds.Contains(agent.Id)" />
+                                <span>@agent.Name · @agent.Role</span>
                             </label>
                         }
                     </div>
@@ -92,7 +94,7 @@
         <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Agents" ? "agents" : selected == "Activity" ? "reports" : "tool-native")</span>
             <h2 id="section-heading">@(selected == "Agents" ? "Agent assignments" : selected == "Activity" ? "Execution history" : "Tool schema")</h2>
-            <p>@(selected == "Agents" ? "Agent tool assignments are not available yet." : selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+            <p>@(selected == "Agents" ? "Manage assigned agents from Overview." : selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
         </section>
     }
 </section>

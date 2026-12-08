@@ -14,6 +14,8 @@ public class RunAgentPlaygroundTests
 {
     [Theory]
     [InlineData(AgentRole.Architect, true)]
+    [InlineData(AgentRole.Architect, false)]
+    [InlineData(AgentRole.Coder, true)]
     [InlineData(AgentRole.Coder, false)]
     [InlineData(AgentRole.Reviewer, false)]
     [InlineData(AgentRole.Qa, false)]
@@ -21,13 +23,13 @@ public class RunAgentPlaygroundTests
     [InlineData(AgentRole.Docs, false)]
     [InlineData(AgentRole.DevOps, false)]
     [InlineData(AgentRole.Planner, false)]
-    public async Task Only_architects_receive_the_explicitly_allowed_tool(AgentRole role, bool allowed)
+    public async Task Only_assigned_agents_receive_the_explicitly_allowed_tool(AgentRole role, bool allowed)
     {
         var agent = Agent.Create("Test agent", role, null);
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog());
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog(allowed ? agent.Id : Guid.NewGuid()));
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -47,7 +49,7 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents")], Catalog());
+            [new TestTool("list_engineering_agents")], Catalog(Guid agentId));
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -59,7 +61,7 @@ public class RunAgentPlaygroundTests
     {
         var tool = Tool.Create("list_engineering_agents", "List agents", "Description", ToolType.Native);
         tool.Enable();
-        tool.GrantPermission(AgentRole.Architect);
+        tool.GrantPermission(agentId);
         return new ListToolsTests.Repository(tool);
     }
 

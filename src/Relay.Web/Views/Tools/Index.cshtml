@@ -41,7 +41,7 @@
                         </div>
                         <span class="studio-pill" data-status="@tool.Status.ToString().ToLowerInvariant()">@tool.Status</span>
                         <div class="studio-card-footer">
-                            <span class="studio-model-badge" title="Agent tool assignments are not available yet">Agents: —</span>
+                            <span class="studio-model-badge" title="Assigned agents">Agents: @tool.AssignedAgentIds.Count</span>
                             <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-name="@tool.Name">View tool</a></div>
                         </div>
                     </li>

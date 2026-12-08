@@ -29,24 +29,24 @@ public sealed class Tool : Base
     public static Tool Create(string name, string displayName, string description, ToolType type)
         => new(name, displayName, description, type);
 
-    private readonly List<ToolPermission> _permissions = [];
-    public IReadOnlyCollection<ToolPermission> Permissions => _permissions.AsReadOnly();
+    private readonly List<AgentTool> _permissions = [];
+    public IReadOnlyCollection<AgentTool> Permissions => _permissions.AsReadOnly();
 
-    public bool IsAllowed(AgentRole role) => _permissions.Any(p => p.Role == role);
+    public bool IsAllowed(Guid agentId) => _permissions.Any(p => p.AgentId == agentId);
 
-    public void GrantPermission(AgentRole role)
+    public void GrantPermission(Guid agentId)
     {
         if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
-        if (!Enum.IsDefined(role)) throw new ArgumentOutOfRangeException(nameof(role));
-        if (IsAllowed(role)) return;
-        _permissions.Add(ToolPermission.Create(Id, role));
+        if (agentId == Guid.Empty) throw new ArgumentOutOfRangeException(nameof(agentId));
+        if (IsAllowed(agentId)) return;
+        _permissions.Add(AgentTool.Create(Id, agentId));
         MarkUpdated();
     }
 
-    public void RevokePermission(AgentRole role)
+    public void RevokePermission(Guid agentId)
     {
         if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
-        var permission = _permissions.SingleOrDefault(p => p.Role == role);
+        var permission = _permissions.SingleOrDefault(p => p.AgentId == agentId);
         if (permission is null) return;
         _permissions.Remove(permission);
         MarkUpdated();

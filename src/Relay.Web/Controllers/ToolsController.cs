@@ -2,14 +2,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Tools.Queries;
 using Relay.Application.Tools.Commands;
-using Relay.Domain.Enums;
+using Relay.Application.Agents.Queries;
 using Relay.Web.Authentication;
 
 namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
-public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions) : Controller
+public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token) => View(await listTools.HandleAsync(token));
@@ -18,18 +18,20 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
     public async Task<IActionResult> Profile(string name, CancellationToken token)
     {
         var tool = await getTool.HandleAsync(name, token);
-        return tool is null ? NotFound() : View(tool);
+        if (tool is null) return NotFound();
+        ViewData["AvailableAgents"] = await listAgents.HandleAsync(token);
+        return View(tool);
     }
     [HttpPost("{name}/permissions")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Permissions(string name, [FromForm] AgentRole[] roles, CancellationToken token)
+    public async Task<IActionResult> Permissions(string name, [FromForm] Guid[] agentIds, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var result = await setPermissions.HandleAsync(name, roles ?? [], token);
+        var result = await setPermissions.HandleAsync(name, agentIds ?? [], token);
         if (result == SetToolPermissionsResult.NotFound) return NotFound();
         if (result == SetToolPermissionsResult.Invalid) return BadRequest();
         if (result == SetToolPermissionsResult.Conflict) return Conflict("Permissions changed concurrently. Reload and retry.");
-        TempData["ToolNotice"] = "Permissions saved.";
+        TempData["ToolNotice"] = "Agent assignments saved.";
         return RedirectToAction(nameof(Profile), new { name });
     }
 }
