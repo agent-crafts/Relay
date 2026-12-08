@@ -14,8 +14,7 @@ public sealed class SetToolPermissionsHandler(IToolRepository repository, IAgent
         {
             var tool = await repository.GetByNameAsync(name, ct);
             if (tool is null) return SetToolPermissionsResult.NotFound;
-            var validIds = (await agents.ListAsync(ct)).Select(a => a.Id).ToHashSet();
-            if (agentIds.Any(id => !validIds.Contains(id))) return SetToolPermissionsResult.Invalid;
+            if (!await agents.ExistAllAsync(agentIds, ct)) return SetToolPermissionsResult.Invalid;
             foreach (var id in tool.Permissions.Select(p => p.AgentId).Except(agentIds).ToArray()) tool.RevokePermission(id);
             foreach (var id in agentIds.Distinct()) tool.GrantPermission(id);
             return SetToolPermissionsResult.Saved;

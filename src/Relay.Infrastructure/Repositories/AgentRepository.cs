@@ -27,6 +27,14 @@ internal sealed class AgentRepository(RelayDbContext context) : GenericRepositor
             .ToListAsync(token);
     }
 
+    public async Task<bool> ExistAllAsync(IReadOnlyCollection<Guid> ids, CancellationToken token = default)
+    {
+        var distinctIds = ids.Distinct().ToArray();
+        if (distinctIds.Length == 0) return true;
+
+        return await context.Agents.CountAsync(a => distinctIds.Contains(a.Id), token) == distinctIds.Length;
+    }
+
     public override Task<Agent?> GetByIdAsync(Guid id, CancellationToken token = default) =>
         context.Agents.Include(a => a.Versions).SingleOrDefaultAsync(a => a.Id == id, token);
 

@@ -39,6 +39,9 @@ public class AgentRepositoryTests
         var duplicate = Agent.Create(agent.Name.ToUpperInvariant(), AgentRole.Planner, null);
         Assert.Equal(AgentSaveResult.DuplicateName, await AddAsync(duplicate, default));
         db.ChangeTracker.Clear();
+        Assert.True(await repository.ExistAllAsync([]));
+        Assert.True(await repository.ExistAllAsync([agent.Id, agent.Id]));
+        Assert.False(await repository.ExistAllAsync([agent.Id, Guid.NewGuid()]));
         var draftSummary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
         Assert.Null(draftSummary.ActiveVersionNumber);
         Assert.Null(draftSummary.ActiveModel);
@@ -48,6 +51,7 @@ public class AgentRepositoryTests
         db.ChangeTracker.Clear();
         loaded = Assert.IsType<Agent>(await repository.GetByIdAsync(agent.Id, default));
         Assert.Equal(AgentStatus.Disabled, loaded.Status);
+        Assert.True(await repository.ExistAllAsync([agent.Id]));
         Assert.Equal(AgentRole.Planner, loaded.Role);
         Assert.Equal("Review the plan.", loaded.Description);
         Assert.Equal("Review the plan.", Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id).Description);
@@ -60,6 +64,7 @@ public class AgentRepositoryTests
         Assert.Equal(AgentSaveResult.Saved, await SaveAsync());
         db.ChangeTracker.Clear();
         Assert.Null(await repository.GetByIdAsync(agent.Id, default));
+        Assert.False(await repository.ExistAllAsync([agent.Id]));
         Assert.DoesNotContain(await repository.ListAsync(default), a => a.Id == agent.Id);
         var retained = await db.Agents.IgnoreQueryFilters().SingleAsync(a => a.Id == agent.Id);
         Assert.NotNull(retained.DeletedAtUtc);
