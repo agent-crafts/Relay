@@ -23,20 +23,28 @@ public class AgentRepositoryTests
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
         var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
+        async Task<AgentSaveResult> AddAsync(Agent entity, CancellationToken token)
+        {
+            repository.Add(entity);
+            try { await db.SaveChangesAsync(token); return AgentSaveResult.Saved; }
+            catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+            { db.ChangeTracker.Clear(); return AgentSaveResult.DuplicateName; }
+        }
+        async Task<AgentSaveResult> SaveAsync() { await db.SaveChangesAsync(); return AgentSaveResult.Saved; }
         await using var transaction = await db.Database.BeginTransactionAsync();
         var agent = Agent.Create($"Mira {Guid.NewGuid():N}", AgentRole.Planner, "Draft a plan.");
         agent.AddDraft("Draft a plan.", "test-model", 0.20m);
 
-        Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(agent, default));
+        Assert.Equal(AgentSaveResult.Saved, await AddAsync(agent, default));
         var duplicate = Agent.Create(agent.Name.ToUpperInvariant(), AgentRole.Planner, null);
-        Assert.Equal(AgentSaveResult.DuplicateName, await repository.AddAsync(duplicate, default));
+        Assert.Equal(AgentSaveResult.DuplicateName, await AddAsync(duplicate, default));
         db.ChangeTracker.Clear();
         var draftSummary = Assert.Single(await repository.ListAsync(default), a => a.Id == agent.Id);
         Assert.Null(draftSummary.ActiveVersionNumber);
         Assert.Null(draftSummary.ActiveModel);
         var loaded = Assert.IsType<Agent>(await repository.GetByIdAsync(agent.Id, default));
         loaded.Update(loaded.Name, AgentRole.Planner, "Review the plan.", AgentStatus.Disabled);
-        Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
+        Assert.Equal(AgentSaveResult.Saved, await SaveAsync());
         db.ChangeTracker.Clear();
         loaded = Assert.IsType<Agent>(await repository.GetByIdAsync(agent.Id, default));
         Assert.Equal(AgentStatus.Disabled, loaded.Status);
@@ -48,7 +56,7 @@ public class AgentRepositoryTests
         Assert.Equal(0, Assert.Single(await db.Database.SqlQuery<int>($"SELECT status FROM agent_versions WHERE agent_id = {agent.Id}").ToListAsync()));
 
         loaded.SoftDelete();
-        Assert.Equal(AgentSaveResult.Saved, await repository.TrySaveChangesAsync(default));
+        Assert.Equal(AgentSaveResult.Saved, await SaveAsync());
         db.ChangeTracker.Clear();
         Assert.Null(await repository.GetByIdAsync(agent.Id, default));
         Assert.DoesNotContain(await repository.ListAsync(default), a => a.Id == agent.Id);
@@ -56,7 +64,7 @@ public class AgentRepositoryTests
         Assert.NotNull(retained.DeletedAtUtc);
         Assert.Null(await db.AgentVersions.SingleOrDefaultAsync(v => v.AgentId == agent.Id));
         Assert.NotNull(await db.AgentVersions.IgnoreQueryFilters().SingleOrDefaultAsync(v => v.AgentId == agent.Id));
-        Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(Agent.Create(agent.Name, AgentRole.Planner, null), default));
+        Assert.Equal(AgentSaveResult.Saved, await AddAsync(Agent.Create(agent.Name, AgentRole.Planner, null), default));
         await transaction.RollbackAsync();
     }
 
@@ -71,13 +79,20 @@ public class AgentRepositoryTests
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
         var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
-        var activate = new ActivateAgentVersionHandler(repository);
-        var addDraft = new AddAgentDraftHandler(repository);
+        async Task<AgentSaveResult> AddAsync(Agent entity, CancellationToken token)
+        {
+            repository.Add(entity);
+            try { await db.SaveChangesAsync(token); return AgentSaveResult.Saved; }
+            catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" })
+            { db.ChangeTracker.Clear(); return AgentSaveResult.DuplicateName; }
+        }
+        var activate = new ActivateAgentVersionHandler(repository, scope.ServiceProvider.GetRequiredService<IUnitOfWork>());
+        var addDraft = new AddAgentDraftHandler(repository, scope.ServiceProvider.GetRequiredService<IUnitOfWork>());
         var agent = Agent.Create($"Activation {Guid.NewGuid():N}", AgentRole.Planner, null);
         var first = agent.AddDraft("First", "test-model", 0.20m);
         try
         {
-            Assert.Equal(AgentSaveResult.Saved, await repository.AddAsync(agent, default));
+            Assert.Equal(AgentSaveResult.Saved, await AddAsync(agent, default));
             db.ChangeTracker.Clear();
             Assert.Equal(AgentSaveResult.Saved, await activate.HandleAsync(new(agent.Id, first.Id, agent.Name)));
             db.ChangeTracker.Clear();
