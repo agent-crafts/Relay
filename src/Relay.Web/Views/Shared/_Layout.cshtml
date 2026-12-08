@@ -88,12 +88,11 @@
                 <div id="settings-heading" class="navlabel">SETTINGS</div>
                 <nav aria-labelledby="settings-heading">
                     <a asp-controller="Users" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "users")<span>Members</span></a>
-                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
                     <a asp-controller="Departments" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Departments" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Departments</span></a>
                 </nav>
             </div>
         }
-        @if (User.IsInRole("ProjectManager"))
+        @if (canManageTeam)
         {
             <div class="pt-[12px]">
                 <div id="project-management-heading" class="navlabel">PROJECT MANAGEMENT</div>
