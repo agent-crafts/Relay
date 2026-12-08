@@ -2,8 +2,9 @@
 
 .agent-studio {
     --studio-padding: clamp(16px, 3vw, 26px);
-    --studio-card-padding: 14px;
-    --studio-card-gap: 10px;
+    --studio-card-padding: 10px;
+    --studio-card-control-height: 30px;
+    --studio-card-gap: 8px;
     overflow-wrap: anywhere;
 }
 
@@ -55,11 +56,17 @@
 @container (min-width: 600px) {
     .studio-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container (min-width: 960px) {
+    .studio-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 1280px) {
+    .studio-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .studio-agent-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: 6px 6px;
+    gap: 4px 6px;
     margin: 0;
     padding: var(--studio-card-padding);
 }
@@ -467,3 +474,21 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-assigned-agents .studio-icon { width: 28px; height: 28px; }
 .tool-assigned-agents .studio-icon svg { width: 16px; height: 16px; }
 .tool-assigned-agents .studio-pill { font-size: 11px; padding: 2px 6px; }
+
+/* Shared compact catalog cards; leave specialized workspaces unchanged. */
+.studio-agent-card .studio-person { gap: 8px; }
+.studio-agent-card .studio-person h3 { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.studio-agent-card .studio-card-role { font-size: 12px; line-height: 1.3; margin: 1px 0 0; }
+.studio-agent-card .studio-icon { width: 30px; height: 30px; border-radius: 7px; }
+.studio-agent-card .studio-icon svg { width: 18px; height: 18px; }
+.studio-agent-card .studio-card-footer { gap: 4px 8px; align-items: center; }
+.studio-agent-card .studio-card-actions { gap: 6px; }
+.studio-agent-card .studio-pill, .studio-agent-card .studio-model-badge { font-size: 11px; padding: 2px 6px; }
+.studio-agent-card .studio-card-actions .btn { min-height: var(--studio-card-control-height); padding: 3px 8px; font-size: 12px; font-weight: 500; }
+.studio-agent-card .studio-card-actions .btn.studio-icon-button { width: var(--studio-card-control-height); height: var(--studio-card-control-height); flex-basis: var(--studio-card-control-height); padding: 0; }
+.studio-agent-card .studio-card-actions .btn.studio-version-button { height: var(--studio-card-control-height); padding: 0 3px; }
+.studio-agent-card .studio-card-actions .btn svg { width: 16px; height: 16px; }
+.studio-profile-panel h2 { font-size: 14px; }
+@media (pointer: coarse) {
+    .agent-studio { --studio-card-control-height: 44px; }
+}

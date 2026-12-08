@@ -7,3 +7,7 @@ From this web project directory, run `npm ci` and then `npm run css:watch` while
 ## Compact dialogs
 
 Use the shared native `dialog` styles and `--modal-*` tokens in `site.css` for form and confirmation dialogs. Default width is 460px, padding 16px, controls 34px (44px for coarse pointers), and gap 8px. Keep wide draft editors and the Playground workspace at their existing specialized dimensions. Avoid duplicating control sizing in individual features; keep feature CSS for layout and behavior only.
+
+## Compact cards
+
+Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Card padding is 10px, grid gap 8px, icons 30px, and action controls 30px (44px on coarse pointers). The grid adapts from one to four columns based on available container width. Profile panels reuse the shared padding token. Specialized Office and organization chart layouts retain their own sizing.
