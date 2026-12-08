@@ -34,13 +34,13 @@
                 {
                     <li class="panel studio-agent-card">
                         <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", tool.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" })</span>
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
                                 <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
                                 <p class="studio-card-role">@tool.Type Tool</p>
                             </div>
                         </div>
-                        <span class="studio-pill" data-status="@tool.Status.ToString().ToLowerInvariant()">@tool.Status</span>
+                        <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
                         <div class="studio-card-footer">
                             <span class="studio-model-badge" title="Assigned agents">Agents: @tool.AssignedAgentIds.Count</span>
                             <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-name="@tool.Name">View tool</a></div>
