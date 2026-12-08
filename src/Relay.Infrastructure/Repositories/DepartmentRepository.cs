@@ -10,7 +10,7 @@ internal sealed class DepartmentRepository(RelayDbContext context) : GenericRepo
 {
     public async Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token) =>
         await context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)
-            .Select(d => new DepartmentSummary(d.Id, d.Name)).ToListAsync(token);
+            .Select(d => new DepartmentSummary(d.Id, d.Name, d.Description)).ToListAsync(token);
 
     public Task<DepartmentSaveResult> CreateAsync(Department department, CancellationToken token)
     {
@@ -18,11 +18,11 @@ internal sealed class DepartmentRepository(RelayDbContext context) : GenericRepo
         return Task.FromResult(DepartmentSaveResult.Saved);
     }
 
-    public async Task<DepartmentSaveResult> UpdateAsync(Guid id, string name, CancellationToken token)
+    public async Task<DepartmentSaveResult> UpdateAsync(Guid id, string name, string? description, CancellationToken token)
     {
         var department = await SingleOrDefaultAsync(d => d.Id == id, token);
         if (department is null) return DepartmentSaveResult.NotFound;
-        department.Rename(name);
+        department.Update(name, description);
         return DepartmentSaveResult.Saved;
     }
 

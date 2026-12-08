@@ -19,7 +19,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericR
     public async Task<TeamDirectoryResult> ListAsync(CancellationToken token)
     {
         var departments = context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)
-            .Select(d => new DepartmentSummary(d.Id, d.Name)).Future();
+            .Select(d => new DepartmentSummary(d.Id, d.Name, d.Description)).Future();
         var members = Scoped.AsNoTracking().OrderBy(m => m.Name).ThenBy(m => m.Id)
             .Select(m => new TeamMemberSummary(m.Id, m.Name, m.Icon, m.JobTitle, m.Description,
                 m.AgentId, m.DepartmentId, m.ReportsToId, m.Status)).Future();

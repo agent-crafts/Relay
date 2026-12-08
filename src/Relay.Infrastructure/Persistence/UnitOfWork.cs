@@ -1,6 +1,5 @@
 using System.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
 using Relay.Domain.Repositories;
 
@@ -23,9 +22,8 @@ internal sealed class UnitOfWork(RelayDbContext context) : IUnitOfWork
         }
         catch (Exception ex) when (Classify(ex) is not null)
         {
-            // PostgreSQL may already have ended the transaction when COMMIT fails.
-            if (transaction.GetDbTransaction().Connection is not null)
-                await transaction.RollbackAsync(token);
+            // Dispose rolls back an unfinished transaction. PostgreSQL may already
+            // have ended it when COMMIT fails, even while Connection is non-null.
             context.ChangeTracker.Clear();
             return onFailure(Classify(ex)!.Value);
         }
