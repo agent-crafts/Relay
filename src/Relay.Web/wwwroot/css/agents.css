@@ -110,7 +110,7 @@
 .studio-profile-dialog { width: min(calc(100% - 24px), 540px); max-height: calc(100% - 24px); padding: 0; overflow-wrap: anywhere; }
 .studio-profile-dialog:has(> .studio-draft-form) { width: min(calc(100% - 24px), 900px); }
 .studio-draft-form .studio-fields { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.studio-dialog-heading { margin-block-end: 16px; }
+
 .studio-dialog-heading h2 { margin: 0; font-size: 20px; }
 .studio-profile-fallback { margin-block-end: 16px; }
 
