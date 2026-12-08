@@ -10,7 +10,7 @@
     };
     var agents = ViewData["AvailableAgents"] as IReadOnlyList<Relay.Domain.Repositories.AgentSummary> ?? [];
     var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();
-    var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
+    var toolIcon = "tools";
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
     var tabs = new[] { "Overview", "Schema", "Activity" };
@@ -27,7 +27,7 @@
                 <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
                 <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
             </div>
-            <span class="studio-pill" data-status="@Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
+            <span class="studio-pill" data-status="@Model.Status">@Model.Status</span>
         </div>
         <nav class="tool-profile-tabs" aria-label="Tool profile sections">
             @foreach (var tab in tabs)
