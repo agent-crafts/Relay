@@ -411,3 +411,35 @@
 .tool-profile-description { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
 .tool-profile .studio-metadata dd { overflow-wrap: anywhere; }
 .tool-profile-empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding-block: 36px; }
+
+/* Tool role permissions */
+.tool-permissions-form { margin-block-start: 20px; }
+.tool-permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 10px;
+}
+.tool-permission-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.tool-permission-option:hover { border-color: #648c7b; }
+.tool-permission-option:has(input:checked) {
+    background: #edf5ef;
+    border-color: #648c7b;
+}
+.tool-permission-option:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.tool-permission-option input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #174b39;
+}
