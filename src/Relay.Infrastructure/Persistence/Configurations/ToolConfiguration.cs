@@ -25,6 +25,8 @@ internal sealed class ToolConfiguration : BaseEntityConfiguration<Tool>
         builder.HasIndex("NormalizedName").IsUnique().HasDatabaseName("ux_tools_name");
         builder.HasMany(t => t.Permissions).WithOne().HasForeignKey(p => p.ToolId).OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(t => t.Permissions).HasField("_permissions").UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.HasMany(t => t.UserPermissions).WithOne().HasForeignKey(p => p.ToolId).OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(t => t.UserPermissions).HasField("_userPermissions").UsePropertyAccessMode(PropertyAccessMode.Field);
         builder.HasQueryFilter(tool => tool.DeletedAtUtc == null);
     }
 }

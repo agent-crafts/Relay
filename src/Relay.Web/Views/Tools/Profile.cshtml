@@ -43,6 +43,7 @@
                 <p class="studio-profile-description">@Model.Description</p>
             </div>
         </section>
+        <div class="studio-profile-stack">
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="permissions-heading">Assigned agents</h2>
@@ -63,7 +64,37 @@
                 </div>
             }
         </section>
+        <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
+            <div class="studio-profile-panel-heading">
+                <h2 id="user-permissions-heading">Permissions</h2>
+                <button type="button" class="btn studio-icon-button" data-user-permissions-open aria-label="Edit user permissions" aria-haspopup="dialog" aria-controls="user-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
+            <p>Authorized user roles</p>
+            <div class="tool-permission-badges">
+                @foreach (var role in Model.AllowedUserRoles) { <span class="studio-pill">@role</span> }
+                @if (Model.AllowedUserRoles.Count == 0) { <p>No user roles authorized.</p> }
+            </div>
+        </section>
         </div>
+        </div>
+        <dialog id="user-permissions-dialog" class="studio-profile-dialog" aria-labelledby="user-permissions-title">
+            <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>
+                <fieldset class="studio-fieldset">
+                    <legend>Allowed user roles</legend>
+                    <div class="tool-permissions-grid">
+                        @foreach (var role in Enum.GetValues<Relay.Domain.Enums.UserRole>())
+                        {
+                            <label class="tool-permission-option"><input type="checkbox" name="roles" value="@role" checked="@Model.AllowedUserRoles.Contains(role)" /><span>@role</span></label>
+                        }
+                    </div>
+                </fieldset>
+                <div class="studio-footer">
+                    <button type="button" class="btn" data-user-permissions-close>Cancel</button>
+                    <button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" /> Save changes</button>
+                </div>
+            </form>
+        </dialog>
         <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
             <form class="studio-form" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>

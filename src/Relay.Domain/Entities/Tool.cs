@@ -52,6 +52,21 @@ public sealed class Tool : Base
         MarkUpdated();
     }
 
+    private readonly List<ToolPermission> _userPermissions = [];
+    public IReadOnlyCollection<ToolPermission> UserPermissions => _userPermissions.AsReadOnly();
+
+    public void SetUserPermissions(IEnumerable<UserRole> roles)
+    {
+        if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
+        var desired = roles.ToHashSet();
+        if (desired.Any(role => !Enum.IsDefined(role))) throw new ArgumentException("Invalid user role.");
+        if (desired.SetEquals(_userPermissions.Select(p => p.Role))) return;
+        _userPermissions.RemoveAll(p => !desired.Contains(p.Role));
+        foreach (var role in desired.Except(_userPermissions.Select(p => p.Role)).ToArray())
+            _userPermissions.Add(ToolPermission.Create(Id, role));
+        MarkUpdated();
+    }
+
     public void Enable() => SetStatus(ToolStatus.Active);
     public void Disable() => SetStatus(ToolStatus.Disabled);
 

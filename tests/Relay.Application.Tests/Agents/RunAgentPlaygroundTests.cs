@@ -7,6 +7,7 @@ using Relay.Application.Agents.Queries;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 
 namespace Relay.Application.Tests.Agents;
 
@@ -29,7 +30,7 @@ public class RunAgentPlaygroundTests
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog(allowed ? agent.Id : Guid.NewGuid()));
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog(allowed ? agent.Id : Guid.NewGuid()), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -49,7 +50,7 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents")], Catalog(Guid agentId));
+            [new TestTool("list_engineering_agents")], Catalog(agent.Id), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -57,13 +58,16 @@ public class RunAgentPlaygroundTests
         Assert.Null(runtime.Request);
     }
 
-    private static IToolRepository Catalog()
+    private static IToolRepository Catalog(Guid agentId)
     {
         var tool = Tool.Create("list_engineering_agents", "List agents", "Description", ToolType.Native);
         tool.Enable();
         tool.GrantPermission(agentId);
+        tool.SetUserPermissions([UserRole.Owner]);
         return new ListToolsTests.Repository(tool);
     }
+
+    private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
     private sealed class TestTool(string name) : INativeToolDefinition
     {

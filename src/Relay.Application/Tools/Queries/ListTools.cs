@@ -4,10 +4,10 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Queries;
 
-public sealed record ToolSummary(Guid Id, string Name, string DisplayName, string Description, ToolType Type, ToolStatus Status, IReadOnlyList<Guid> AssignedAgentIds)
+public sealed record ToolSummary(Guid Id, string Name, string DisplayName, string Description, ToolType Type, ToolStatus Status, IReadOnlyList<Guid> AssignedAgentIds, IReadOnlyList<UserRole> AllowedUserRoles)
 {
     internal static ToolSummary From(Tool tool) => new(tool.Id, tool.Name, tool.DisplayName, tool.Description, tool.Type, tool.Status,
-        tool.Permissions.Select(p => p.AgentId).OrderBy(role => role).ToArray());
+        tool.Permissions.Select(p => p.AgentId).OrderBy(id => id).ToArray(), tool.UserPermissions.Select(p => p.Role).OrderBy(role => role).ToArray());
 }
 
 public sealed class ListToolsHandler(IToolRepository repository)

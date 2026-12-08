@@ -7,6 +7,17 @@ namespace Relay.Domain.Tests;
 public class ToolTests
 {
     [Fact]
+    public void User_permissions_are_explicit_and_revocable()
+    {
+        var tool = Tool.Create("test", "Test", "Description", ToolType.Native);
+        Assert.Empty(tool.UserPermissions);
+        tool.SetUserPermissions([UserRole.Owner, UserRole.Owner]);
+        Assert.Single(tool.UserPermissions);
+        tool.SetUserPermissions([]);
+        Assert.Empty(tool.UserPermissions);
+    }
+
+    [Fact]
     public void New_tool_is_disabled_and_can_change_status()
     {
         var tool = Tool.Create("list_agents", "List agents", "Lists agents", ToolType.Native);
