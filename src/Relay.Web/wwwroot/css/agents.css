@@ -447,3 +447,8 @@
 .tool-permission-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
 
 .studio-fieldset legend.tool-secondary-legend { color: var(--muted); font-size: 13px; font-weight: 500; border-bottom: 0; padding-bottom: 0; }
+
+.tool-assigned-agents .project-member-row { align-items: flex-start; }
+.tool-assigned-agent-details { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.tool-assigned-agent-details strong { font-size: 14px; color: var(--ink); }
+.tool-assigned-agent-details .studio-profile-description { margin: 4px 0 0; }

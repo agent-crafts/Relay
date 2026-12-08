@@ -5,7 +5,7 @@
     var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
-    var tabs = new[] { "Overview", "Schema", "Agents", "Activity" };
+    var tabs = new[] { "Overview", "Schema", "Activity" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
@@ -31,6 +31,7 @@
     @if (selected == "Overview")
     {
         <div class="studio-profile-grid tool-overview-grid">
+        <div class="studio-profile-stack">
         <section class="panel studio-profile-panel" aria-labelledby="information-heading">
             <h2 id="information-heading">Tool information</h2>
             <dl class="studio-metadata">
@@ -43,7 +44,6 @@
                 <p class="studio-profile-description">@Model.Description</p>
             </div>
         </section>
-        <div class="studio-profile-stack">
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="permissions-heading">Assigned agents</h2>
@@ -56,14 +56,22 @@
             }
             else
             {
-                <div class="tool-permission-badges">
+                <ul class="project-member-list project-assigned-list tool-assigned-agents" role="list" tabindex="0" aria-label="Assigned agents list">
                     @foreach (var agent in assigned)
                     {
-                        <span class="studio-pill">@agent.Name</span>
+                        <li class="project-member-row">
+                            <div class="tool-assigned-agent-details">
+                                <strong>@agent.Name</strong>
+                                <p class="studio-profile-description">@(string.IsNullOrWhiteSpace(agent.Description) ? "No description added." : agent.Description)</p>
+                            </div>
+                            <span class="studio-pill" data-status="@agent.Status">@agent.Status</span>
+                        </li>
                     }
-                </div>
+                </ul>
             }
         </section>
+        </div>
+        <div class="studio-profile-stack">
         <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="user-permissions-heading">Permissions</h2>
@@ -135,9 +143,9 @@
     else
     {
         <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Agents" ? "agents" : selected == "Activity" ? "reports" : "tool-native")</span>
-            <h2 id="section-heading">@(selected == "Agents" ? "Agent assignments" : selected == "Activity" ? "Execution history" : "Tool schema")</h2>
-            <p>@(selected == "Agents" ? "Manage assigned agents from Overview." : selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Activity" ? "reports" : "tool-native")</span>
+            <h2 id="section-heading">@(selected == "Activity" ? "Execution history" : "Tool schema")</h2>
+            <p>@(selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
         </section>
     }
 </section>
