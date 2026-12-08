@@ -28,6 +28,7 @@
     </div>
     @if (selected == "Overview")
     {
+        <div class="studio-profile-grid tool-overview-grid">
         <section class="panel studio-profile-panel" aria-labelledby="information-heading">
             <h2 id="information-heading">Tool information</h2>
             <dl class="studio-metadata">
@@ -43,10 +44,27 @@
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="permissions-heading">Permissions</h2>
-                <span class="studio-pill">@Model.AllowedRoles.Count of @Enum.GetValues<Relay.Domain.Enums.AgentRole>().Length roles allowed</span>
+                <button type="button" class="btn studio-icon-button" data-tool-permissions-open aria-label="Edit permissions" title="Edit permissions" aria-haspopup="dialog" aria-controls="tool-permissions-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
             </div>
-            <p>Choose which agent roles can access this tool.</p>
-            <form class="tool-permissions-form" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+            <p>@Model.AllowedRoles.Count of @Enum.GetValues<Relay.Domain.Enums.AgentRole>().Length roles allowed</p>
+            @if (Model.AllowedRoles.Count == 0)
+            {
+                <p>No agent roles have access to this tool.</p>
+            }
+            else
+            {
+                <div class="tool-permission-badges">
+                    @foreach (var role in Model.AllowedRoles)
+                    {
+                        <span class="studio-pill">@(role == Relay.Domain.Enums.AgentRole.Qa ? "QA" : role.ToString())</span>
+                    }
+                </div>
+            }
+        </section>
+        </div>
+        <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
+            <form class="studio-form" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit permissions</h2><p>Choose which agent roles can access this tool.</p></div>
                 <fieldset class="studio-fieldset">
                     <legend>Allowed roles</legend>
                     <div class="tool-permissions-grid">
@@ -60,14 +78,14 @@
                     </div>
                 </fieldset>
                 <div class="studio-footer">
-                    <a class="btn" asp-action="Profile" asp-route-name="@Model.Name">Cancel</a>
+                    <button type="button" class="btn" data-tool-permissions-close>Cancel</button>
                     <button class="btn primary" type="submit">
                         <partial name="_SaveButtonIndicator" />
                         Save changes
                     </button>
                 </div>
             </form>
-        </section>
+        </dialog>
     }
     else
     {
@@ -78,3 +96,7 @@
         </section>
     }
 </section>
+
+@section Scripts {
+    <script defer src="~/js/tool-permissions.js" asp-append-version="true"></script>
+}

@@ -413,7 +413,6 @@
 .tool-profile-empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding-block: 36px; }
 
 /* Tool role permissions */
-.tool-permissions-form { margin-block-start: 20px; }
 .tool-permissions-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
@@ -443,3 +442,6 @@
     margin: 0;
     accent-color: #174b39;
 }
+
+.tool-overview-grid { align-items: start; }
+.tool-permission-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
