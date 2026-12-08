@@ -29,13 +29,14 @@ public class GenericRepositoryTests
         await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var work = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         var repo = scope.ServiceProvider.GetRequiredService<IGenericRepository<User>>();
         await using var transaction = await db.Database.BeginTransactionAsync();
         var user = User.CreateMember(Guid.NewGuid().ToString("N"), "repository@example.org");
 
         repo.Add(user);
         Assert.False(await db.Users.AnyAsync(u => u.Id == user.Id));
-        Assert.Equal(1, await repo.SaveChangesAsync());
+        Assert.Equal(1, await work.SaveChangesAsync());
         db.ChangeTracker.Clear();
         var loaded = await repo.SingleOrDefaultAsync(u => u.GoogleSubject == user.GoogleSubject);
         Assert.NotNull(loaded);
@@ -43,14 +44,14 @@ public class GenericRepositoryTests
         db.ChangeTracker.Clear();
         loaded.Deactivate();
         repo.Update(loaded);
-        await repo.SaveChangesAsync();
+        await work.SaveChangesAsync();
         db.ChangeTracker.Clear();
         var saved = await repo.GetByIdAsync(user.Id);
         Assert.NotNull(saved);
         Assert.False(saved.IsActive);
         Assert.Single(await repo.ListAsync(take: 1));
         repo.Remove(saved);
-        await repo.SaveChangesAsync();
+        await work.SaveChangesAsync();
         Assert.Null(await repo.GetByIdAsync(user.Id));
         await transaction.RollbackAsync();
     }
