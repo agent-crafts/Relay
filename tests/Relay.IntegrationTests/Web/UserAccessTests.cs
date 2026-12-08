@@ -20,6 +20,11 @@ public class UserAccessTests
     [Theory]
     [InlineData("Guest", "/settings/users", HttpStatusCode.Redirect)]
     [InlineData("User", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("User", "/Projects", HttpStatusCode.Forbidden)]
+    [InlineData("ProjectManager", "/Projects", HttpStatusCode.OK)]
+    [InlineData("ProjectManager", "/Projects/Profile/22222222-2222-2222-2222-222222222222", HttpStatusCode.NotFound)]
+    [InlineData("ProjectManager", "/settings/users", HttpStatusCode.Forbidden)]
+    [InlineData("ProjectManager", "/studio/agents", HttpStatusCode.Forbidden)]
     [InlineData("Owner", "/settings/users", HttpStatusCode.OK)]
     [InlineData("Inactive", "/settings/users", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/", HttpStatusCode.Redirect)]
@@ -34,6 +39,7 @@ public class UserAccessTests
     public async Task Workspace_enforces_local_account_and_role(string scenario, string path, HttpStatusCode expected)
     {
         var account = scenario == "Owner" ? User.CreateOwner("owner", "owner@example.org", "riley deVries") : User.CreateMember("member", "member@example.org");
+        if (scenario == "ProjectManager") typeof(User).GetField("<Role>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(account, UserRole.ProjectManager);
         if (scenario == "Inactive") account.Deactivate();
         if (scenario == "Owner") account.SyncGoogleProfile(account.GoogleSubject, account.Email, account.DisplayName, "https://lh3.googleusercontent.com/directory-avatar");
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
@@ -60,6 +66,14 @@ public class UserAccessTests
             using var rejectedPost = await client.PostAsync("/settings/users", new FormUrlEncodedContent([]));
             Assert.Equal(HttpStatusCode.Forbidden, rejectedPost.StatusCode);
             Assert.Contains("Access denied", await rejectedPost.Content.ReadAsStringAsync());
+        }
+        if (scenario == "ProjectManager" && expected == HttpStatusCode.OK)
+        {
+            var html = await response.Content.ReadAsStringAsync();
+            Assert.Contains("Test project", html);
+            Assert.Contains("project-management-heading", html);
+            Assert.DoesNotContain("id=\"project-create\"", html);
+            Assert.DoesNotContain("id=\"agent-studio-heading\"", html);
         }
         if (expected == HttpStatusCode.OK && (scenario == "User" || scenario == "Owner"))
         {

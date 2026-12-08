@@ -960,7 +960,7 @@ button:disabled {
 }
 /* Compact desktop workspace; keep mobile type and touch targets unchanged. */
 @media (min-width: 721px) {
-  :root { --sidebar-width: clamp(176px, 16vw, 200px); font-size: 13.5px; }
+  :root { --sidebar-width: clamp(200px, 16vw, 220px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
   .brand { font-size: 27px; }
@@ -1053,3 +1053,16 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 
 .sidebar-project-selector { display: grid; gap: 6px; margin: 0 0 16px; }
 .sidebar-project-selector select { width: 100%; min-width: 0; background: #23382b; color: #fff; border: 1px solid #405649; border-radius: 7px; padding: 9px; }
+
+/* Keep project selection and account identity fixed; scroll navigation independently. */
+#sidebar { overflow: hidden; }
+#sidebar > .brand, #sidebar > .sidebar-project-selector, #sidebar > .sidefoot { flex-shrink: 0; }
+#sidebar > .sidebar-navigation {
+    margin-right: -14px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    overscroll-behavior-y: contain;
+}

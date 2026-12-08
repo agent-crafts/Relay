@@ -75,7 +75,6 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
 
     private async Task<IActionResult> SaveAsync(Guid? id, TeamMemberForm form, Func<Task<TeamMemberSaveResult>> save, CancellationToken token)
     {
-        if (!Relay.Domain.Entities.TeamMemberAvatars.IsValid(form.Icon)) ModelState.AddModelError(nameof(form.Icon), "Select an avatar.");
         if (form.AgentId == Guid.Empty) ModelState.AddModelError(nameof(form.AgentId), "Select an agent.");
         if (form.DepartmentId == Guid.Empty) ModelState.AddModelError(nameof(form.DepartmentId), "Select a department.");
         if (!ModelState.IsValid) return await InvalidMemberFormAsync(id, form, token);

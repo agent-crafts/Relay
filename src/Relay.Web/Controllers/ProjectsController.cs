@@ -4,17 +4,22 @@ using Relay.Application.Projects.Commands;
 using Relay.Application.Projects.Queries;
 using Relay.Application.Users.Queries;
 using Relay.Domain.Repositories;
+using Relay.Domain.Services;
 using Relay.Web.Authentication;
 using Relay.Web.ViewModels;
 
 namespace Relay.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = RelayAuthentication.ProjectManagementPolicy)]
 [AutoValidateAntiforgeryToken]
-public sealed class ProjectsController(ListProjectsHandler projects) : Controller
+public sealed class ProjectsController(IApplicationContext application, CheckProjectAssignmentHandler assignment) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken token) => View(await projects.HandleAsync(token));
+    public IActionResult Index() => View(HttpContext.Items[ProjectContextMiddleware.ProjectsKey] as IReadOnlyList<ProjectSummary> ?? Array.Empty<ProjectSummary>());
+
+    private Task<bool> CanManageAsync(Guid id, CancellationToken token) =>
+        User.IsInRole("Owner") ? Task.FromResult(true) :
+        application.UserId is Guid userId ? assignment.HandleAsync(id, userId, token) : Task.FromResult(false);
 
     [HttpGet]
     public async Task<IActionResult> Profile(Guid id, [FromServices] GetProjectHandler project,
@@ -22,6 +27,7 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         CancellationToken token, string search = "", int page = 1, bool assignMembers = false)
     {
         if (id == Guid.Empty || page < 1) return BadRequest();
+        if (!await CanManageAsync(id, token)) return NotFound();
         var item = await project.HandleAsync(id, token);
         if (item is null) return NotFound();
         var assigned = await members.HandleAsync(id, token);
@@ -33,15 +39,20 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
     }
 
     [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public Task<IActionResult> Create([FromForm] ProjectForm form, [FromServices] CreateProjectHandler handler, CancellationToken token) =>
         SaveAsync(form, () => handler.HandleAsync(new(form.Name, form.Description, form.LogoUrl), token), "Project created successfully.");
 
     [HttpPost]
-    public async Task<IActionResult> Edit(Guid id, [FromForm] ProjectForm form, [FromServices] UpdateProjectHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? BadRequest() :
-        await EditProfileAsync(id, form, handler, token);
+    public async Task<IActionResult> Edit(Guid id, [FromForm] ProjectForm form, [FromServices] UpdateProjectHandler handler, CancellationToken token)
+    {
+        if (id == Guid.Empty) return BadRequest();
+        if (!await CanManageAsync(id, token)) return NotFound();
+        return await EditProfileAsync(id, form, handler, token);
+    }
 
     [HttpPost]
+    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
     public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, confirmationName), token), "Project deleted successfully.");
 
@@ -50,15 +61,20 @@ public sealed class ProjectsController(ListProjectsHandler projects) : Controlle
         string search = "", int page = 1)
     {
         if (id == Guid.Empty || userId == Guid.Empty || page < 1) return BadRequest();
+        if (!await CanManageAsync(id, token)) return NotFound();
         var result = await handler.HandleAsync(new(id, userId), token);
         var response = Notice(result, "Member assigned.", id);
-        return result == ProjectSaveResult.NotFound ? response :
+        return result is ProjectSaveResult.Saved or ProjectSaveResult.NotFound ? response :
             RedirectToAction(nameof(Profile), new { id, search, page, assignMembers = true });
     }
 
     [HttpPost]
-    public async Task<IActionResult> Remove(Guid id, Guid userId, [FromForm] string? confirmationName, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
-        id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId, confirmationName), token), "Member removed.", id);
+    public async Task<IActionResult> Remove(Guid id, Guid userId, [FromForm] string? confirmationName, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token)
+    {
+        if (id == Guid.Empty || userId == Guid.Empty) return BadRequest();
+        if (!await CanManageAsync(id, token)) return NotFound();
+        return Notice(await handler.HandleAsync(new(id, userId, confirmationName), token), "Member removed.", id);
+    }
 
     private async Task<IActionResult> EditProfileAsync(Guid id, ProjectForm form, UpdateProjectHandler handler, CancellationToken token)
     {

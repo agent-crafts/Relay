@@ -13,7 +13,7 @@ public sealed class TeamMember : Base
     private TeamMember(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
     {
         Name = Agent.ValidateText(name, NameLimit, nameof(name));
-        Icon = TeamMemberAvatars.IsValid(icon) ? icon : throw new ArgumentException("Select a valid avatar.", nameof(icon));
+        Icon = Agent.ValidateText(icon, IconLimit, nameof(icon));
         JobTitle = Agent.ValidateText(jobTitle, JobTitleLimit, nameof(jobTitle));
         AgentId = RequiredId(agentId, nameof(agentId));
         DepartmentId = RequiredId(departmentId, nameof(departmentId));

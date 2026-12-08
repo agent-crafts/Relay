@@ -9,9 +9,12 @@ public sealed class TeamMemberTests
     private static TeamMember Create() => TeamMember.Create("Developer", "avatar-01", "Engineer", Guid.NewGuid(), Guid.NewGuid(), additionalInstructions: "Focus on backend.");
 
     [Fact]
-    public void Create_RejectsUnknownAvatar()
+    public void Create_AcceptsAvatarOutsidePickerCatalog()
     {
-        Assert.Throws<ArgumentException>(() => TeamMember.Create("Developer", "unknown", "Engineer", Guid.NewGuid(), Guid.NewGuid()));
+        var member = TeamMember.Create("Developer", "agent-coder", "Engineer", Guid.NewGuid(), Guid.NewGuid());
+        Assert.Equal("agent-coder", member.Icon);
+        member.Update("Developer", "custom-avatar", "Engineer", member.AgentId, member.DepartmentId, null, null);
+        Assert.Equal("custom-avatar", member.Icon);
     }
 
     [Fact]

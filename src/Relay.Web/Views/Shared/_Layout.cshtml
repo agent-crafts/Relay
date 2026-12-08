@@ -63,6 +63,7 @@
     <aside id="sidebar">
         <a class="brand -translate-y-[6px]" asp-controller="Home" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">HQ</span></a>
         @await Html.PartialAsync("_ProjectSelector")
+        <div class="sidebar-navigation">
         <div id="workspace-heading" class="navlabel">WORKSPACE</div>
         <nav aria-labelledby="workspace-heading">
             <a asp-controller="Home" asp-action="Index" class="@navLink" aria-current="@(isHome ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
@@ -84,15 +85,27 @@
                     <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", "tools")<span>Tools</span></span>
                 </nav>
             </div>
+        }
+        @if (canManageTeam)
+        {
+            <div class="pt-[12px]">
+                <div id="project-management-heading" class="navlabel">PROJECT MANAGEMENT</div>
+                <nav aria-labelledby="project-management-heading">
+                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
+                </nav>
+            </div>
+        }
+        @if (User.IsInRole("Owner"))
+        {
             <div class="pt-[12px]">
                 <div id="settings-heading" class="navlabel">SETTINGS</div>
                 <nav aria-labelledby="settings-heading">
                     <a asp-controller="Users" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "users")<span>Members</span></a>
-                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
                     <a asp-controller="Departments" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Departments" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Departments</span></a>
                 </nav>
             </div>
         }
+        </div>
         <div class="sidefoot">
             <div class="identity">
                 <partial name="_UserAvatar" model="@Relay.Web.ViewModels.AvatarViewModel.FromSession(User)" />
