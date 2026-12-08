@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Relay.Domain.Entities;
+using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
 using Relay.Infrastructure.Persistence;
 
@@ -7,6 +8,12 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class ToolRepository(RelayDbContext context) : GenericRepository<Tool>(context), IToolRepository
 {
+    public async Task<IReadOnlyList<string>> ListAllowedNamesAsync(AgentRole role, ToolType type, CancellationToken token = default) =>
+        await context.Tools
+            .Where(t => t.Type == type && t.Status == ToolStatus.Active && t.Permissions.Any(p => p.Role == role))
+            .Select(t => t.Name)
+            .ToListAsync(token);
+
     public async Task<IReadOnlyList<Tool>> ListAsync(CancellationToken token) =>
         await context.Tools.Include(t => t.Permissions).AsNoTracking().OrderBy(tool => tool.Name).ThenBy(tool => tool.Id).ToListAsync(token);
 

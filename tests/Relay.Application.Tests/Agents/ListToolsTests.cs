@@ -33,6 +33,9 @@ public class ListToolsTests
 
     internal sealed class Repository(Tool tool) : IToolRepository
     {
+        public Task<IReadOnlyList<string>> ListAllowedNamesAsync(AgentRole role, ToolType type, CancellationToken token = default) =>
+            Task.FromResult<IReadOnlyList<string>>(tool.Type == type && tool.Status == ToolStatus.Active
+                && tool.DeletedAtUtc is null && tool.IsAllowed(role) ? [tool.Name] : []);
         public Task<IReadOnlyList<Tool>> ListAsync(CancellationToken token) => Task.FromResult<IReadOnlyList<Tool>>([tool]);
         public Task<Tool?> GetByNameAsync(string name, CancellationToken token = default) => Task.FromResult<Tool?>(name == tool.Name ? tool : null);
         public Task<Tool?> GetByNameIncludingDeletedAsync(string name, CancellationToken token = default) => throw new NotSupportedException();
