@@ -39,12 +39,14 @@
                     <li class="panel studio-agent-card">
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "directory")</span>
-                            <div><h3>@department.Name</h3></div>
+                            <div>
+                                <h3>@department.Name</h3>
+                                @if (!string.IsNullOrWhiteSpace(department.Description))
+                                {
+                                    <p style="overflow-wrap: anywhere;">@department.Description</p>
+                                }
+                            </div>
                         </div>
-                        @if (!string.IsNullOrWhiteSpace(department.Description))
-                        {
-                            <p class="studio-roster-description" style="overflow-wrap: anywhere;">@department.Description</p>
-                        }
                         <div class="studio-card-footer">
                             <div class="studio-card-actions">
                                 <button class="btn studio-icon-button" type="button" data-department-dialog="department-edit-@department.Id" aria-haspopup="dialog" aria-label="Edit @department.Name" title="Edit department">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
