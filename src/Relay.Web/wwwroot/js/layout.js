@@ -70,3 +70,8 @@ document.querySelectorAll('[data-toast], [data-access-toast], [data-agent-toast]
         if (!toast.contains(document.activeElement)) toast.remove();
     }, 5000);
 });
+
+const projectSelector = document.getElementById('sidebar-project');
+projectSelector?.addEventListener('change', () => {
+    if (projectSelector.value) projectSelector.form.requestSubmit();
+});

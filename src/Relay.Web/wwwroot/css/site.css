@@ -1053,4 +1053,3 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 
 .sidebar-project-selector { display: grid; gap: 6px; margin: 0 0 16px; }
 .sidebar-project-selector select { width: 100%; min-width: 0; background: #23382b; color: #fff; border: 1px solid #405649; border-radius: 7px; padding: 9px; }
-.sidebar-project-selector .btn { justify-self: end; }
