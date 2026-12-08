@@ -95,10 +95,12 @@
             <input type="hidden" name="assignMembers" value="true" />
             <input type="hidden" name="id" value="@Model.Project.Id" />
             <div class="studio-field"><label for="member-search">Search accounts</label><input id="member-search" name="search" value="@Model.Users?.Search" placeholder="Enter name or email" required /></div>
-            <button class="btn primary studio-icon-button" type="submit" aria-label="Search" title="Search">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
+            <button class="btn primary studio-icon-button" type="submit" aria-label="Search" title="Search" data-member-search-button>
+                <svg data-member-search-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
             </button>
         </form>
+        <p data-member-search-error role="alert" hidden></p>
+        <div data-member-search-results aria-live="polite">
         @if (Model.Users is { } results)
         {
             var pagination = results.Results.Pagination;
@@ -128,6 +130,7 @@
             </div>
     
         }
+        </div>
         <div class="studio-footer"><button type="button" class="btn" data-close-project-dialog>Close</button></div>
         </div>
     </dialog>
