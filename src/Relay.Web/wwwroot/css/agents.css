@@ -455,10 +455,15 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 
 .studio-fieldset legend.tool-secondary-legend { color: var(--muted); font-size: 13px; font-weight: 500; border-bottom: 0; padding-bottom: 0; }
 
-.tool-assigned-agents .project-member-row { align-items: flex-start; }
+.tool-assigned-agents .project-member-row { align-items: flex-start; padding: 6px 0; gap: 8px; }
 .tool-assigned-agent-details { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.tool-assigned-agent-details strong { font-size: 14px; color: var(--ink); }
-.tool-assigned-agent-details .studio-profile-description { margin: 4px 0 0; }
+.tool-assigned-agent-details strong { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.tool-assigned-agent-details .studio-profile-description { margin: 2px 0 0; font-size: 12px; line-height: 1.4; }
 
 #user-permissions-dialog .studio-fieldset { margin-top: 8px; }
 #user-permissions-dialog .studio-fieldset legend.tool-secondary-legend { font-size: 12px; font-weight: 500; margin-block-end: 6px; padding: 0; border: 0; }
+
+.tool-assigned-agents { margin-block-start: 8px; }
+.tool-assigned-agents .studio-icon { width: 28px; height: 28px; }
+.tool-assigned-agents .studio-icon svg { width: 16px; height: 16px; }
+.tool-assigned-agents .studio-pill { font-size: 11px; padding: 2px 6px; }
