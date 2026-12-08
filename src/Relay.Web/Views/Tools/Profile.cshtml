@@ -38,8 +38,21 @@
         </section>
         <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
             <h2 id="permissions-heading">Permissions</h2>
-            <p>Current code-defined role permissions.</p>
-            <p>@(Model.AllowedRoles.Count == 0 ? "No allowed roles" : string.Join(", ", Model.AllowedRoles))</p>
+            <p>Manage which agent roles can access this tool.</p>
+            @if (TempData["ToolNotice"] is string notice)
+            {
+                <p role="status">@notice</p>
+            }
+            <form asp-action="Permissions" asp-route-name="@Model.Name" method="post">
+                <fieldset>
+                    <legend>Allowed roles</legend>
+                    @foreach (var role in Enum.GetValues<Relay.Domain.Enums.AgentRole>())
+                    {
+                        <div><label><input type="checkbox" name="roles" value="@role" checked="@Model.AllowedRoles.Contains(role)" /> @role</label></div>
+                    }
+                </fieldset>
+                <div class="studio-footer"><button type="submit" class="btn primary">Save permissions</button></div>
+            </form>
         </section>
     }
     else

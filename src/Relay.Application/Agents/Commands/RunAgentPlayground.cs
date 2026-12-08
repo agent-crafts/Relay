@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
-using Relay.Application.Tools;
+using Relay.Domain.Repositories;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Agents.Commands;
@@ -12,7 +12,7 @@ namespace Relay.Application.Agents.Commands;
 public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Output = null, Guid? ActiveVersionId = null);
 
 public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime,
-    IEnumerable<INativeToolDefinition> nativeTools)
+    IEnumerable<INativeToolDefinition> nativeTools, IToolRepository catalog)
 {
     public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)
     {
@@ -39,11 +39,11 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
 
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
-        IReadOnlyList<ToolDefinition> tools = ToolPermissions.HasPermissions(agent.Role)
-            ? nativeTools.Select(tool => tool.GetDefinition())
-                .Where(tool => ToolPermissions.IsAllowed(agent.Role, tool.Name))
-                .ToArray()
-            : [];
+        var allowedNames = (await catalog.ListAsync(token))
+            .Where(t => t.Type == ToolType.Native && t.Status == ToolStatus.Active && t.DeletedAtUtc is null && t.IsAllowed(agent.Role))
+            .Select(t => t.Name).ToHashSet(StringComparer.Ordinal);
+        IReadOnlyList<ToolDefinition> tools = nativeTools.Select(t => t.GetDefinition())
+            .Where(t => allowedNames.Contains(t.Name)).ToArray();
 
         var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, instructions,
             version.Model, (float)version.Temperature), prompt, history, tools), token);

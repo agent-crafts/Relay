@@ -393,6 +393,20 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
+                    b.Property<int>("Role").HasColumnType("integer").HasColumnName("role");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.Property<Guid?>("UpdatedBy").HasColumnType("uuid").HasColumnName("updated_by");
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("updated_at_utc");
+                    b.HasKey("Id").HasName("pk_tool_permissions");
+                    b.HasIndex("ToolId", "Role").IsUnique().HasDatabaseName("ux_tool_permissions_tool_role");
+                    b.ToTable("tool_permissions", null, t => t.HasCheckConstraint("ck_tool_permissions_role", "role IN (0,1,2,3,4,5,6,7)"));
+                });
+
             modelBuilder.Entity("Relay.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -486,6 +500,11 @@ namespace Relay.Infrastructure.Migrations
                 {
                     b.Navigation("Versions");
                 });
+            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("Permissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                });
+            modelBuilder.Entity("Relay.Domain.Entities.Tool", b => { b.Navigation("Permissions"); });
 #pragma warning restore 612, 618
         }
     }

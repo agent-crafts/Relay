@@ -27,7 +27,7 @@ public class RunAgentPlaygroundTests
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")]);
+            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -47,12 +47,20 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents")]);
+            [new TestTool("list_engineering_agents")], Catalog());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
         Assert.Equal(PlaygroundResultStatus.Unavailable, result.Status);
         Assert.Null(runtime.Request);
+    }
+
+    private static IToolRepository Catalog()
+    {
+        var tool = Tool.Create("list_engineering_agents", "List agents", "Description", ToolType.Native);
+        tool.Enable();
+        tool.GrantPermission(AgentRole.Architect);
+        return new ListToolsTests.Repository(tool);
     }
 
     private sealed class TestTool(string name) : INativeToolDefinition

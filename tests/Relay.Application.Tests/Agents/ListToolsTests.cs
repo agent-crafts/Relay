@@ -12,6 +12,7 @@ public class ListToolsTests
     public async Task Lists_persisted_tools_with_status_and_permissions()
     {
         var tool = Tool.Create("list_engineering_agents", "Persisted display name", "Persisted description", ToolType.Native);
+        tool.GrantPermission(AgentRole.Architect);
         var repository = new Repository(tool);
         var result = Assert.Single(await new ListToolsHandler(repository).HandleAsync());
         Assert.Equal(tool.Id, result.Id);
@@ -30,7 +31,7 @@ public class ListToolsTests
         Assert.Null(await handler.HandleAsync("missing"));
     }
 
-    private sealed class Repository(Tool tool) : IToolRepository
+    internal sealed class Repository(Tool tool) : IToolRepository
     {
         public Task<IReadOnlyList<Tool>> ListAsync(CancellationToken token) => Task.FromResult<IReadOnlyList<Tool>>([tool]);
         public Task<Tool?> GetByNameAsync(string name, CancellationToken token = default) => Task.FromResult<Tool?>(name == tool.Name ? tool : null);

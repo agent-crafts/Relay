@@ -37,4 +37,17 @@ public class ToolTests
     [InlineData("invalid.name")]
     public void Invalid_names_are_rejected(string name) =>
         Assert.ThrowsAny<ArgumentException>(() => Tool.Create(name, "Name", "Description", ToolType.Native));
+    [Fact]
+    public void Permissions_are_unique_revocable_and_blocked_after_deletion()
+    {
+        var tool = Tool.Create("test", "Test", "Description", ToolType.Native);
+        Assert.False(tool.IsAllowed(AgentRole.Architect));
+        tool.GrantPermission(AgentRole.Architect);
+        tool.GrantPermission(AgentRole.Architect);
+        Assert.Single(tool.Permissions);
+        tool.RevokePermission(AgentRole.Architect);
+        Assert.Empty(tool.Permissions);
+        tool.SoftDelete();
+        Assert.Throws<InvalidOperationException>(() => tool.GrantPermission(AgentRole.Architect));
+    }
 }
