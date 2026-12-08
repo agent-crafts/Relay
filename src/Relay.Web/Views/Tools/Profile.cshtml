@@ -81,7 +81,7 @@
             <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>
                 <fieldset class="studio-fieldset">
-                    <legend>Allowed user roles</legend>
+                    <legend class="tool-secondary-legend">Allowed user roles</legend>
                     <div class="tool-permissions-grid">
                         @foreach (var role in Enum.GetValues<Relay.Domain.Enums.UserRole>())
                         {

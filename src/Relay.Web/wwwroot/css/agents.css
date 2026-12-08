@@ -445,3 +445,5 @@
 
 .tool-overview-grid { align-items: start; }
 .tool-permission-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+
+.studio-fieldset legend.tool-secondary-legend { color: var(--muted); font-size: 13px; font-weight: 500; border-bottom: 0; padding-bottom: 0; }

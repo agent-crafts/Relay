@@ -807,7 +807,7 @@ textarea {
 
 #toast.toast-error { background: #843b31; }
 .toast-close { flex-shrink: 0; padding: 2px 6px; color: inherit; background: transparent; border: 0; font-size: 18px; }
-:is([data-access-save], [data-agent-save]) [hidden] { display: none; }
+:is([data-access-save], [data-agent-save], [data-tool-save]) [hidden] { display: none; }
 .save-spinner { width: 18px; height: 18px; border: 2px solid #ffffff66; border-top-color: currentColor; border-radius: 50%; }
 @media (prefers-reduced-motion: no-preference) { .save-spinner { animation: save-spin .75s linear infinite; } }
 @keyframes save-spin { to { transform: rotate(360deg); } }
