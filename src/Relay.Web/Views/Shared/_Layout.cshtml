@@ -1,10 +1,12 @@
 @using System.Security.Claims
 @{
     var title = ViewData["Title"] as string ?? "Workspace";
+    var canManageTeam = User.IsInRole("Owner") || User.IsInRole("ProjectManager");
     var role = User.FindFirst(ClaimTypes.Role)?.Value;
     var sidebarName = AccountName.ForDisplay(User.Identity?.Name);
     var isHome = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Home", StringComparison.OrdinalIgnoreCase);
     var isAgents = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Agents", StringComparison.OrdinalIgnoreCase);
+    var isProjects = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Projects", StringComparison.OrdinalIgnoreCase);
     var isDepartments = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Departments", StringComparison.OrdinalIgnoreCase);
     var isTeamDirectory = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "TeamDirectory", StringComparison.OrdinalIgnoreCase);
     const string navLink = "mb-[4px] flex flex-row flex-nowrap items-center whitespace-nowrap gap-[12px] rounded-[7px] px-[12px] py-[10px] text-[12.5px] font-medium hover:bg-[#23382b] aria-[current=page]:bg-[var(--lime)] aria-[current=page]:text-[#213629] motion-safe:transition-colors min-[721px]:gap-[9px] min-[721px]:px-[10px] min-[721px]:py-[8px]";
@@ -25,9 +27,13 @@
     <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/utilities.css" asp-append-version="true" />
-    @if (isAgents || isDepartments || isTeamDirectory || isHome)
+    @if (isAgents || isProjects || isDepartments || isTeamDirectory || isHome)
     {
         <link rel="stylesheet" href="~/css/agents.css" asp-append-version="true" />
+    }
+    @if (isProjects)
+    {
+        <link rel="stylesheet" href="~/css/projects.css" asp-append-version="true" />
     }
     @if (isTeamDirectory)
     {
@@ -56,6 +62,7 @@
     <div id="sidebar-backdrop"><button type="button" id="sidebar-close" aria-label="Close workspace navigation" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <aside id="sidebar">
         <a class="brand -translate-y-[6px]" asp-controller="Home" asp-action="Index" aria-label="Relay home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Relay<span class="os">HQ</span></a>
+        @await Html.PartialAsync("_ProjectSelector")
         <div id="workspace-heading" class="navlabel">WORKSPACE</div>
         <nav aria-labelledby="workspace-heading">
             <a asp-controller="Home" asp-action="Index" class="@navLink" aria-current="@(isHome ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "office")<span>HQ</span></a>
@@ -63,7 +70,10 @@
             {
                 <span class="@navLink" role="link" aria-disabled="true" title="Page not yet available">@await Html.PartialAsync("_SidebarIcon", item.Icon)<span>@item.Label</span></span>
             }
+            @if (canManageTeam)
+            {
             <a asp-controller="TeamDirectory" asp-action="Index" class="@navLink" aria-current="@(isTeamDirectory ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Team directory</span></a>
+            }
         </nav>
         @if (User.IsInRole("Owner"))
         {
@@ -78,6 +88,7 @@
                 <div id="settings-heading" class="navlabel">SETTINGS</div>
                 <nav aria-labelledby="settings-heading">
                     <a asp-controller="Users" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "users")<span>Members</span></a>
+                    <a asp-controller="Projects" asp-action="Index" class="@navLink" aria-current="@(isProjects ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "overview")<span>Projects</span></a>
                     <a asp-controller="Departments" asp-action="Index" class="@navLink" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Departments" ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", "directory")<span>Departments</span></a>
                 </nav>
             </div>
@@ -105,6 +116,14 @@
                 {
                     <a asp-controller="Agents" asp-action="Profile" asp-route-id="@agent.Id">@agent.Name</a><em aria-hidden="true">/</em>
                 }
+                @if (ViewData["ShowProjectsBreadcrumb"] is true)
+                {
+                    <a asp-controller="Projects" asp-action="Index" asp-route-id="">Projects</a><em aria-hidden="true">/</em>
+                }
+                @if (ViewData["ProjectProfileBreadcrumb"] is Relay.Domain.Entities.Project project)
+                {
+                    <a asp-controller="Projects" asp-action="Profile" asp-route-id="@project.Id">@project.Name</a><em aria-hidden="true">/</em>
+                }
                 <b aria-current="page">@title</b>
             </nav>
             <div class="headright"><span class="header-date">ENGINEERING HQ</span>
@@ -123,10 +142,13 @@
                 else { <a class="btn" asp-controller="Account" asp-action="Login">Sign in</a> }
             </div>
         </header>
-        <main id="main" class="@(isAgents || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
+        <main id="main" class="@(isAgents || isProjects || isDepartments || isTeamDirectory || isHome ? "agent-studio-main" : null)" tabindex="-1">@RenderBody()</main>
         <nav class="mobile-bottom-nav" aria-label="Mobile workspace navigation">
             <a asp-controller="Home" asp-action="Index" aria-current="@(isHome ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "office")</span><span>HQ</span></a>
+            @if (canManageTeam)
+            {
             <a asp-controller="TeamDirectory" asp-action="Index" aria-current="@(isTeamDirectory ? "page" : null)"><span class="mobile-tab-icon">@await Html.PartialAsync("_SidebarIcon", "directory")</span><span>Team</span></a>
+            }
             <button type="button" class="mobile-approvals" disabled aria-label="Approvals (coming soon)"><span class="mobile-approval-circle">@await Html.PartialAsync("_SidebarIcon", "approvals")<span class="mobile-approval-badge" aria-hidden="true">0</span></span><span>Approvals</span></button>
             @if (User.IsInRole("Owner"))
             {
@@ -135,6 +157,10 @@
             <button type="button" id="menu" aria-label="More workspace navigation" aria-controls="sidebar" aria-expanded="false" class="@( !isHome && !isTeamDirectory && !isAgents ? "mobile-more-current" : null)"><span class="mobile-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span>More</span></button>
         </nav>
     </div>
+    @if (isProjects || isDepartments || isTeamDirectory)
+    {
+        <script defer src="~/js/delete-name-confirmation.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

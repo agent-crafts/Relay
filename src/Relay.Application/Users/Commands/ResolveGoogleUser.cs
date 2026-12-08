@@ -17,7 +17,7 @@ public abstract record ResolveGoogleUserResult
     public sealed record Inactive : ResolveGoogleUserResult;
 }
 
-public sealed class ResolveGoogleUserHandler(IUserRepository users)
+public sealed class ResolveGoogleUserHandler(IUserRepository users, IUnitOfWork work)
 {
     public async Task<ResolveGoogleUserResult> HandleAsync(ResolveGoogleUserCommand command, CancellationToken cancellationToken = default)
     {
@@ -32,7 +32,7 @@ public sealed class ResolveGoogleUserHandler(IUserRepository users)
             user = User.CreateMember(command.GoogleSubject, command.Email, command.DisplayName);
             user.SyncGoogleProfile(command.GoogleSubject, command.Email, command.DisplayName, command.PictureUrl);
             users.Add(user);
-            await users.SaveChangesAsync(cancellationToken);
+            await work.SaveChangesAsync(cancellationToken);
         }
         else
         {
@@ -42,7 +42,7 @@ public sealed class ResolveGoogleUserHandler(IUserRepository users)
             var previousPicture = user.PictureUrl;
             user.SyncGoogleProfile(command.GoogleSubject, command.Email, command.DisplayName, command.PictureUrl);
             if (previousEmail != user.Email || previousName != user.DisplayName || previousPicture != user.PictureUrl)
-                await users.SaveChangesAsync(cancellationToken);
+                await work.SaveChangesAsync(cancellationToken);
         }
 
         return new ResolveGoogleUserResult.Resolved(user.Id, user.Email, user.DisplayName, user.Role, isNew);

@@ -427,6 +427,8 @@ public class AgentManagementTests
     private static WebApplicationFactory<Program> CreateFactory(User user, AgentsStub agents) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder.ConfigureServices(services =>
         {
+            services.AddScoped<IUnitOfWork, TestUnitOfWork>();
+            services.AddScoped<IProjectRepository, TestProjects>();
             services.AddScoped<IUserRepository>(_ => new UserAccessTests.DirectoryStub(user));
             services.AddSingleton<IAgentRepository>(agents);
         }));
@@ -484,7 +486,7 @@ public class AgentManagementTests
                     a.Versions.SingleOrDefault(v => v.Status == AgentVersionStatus.Active)?.VersionNumber,
                     a.Versions.SingleOrDefault(v => v.Status == AgentVersionStatus.Active)?.Model)).ToList());
 
-        public Task<Agent?> GetAsync(Guid id, CancellationToken token) =>
+        public Task<Agent?> GetByIdAsync(Guid id, CancellationToken token) =>
             Task.FromResult(Records.TryGetValue(id, out var agent) && agent.DeletedAtUtc is null ? agent : null);
 
         public Task<AgentSaveResult> AddAsync(Agent agent, CancellationToken token)
@@ -493,6 +495,12 @@ public class AgentManagementTests
             return Task.FromResult(AgentSaveResult.Saved);
         }
 
+        public Task<Agent?> SingleOrDefaultAsync(System.Linq.Expressions.Expression<Func<Agent, bool>> predicate, CancellationToken token = default) => Task.FromResult(Records.Values.AsQueryable().SingleOrDefault(predicate));
+        public Task<IReadOnlyList<Agent>> ListAsync(int skip = 0, int take = 50, CancellationToken token = default) => Task.FromResult<IReadOnlyList<Agent>>(Records.Values.Skip(skip).Take(take).ToList());
+        public void Add(Agent entity) => Records.Add(entity.Id, entity);
+        public void Update(Agent entity) => Records[entity.Id] = entity;
+        public void Remove(Agent entity) => Records.Remove(entity.Id);
+        public Task<bool> ArchiveActiveVersionAsync(AgentVersion? previous, CancellationToken token) => Task.FromResult(true);
         public Task<AgentSaveResult> TrySaveChangesAsync(CancellationToken token) => Task.FromResult(AgentSaveResult.Saved);
         public Task<AgentSaveResult> SaveActivationAsync(AgentVersion? previous, CancellationToken token) => TrySaveChangesAsync(token);
     }

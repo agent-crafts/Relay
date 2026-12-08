@@ -13,7 +13,7 @@ public sealed class GetAgentHandler(IAgentRepository agents)
 {
     public async Task<AgentDetails?> HandleAsync(Guid id, CancellationToken token = default)
     {
-        var agent = await agents.GetAsync(id, token);
+        var agent = await agents.GetByIdAsync(id, token);
         return agent is null ? null : new(agent.Id, agent.Name, agent.Role, agent.Description, agent.Status,
             agent.CreatedAtUtc, agent.UpdatedAtUtc,
             agent.Versions.OrderByDescending(v => v.VersionNumber).Select(v => new AgentVersionDetails(v.Id, v.VersionNumber,

@@ -24,7 +24,7 @@ public sealed class UsersController(ListUsersHandler users) : Controller
         var invalidOwner = role == UserRole.Owner && !active.Value;
         var saved = !invalidOwner && await handler.HandleAsync(new(owner, id, role.Value, active.Value), token);
         TempData["AccessNotice"] = saved ? "Account access saved." : invalidOwner
-            ? "Owners must be active. Select Member to deactivate this account." : "The account could not be updated.";
+            ? "Owners must be active. Select User or Project Manager to deactivate this account." : "The account could not be updated.";
         TempData["AccessNoticeError"] = !saved;
         return RedirectToAction(nameof(Index));
     }

@@ -13,12 +13,12 @@ public class ResolveGoogleUserTests
     public async Task First_sign_in_creates_a_member_and_repeat_sign_in_does_not_write_again()
     {
         var users = new TestUsers();
-        var handler = new ResolveGoogleUserHandler(users);
+        var handler = new ResolveGoogleUserHandler(users, users);
         var command = new ResolveGoogleUserCommand("abc", "new@example.org");
         var first = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command));
         var next = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command));
         Assert.True(first.WasCreated);
-        Assert.Equal(UserRole.Member, first.Role);
+        Assert.Equal(UserRole.User, first.Role);
         Assert.Equal(first with { WasCreated = false }, next);
         Assert.Equal(1, users.Saves);
     }
@@ -28,13 +28,13 @@ public class ResolveGoogleUserTests
     {
         var owner = User.CreateOwner("abc", "old@example.org");
         var users = new TestUsers(owner);
-        var handler = new ResolveGoogleUserHandler(users);
+        var handler = new ResolveGoogleUserHandler(users, users);
         var command = new ResolveGoogleUserCommand("abc", "new@example.org", "Updated");
         var updated = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command));
         Assert.Equal(new ResolveGoogleUserResult.Resolved(owner.Id, command.Email, "Updated", UserRole.Owner, false), updated);
         var other = Assert.IsType<ResolveGoogleUserResult.Resolved>(await handler.HandleAsync(command with { GoogleSubject = "ABC" }));
         Assert.NotEqual(owner.Id, other.UserId);
-        Assert.Equal(UserRole.Member, other.Role);
+        Assert.Equal(UserRole.User, other.Role);
         Assert.Equal(2, users.Saves);
     }
 
@@ -44,15 +44,16 @@ public class ResolveGoogleUserTests
         var member = User.CreateMember("abc", "old@example.org");
         member.Deactivate();
         var users = new TestUsers(member);
-        var result = await new ResolveGoogleUserHandler(users).HandleAsync(new("abc", "new@example.org"));
+        var result = await new ResolveGoogleUserHandler(users, users).HandleAsync(new("abc", "new@example.org"));
         Assert.IsType<ResolveGoogleUserResult.Inactive>(result);
         Assert.Equal("old@example.org", member.Email);
         Assert.Equal(0, users.Saves);
     }
 
-    private sealed class TestUsers(params User[] initial) : IUserRepository
+    private sealed class TestUsers(params User[] initial) : IUserRepository, IUnitOfWork
     {
         private readonly List<User> members = [..initial];
+        public Task<TResult> ExecuteInTransactionAsync<TResult>(Func<CancellationToken, Task<TResult>> operation, Func<TResult, bool> succeeded, Func<PersistenceFailure, TResult> onFailure, CancellationToken token = default) => operation(token);
         public int Saves { get; private set; }
         public Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken token = default) => throw new NotSupportedException();
         public Task<PagedResult<User>> SearchAsync(UserDirectoryQuery query, CancellationToken token = default) => throw new NotSupportedException();

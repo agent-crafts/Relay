@@ -1,0 +1,72 @@
+@model IReadOnlyList<Relay.Domain.Repositories.ProjectSummary>
+@{ ViewData["Title"] = "Projects"; }
+<section class="agent-studio" aria-labelledby="projects-heading">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "overview")</span>
+                <div>
+                    <h1 id="projects-heading" class="m-0 text-[18px] tracking-tight">Projects</h1>
+                    <p class="studio-roster-description">Manage projects and their assigned members.</p>
+                </div>
+            </div>
+            <button class="btn primary studio-add-agent studio-icon-button" aria-label="Add project" title="Add project" type="button" data-project-dialog="project-create" aria-haspopup="dialog">@await Html.PartialAsync("_SidebarIcon", "plus")</button>
+        </div>
+    </div>
+    @if (TempData["ProjectNotice"] is string notice)
+    {
+        var error = TempData["ProjectNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="panel studio-empty">
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "overview")</span>
+            <h2>No projects yet</h2>
+            <p>Add a project to organize your engineering work.</p>
+        </div>
+    }
+    else
+    {
+        <section class="studio-roster" aria-labelledby="project-roster-heading">
+            <div class="studio-group-heading">
+                <h2 id="project-roster-heading">Projects</h2>
+                <div class="studio-roster-controls"><span>@Model.Count projects</span></div>
+            </div>
+            <ul class="studio-card-grid" role="list">
+                @foreach (var project in Model)
+                {
+                    <li class="panel studio-agent-card">
+                        <div class="studio-person">
+                            <span class="studio-icon">
+                            @if (!string.IsNullOrWhiteSpace(project.LogoUrl) && Relay.Web.ViewModels.ProjectForm.IsSafeLogo(project.LogoUrl))
+                            { <img src="@project.LogoUrl" alt="" width="32" height="32" referrerpolicy="no-referrer" /> }
+                            else { @await Html.PartialAsync("_SidebarIcon", "overview") }
+                            </span>
+                            <div><h3><a asp-action="Profile" asp-route-id="@project.Id">@project.Name</a></h3><p>@project.Description</p></div>
+                        </div>
+                        <div class="studio-card-footer">
+                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@project.Id">View project</a></div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+<dialog class="studio-profile-dialog" id="project-create" aria-labelledby="project-create-title">
+    <form class="studio-form" asp-action="Create" method="post" data-agent-save>
+        <div class="studio-dialog-heading"><h2 id="project-create-title">Add project</h2></div>
+        @await Html.PartialAsync("_ProjectFields", ("project-create", "", (string?)null, (string?)null))
+        <div class="studio-footer">
+            <button type="button" class="btn" data-close-project-dialog>Cancel</button>
+            <button type="submit" class="btn primary">
+                    <partial name="_SaveButtonIndicator" />
+                    Add project
+                </button>
+        </div>
+    </form>
+</dialog>
+</section>
+@section Scripts {
+    <script defer src="~/js/projects.js" asp-append-version="true"></script>
+}

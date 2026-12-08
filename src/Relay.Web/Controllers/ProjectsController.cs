@@ -1,0 +1,97 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Relay.Application.Projects.Commands;
+using Relay.Application.Projects.Queries;
+using Relay.Application.Users.Queries;
+using Relay.Domain.Repositories;
+using Relay.Web.Authentication;
+using Relay.Web.ViewModels;
+
+namespace Relay.Web.Controllers;
+
+[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[AutoValidateAntiforgeryToken]
+public sealed class ProjectsController(ListProjectsHandler projects) : Controller
+{
+    [HttpGet]
+    public async Task<IActionResult> Index(CancellationToken token) => View(await projects.HandleAsync(token));
+
+    [HttpGet]
+    public async Task<IActionResult> Profile(Guid id, [FromServices] GetProjectHandler project,
+        [FromServices] ListProjectMembersHandler members, [FromServices] ListUsersHandler users,
+        CancellationToken token, string search = "", int page = 1, bool assignMembers = false)
+    {
+        if (id == Guid.Empty || page < 1) return BadRequest();
+        var item = await project.HandleAsync(id, token);
+        if (item is null) return NotFound();
+        var assigned = await members.HandleAsync(id, token);
+        var candidates = assignMembers && !string.IsNullOrWhiteSpace(search)
+            ? await users.HandleAsync(search.Trim(), UserSort.Account, false, page, token, unassignedToProjectId: id)
+            : null;
+        ViewData["OpenAssignMembers"] = assignMembers;
+        return View(new ProjectProfileViewModel(item, assigned, candidates));
+    }
+
+    [HttpPost]
+    public Task<IActionResult> Create([FromForm] ProjectForm form, [FromServices] CreateProjectHandler handler, CancellationToken token) =>
+        SaveAsync(form, () => handler.HandleAsync(new(form.Name, form.Description, form.LogoUrl), token), "Project created successfully.");
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(Guid id, [FromForm] ProjectForm form, [FromServices] UpdateProjectHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() :
+        await EditProfileAsync(id, form, handler, token);
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
+        id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, confirmationName), token), "Project deleted successfully.");
+
+    [HttpPost]
+    public async Task<IActionResult> Assign(Guid id, Guid userId, [FromServices] AssignProjectMemberHandler handler, CancellationToken token,
+        string search = "", int page = 1)
+    {
+        if (id == Guid.Empty || userId == Guid.Empty || page < 1) return BadRequest();
+        var result = await handler.HandleAsync(new(id, userId), token);
+        var response = Notice(result, "Member assigned.", id);
+        return result == ProjectSaveResult.NotFound ? response :
+            RedirectToAction(nameof(Profile), new { id, search, page, assignMembers = true });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Remove(Guid id, Guid userId, [FromForm] string? confirmationName, [FromServices] RemoveProjectMemberHandler handler, CancellationToken token) =>
+        id == Guid.Empty || userId == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, userId, confirmationName), token), "Member removed.", id);
+
+    private async Task<IActionResult> EditProfileAsync(Guid id, ProjectForm form, UpdateProjectHandler handler, CancellationToken token)
+    {
+        await SaveAsync(form, () => handler.HandleAsync(new(id, form.Name, form.Description, form.LogoUrl), token), "Project updated successfully.");
+        return RedirectToAction(nameof(Profile), new { id });
+    }
+
+    private async Task<IActionResult> SaveAsync(ProjectForm form, Func<Task<ProjectSaveResult>> save, string success)
+    {
+        if (!ModelState.IsValid || !ProjectForm.IsSafeLogo(form.LogoUrl))
+            return Message("Enter valid project details and an HTTPS logo URL.", true);
+        try { return Notice(await save(), success); }
+        catch (ArgumentException) { return Message("Invalid project details.", true); }
+    }
+
+    private IActionResult Notice(ProjectSaveResult result, string success, Guid? id = null) =>
+        Message(result switch
+        {
+            ProjectSaveResult.Saved => success,
+            ProjectSaveResult.ConfirmationMismatch => "The name must match exactly.",
+        ProjectSaveResult.NotFound => "Project not found.",
+            ProjectSaveResult.UserNotFound => "User not found.",
+            ProjectSaveResult.InactiveUser => "Inactive users cannot be assigned.",
+            ProjectSaveResult.AlreadyAssigned => "User is already assigned.",
+            ProjectSaveResult.NotAssigned => "User is not assigned.",
+            ProjectSaveResult.DuplicateName => "Project name already exists.",
+            _ => "The project changed. Reload and try again."
+        }, result != ProjectSaveResult.Saved, result == ProjectSaveResult.NotFound ? null : id);
+
+    private IActionResult Message(string message, bool error, Guid? id = null)
+    {
+        TempData["ProjectNotice"] = message;
+        TempData["ProjectNoticeError"] = error;
+        return id.HasValue ? RedirectToAction(nameof(Profile), new { id }) : RedirectToAction(nameof(Index));
+    }
+}

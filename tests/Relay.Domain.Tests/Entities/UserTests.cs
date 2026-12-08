@@ -13,7 +13,7 @@ public class UserTests
         Assert.NotEqual(Guid.Empty, user.Id);
         Assert.Equal(TimeSpan.Zero, user.CreatedAtUtc.Offset);
         Assert.Null(user.UpdatedAtUtc);
-        Assert.Equal(UserRole.Member, user.Role);
+        Assert.Equal(UserRole.User, user.Role);
         Assert.True(user.IsActive);
         Assert.Equal("engineer@gmail.com", user.DisplayName);
     }
@@ -37,7 +37,7 @@ public class UserTests
         Assert.Equal("abc", user.GoogleSubject);
         Assert.Equal("after@gmail.com", user.Email);
         Assert.Equal("New Name", user.DisplayName);
-        Assert.Equal(UserRole.Member, user.Role);
+        Assert.Equal(UserRole.User, user.Role);
         Assert.NotNull(user.UpdatedAtUtc);
     }
 

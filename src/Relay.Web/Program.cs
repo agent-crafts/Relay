@@ -1,11 +1,14 @@
 using Relay.Agentic;
 using Relay.Application;
 using Relay.Infrastructure;
+using Relay.Domain.Services;
 using Relay.Web.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IApplicationContext, HttpApplicationContext>();
 builder.Services.AddAgenticAI(options =>
 {
     options.UseOpenAI(
@@ -22,6 +25,7 @@ app.UseStatusCodePagesWithReExecute("/account/http-status/{0}");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<ProjectContextMiddleware>();
 app.MapStaticAssets();
 app.MapControllerRoute("hq", "hq", new { controller = "Home", action = "Index" });
 app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}")
