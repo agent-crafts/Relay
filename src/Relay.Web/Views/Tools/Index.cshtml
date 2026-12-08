@@ -34,6 +34,7 @@
                 {
                     <li class="panel studio-agent-card">
                         <div class="studio-person">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", tool.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" })</span>
                             <div>
                                 <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
                                 <p class="studio-card-role">@tool.Type Tool</p>

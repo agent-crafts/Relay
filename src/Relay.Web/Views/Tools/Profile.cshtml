@@ -1,5 +1,13 @@
 @model Relay.Application.Tools.Queries.ToolSummary
 @{
+    static string RoleIcon(Relay.Domain.Enums.AgentRole role) => role switch
+    {
+        Relay.Domain.Enums.AgentRole.Planner => "agent-planner",
+        Relay.Domain.Enums.AgentRole.Architect => "office",
+        Relay.Domain.Enums.AgentRole.Coder => "agent-coder",
+        Relay.Domain.Enums.AgentRole.Reviewer => "agent-reviewer",
+        _ => "agents"
+    };
     var agents = ViewData["AvailableAgents"] as IReadOnlyList<Relay.Domain.Repositories.AgentSummary> ?? [];
     var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();
     var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
@@ -60,6 +68,7 @@
                     @foreach (var agent in assigned)
                     {
                         <li class="project-member-row">
+                            <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", RoleIcon(agent.Role))</span>
                             <div class="tool-assigned-agent-details">
                                 <strong>@agent.Name</strong>
                                 <p class="studio-profile-description">@(string.IsNullOrWhiteSpace(agent.Description) ? "No description added." : agent.Description)</p>
@@ -123,7 +132,7 @@
                             <li class="project-member-row" data-agent-search-row data-search-text="@agent.Name @agent.Role">
                                 <label class="project-member-identity tool-agent-choice">
                                     <input type="checkbox" name="agentIds" value="@agent.Id" checked="@Model.AssignedAgentIds.Contains(agent.Id)" />
-                                    <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
+                                    <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", RoleIcon(agent.Role))</span>
                                     <div><strong>@agent.Name</strong><small>@agent.Role</small></div>
                                 </label>
                             </li>
