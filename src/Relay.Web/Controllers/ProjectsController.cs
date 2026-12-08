@@ -64,7 +64,7 @@ public sealed class ProjectsController(IApplicationContext application, CheckPro
         if (!await CanManageAsync(id, token)) return NotFound();
         var result = await handler.HandleAsync(new(id, userId), token);
         var response = Notice(result, "Member assigned.", id);
-        return result == ProjectSaveResult.NotFound ? response :
+        return result is ProjectSaveResult.Saved or ProjectSaveResult.NotFound ? response :
             RedirectToAction(nameof(Profile), new { id, search, page, assignMembers = true });
     }
 
