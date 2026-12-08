@@ -7,15 +7,15 @@ namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
-public sealed class ToolsController(ListToolsHandler listTools) : Controller
+public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool) : Controller
 {
     [HttpGet]
-    public IActionResult Index() => View(listTools.Handle());
+    public async Task<IActionResult> Index(CancellationToken token) => View(await listTools.HandleAsync(token));
 
     [HttpGet("{name}")]
-    public IActionResult Profile(string name)
+    public async Task<IActionResult> Profile(string name, CancellationToken token)
     {
-        var tool = listTools.Handle().SingleOrDefault(tool => string.Equals(tool.Name, name, StringComparison.Ordinal));
+        var tool = await getTool.HandleAsync(name, token);
         return tool is null ? NotFound() : View(tool);
     }
 }

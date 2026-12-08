@@ -19,7 +19,7 @@
         <div class="panel studio-empty">
             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
             <h2>No tools registered</h2>
-            <p>Native tools appear here when registered in Relay.</p>
+            <p>Tools appear here when registered in the catalog.</p>
         </div>
     }
     else
@@ -36,11 +36,11 @@
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
-                                <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.Name</a></h3>
-                                <p class="studio-card-role">Native Tool</p>
+                                <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
+                                <p class="studio-card-role">@tool.Type Tool</p>
                             </div>
                         </div>
-                        <span class="studio-pill">Registered</span>
+                        <span class="studio-pill" data-status="@tool.Status.ToString().ToLowerInvariant()">@tool.Status</span>
                         <div class="studio-card-footer">
                             <span class="studio-model-badge">@tool.AllowedRoles.Count allowed roles</span>
                             <a class="btn studio-icon-button" asp-action="Profile" asp-route-name="@tool.Name" aria-label="View tool @tool.Name" title="View tool">@await Html.PartialAsync("_SidebarIcon", "tools")</a>

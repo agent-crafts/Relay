@@ -8,9 +8,9 @@
         <div class="panelhead studio-profile-hero flex-wrap border-0">
             <div class="studio-person">
                 <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                <div><h1 id="tool-heading">@Model.Name</h1><p class="studio-card-role">Native Tool</p></div>
+                <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
             </div>
-            <span class="studio-pill">Registered</span>
+            <span class="studio-pill" data-status="@Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
         </div>
     </div>
     <div class="studio-profile-grid">
@@ -19,7 +19,7 @@
                 <h2 id="configuration-heading">Tool Configuration</h2>
                 <dl class="studio-metadata">
                     <div><dt>Identifier</dt><dd>@Model.Name</dd></div>
-                    <div><dt>Provider</dt><dd>Native</dd></div>
+                    <div><dt>Provider</dt><dd>@Model.Type</dd></div>
                 </dl>
             </section>
             <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">

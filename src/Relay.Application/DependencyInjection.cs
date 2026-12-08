@@ -26,6 +26,7 @@ public static class DependencyInjection
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
             .AddScoped<INativeToolDefinition, ListEngineeringAgentsTool>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
+            .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()
