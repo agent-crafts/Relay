@@ -19,3 +19,40 @@
     padding-inline-end: 8px;
     scrollbar-width: thin;
 }
+
+/* Keep the assignment controls visible while only the candidate list scrolls. */
+#project-assign {
+    overflow: hidden;
+    max-height: calc(100dvh - 24px);
+}
+
+#project-assign .project-assign-body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 24px);
+    min-height: 0;
+}
+
+#project-assign .project-assign-body > :not([data-member-search-results]) {
+    flex-shrink: 0;
+}
+
+#project-assign [data-member-search-results] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#project-assign [data-member-search-results] > .project-member-list {
+    min-height: 0;
+    max-height: min(360px, 50dvh);
+    overflow-y: auto;
+    padding-inline-end: 8px;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+
+#project-assign .project-member-pagination {
+    flex-shrink: 0;
+}
