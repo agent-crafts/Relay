@@ -29,6 +29,7 @@
 :is(#project-assign, #tool-permissions-dialog) .project-assign-body {
     display: flex;
     flex-direction: column;
+    gap: var(--modal-gap, 8px);
     box-sizing: border-box;
     max-height: calc(100dvh - 24px);
     min-height: 0;
@@ -62,10 +63,9 @@
 #tool-permissions-dialog .tool-agent-choice input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #174b39; }
 #tool-permissions-dialog [hidden] { display: none; }
 
-#tool-permissions-dialog .project-assign-body { gap: 8px; }
-#tool-permissions-dialog .studio-dialog-heading { margin: 0; }
-#tool-permissions-dialog .studio-dialog-heading p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
-#tool-permissions-dialog .project-member-search { margin: 0; }
+:is(#project-assign, #tool-permissions-dialog) .studio-dialog-heading { margin: 0; }
+:is(#project-assign, #tool-permissions-dialog) .studio-dialog-heading p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+:is(#project-assign, #tool-permissions-dialog) .project-member-search { margin: 0; }
 #tool-permissions-dialog .tool-agent-result-name strong { font-size: 13px; font-weight: 500; line-height: 1.4; }
 #tool-permissions-dialog .project-member-list { margin: 0; }
 #tool-permissions-dialog .project-member-row { padding: 3px 0; gap: 8px; }
