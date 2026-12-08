@@ -13,13 +13,16 @@
     var toolIcon = "tools";
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
+    var disabled = Model.Status == Relay.Domain.Enums.ToolStatus.Disabled;
+    var statusAction = disabled ? "Enable" : "Disable";
     var tabs = new[] { "Overview", "Schema", "Activity" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
     @if (TempData["ToolNotice"] is string notice)
     {
-        <partial name="_Toast" model="(notice, false)" />
+        var error = TempData["ToolNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
@@ -98,8 +101,45 @@
                 @if (Model.AllowedUserRoles.Count == 0) { <p>No user roles authorized.</p> }
             </div>
         </section>
+        <section class="panel studio-profile-panel" aria-labelledby="manage-heading">
+            <h2 id="manage-heading">Manage Tool</h2>
+            <div class="studio-profile-management">
+                <div>
+                    <p>@(disabled ? "Allow authorized agents and users to access this tool again." : "Prevent tool execution while retaining assignments and permissions.")</p>
+                    <button type="button" class="btn" data-tool-manage-open aria-haspopup="dialog" aria-controls="tool-manage-@statusAction">@statusAction tool</button>
+                </div>
+                <div>
+                    <p>Delete this tool from the catalog.</p>
+                    <button type="button" class="btn studio-danger-link" data-tool-manage-open aria-haspopup="dialog" aria-controls="tool-manage-Delete">Delete tool</button>
+                </div>
+            </div>
+        </section>
         </div>
         </div>
+        @foreach (var operation in new[] { statusAction, "Delete" })
+        {
+            <dialog id="tool-manage-@operation" class="studio-profile-dialog" aria-labelledby="tool-manage-title-@operation">
+                <form class="studio-form" asp-action="Manage" asp-route-name="@Model.Name" method="post" data-tool-save>
+                    <input type="hidden" name="operation" value="@operation" />
+                    <div class="studio-dialog-heading"><h2 id="tool-manage-title-@operation">@operation @Model.DisplayName?</h2></div>
+                    <div class="@(operation == "Enable" ? "studio-enable-message" : "studio-delete-message")">
+                        <p>@(operation == "Delete" ? "This tool will be removed from the catalog and cannot be executed. Its record is retained." : operation == "Enable" ? "Existing assignments and user permissions will apply again." : "This tool will no longer be available for execution. Existing assignments and permissions are retained.")</p>
+                        <dl class="studio-metadata studio-confirmation-details">
+                            <div><dt>Name</dt><dd>@Model.DisplayName</dd></div>
+                            <div><dt>Description</dt><dd class="studio-profile-description">@Model.Description</dd></div>
+                        </dl>
+                    </div>
+                    <div class="studio-field studio-confirmation-field">
+                        <label for="tool-confirmation-@operation">Type the tool’s exact name to confirm</label>
+                        <input id="tool-confirmation-@operation" name="confirmationName" maxlength="100" required autocomplete="off" spellcheck="false" data-expected-name="@Model.DisplayName" autofocus />
+                    </div>
+                    <div class="studio-footer">
+                        <button type="button" class="btn" data-tool-manage-close>Cancel</button>
+                        <button type="submit" class="btn @(operation == "Enable" ? "primary" : "studio-danger")"><partial name="_SaveButtonIndicator" /> Confirm @operation.ToLowerInvariant()</button>
+                    </div>
+                </form>
+            </dialog>
+        }
         <dialog id="user-permissions-dialog" class="studio-profile-dialog" aria-labelledby="user-permissions-title">
             <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>

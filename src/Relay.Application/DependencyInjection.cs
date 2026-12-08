@@ -29,6 +29,7 @@ public static class DependencyInjection
             .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolUserPermissionsHandler>()
+            .AddScoped<Relay.Application.Tools.Commands.ManageToolHandler>()
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()

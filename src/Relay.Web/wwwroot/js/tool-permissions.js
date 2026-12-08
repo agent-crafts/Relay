@@ -29,4 +29,14 @@
         dialog.querySelector('[data-' + prefix + '-permissions-close]').addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => { reset(); opener.focus(); });
     }
+    for (const opener of document.querySelectorAll('[data-tool-manage-open]')) {
+        const dialog = document.getElementById(opener.getAttribute('aria-controls'));
+        const form = dialog.querySelector('form');
+        const input = form.querySelector('[data-expected-name]');
+        const reset = () => { form.reset(); input.setCustomValidity(''); };
+        opener.addEventListener('click', () => { reset(); dialog.showModal(); });
+        input.addEventListener('input', () => input.setCustomValidity(input.value && input.value !== input.dataset.expectedName ? 'The name must match the tool’s current name exactly.' : ''));
+        dialog.querySelector('[data-tool-manage-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => { reset(); opener.focus(); });
+    }
 })();
