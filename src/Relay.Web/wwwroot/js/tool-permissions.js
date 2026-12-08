@@ -5,25 +5,66 @@
         if (!dialog || !opener) continue;
         const form = dialog.querySelector('form');
         const input = dialog.querySelector('[data-agent-search-input]');
-        const rows = [...dialog.querySelectorAll('[data-agent-search-row]')];
-        const empty = dialog.querySelector('[data-agent-search-empty]');
-        function filter() {
-            if (!input) return;
-            const query = input.value.trim().toLowerCase();
-            for (const row of rows) row.hidden = !row.dataset.searchText.toLowerCase().includes(query);
-            empty.hidden = rows.some(row => !row.hidden);
-            dialog.querySelector('.project-member-list').scrollTop = 0;
+        const results = dialog.querySelector('[data-member-search-results]');
+        const selection = dialog.querySelector('[data-agent-selection]');
+        const initial = selection ? [...selection.querySelectorAll('input')].map(x => x.value) : [];
+        let selected = new Set(initial);
+        let request;
+        function message(text) {
+            const p = document.createElement('p');
+            p.className = 'tool-search-message';
+            p.textContent = text;
+            results.replaceChildren(p);
+        }
+        function sync() {
+            if (!selection) return;
+            selection.replaceChildren(...[...selected].map(id => {
+                const field = document.createElement('input');
+                field.type = 'hidden'; field.name = 'agentIds'; field.value = id;
+                return field;
+            }));
+        }
+        async function search() {
+            request?.abort();
+            const query = input.value.trim();
+            if (!query) { message('Search by name or role to find agents.'); return; }
+            const current = new AbortController();
+            request = current;
+            message('Searching…');
+            try {
+                const url = new URL(results.dataset.searchUrl, location.origin);
+                url.searchParams.set('query', query);
+                const response = await fetch(url, { signal: current.signal });
+                if (!response.ok || response.redirected) throw new Error('Search failed');
+                const html = await response.text();
+                if (current.signal.aborted) return;
+                results.innerHTML = html;
+                for (const checkbox of results.querySelectorAll('[data-agent-id]')) {
+                    checkbox.checked = selected.has(checkbox.dataset.agentId);
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) selected.add(checkbox.dataset.agentId);
+                        else selected.delete(checkbox.dataset.agentId);
+                        sync();
+                    });
+                }
+            } catch {
+                if (!current.signal.aborted) message('Search failed. Please retry.');
+            }
         }
         function reset() {
             form.reset();
-            if (input) { input.value = ''; filter(); }
+            if (input) {
+                request?.abort(); input.value = ''; selected = new Set(initial); sync();
+                message('Search by name or role to find agents.');
+            }
         }
         if (input) {
-            dialog.querySelector('[data-agent-search-button]').addEventListener('click', filter);
+            input.maxLength = 100;
+            dialog.querySelector('[data-agent-search-button]').addEventListener('click', search);
             input.addEventListener('keydown', event => {
-                if (event.key === 'Enter') { event.preventDefault(); filter(); }
+                if (event.key === 'Enter') { event.preventDefault(); search(); }
             });
-            input.addEventListener('input', () => { if (!input.value.trim()) filter(); });
+            input.addEventListener('input', () => { if (!input.value.trim()) search(); });
         }
         opener.addEventListener('click', () => { reset(); dialog.showModal(); });
         dialog.querySelector('[data-' + prefix + '-permissions-close]').addEventListener('click', () => dialog.close());

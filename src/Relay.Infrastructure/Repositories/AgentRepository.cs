@@ -15,6 +15,18 @@ internal sealed class AgentRepository(RelayDbContext context) : GenericRepositor
                 a.Versions.Where(v => v.Status == AgentVersionStatus.Active).Select(v => v.Model).FirstOrDefault(), a.Description))
             .ToListAsync(token);
 
+    public async Task<IReadOnlyList<AgentSummary>> SearchAsync(string query, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(query)) return [];
+        var term = query.Trim().ToLowerInvariant();
+        var roles = Enum.GetValues<AgentRole>().Where(role => role.ToString().Contains(term, StringComparison.OrdinalIgnoreCase)).ToArray();
+        return await context.Agents.AsNoTracking()
+            .Where(a => a.Name.ToLower().Contains(term) || roles.Contains(a.Role))
+            .OrderBy(a => a.Name).ThenBy(a => a.Id).Take(30)
+            .Select(a => new AgentSummary(a.Id, a.Name, a.Role, a.Status, null, null, a.Description))
+            .ToListAsync(token);
+    }
+
     public override Task<Agent?> GetByIdAsync(Guid id, CancellationToken token = default) =>
         context.Agents.Include(a => a.Versions).SingleOrDefaultAsync(a => a.Id == id, token);
 

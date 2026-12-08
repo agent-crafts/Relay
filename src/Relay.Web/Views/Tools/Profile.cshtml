@@ -170,20 +170,14 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
                     </button>
                 </div>
-                <div data-member-search-results aria-live="polite">
-                    <p data-agent-search-empty hidden>No matching agents.</p>
-                    <ul class="project-member-list" role="list" tabindex="0" aria-label="Available agents">
-                        @foreach (var agent in agents)
-                        {
-                            <li class="project-member-row" data-agent-search-row data-search-text="@agent.Name @agent.Role">
-                                <label class="project-member-identity tool-agent-choice">
-                                    <input type="checkbox" name="agentIds" value="@agent.Id" checked="@Model.AssignedAgentIds.Contains(agent.Id)" />
-                                    <span class="studio-icon" data-role="@agent.Role">@await Html.PartialAsync("_SidebarIcon", RoleIcon(agent.Role))</span>
-                                    <div><strong>@agent.Name</strong><small>@agent.Role</small></div>
-                                </label>
-                            </li>
-                        }
-                    </ul>
+                <div data-agent-selection>
+                    @foreach (var id in Model.AssignedAgentIds)
+                    {
+                        <input type="hidden" name="agentIds" value="@id" />
+                    }
+                </div>
+                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { name = Model.Name })" aria-live="polite">
+                    <p class="tool-search-message">Search by name or role to find agents.</p>
                 </div>
                 <div class="studio-footer">
                     <button type="button" class="btn" data-tool-permissions-close>Cancel</button>

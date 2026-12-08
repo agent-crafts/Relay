@@ -23,6 +23,16 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
         ViewData["AvailableAgents"] = await listAgents.HandleAsync(token);
         return View(tool);
     }
+    [HttpGet("{name}/agents/search")]
+    public async Task<IActionResult> SearchAgents(string name, [FromQuery] string? query, CancellationToken token)
+    {
+        if (query?.Length > 100) return BadRequest();
+        if (await getTool.HandleAsync(name, token) is null) return NotFound();
+        Response.Headers.CacheControl = "no-store";
+        var matches = await listAgents.SearchAsync(query ?? "", token);
+        return PartialView("_AgentSearchResults", matches);
+    }
+
     [HttpPost("{name}/permissions")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Permissions(string name, [FromForm] Guid[] agentIds, CancellationToken token)
