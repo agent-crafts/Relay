@@ -77,3 +77,45 @@
 #tool-permissions-dialog .tool-search-message { margin: 8px 0; color: var(--muted); font-size: 13px; }
 #tool-permissions-dialog .studio-footer { margin-top: 8px; }
 #tool-permissions-dialog [data-agent-selection] { display: none; }
+
+/* Compact account rows in the project profile and assignment search. */
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) {
+    gap: 8px;
+    padding: 4px 0;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) {
+    gap: 8px;
+    flex: 1;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity .user-avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 10px;
+    font-weight: 500;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) strong {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+:is(.project-assigned-list, #project-assign) .project-member-identity:has(.user-avatar) small {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0;
+}
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) .btn {
+    min-height: var(--modal-control-height, 34px);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+:is(.project-assigned-list, #project-assign) .project-member-row:has(.user-avatar) .btn.studio-icon-button {
+    width: var(--modal-control-height, 34px);
+    padding: 0;
+}
+#project-assign .project-member-list { margin: 0; }
+#project-assign .project-member-pagination { gap: 6px; padding-top: 6px; }
+@media (pointer: coarse) {
+    .project-assigned-list .project-member-row:has(.user-avatar) .btn { min-height: 44px; }
+    .project-assigned-list .project-member-row:has(.user-avatar) .btn.studio-icon-button { width: 44px; }
+}
