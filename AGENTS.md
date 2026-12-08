@@ -27,7 +27,7 @@ Follow existing feature conventions, dependency injection, nullable reference ty
 
 ## UI
 
-For every UI or UX change, use the `ui-ux-pro-max` skill before designing or implementing the change, and apply its guidance within Relay's existing design system. If the skill is unavailable, report the blocker before proceeding.
+For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within Relay's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
 
 Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to Relay product UI.
 
