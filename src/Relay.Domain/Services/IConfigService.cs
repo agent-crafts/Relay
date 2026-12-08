@@ -1,4 +1,4 @@
-namespace Relay.Application.Services;
+namespace Relay.Domain.Services;
 
 public interface IConfigService
 {

@@ -25,6 +25,7 @@
     <Folder Include="Users/Queries/" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
     <ProjectReference Include="../agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
     <ProjectReference Include="../Relay.Domain/Relay.Domain.csproj" />

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Configuration;
-using Relay.Application.Services;
+using Relay.Domain.Services;
 
-namespace Relay.Infrastructure.Services;
+namespace Relay.Application.Services;
 
 internal sealed class ConfigService(IConfiguration configuration) : IConfigService
 {

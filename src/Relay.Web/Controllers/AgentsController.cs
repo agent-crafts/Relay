@@ -1,7 +1,7 @@
 using Markdig;
 using Ganss.Xss;
 using Relay.Application.Agents.Enums;
-using Relay.Application.Services;
+using Relay.Domain.Services;
 using Relay.Agentic.Abstractions.Runtime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
