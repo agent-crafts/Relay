@@ -49,7 +49,7 @@ public partial class AddTools : Migration
                 created_by uuid NULL
             );
             CREATE UNIQUE INDEX ux_tool_permissions_tool_role ON tool_permissions(tool_id, role);
-                        """);
+            """);
 
         migrationBuilder.Sql("""
             INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc)
