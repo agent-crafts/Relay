@@ -21,12 +21,12 @@
 }
 
 /* Keep the assignment controls visible while only the candidate list scrolls. */
-#project-assign {
+:is(#project-assign, #tool-permissions-dialog) {
     overflow: hidden;
     max-height: calc(100dvh - 24px);
 }
 
-#project-assign .project-assign-body {
+:is(#project-assign, #tool-permissions-dialog) .project-assign-body {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -34,17 +34,17 @@
     min-height: 0;
 }
 
-#project-assign .project-assign-body > :not([data-member-search-results]) {
+:is(#project-assign, #tool-permissions-dialog) .project-assign-body > :not([data-member-search-results]) {
     flex-shrink: 0;
 }
 
-#project-assign [data-member-search-results] {
+:is(#project-assign, #tool-permissions-dialog) [data-member-search-results] {
     display: flex;
     flex-direction: column;
     min-height: 0;
 }
 
-#project-assign [data-member-search-results] > .project-member-list {
+:is(#project-assign, #tool-permissions-dialog) [data-member-search-results] > .project-member-list {
     min-height: 0;
     max-height: min(360px, 50dvh);
     overflow-y: auto;
@@ -53,6 +53,11 @@
     overscroll-behavior: contain;
 }
 
-#project-assign .project-member-pagination {
+:is(#project-assign, #tool-permissions-dialog) .project-member-pagination {
     flex-shrink: 0;
 }
+
+#tool-permissions-dialog .tool-agent-search-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+#tool-permissions-dialog .tool-agent-choice { width: 100%; cursor: pointer; }
+#tool-permissions-dialog .tool-agent-choice input { width: 18px; height: 18px; flex-shrink: 0; accent-color: #174b39; }
+#tool-permissions-dialog [hidden] { display: none; }
