@@ -7,4 +7,7 @@ public sealed class DepartmentForm
 {
     [Required, StringLength(Department.NameLimit)]
     public string Name { get; set; } = "";
+
+    [StringLength(Department.DescriptionLimit)]
+    public string? Description { get; set; }
 }

@@ -19,12 +19,12 @@ public sealed class DepartmentsController(ListDepartmentsHandler departments) : 
     [HttpPost]
     public Task<IActionResult> Create([FromForm] DepartmentForm form,
         [FromServices] CreateDepartmentHandler handler, CancellationToken token) =>
-        SaveDepartmentAsync(() => handler.HandleAsync(new(form.Name), token), "Department created successfully.");
+        SaveDepartmentAsync(() => handler.HandleAsync(new(form.Name, form.Description), token), "Department created successfully.");
 
     [HttpPost]
     public Task<IActionResult> Edit(Guid id, [FromForm] DepartmentForm form,
         [FromServices] UpdateDepartmentHandler handler, CancellationToken token) =>
-        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(() => handler.HandleAsync(new(id, form.Name), token), "Department updated successfully.");
+        id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) : SaveDepartmentAsync(() => handler.HandleAsync(new(id, form.Name, form.Description), token), "Department updated successfully.");
 
     [HttpPost]
     public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName,
@@ -33,9 +33,9 @@ public sealed class DepartmentsController(ListDepartmentsHandler departments) : 
 
     private async Task<IActionResult> SaveDepartmentAsync(Func<Task<DepartmentSaveResult>> save, string success)
     {
-        if (!ModelState.IsValid) return DirectoryError("Enter a valid department name.");
+        if (!ModelState.IsValid) return DirectoryError("Enter a valid department name and a description of at most 1000 characters.");
         try { return DepartmentResult(await save(), success); }
-        catch (ArgumentException) { return DirectoryError("Invalid department name."); }
+        catch (ArgumentException) { return DirectoryError("Invalid department name or description."); }
     }
 
     private IActionResult DepartmentResult(DepartmentSaveResult result, string success) => result switch
