@@ -1,0 +1,53 @@
+@model IReadOnlyList<Relay.Application.Tools.Queries.ToolSummary>
+@{
+    ViewData["Title"] = "Tools";
+}
+<section class="agent-studio" aria-labelledby="tools-heading">
+    <div class="panel studio-roster-header">
+        <div class="panelhead flex-wrap border-0">
+            <div class="flex items-center gap-[12px]">
+                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                <div>
+                    <h1 id="tools-heading" class="m-0 text-[18px] tracking-tight">Tools</h1>
+                    <p class="studio-roster-description">Manage Relay OS tools.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="panel studio-empty">
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+            <h2>No tools registered</h2>
+            <p>Native tools appear here when registered in Relay.</p>
+        </div>
+    }
+    else
+    {
+        <section class="studio-roster" aria-labelledby="tool-roster-heading">
+            <div class="studio-group-heading">
+                <h2 id="tool-roster-heading">Workspace Tools</h2>
+                <div class="studio-roster-controls"><span>@Model.Count registered</span></div>
+            </div>
+            <ul class="studio-card-grid" role="list">
+                @foreach (var tool in Model)
+                {
+                    <li class="panel studio-agent-card">
+                        <div class="studio-person">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                            <div>
+                                <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.Name</a></h3>
+                                <p class="studio-card-role">Native Tool</p>
+                            </div>
+                        </div>
+                        <span class="studio-pill">Registered</span>
+                        <div class="studio-card-footer">
+                            <span class="studio-model-badge">@tool.AllowedRoles.Count allowed roles</span>
+                            <a class="btn studio-icon-button" asp-action="Profile" asp-route-name="@tool.Name" aria-label="View tool @tool.Name" title="View tool">@await Html.PartialAsync("_SidebarIcon", "tools")</a>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</section>

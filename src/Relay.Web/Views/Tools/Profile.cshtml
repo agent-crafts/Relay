@@ -1,0 +1,38 @@
+@model Relay.Application.Tools.Queries.ToolSummary
+@{
+    ViewData["Title"] = "Tool profile";
+    ViewData["ShowToolsBreadcrumb"] = true;
+}
+<section class="agent-studio studio-profile" aria-labelledby="tool-heading">
+    <div class="panel">
+        <div class="panelhead studio-profile-hero flex-wrap border-0">
+            <div class="studio-person">
+                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                <div><h1 id="tool-heading">@Model.Name</h1><p class="studio-card-role">Native Tool</p></div>
+            </div>
+            <span class="studio-pill">Registered</span>
+        </div>
+    </div>
+    <div class="studio-profile-grid">
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="configuration-heading">
+                <h2 id="configuration-heading">Tool Configuration</h2>
+                <dl class="studio-metadata">
+                    <div><dt>Identifier</dt><dd>@Model.Name</dd></div>
+                    <div><dt>Provider</dt><dd>Native</dd></div>
+                </dl>
+            </section>
+            <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
+                <h2 id="permissions-heading">Tool Permissions</h2>
+                <p>Current code-defined role permissions.</p>
+                <p>@(Model.AllowedRoles.Count == 0 ? "No allowed roles" : string.Join(", ", Model.AllowedRoles))</p>
+            </section>
+        </div>
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+                <h2 id="about-heading">About</h2>
+                <p class="studio-profile-description">@Model.Description</p>
+            </section>
+        </div>
+    </div>
+</section>
