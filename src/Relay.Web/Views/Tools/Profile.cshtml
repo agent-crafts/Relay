@@ -3,8 +3,10 @@
     var toolIcon = Model.Type switch { Relay.Domain.Enums.ToolType.Native => "tool-native", Relay.Domain.Enums.ToolType.Mcp => "tool-mcp", _ => "tools" };
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
+    var tabs = new[] { "Overview", "Schema", "Agents", "Activity" };
+    var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
 }
-<section class="agent-studio studio-profile" aria-labelledby="tool-heading">
+<section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
             <div class="studio-person">
@@ -13,27 +15,39 @@
             </div>
             <span class="studio-pill" data-status="@Model.Status.ToString().ToLowerInvariant()">@Model.Status</span>
         </div>
+        <nav class="tool-profile-tabs" aria-label="Tool profile sections">
+            @foreach (var tab in tabs)
+            {
+                <a asp-action="Profile" asp-route-name="@Model.Name" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
+            }
+        </nav>
     </div>
-    <div class="studio-profile-grid">
-        <div class="studio-profile-stack">
-            <section class="panel studio-profile-panel" aria-labelledby="configuration-heading">
-                <h2 id="configuration-heading">Tool Configuration</h2>
-                <dl class="studio-metadata">
-                    <div><dt>Identifier</dt><dd>@Model.Name</dd></div>
-                    <div><dt>Provider</dt><dd>@Model.Type</dd></div>
-                </dl>
-            </section>
-            <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
-                <h2 id="permissions-heading">Tool Permissions</h2>
-                <p>Current code-defined role permissions.</p>
-                <p>@(Model.AllowedRoles.Count == 0 ? "No allowed roles" : string.Join(", ", Model.AllowedRoles))</p>
-            </section>
-        </div>
-        <div class="studio-profile-stack">
-            <section class="panel studio-profile-panel" aria-labelledby="about-heading">
-                <h2 id="about-heading">About</h2>
+    @if (selected == "Overview")
+    {
+        <section class="panel studio-profile-panel" aria-labelledby="information-heading">
+            <h2 id="information-heading">Tool information</h2>
+            <dl class="studio-metadata">
+                <div><dt>Identifier</dt><dd><code>@Model.Name</code></dd></div>
+                <div><dt>Provider</dt><dd>@Model.Type</dd></div>
+                <div><dt>Status</dt><dd>@Model.Status</dd></div>
+            </dl>
+            <div class="tool-profile-description">
+                <h2>Description</h2>
                 <p class="studio-profile-description">@Model.Description</p>
-            </section>
-        </div>
-    </div>
+            </div>
+        </section>
+        <section class="panel studio-profile-panel" aria-labelledby="permissions-heading">
+            <h2 id="permissions-heading">Permissions</h2>
+            <p>Current code-defined role permissions.</p>
+            <p>@(Model.AllowedRoles.Count == 0 ? "No allowed roles" : string.Join(", ", Model.AllowedRoles))</p>
+        </section>
+    }
+    else
+    {
+        <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Agents" ? "agents" : selected == "Activity" ? "reports" : "tool-native")</span>
+            <h2 id="section-heading">@(selected == "Agents" ? "Agent assignments" : selected == "Activity" ? "Execution history" : "Tool schema")</h2>
+            <p>@(selected == "Agents" ? "Agent tool assignments are not available yet." : selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+        </section>
+    }
 </section>

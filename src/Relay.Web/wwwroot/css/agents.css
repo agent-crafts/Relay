@@ -384,3 +384,30 @@
 @media (max-width: 600px) {
     .playground-image-viewer { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; border-radius: 0; }
 }
+
+/* Tool profile workspace */
+.tool-profile-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-inline: var(--studio-card-padding);
+    border-top: 1px solid var(--line);
+}
+.tool-profile-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+}
+.tool-profile-tabs a[aria-current="page"] {
+    color: inherit;
+    border-bottom-color: currentColor;
+    font-weight: 600;
+}
+.tool-profile-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.tool-profile-description { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.tool-profile .studio-metadata dd { overflow-wrap: anywhere; }
+.tool-profile-empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding-block: 36px; }
