@@ -6,7 +6,4 @@ public interface INativeToolDefinition
 }
 
 public sealed record NativeToolDefinition(string Name, string Description, Delegate Handler)
-    : ToolDefinition(Name, Description)
-{
-    public Func<CancellationToken, Task<bool>>? Authorize { get; init; }
-}
+    : ToolDefinition(Name, Description);
