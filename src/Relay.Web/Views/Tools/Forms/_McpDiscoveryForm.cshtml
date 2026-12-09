@@ -1,6 +1,10 @@
 @model IReadOnlyList<Relay.Agentic.Abstractions.Tools.Mcp.McpToolDescriptor>
 <h3 class="tool-discovery-heading">Discovered tools (@Model.Count)</h3>
-@if (Model.Count == 0) { <p>No tools were returned.</p> }
+@if (Model.Count == 0)
+{
+    <p>No tools were returned.</p>
+    <div class="studio-footer"><button type="button" class="btn" data-mcp-back>Back</button><button type="button" class="btn" data-close-add-tool>Cancel</button></div>
+}
 else
 {
     <form class="studio-form" asp-controller="McpServers" asp-action="Import" method="post" data-add-tool-submit>
@@ -17,7 +21,6 @@ else
                 </span>
             </label>
         }
-        <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Import selected tools</button></div>
+        <div class="studio-footer"><button type="button" class="btn" data-mcp-back>Back</button><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Import selected tools</button></div>
     </form>
 }
-<div class="studio-field"><button type="button" class="btn" data-mcp-back>Back to connection</button></div>

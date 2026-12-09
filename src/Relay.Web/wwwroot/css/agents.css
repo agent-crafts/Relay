@@ -514,8 +514,9 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     margin-block-start: 16px;
     padding-block-start: 12px;
 }
-#add-tool-dialog [data-mcp-back] {
-    margin-block-start: 8px;
+#add-tool-dialog .studio-footer [data-mcp-back] {
+    margin-right: auto;
+    margin-block-start: 0;
 }
 
 /* MCP discovery and registration failures use the shared validation color. */
