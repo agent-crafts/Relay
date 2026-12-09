@@ -6,6 +6,7 @@
     var tabs = new[] { "Overview", "Tools", "Configuration" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
     if (ViewData["ShowDiscovery"] is true) selected = "Tools";
+    var details = ((IReadOnlyList<Relay.Domain.Entities.Tool>)ViewData["ToolDetails"]!).ToDictionary(t => t.Id);
     var tools = (IReadOnlyList<Relay.Domain.Entities.McpTool>)ViewData["RemoteTools"]!;
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="server-heading">
@@ -135,25 +136,32 @@
                         </div>
                         <div class="mcp-tool-actions">
                             <a class="btn" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">View tool</a>
-                            <button type="button" class="btn studio-danger-link" data-mcp-dialog-open aria-controls="remove-@tool.ToolId" aria-haspopup="dialog">Remove</button>
+                            <button type="button" class="btn studio-danger-link" data-mcp-dialog-open aria-controls="remove-@tool.ToolId" aria-haspopup="dialog">Delete tool</button>
                         </div>
                     </li>
                 }
             </ul>
             @foreach (var tool in tools)
             {
+                if (!details.TryGetValue(tool.ToolId, out var detail)) { continue; }
                 <dialog id="remove-@tool.ToolId" class="studio-profile-dialog" aria-labelledby="remove-title-@tool.ToolId">
                     <form class="studio-form" asp-action="RemoveTool" asp-route-id="@Model.Id" method="post" data-mcp-submit>
                         <input type="hidden" name="toolId" value="@tool.ToolId" />
-                        <div class="studio-dialog-heading"><h2 id="remove-title-@tool.ToolId">Remove @tool.RemoteName?</h2></div>
-                        <div class="studio-delete-message"><p>This removes the local registration and prevents execution. Re-importing creates a new disabled tool without permissions.</p></div>
+                        <div class="studio-dialog-heading"><h2 id="remove-title-@tool.ToolId">Delete @detail.DisplayName?</h2></div>
+                        <div class="studio-delete-message">
+                            <p>This tool will be removed from the catalog and cannot be executed. Its record is retained.</p>
+                            <dl class="studio-metadata studio-confirmation-details">
+                                <div><dt>Name</dt><dd>@detail.DisplayName</dd></div>
+                                <div><dt>Description</dt><dd class="studio-profile-description">@detail.Description</dd></div>
+                            </dl>
+                        </div>
                         <div class="studio-field studio-confirmation-field">
-                            <label for="confirm-@tool.ToolId">Type the exact tool name to confirm</label>
-                            <input id="confirm-@tool.ToolId" name="confirmationName" required autocomplete="off" spellcheck="false" data-expected-name="@tool.RemoteName" />
+                            <label for="confirm-@tool.ToolId">Type the tool’s exact name to confirm</label>
+                            <input id="confirm-@tool.ToolId" name="confirmationName" maxlength="100" required autocomplete="off" spellcheck="false" data-expected-name="@detail.DisplayName" autofocus />
                         </div>
                         <div class="studio-footer">
                             <button type="button" class="btn" data-mcp-dialog-close>Cancel</button>
-                            <button type="submit" class="btn studio-danger" disabled>Confirm removal</button>
+                            <button type="submit" class="btn studio-danger" disabled><partial name="_SaveButtonIndicator" /> Confirm delete</button>
                         </div>
                     </form>
                 </dialog>
