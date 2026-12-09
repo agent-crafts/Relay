@@ -99,6 +99,24 @@ An agent operates within an environment rather than in isolation. In Relay, that
 
 ### Agent tools and their anatomy
 
+**Relay source example — `ListEngineeringAgentsTool.ListEngineeringAgentsAsync`**
+
+[Open exact source lines 17–24](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs#L17-L24)
+
+```csharp
+        var agents = await listAgents.HandleAsync(token);
+
+        return agents.Select(agent => new EngineeringTeamMember(
+            agent.Id,
+            agent.Name,
+            agent.Role.ToString(),
+            agent.Description,
+            agent.Status.ToString())).ToArray();
+```
+
+The handler projects existing application data into a minimal typed result; configuration status is not workload availability. This is a source excerpt, not an independently executable sample.
+
+
 | Contract element | Actual Relay native example |
 |---|---|
 | Name | list_engineering_agents |
@@ -221,6 +239,23 @@ For Atlas, a repository analysis task might expose issue and file reading, while
 ![DANGER: Discovery is not authorization: Knowing that a tool exists does not grant permission to invoke it. Relevance, availability and authorization are separate concerns.](images/callouts/07-caution.svg)
 
 ### Tool selection
+
+**Relay source example — `AuthorizedToolProvider.ResolveAsync`**
+
+[Open exact source lines 20–26](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L20-L26)
+
+```csharp
+            ToolDefinition? definition = entry.Type switch
+            {
+                ToolType.Native => native.GetValueOrDefault(entry.Name),
+                ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>
+                    new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
+                _ => null
+            };
+```
+
+The application resolves only authorized catalog entries into native or MCP definitions; unsupported entries are skipped. This is a source excerpt, not an independently executable sample.
+
 
 Relay uses hybrid selection: the application determines permitted tools; the model chooses among those exposed by MAF. The runtime rechecks authorization before execution. No semantic ranking implementation is claimed.
 
@@ -503,6 +538,19 @@ This illustrative excerpt assumes a logger and appropriate imports. It is not a 
 
 #### Invocation pipeline
 
+**Relay source example — `ToolResolver.AuthorizedFunction.InvokeCoreAsync`**
+
+[Open exact source lines 98–100](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs#L98-L100)
+
+```csharp
+            beforeInvocation?.Invoke();
+            if (authorize is not null && !await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
+            return await inner.InvokeAsync(arguments, cancellationToken);
+```
+
+The wrapper charges the invocation budget before checking authorization and invokes the underlying function only when allowed. This is a source excerpt, not an independently executable sample.
+
+
 ```mermaid
 flowchart TD
  A[RunAgentPlaygroundHandler] --> B[AuthorizedToolProvider]
@@ -527,6 +575,26 @@ A conceptual pipeline resolves the call, establishes trusted execution context, 
 
 #### Short-circuiting
 
+**Relay source example — `AgentRuntime.RunAsync / BeforeInvocation`**
+
+[Open exact source lines 23–32](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L23-L32)
+
+```csharp
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromMinutes(2));
+        var invocationCount = 0;
+        void BeforeInvocation()
+        {
+            deadline.Token.ThrowIfCancellationRequested();
+            if (Interlocked.Increment(ref invocationCount) <= 10) return;
+            deadline.Cancel();
+            throw new InvalidOperationException("Agent tool invocation budget exceeded (10 calls).");
+        }
+```
+
+The run deadline is two minutes; the eleventh attempted invocation cancels the run and throws. This is a source excerpt, not an independently executable sample.
+
+
 **Definition:** Terminating an invocation pipeline before reaching the underlying implementation when a required condition is not satisfied.
 
 Invalid arguments or denied authorization must prevent execution. Missing required approval can suspend execution; resumption requires a trusted approval bound to the intended operation and revalidation of relevant conditions. Do not treat an unavailable authorization service as permission.
@@ -540,6 +608,25 @@ Pre-execution processing occurs before the underlying operation, including valid
 A network timeout after a create-PR request does not prove that no PR was created. Reconcile external state before retrying an operation with potentially duplicated effects.
 
 #### Tool execution context
+
+**Relay source example — `AuthorizedToolProvider.ResolveAsync / Authorize callback`**
+
+[Open exact source lines 30–38](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L30-L38)
+
+```csharp
+                Authorize = async ct =>
+                {
+                    await gate.WaitAsync(ct);
+                    try
+                    {
+                        return await catalog.IsAuthorizedAsync(entry, agentId, userId, ct);
+                    }
+                    finally { gate.Release(); }
+                }
+```
+
+The callback captures trusted agent and user IDs and serializes repository checks on the scoped EF context. This is a source excerpt, not an independently executable sample.
+
 
 Relay obtains the user ID from trusted application context and agent ID from the selected persisted agent. The repository checks active user, allowed role, agent assignment, active nondeleted tool and enabled MCP server. The authorization callback rechecks the specific tool before invocation. No provider credential is supplied by model arguments.
 
@@ -558,6 +645,26 @@ Establish identity and permissions through trusted authentication, configuration
 ![DANGER: Key principle: Model-generated arguments are untrusted input; execution identity and permissions must originate from trusted components.](images/callouts/14-caution.svg)
 
 #### Automatic versus manual function invocation
+
+**Relay source example — `AgentRuntime.RunAsync`**
+
+[Open exact source lines 43–52](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L43-L52)
+
+```csharp
+            var agent = client.AsAIAgent(new ChatClientAgentOptions
+            {
+                Name = request.Agent.Name,
+                ChatOptions = new ChatOptions
+                {
+                    Instructions = request.Agent.Instructions,
+                    Temperature = request.Agent.Temperature,
+                    Tools = tools.Count == 0 ? null : tools.ToList()
+                }
+            });
+```
+
+MAF receives the resolved tools through ChatOptions; Relay does not implement its own model function-call loop. This is a source excerpt, not an independently executable sample.
+
 
 **Automatic invocation:** A framework-managed mechanism that detects function calls, invokes registered functions, returns results to the model and manages continuation.
 
@@ -781,6 +888,26 @@ The earlier lesson discussed a newer revision using stateless requests and serve
 Advertising a branch deletion tool does not authorize Atlas to delete branches.
 
 #### Discovery and exposure policy
+
+**Relay source example — `McpToolDiscovery.DiscoverAsync`**
+
+[Open exact source lines 12–21](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs#L12-L21)
+
+```csharp
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(60));
+
+        await using var client = await clientFactory.CreateAsync(endpoint, timeout.Token);
+        var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
+
+        return tools.Select(tool => new McpToolDescriptor(
+            tool.Name,
+            tool.Description,
+            tool.JsonSchema.GetRawText())).ToArray();
+```
+
+Discovery has a cooperative 60-second deadline, disposes its client and returns metadata rather than executing tools. This is a source excerpt, not an independently executable sample.
+
 
 ```mermaid
 flowchart TD
