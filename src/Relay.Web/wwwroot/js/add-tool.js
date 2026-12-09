@@ -5,13 +5,22 @@
     const type = dialog.querySelector('[data-add-tool-type]');
     const error = dialog.querySelector('[data-add-tool-error]');
     let busy = false;
+    const fallback = dialog.querySelector('[data-add-tool-fallback]');
+    const mcp = dialog.querySelector('[data-add-tool-panel="Mcp"]');
+    const connection = mcp.innerHTML;
+    const syncFooter = () => {
+        const panel = [...dialog.querySelectorAll('[data-add-tool-panel]')].find(p => !p.hidden);
+        fallback.hidden = !!panel?.querySelector('.studio-footer');
+        fallback.style.display = fallback.hidden ? 'none' : '';
+    };
     const swap = () => dialog.querySelectorAll('[data-add-tool-panel]').forEach(panel => {
         panel.hidden = panel.dataset.addToolPanel !== type.value;
         panel.style.display = panel.hidden ? 'none' : '';
     });
-    trigger.addEventListener('click', () => { swap(); dialog.showModal(); });
+    trigger.addEventListener('click', () => { swap(); syncFooter(); dialog.showModal(); });
     type.addEventListener('change', async () => {
         swap();
+        syncFooter();
         error.hidden = true;
         if (type.value !== 'Native') return;
         const panel = dialog.querySelector('[data-add-tool-panel="Native"]');
@@ -27,9 +36,16 @@
         } finally {
             busy = false;
             type.disabled = false;
+            syncFooter();
         }
     });
-    dialog.querySelector('[data-close-add-tool]').addEventListener('click', () => { if (!busy) dialog.close(); });
+    dialog.addEventListener('click', event => {
+        if (event.target.closest('[data-close-add-tool]') && !busy) dialog.close();
+        if (event.target.closest('[data-mcp-back]') && !busy) {
+            mcp.innerHTML = connection;
+            syncFooter();
+        }
+    });
     dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
     dialog.addEventListener('close', () => trigger.focus());
     dialog.addEventListener('submit', async event => {
@@ -65,6 +81,7 @@
             type.disabled = false;
             button.disabled = false;
             form.removeAttribute('aria-busy');
+            syncFooter();
         }
     });
 })();

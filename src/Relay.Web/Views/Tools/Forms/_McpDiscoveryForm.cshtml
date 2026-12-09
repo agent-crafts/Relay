@@ -9,12 +9,12 @@ else
         <input type="hidden" name="endpoint" value="@ViewData["Endpoint"]" />
         @foreach (var tool in Model)
         {
-            <div class="panel studio-profile-panel">
+            <div class="studio-field">
                 <label class="tool-permission-option"><input type="checkbox" name="selected" value="@tool.Name" /> <strong>@tool.Name</strong></label>
                 <p class="studio-profile-description">@tool.Description</p>
             </div>
         }
-        <div class="studio-footer"><button class="btn primary" type="submit">Import selected tools</button></div>
+        <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Import selected tools</button></div>
     </form>
 }
-<details><summary>Connection details</summary><partial name="~/Views/Tools/Forms/_McpToolForm.cshtml" /></details>
+<div class="studio-field"><button type="button" class="btn" data-mcp-back>Back to connection</button></div>
