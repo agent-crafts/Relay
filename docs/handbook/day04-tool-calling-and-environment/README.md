@@ -132,7 +132,9 @@ This diagram explains the structure of the system. The [Tool calling lifecycle](
 3. The runtime uses an authorized tool to interact with the relevant system.
 4. The resulting observation is returned to the model, which can revise its answer or request another action.
 
-![Agent environment interaction cycle](images/agent-environment-cycle.svg)
+<p align="center">
+  <img src="images/agent-environment-cycle.svg" alt="Agent environment interaction cycle" width="480" />
+</p>
 
 The agent requests an action through authorized tools, receives observations from the environment and uses that feedback to decide what to do next. The environment systems shown are illustrative, not a list of all current Relay integrations.
 
