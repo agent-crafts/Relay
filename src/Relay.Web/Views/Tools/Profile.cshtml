@@ -204,12 +204,16 @@
             </form>
         </dialog>
     }
+    else if (selected == "Schema")
+    {
+        <partial name="_ToolSchema" model="Model" />
+    }
     else
     {
         <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Activity" ? "reports" : "tool-native")</span>
-            <h2 id="section-heading">@(selected == "Activity" ? "Execution history" : "Tool schema")</h2>
-            <p>@(selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "reports")</span>
+            <h2 id="section-heading">Execution history</h2>
+            <p>Execution tracking is not available yet.</p>
         </section>
     }
 </section>
