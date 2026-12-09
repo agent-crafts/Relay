@@ -31,3 +31,5 @@ For local **Agent Studio → Agents** fixtures, run `scripts/postgresql/seed-age
 
 This baseline is for fresh databases. If a database already applied the previous migrations, EF will not rerun `InitialUsers` under the same ID. Verify its schema and migration history before deploying; use a fresh database for disposable development data and plan reconciliation separately for data you need to keep.
 `AddDepartmentDescription` adds a nullable `departments.description` column limited to 1000 characters. Existing departments retain their names and have no description until edited. Downgrading removes stored department descriptions.
+
+`RemoveTeamMemberJobTitle` drops `team_members.job_title`. The directory displays the linked agent name instead. Downgrading restores the column with empty values; previously stored titles cannot be recovered without a backup.

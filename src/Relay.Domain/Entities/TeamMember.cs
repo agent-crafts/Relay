@@ -6,15 +6,13 @@ public sealed class TeamMember : Base
 {
     public const int NameLimit = 100;
     public const int IconLimit = 100;
-    public const int JobTitleLimit = 100;
     public const int DescriptionLimit = 2000;
     public const int AdditionalInstructionsLimit = 20000;
 
-    private TeamMember(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
+    private TeamMember(string name, string icon, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
     {
         Name = Agent.ValidateText(name, NameLimit, nameof(name));
         Icon = Agent.ValidateText(icon, IconLimit, nameof(icon));
-        JobTitle = Agent.ValidateText(jobTitle, JobTitleLimit, nameof(jobTitle));
         AgentId = RequiredId(agentId, nameof(agentId));
         DepartmentId = RequiredId(departmentId, nameof(departmentId));
         Description = OptionalText(description, DescriptionLimit, nameof(description));
@@ -23,7 +21,6 @@ public sealed class TeamMember : Base
 
     public string Name { get; private set; }
     public string Icon { get; private set; }
-    public string JobTitle { get; private set; }
     public string? Description { get; private set; }
     public string? AdditionalInstructions { get; private set; }
     public Guid? ProjectId { get; private set; }
@@ -39,16 +36,15 @@ public sealed class TeamMember : Base
     public TeamMemberStatus Status { get; private set; } = TeamMemberStatus.Offline;
     public bool IsActive { get; private set; } = true;
 
-    public static TeamMember Create(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description = null, string? additionalInstructions = null)
-        => new(name, icon, jobTitle, agentId, departmentId, description, additionalInstructions);
+    public static TeamMember Create(string name, string icon, Guid agentId, Guid departmentId, string? description = null, string? additionalInstructions = null)
+        => new(name, icon, agentId, departmentId, description, additionalInstructions);
 
-    public void Update(string name, string icon, string jobTitle, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
+    public void Update(string name, string icon, Guid agentId, Guid departmentId, string? description, string? additionalInstructions)
     {
         if (!IsActive) throw new InvalidOperationException("An inactive team member cannot be updated.");
-        var validated = Create(name, icon, jobTitle, agentId, departmentId, description, additionalInstructions);
+        var validated = Create(name, icon, agentId, departmentId, description, additionalInstructions);
         Name = validated.Name;
         Icon = validated.Icon;
-        JobTitle = validated.JobTitle;
         AgentId = validated.AgentId;
         DepartmentId = validated.DepartmentId;
         Description = validated.Description;

@@ -21,7 +21,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericR
         var departments = context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)
             .Select(d => new DepartmentSummary(d.Id, d.Name, d.Description)).Future();
         var members = Scoped.AsNoTracking().OrderBy(m => m.Name).ThenBy(m => m.Id)
-            .Select(m => new TeamMemberSummary(m.Id, m.Name, m.Icon, m.JobTitle, m.Description,
+            .Select(m => new TeamMemberSummary(m.Id, m.Name, m.Icon, context.Agents.IgnoreQueryFilters().Where(a => a.Id == m.AgentId).Select(a => a.Name).FirstOrDefault() ?? "Unknown agent", m.Description,
                 m.AgentId, m.DepartmentId, m.ReportsToId, m.Status)).Future();
         return new TeamDirectoryResult(await departments.ToListAsync(token), await members.ToListAsync(token));
     }
@@ -46,7 +46,7 @@ internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericR
         catch (ArgumentException) { return TeamMemberSaveResult.InvalidReportingLine; }
         catch (InvalidOperationException) { return TeamMemberSaveResult.InvalidReportingLine; }
         if (existingId is null) { target.AssignProject(projectId); Add(target); }
-        else target.Update(member.Name, member.Icon, member.JobTitle, member.AgentId, member.DepartmentId, member.Description, member.AdditionalInstructions);
+        else target.Update(member.Name, member.Icon, member.AgentId, member.DepartmentId, member.Description, member.AdditionalInstructions);
         return TeamMemberSaveResult.Saved;
     }
 

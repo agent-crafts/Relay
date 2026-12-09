@@ -13,7 +13,7 @@ public interface ITeamDirectoryRepository : IGenericRepository<TeamMember>
 }
 
 public sealed record DepartmentSummary(Guid Id, string Name, string? Description = null);
-public sealed record TeamMemberSummary(Guid Id, string Name, string Icon, string JobTitle, string? Description,
+public sealed record TeamMemberSummary(Guid Id, string Name, string Icon, string AgentName, string? Description,
     Guid AgentId, Guid DepartmentId, Guid? ReportsToId, TeamMemberStatus Status);
 public sealed record TeamDirectoryResult(IReadOnlyList<DepartmentSummary> Departments, IReadOnlyList<TeamMemberSummary> Members);
 

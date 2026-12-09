@@ -9,8 +9,6 @@ public sealed class TeamMemberForm
     public string Name { get; set; } = "";
     [Required, StringLength(TeamMember.IconLimit)]
     public string Icon { get; set; } = "";
-    [Required, StringLength(TeamMember.JobTitleLimit)]
-    public string JobTitle { get; set; } = "";
     public Guid AgentId { get; set; }
     public Guid DepartmentId { get; set; }
     public Guid? ReportsToId { get; set; }
