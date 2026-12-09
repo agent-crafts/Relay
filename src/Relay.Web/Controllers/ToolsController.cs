@@ -10,7 +10,7 @@ namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
-public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, Relay.Application.Tools.Mcp.McpCatalogHandler mcpCatalog) : Controller
+public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, Relay.Application.Tools.Mcp.McpCatalogHandler mcpCatalog, Relay.Application.Tools.Native.NativeCatalogHandler nativeCatalog) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token, ToolType type = ToolType.Native, Guid? serverId = null)
@@ -24,6 +24,23 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
         ViewData["McpServers"] = servers;
         ViewData["SelectedServer"] = selected;
         return View(await listTools.HandleFilteredAsync(type, selected?.Id, token));
+    }
+
+    [HttpGet("native/available")]
+    public async Task<IActionResult> AvailableNative(CancellationToken token)
+    {
+        Response.Headers.CacheControl = "no-store";
+        return PartialView("Forms/_NativeToolForm", await nativeCatalog.DiscoverAsync(token));
+    }
+
+    [HttpPost("native/register"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> RegisterNative(string[] selected, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        if (!await nativeCatalog.RegisterAsync(selected ?? [], token))
+            return Conflict("Tools are unavailable or already registered.");
+        TempData["ToolNotice"] = "Native tools registered.";
+        return Ok(new { redirect = Url.Action(nameof(Index), new { type = "Native" }) });
     }
 
     [HttpGet("{name}")]

@@ -10,7 +10,25 @@
         panel.style.display = panel.hidden ? 'none' : '';
     });
     trigger.addEventListener('click', () => { swap(); dialog.showModal(); });
-    type.addEventListener('change', swap);
+    type.addEventListener('change', async () => {
+        swap();
+        error.hidden = true;
+        if (type.value !== 'Native') return;
+        const panel = dialog.querySelector('[data-add-tool-panel="Native"]');
+        panel.textContent = 'Loading native tools…';
+        busy = true;
+        type.disabled = true;
+        try {
+            const response = await fetch(panel.dataset.nativeUrl, { credentials: 'same-origin', cache: 'no-store' });
+            if (!response.ok || response.redirected) throw new Error('Request failed');
+            panel.innerHTML = await response.text();
+        } catch {
+            panel.textContent = 'Could not load native tools. Switch type and retry.';
+        } finally {
+            busy = false;
+            type.disabled = false;
+        }
+    });
     dialog.querySelector('[data-close-add-tool]').addEventListener('click', () => { if (!busy) dialog.close(); });
     dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
     dialog.addEventListener('close', () => trigger.focus());
@@ -38,9 +56,9 @@
                 window.location.assign(result.redirect);
                 return;
             }
-            dialog.querySelector('[data-add-tool-panel="Mcp"]').innerHTML = await response.text();
+            form.closest('[data-add-tool-panel]').innerHTML = await response.text();
         } catch {
-            error.textContent = 'Request failed. Check the connection and try again.';
+            error.textContent = 'Request failed. Check whether the tools are already registered and try again.';
             error.hidden = false;
         } finally {
             busy = false;

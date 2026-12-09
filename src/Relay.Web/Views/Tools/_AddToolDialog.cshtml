@@ -8,7 +8,7 @@
             </select>
         </div>
     </div>
-    <div data-add-tool-panel="Native" hidden><partial name="Forms/_NativeToolForm" /></div>
+    <div data-add-tool-panel="Native" data-native-url="@Url.Action("AvailableNative", "Tools")" hidden></div>
     <div data-add-tool-panel="Mcp"><partial name="Forms/_McpToolForm" /></div>
     <p role="alert" data-add-tool-error hidden></p>
     <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button></div>

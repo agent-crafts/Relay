@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
         services.TryAddSingleton(_ => new McpClientFactory(options.TrustedMcpEndpoints));
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
+        services.TryAddScoped<Relay.Agentic.Abstractions.Tools.Native.INativeToolSchemaProvider, Relay.Agentic.Tools.NativeToolSchemaProvider>();
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;

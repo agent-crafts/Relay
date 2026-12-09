@@ -1,1 +1,22 @@
-<p class="studio-profile-description">Native tools are implemented and registered through application code. They cannot currently be created from this dialog.</p>
+@model IReadOnlyList<Relay.Application.Tools.Native.NativeCatalogEntry>
+<h3>Available native tools (@Model.Count)</h3>
+@if (Model.Count == 0)
+{
+    <p class="studio-profile-description">No unregistered native tools are available.</p>
+}
+else
+{
+    <form class="studio-form" asp-controller="Tools" asp-action="RegisterNative" method="post" data-add-tool-submit>
+        @foreach (var tool in Model)
+        {
+            <div class="panel studio-profile-panel">
+                <label class="tool-permission-option"><input type="checkbox" name="selected" value="@tool.Name" /> <strong>@tool.DisplayName</strong></label>
+                <p class="studio-profile-description">@tool.Name</p>
+                <p class="studio-profile-description">@tool.Description</p>
+                <details><summary>Input schema</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">@tool.InputSchema</pre></details>
+            </div>
+        }
+        <p class="studio-profile-description">Registered tools start disabled with no permissions.</p>
+        <div class="studio-footer"><button class="btn primary" type="submit">Register selected tools</button></div>
+    </form>
+}
