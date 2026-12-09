@@ -106,7 +106,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 |---|---|---|:---:|:---:|:---:|---|
 | 3.1 | Tool Fundamentals | Function calling, schemas, metadata, descriptions | S | U | U | Day 4 tool contracts theory |
 | 3.2 | Native Tool Engineering | Registration, discovery, argument binding, typed results | S | B | U | Day 4 native function theory; #18 |
-| 3.3 | MCP Architecture | Hosts, clients, servers, capabilities, lifecycle | S | S | U | Architecture checkpoint 4/5; domain model and Agentic MCP contracts authored; SDK and trusted-endpoint factory build/test CI passed (48292165521); discovery and native contract refactor CI passed (48296192249); per-run client scope, unified resolver and MAF runtime integration CI passed (48296824458); catalog discovery/import UI and native DI-based registration with generated schema authored; server-scoped MCP names and ID-based management authored; unified Native/MCP Playground authorization and definition resolution CI passed (48310204241); stage-aware failure diagnostics authored; authorization query projection corrected; OpenAI Responses API adapter selected for reasoning with function tools; MCP server management navigation integrated into Tools; targeted invocation authorization and per-run tool call/deadline guards authored; migration and runtime verification pending |
+| 3.3 | MCP Architecture | Hosts, clients, servers, capabilities, lifecycle | S | S | U | Architecture checkpoint 4/5; domain model and Agentic MCP contracts authored; SDK and trusted-endpoint factory build/test CI passed (48292165521); discovery and native contract refactor CI passed (48296192249); per-run client scope, unified resolver and MAF runtime integration CI passed (48296824458); catalog discovery/import UI and native DI-based registration with generated schema authored; server-scoped MCP names and ID-based management authored; unified Native/MCP Playground authorization and definition resolution CI passed (48310204241); stage-aware failure diagnostics authored; authorization query projection corrected; OpenAI Responses API adapter selected for reasoning with function tools; MCP server management navigation and shared catalog header, server cards and profile tabs authored; targeted invocation authorization and per-run tool call/deadline guards authored; migration and runtime verification pending |
 | 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
 | 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Transport and lifecycle checkpoint 6/6; Streamable HTTP factory authored; public HTTPS outbound policy authored (DNS-pinned sockets, redirects/proxies disabled); security tests and practical verification pending |
 | 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
@@ -116,7 +116,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
 | 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
 | 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | U | U | — |
-| 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | — |
+| 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | Proposed per-run OpenTelemetry inspector; deferred by owner |
 | 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
 
 **Relay deliverable:** Unified authorized native and MCP execution with consistent result processing and failures.
@@ -184,7 +184,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 6.5 | Agent Trajectory Evaluation | Tool selection, intermediate steps, planning quality | U | U | U | — |
 | 6.6 | Regression Evaluation | Baselines, version comparison, CI quality gates | S | U | U | Day 3 quality gate theory |
 | 6.7 | Error Analysis | Failure taxonomy, root cause, tuning | U | U | U | — |
-| 6.8 | Agent Observability | OpenTelemetry, traces, spans, correlation IDs | U | U | U | — |
+| 6.8 | Agent Observability | OpenTelemetry, traces, spans, correlation IDs | U | U | U | Proposed OpenTelemetry/OTLP and Aspire dashboard; deferred by owner |
 | 6.9 | Performance Engineering | Latency, throughput, tokens, bottlenecks | U | U | U | — |
 | 6.10 | Cost Engineering | Cost per run, routing, caching, budgets | U | U | U | — |
 | 6.11 | Agent Security | Prompt injection, leakage, excessive agency | U | U | U | — |

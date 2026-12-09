@@ -6,19 +6,7 @@
     var selected = ViewData["SelectedServer"] as Relay.Domain.Entities.McpServer;
 }
 <section class="agent-studio" aria-labelledby="tools-heading">
-    <div class="panel studio-roster-header">
-        <div class="panelhead flex-wrap border-0">
-            <div class="flex items-center gap-[12px]">
-                <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                <div>
-                    <h1 id="tools-heading" class="m-0 text-[18px] tracking-tight">Tools</h1>
-                    <p class="studio-roster-description">Manage Relay OS tools and connections.</p>
-                </div>
-            </div>
-            <button type="button" class="btn primary studio-add-agent studio-icon-button" aria-label="Add tool" title="Add tool" aria-haspopup="dialog" aria-controls="add-tool-dialog" data-add-tool>@await Html.PartialAsync("_SidebarIcon", "plus")</button>
-        </div>
-        <partial name="_ToolCatalogTabs" model='"Tools"' />
-    </div>
+    @await Html.PartialAsync("_ToolCatalogHeader", "Tools")
     <partial name="_AddToolDialog" />
     @if (TempData["ToolNotice"] is string notice)
     {

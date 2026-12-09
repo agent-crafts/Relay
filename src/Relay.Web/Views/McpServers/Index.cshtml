@@ -1,42 +1,34 @@
 @model IReadOnlyList<Relay.Domain.Entities.McpServer>
-@{ ViewData["Title"] = "Tools"; ViewData["ShowToolsBreadcrumb"] = true; }
+@{ ViewData["Title"] = "Tools"; }
 <section class="agent-studio" aria-labelledby="tools-heading">
-    <div class="panel studio-roster-header">
-        <div class="panelhead studio-profile-hero">
-            <div class="studio-person">
-                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                <div><h1 id="tools-heading">Tools</h1><p class="studio-roster-description">Manage Relay OS tools and connections.</p></div>
-            </div>
-            <a class="btn primary" asp-action="Connect">+ Connect MCP Server</a>
+    @await Html.PartialAsync("_ToolCatalogHeader", "McpServers")
+    <section class="studio-roster" aria-labelledby="server-list-heading">
+        <div class="studio-group-heading">
+            <h2 id="server-list-heading">MCP Servers</h2>
+            <div class="studio-roster-controls"><span role="status">@Model.Count registered</span></div>
         </div>
-        <partial name="_ToolCatalogTabs" model='"McpServers"' />
-    </div>
-    @if (Model.Count == 0)
-    {
-        <div class="panel studio-empty">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-            <h2>No MCP servers registered</h2>
-            <p>Connect a trusted server to discover and import its tools.</p>
-            <a class="btn primary" asp-action="Connect">Connect MCP Server</a>
-        </div>
-    }
-    else
-    {
-        <section class="studio-roster" aria-labelledby="server-list-heading">
-            <div class="studio-group-heading"><h2 id="server-list-heading">Registered servers</h2><span>@Model.Count registered</span></div>
-            <ul class="studio-card-grid" role="list">
-                @foreach (var server in Model)
-                {
-                    <li class="panel studio-agent-card">
-                        <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                            <div><h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3><p class="studio-card-role">Streamable HTTP · Anonymous</p></div>
+        <ul class="studio-card-grid" role="list">
+            @foreach (var server in Model)
+            {
+                <li class="panel studio-agent-card">
+                    <div class="studio-person">
+                        <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                        <div>
+                            <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
+                            <p class="studio-card-role">MCP Server · @(new Uri(server.Endpoint).Host)</p>
                         </div>
-                        <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
-                        <div class="studio-card-footer"><span class="studio-model-badge">MCP</span><div class="studio-card-actions"><a class="btn" asp-controller="Tools" asp-action="Index" asp-route-type="Mcp" asp-route-serverId="@server.Id">View tools</a><a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a></div></div>
-                    </li>
-                }
-            </ul>
-        </section>
-    }
+                    </div>
+                    <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
+                    <div class="studio-card-footer">
+                        <span class="studio-model-badge">Streamable HTTP</span>
+                        <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a></div>
+                    </div>
+                </li>
+            }
+        </ul>
+        @if (Model.Count == 0)
+        {
+            <div class="panel studio-empty"><p>No MCP servers registered.</p><a class="btn primary" asp-action="Connect">Connect MCP server</a></div>
+        }
+    </section>
 </section>
