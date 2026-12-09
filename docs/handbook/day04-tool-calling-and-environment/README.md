@@ -2,6 +2,10 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
 
+## Implementation baseline
+
+This handbook preserves Day 4 theory and adds examples from [PR #31](https://github.com/agent-crafts/Relay/pull/31), pinned to commit `31b28b0`. The MCP implementation is a draft branch, not merged main. Examples labelled illustrative are not execution evidence. Earlier CI passes are recorded in the mastery progress file; final build, migrations, browser and live runtime verification remain pending. No mastery status is advanced.
+
 ## Summary
 
 An agent can reason about a repository, but reasoning alone cannot retrieve a file. Tools bridge that gap.
@@ -63,12 +67,27 @@ Begin with the environment and tool anatomy, then follow a tool request through 
     - [End-to-end tool execution](#end-to-end-tool-execution)
     - [MCP transports](#mcp-transports)
     - [Native functions, MCP tools and REST APIs](#native-functions-mcp-tools-and-rest-apis)
-    - [Proposed Relay architecture and business-driven learning](#proposed-relay-architecture-and-business-driven-learning)
+    - [Relay architecture and business-driven learning](#relay-architecture-and-business-driven-learning)
     - [Key takeaways and references](#key-takeaways-and-references)
 
 ## Day 4 — Tool calling and environment interaction
 
 ### Agent environment
+
+**Relay example:** Atlas can observe configured agents through `list_engineering_agents` and, when authorized, consume remote public MCP tools. GitHub issue access remains a target scenario, not an implemented authenticated connection.
+
+```mermaid
+flowchart LR
+ U[Engineer] --> A[Atlas / MAF]
+ A --> N[Native tool]
+ A --> M[MCP tool]
+ N --> D[(Relay database)]
+ M --> S[Public MCP server]
+ D --> A
+ S --> A
+ A --> U
+```
+
 
 **Definition:** The external context, systems, resources and interfaces through which an agent observes information, performs actions and receives feedback.
 
@@ -80,6 +99,18 @@ An agent operates within an environment rather than in isolation. In Relay, that
 
 ### Agent tools and their anatomy
 
+| Contract element | Actual Relay native example |
+|---|---|
+| Name | list_engineering_agents |
+| Description | Lists configured agents; does not indicate workload availability |
+| Input schema | Parameterless object; generated from the native function |
+| Implementation | ListAgentsHandler, projected into EngineeringTeamMember records |
+| Result | ID, name, role, description and configuration status |
+| Policy | Catalog status, agent assignment and active user role |
+
+Source: [ListEngineeringAgentsTool](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs).
+
+
 **Definition:** An externally implemented capability exposed through a defined interface, allowing an agent to retrieve information, perform computations or execute actions.
 
 A tool may be a local C# method, REST integration, database query or MCP tool. It need not use a network. Its name identifies the capability, its description explains purpose and appropriate use, and its input schema describes arguments. The implementation performs the operation; the result communicates its outcome. Execution policies constrain access and effects independently of the model.
@@ -87,6 +118,9 @@ A tool may be a local C# method, REST integration, database query or MCP tool. I
 For example, get_github_issue accepts an owner, repository and issue number. Its description explains that it retrieves issue requirements and status. Its implementation calls GitHub using host-managed credentials. Its policy restricts access to authorized repositories.
 
 ### Tool classification
+
+Relay's current native team-list tool is read-only. Imported MCP tools are not automatically classified as safe reads: the owner must review their actual behavior. Catalog enable/delete actions are administrative operations, not model-exposed tools. GitHub writes and production deployment below are teaching examples, not current capabilities.
+
 
 | Category | Meaning | Examples |
 |---|---|---|
@@ -112,6 +146,24 @@ The model interprets the goal, proposes a tool and arguments, and interprets ret
 ![DANGER: Security boundary: The model requests; the runtime validates and executes. A syntactically valid model-generated request is not authorization.](images/callouts/05-caution.svg)
 
 ### Tool calling lifecycle
+
+```mermaid
+sequenceDiagram
+ participant U as Engineer
+ participant R as Relay runtime
+ participant M as Model
+ participant T as Authorized function
+ U->>R: List configured engineering agents
+ R->>M: Prompt + allowed definitions
+ M->>R: list_engineering_agents({})
+ R->>T: Recheck policy and invoke
+ T-->>R: EngineeringTeamMember records
+ R->>M: Actual tool result
+ M-->>U: Evidence-based team summary
+```
+
+This is an illustrative trace of the implemented path, not a captured execution. The tool cannot establish duty or workload availability.
+
 
 ![Tool calling lifecycle](images/day4-tool-loop.svg)
 
@@ -146,6 +198,20 @@ A closed issue alone does not prove CI success. Further calls can retrieve the a
 
 ### Tool discovery
 
+```mermaid
+flowchart TD
+ N[DI native providers] --> G[Generate schema]
+ M[Public MCP endpoint] --> L[SDK tools/list]
+ G --> C[Owner selects registration]
+ L --> C
+ C --> D[(Unified Tool catalog)]
+ D --> P[Filter by agent and user policy]
+ P --> R[Runtime tool resolution]
+```
+
+Relay implements local DI discovery and remote MCP discovery. Semantic retrieval and relevance ranking remain future concepts. See [NativeCatalogHandler](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/Relay.Application/Tools/Native/NativeCatalogHandler.cs) and [McpCatalogHandler](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs).
+
+
 **Definition:** Identifying available capabilities and retrieving their metadata to determine suitability for a task.
 
 Static registration exposes a predefined set of tools. Dynamic discovery determines available candidates at runtime. Semantic discovery uses the meaning of the task and tool descriptions to retrieve relevant candidates. Large catalogs may increase context consumption, latency and selection ambiguity; expose only relevant, authorized capabilities.
@@ -155,6 +221,9 @@ For Atlas, a repository analysis task might expose issue and file reading, while
 ![DANGER: Discovery is not authorization: Knowing that a tool exists does not grant permission to invoke it. Relevance, availability and authorization are separate concerns.](images/callouts/07-caution.svg)
 
 ### Tool selection
+
+Relay uses hybrid selection: the application determines permitted tools; the model chooses among those exposed by MAF. The runtime rechecks authorization before execution. No semantic ranking implementation is claimed.
+
 
 **Definition:** Choosing the most appropriate available capability for a particular objective or execution step.
 
@@ -167,6 +236,18 @@ A description such as “Gets data” is ambiguous. Prefer “Retrieves a GitHub
 ![DANGER: Defense in depth: Filter tools before model exposure and independently authorize each invocation. Never rely solely on tool descriptions or agent instructions to enforce permissions.](images/callouts/08-caution.svg)
 
 ### Introductory C# example
+
+Start with the real Relay registration pattern (excerpt from the native team tool):
+
+```csharp
+public NativeToolDefinition GetDefinition() => new(
+    Name: ToolName,
+    Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+    Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
+```
+
+The Application layer supplies a delegate; the Agentic layer adapts it to MEAI. The following smaller example isolates the framework mechanism for learning.
+
 
 Microsoft.Extensions.AI can wrap a native method as an AI function, which Microsoft Agent Framework can expose to an agent.
 
@@ -208,7 +289,7 @@ This is an illustrative excerpt, not a complete standalone program or verified R
 
 ### Relay architecture direction
 
-Keep Relay.Agentic.Abstractions independent of external AI framework types. Keep framework implementation details inside Relay.Agentic and expose only application-level contracts to consumers. Native functions and MCP integrations are candidate capability sources; exact ownership, registration and permission contracts are not yet approved. Do not introduce GitHub-specific behavior into the generic runtime. The first proposed practical capability is authorized read-only GitHub access. No Day 4 practical implementation has been completed.
+Keep Relay.Agentic.Abstractions independent of external AI framework types. Keep framework implementation details inside Relay.Agentic and expose only application-level contracts to consumers. Native functions and public MCP integrations are implemented in the PR #31 baseline. GitHub-specific authenticated access remains a future business capability. Do not introduce GitHub-specific behavior into the generic runtime.
 
 ### Day 4 takeaways — Part 1
 
@@ -226,6 +307,21 @@ Unlike a conventional method consumer, a model selects arguments probabilistical
 ![IMPORTANT: Key principle: A description is not an implementation or an enforcement mechanism.](images/callouts/09-important.svg)
 
 #### JSON Schema
+
+Relay stores a schema snapshot in the common Tool entity. Native schemas are generated; MCP schemas are received from the remote server. The Tool Profile Schema tab displays top-level parameters and raw JSON with line numbers, dark/light themes and copy. It is read-only, not a schema validator.
+
+```mermaid
+flowchart LR
+ N[Native method] --> F[MEAI generated schema]
+ M[MCP tools/list] --> S[Remote inputSchema]
+ F --> D[(Tool.InputSchema)]
+ S --> D
+ D --> V[Schema tab]
+ M --> R[Live runtime schema]
+```
+
+Stored and live schemas can diverge; automatic schema synchronization is not implemented.
+
 
 **Definition:** A declarative language describing JSON structure, types and validation constraints.
 
@@ -255,6 +351,20 @@ The outer tool envelope and supported schema subset vary by provider. Common key
 For a request to analyze issue 11 in agent-crafts/Relay, the model may produce owner=agent-crafts, repository=Relay and issueNumber=11. Argument binding converts JSON values into typed .NET parameters, such as string, int, bool, arrays and records. Nullability and conversion failures require explicit handling. The host supplies execution context and cancellation rather than trusting the model to provide identity or credentials.
 
 #### Three validation concerns
+
+```mermaid
+flowchart TD
+ A[Requested operation] --> B{Arguments valid?}
+ B -->|No| X[Reject]
+ B -->|Yes| C{Business constraints satisfied?}
+ C -->|No| X
+ C -->|Yes| D{Authorized?}
+ D -->|No| X
+ D -->|Yes| E[Execute]
+```
+
+Conceptual gates, not a fixed order or a claim of a universal Relay JSON Schema validator. Relay validates catalog metadata and uses framework binding; remote tools must enforce their own argument and resource rules. Authorization must precede sensitive lookups.
+
 
 ![Validation gates](images/day4-validation.svg)
 
@@ -319,6 +429,9 @@ var tool = AIFunctionFactory.Create(
 The cancellation token belongs to host execution control. A description of a positive number does not enforce positivity. A real implementation must authorize the trusted execution identity against the target repository before calling the GitHub integration. These excerpts are illustrative, not compiled or executed, and the method intentionally has no live implementation.
 
 #### Tool result contracts
+
+The actual native team-list tool returns typed records, not a custom success/error envelope. MCP results come through SDK function invocation. Unified result sanitization, truncation and a standardized error envelope are not established in this PR.
+
 
 **Definition:** A defined representation of an execution outcome, including returned data and relevant failure information.
 
@@ -390,6 +503,22 @@ This illustrative excerpt assumes a logger and appropriate imports. It is not a 
 
 #### Invocation pipeline
 
+```mermaid
+flowchart TD
+ A[RunAgentPlaygroundHandler] --> B[AuthorizedToolProvider]
+ B --> C[AgentRuntime]
+ C --> D[ToolResolver]
+ D --> E[MAF ChatClientAgent]
+ E --> F[AuthorizedFunction]
+ F --> G{Budget and permission}
+ G -->|Denied| X[Throw / stop invocation]
+ G -->|Allowed| H[Native or MCP function]
+ H --> E
+```
+
+Actual Relay uses a delegating AIFunction wrapper, not a general-purpose middleware engine. See [ToolResolver](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) and [AgentRuntime](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs). The run has a two-minute cancellation deadline and ten-call invocation budget. These are cooperative execution controls, not a hard guarantee that remote work stops.
+
+
 **Definition:** An ordered composition of processing stages through which an invocation passes before, during and after execution.
 
 ![Invocation pipeline](images/day4-invocation.svg)
@@ -412,6 +541,9 @@ A network timeout after a create-PR request does not prove that no PR was create
 
 #### Tool execution context
 
+Relay obtains the user ID from trusted application context and agent ID from the selected persisted agent. The repository checks active user, allowed role, agent assignment, active nondeleted tool and enabled MCP server. The authorization callback rechecks the specific tool before invocation. No provider credential is supplied by model arguments.
+
+
 **Definition:** Trusted runtime information associated with an invocation, used to enforce policies, correlate execution and manage resources.
 
 | Model-generated arguments | Host-controlled context |
@@ -431,14 +563,27 @@ Establish identity and permissions through trusted authentication, configuration
 
 **Manual invocation:** An application-managed approach that explicitly processes requests, invokes tools and supplies results to subsequent model calls.
 
-Automatic invocation reduces boilerplate and maintenance; manual invocation may be appropriate for specialized control requirements. Neither mode automatically guarantees authorization, bounded execution or safe side effects. Relay's proposed direction is framework-managed invocation with application-specific policies, subject to verification of the actual installed framework extension points. No custom invocation engine or new contracts have been approved.
+Automatic invocation reduces boilerplate and maintenance; manual invocation may be appropriate for specialized control requirements. Neither mode automatically guarantees authorization, bounded execution or safe side effects. Relay uses framework-managed invocation with application-specific authorization wrappers and run budgets in PR #31.
 
 #### Framework integration and next practical step
 
-Inspect the installed Microsoft Agent Framework and Microsoft.Extensions.AI APIs before choosing interception mechanisms. Distinguish model-call interception, agent-run interception and individual function-invocation interception: they have different scopes. A model-call interceptor alone is not a reliable per-tool authorization boundary. The next practical step is a small native function in the existing console sample, with actual invocation evidence, cancellation and denied-operation tests, before extending the generic Relay runtime. No Day 4 implementation or verification has yet occurred.
+Inspect the installed Microsoft Agent Framework and Microsoft.Extensions.AI APIs before choosing interception mechanisms. Distinguish model-call interception, agent-run interception and individual function-invocation interception: they have different scopes. A model-call interceptor alone is not a reliable per-tool authorization boundary. The console lab was merged in PR #15; PR #31 extends the runtime. Verify direct invocation, model-driven invocation, cancellation and denied operations independently using the Lab.
 
 
 ### Native function anatomy — framework deep dive
+
+```mermaid
+flowchart LR
+ A[Scoped native provider] --> B[NativeToolDefinition]
+ B --> C[NativeToolFactory]
+ C --> D[AIFunctionFactory]
+ D --> E[AIFunction]
+ E --> F[ChatOptions.Tools]
+ F --> G[MAF invocation]
+```
+
+Relay keeps framework types inside Relay.Agentic. The native delegate stays in its owning service scope. [NativeToolFactory](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Tools/Native/NativeToolFactory.cs) and [NativeToolSchemaProvider](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Tools/Native/NativeToolSchemaProvider.cs) implement the framework boundary.
+
 
 **Native function:** A function implemented in the host language and exposed as an executable AI capability.
 
@@ -489,7 +634,7 @@ The framework binds named values to typed parameters and invokes the implementat
 
 ![DANGER: Key principle: Function creation, direct invocation and model-driven invocation are distinct operations. Test them independently. Generated metadata is not a substitute for runtime validation or authorization.](images/callouts/15-caution.svg)
 
-The experimental implementation is included in [PR #15](https://github.com/agent-crafts/Relay/pull/15) alongside this handbook. Its build and execution evidence are pending; the practical lab record will be added only after verification. These excerpts are educational and have not been executed.
+The experimental implementation was merged in [PR #15](https://github.com/agent-crafts/Relay/pull/15); the Lab records earlier CI success and pending direct execution evidence. These excerpts are educational and have not been executed.
 
 
 ### Part 5 — Model Context Protocol (MCP)
@@ -513,7 +658,21 @@ Atlas needs issue and repository information, Forge needs approved implementatio
 
 #### Host, client and server
 
-**MCP host:** The AI application that manages clients, coordinates model interactions and controls capability exposure. Relay is the proposed host.
+```mermaid
+flowchart LR
+ subgraph Host[Relay host]
+ A[MAF agent] --> R[ToolResolver]
+ R --> C[McpClientScope]
+ C --> F[McpClientFactory]
+ end
+ F -->|Streamable HTTP| S[Public MCP server]
+ S --> E[External capability]
+```
+
+Relay owns one SDK client per endpoint per agent run. The scope disposes clients at the end of execution. The model is not the MCP client. See [McpClientScope](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs).
+
+
+**MCP host:** The AI application that manages clients, coordinates model interactions and controls capability exposure. Relay is the host in the PR #31 baseline.
 
 **MCP client:** A protocol component that communicates with an MCP server, exchanging requests, responses and notifications. The host manages client connections or communication relationships; an agent or language model is not itself the client.
 
@@ -571,6 +730,9 @@ A request has an identifier; a response correlates to that identifier and contai
 
 #### MCP primitives
 
+Relay currently integrates tools only. Resources and prompts are important protocol concepts but are not integrated into the current catalog or runtime.
+
+
 **Protocol primitive:** A fundamental capability or interaction type defined by a protocol.
 
 | Primitive | Definition | Typical control | Discovery | Usage |
@@ -620,6 +782,19 @@ Advertising a branch deletion tool does not authorize Atlas to delete branches.
 
 #### Discovery and exposure policy
 
+```mermaid
+flowchart TD
+ A[Remote tools/list] --> B[Owner selects tools]
+ B --> C[Import disabled tools]
+ C --> D[Enable server and tool]
+ D --> E[Assign agent and user roles]
+ E --> F[Resolve authorized definitions]
+ F --> G[Live discovery and invocation recheck]
+```
+
+Discovery is not permission. Relay uses catalog IDs and server-scoped remote names; the runtime resolves name collisions with model-facing aliases. Additional imports and soft deletion are supported. Automatic schema updates and notification-driven refresh are not implemented.
+
+
 Use `tools/list` to obtain available definitions, following pagination when provided. Filter the catalog against trusted identity, repository scope and allowed operations before exposing definitions to the model. Reevaluate authorization at invocation time. Where supported, tool-list change notifications can trigger catalog refresh; behavior depends on the protocol revision and server capabilities.
 
 ![Tool discovery and execution](images/day4-mcp-execution.svg)
@@ -640,6 +815,11 @@ For Atlas, the proposed allowlist contains issue and repository reads, not pull 
 Model tool calling and MCP invocation are separate operations. The model proposes; the trusted runtime controls execution. A protocol error and a tool-level execution error are distinct failure categories.
 
 #### MCP transports
+
+Relay implements anonymous Streamable HTTP over public HTTPS port 443. The factory rejects private and loopback destinations, validates DNS results and connects to validated addresses; redirects, proxies and cookies are disabled. This is a defense-in-depth policy, not proof of complete SSRF protection. STDIO, authenticated MCP and private networks remain outside the current scope.
+
+Source: [McpClientFactory](https://github.com/agent-crafts/Relay/blob/31b28b08e8a715527dfa35f629f4b3c4865d89ac/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs).
+
 
 **stdio:** Exchanges protocol messages through a process's standard input and output streams. A host commonly launches a local server process. Keep protocol messages on stdout and diagnostics on stderr. Manage process lifetime, OS permissions, environment variables and resource consumption.
 
@@ -683,7 +863,51 @@ var issue = await githubClient.GetIssueAsync(
 
 These are illustrative signatures, not implemented Relay APIs. Native functions suit internal business operations and narrowly controlled adapters. MCP suits reusable discoverable external capabilities. Direct REST suits precise provider-specific integration or deterministic operations outside agent execution. An MCP server may itself call REST APIs.
 
-#### Proposed Relay architecture and business-driven learning
+#### Relay architecture and business-driven learning
+
+```mermaid
+flowchart TD
+ W[Relay.Web] --> A[Relay.Application]
+ A --> D[Relay.Domain contracts]
+ A --> B[Relay.Agentic.Abstractions]
+ I[Relay.Infrastructure] --> D
+ I --> P[(PostgreSQL)]
+ R[Relay.Agentic] --> B
+ R --> M[MAF / MEAI]
+ R --> S[MCP C# SDK]
+ S --> E[Public MCP server]
+```
+
+Arrows represent logical dependencies, not every project reference.
+
+```mermaid
+erDiagram
+ TOOL ||--o| MCP_TOOL : maps
+ MCP_SERVER ||--o{ MCP_TOOL : exposes
+ TOOL ||--o{ AGENT_TOOL : grants
+ TOOL ||--o{ TOOL_USER_PERMISSION : permits
+ TOOL {
+  uuid Id PK
+  string Name
+  string DisplayName
+  string Type
+  json InputSchema
+  string Status
+ }
+ MCP_SERVER {
+  uuid Id PK
+  string Endpoint
+  boolean IsEnabled
+ }
+ MCP_TOOL {
+  uuid ToolId FK
+  uuid McpServerId FK
+  string RemoteName
+ }
+```
+
+Common catalog identity is independent of the remote tool name. New imports start disabled; permissions are explicit. EF mappings and migrations are authored in PR #31, but migration verification remains pending.
+
 
 The target business capability is Atlas reading a real GitHub issue and relevant repository context, then producing a project-specific architecture proposal. Forge implementation, Sentinel review and team orchestration are subsequent capabilities, not completed work.
 
@@ -701,9 +925,9 @@ The target business capability is Atlas reading a real GitHub issue and relevant
 
 ![Proposed Relay integration boundary](images/day4-mcp-relay.svg)
 
-Relay.Web delegates use cases to Relay.Application, which consumes Relay.Agentic.Abstractions. Relay.Agentic implements the runtime with MAF/MEAI and proposed native/MCP adapters. Keep external SDK types out of consumer contracts. Relay owns business policies, not a custom implementation of JSON-RPC, transports or protocol discovery. No new production interfaces or projects are approved by this teaching diagram.
+Relay.Web delegates use cases to Relay.Application, which consumes Relay.Agentic.Abstractions. Relay.Agentic implements the runtime with MAF/MEAI and native/MCP adapters. Keep external SDK types out of consumer contracts. Relay owns business policies, not a custom implementation of JSON-RPC, transports or protocol discovery. The diagram describes the reviewed baseline, not a proposal for new projects.
 
-The console calculator remains an isolated introductory experiment. PR #15 includes an interactive menu for the offline native function lab and existing OpenAI architect sample; actual execution and CI verification remain pending. Further practical work should prioritize the real Atlas business case rather than expanding disconnected examples.
+The console calculator remains an isolated introductory experiment. PR #15 includes the offline native function lab and OpenAI architect sample; earlier CI passed, direct execution remains unverified. Further practical work should prioritize the real Atlas business case rather than expanding disconnected examples.
 
 #### Key takeaways and references
 
