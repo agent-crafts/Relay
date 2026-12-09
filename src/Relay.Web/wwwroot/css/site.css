@@ -1135,5 +1135,5 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 }
 
 #sidebar > .sidebar-navigation:not(.has-overflow) {
-    padding-right: 9px;
+    padding-right: 12px;
 }
