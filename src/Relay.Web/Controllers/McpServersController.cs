@@ -61,6 +61,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         var server = await catalog.GetAsync(id, token);
         if (server is null) return NotFound();
         ViewData["RemoteTools"] = await catalog.ListToolsAsync(id, token);
+        ViewData["ToolDetails"] = await catalog.ListToolDetailsAsync(id, token);
         return View(server);
     }
 
@@ -70,6 +71,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         var server = await catalog.GetAsync(id, token);
         if (server is null) return NotFound();
         ViewData["RemoteTools"] = await catalog.ListToolsAsync(id, token);
+        ViewData["ToolDetails"] = await catalog.ListToolDetailsAsync(id, token);
         ViewData["ShowDiscovery"] = true;
         try { ViewData["DiscoveredTools"] = await catalog.DiscoverAsync(server.Endpoint, token); }
         catch (Exception ex) when (!token.IsCancellationRequested)
@@ -102,8 +104,10 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     [HttpPost("{id:guid}/remove-tool"), ValidateAntiForgeryToken]
     public async Task<IActionResult> RemoveTool(Guid id, Guid toolId, string confirmationName, CancellationToken token)
     {
-        if (!ModelState.IsValid || !await catalog.RemoveServerToolAsync(id, toolId, confirmationName, token)) return BadRequest();
-        TempData["McpToolsNotice"] = "Tool removed.";
+        if (!ModelState.IsValid) return BadRequest();
+        var deleted = await catalog.RemoveServerToolAsync(id, toolId, confirmationName, token);
+        TempData["McpToolsNoticeError"] = !deleted;
+        TempData["McpToolsNotice"] = deleted ? "Tool deleted." : "Unable to delete tool. Check the exact name and try again.";
         return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
     }
 
