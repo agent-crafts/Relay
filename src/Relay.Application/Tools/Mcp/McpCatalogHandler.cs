@@ -33,7 +33,8 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
             if (descriptor is null) return false;
             var identifier = "mcp_" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
                 System.Text.Encoding.UTF8.GetBytes(server.Endpoint + "\n" + remoteName))).ToLowerInvariant()[..24];
-            var tool = Tool.Create(identifier, remoteName,
+            var displayName = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(remoteName.Replace('_', ' '));
+            var tool = Tool.Create(identifier, displayName,
                 string.IsNullOrWhiteSpace(descriptor.Description) ? remoteName : descriptor.Description,
                 ToolType.Mcp, descriptor.InputSchema);
             entries.Add((tool, McpTool.Create(tool, server, remoteName)));
