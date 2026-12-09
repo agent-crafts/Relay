@@ -9,6 +9,34 @@ public class ToolTests
     [Theory]
     [InlineData(ToolType.Native)]
     [InlineData(ToolType.Mcp)]
+    public void Rename_changes_only_display_name(ToolType type)
+    {
+        const string schema = """{"type":"object"}""";
+        var tool = Tool.Create("read", "Read", "Reads data", type, schema);
+        var id = tool.Id;
+        var agentId = Guid.NewGuid();
+        tool.GrantPermission(agentId);
+        tool.SetUserPermissions([UserRole.Owner]);
+        tool.Enable();
+        tool.Rename("Read repository");
+        Assert.Equal("Read repository", tool.DisplayName);
+        Assert.Equal(id, tool.Id);
+        Assert.Equal("read", tool.Name);
+        Assert.Equal("Reads data", tool.Description);
+        Assert.Equal(schema, tool.InputSchema);
+        Assert.Equal(type, tool.Type);
+        Assert.Equal(ToolStatus.Active, tool.Status);
+        Assert.True(tool.IsAllowed(agentId));
+        Assert.Single(tool.UserPermissions);
+        Assert.ThrowsAny<ArgumentException>(() => tool.Rename(" "));
+        Assert.ThrowsAny<ArgumentException>(() => tool.Rename(new string('a', 101)));
+        tool.SoftDelete();
+        Assert.Throws<InvalidOperationException>(() => tool.Rename("Other"));
+    }
+
+    [Theory]
+    [InlineData(ToolType.Native)]
+    [InlineData(ToolType.Mcp)]
     public void Input_schema_is_common_to_both_tool_types(ToolType type)
     {
         const string schema = """{"type":"object"}""";
