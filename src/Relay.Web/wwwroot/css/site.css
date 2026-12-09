@@ -65,7 +65,7 @@ select:focus-visible {
 }
 
 #sidebar {
-    width: 222px;
+    width: 232px;
     position: fixed;
     inset: 0 auto 0 0;
     background: #13231d;
@@ -252,7 +252,7 @@ svg.icon {
 .user-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .shell {
-    margin-left: 222px
+    margin-left: 232px
 }
 
 header {
@@ -918,7 +918,7 @@ button:disabled {
     #sidebar {
         transform: translateX(-100%);
         top: 0;
-        width: min(222px, calc(100vw - 64px));
+        width: min(232px, calc(100vw - 64px));
         box-shadow: 8px 10px 24px #11251b22
     }
 
@@ -1011,7 +1011,7 @@ button:disabled {
 }
 /* Compact desktop workspace; keep mobile type and touch targets unchanged. */
 @media (min-width: 721px) {
-  :root { --sidebar-width: clamp(200px, 16vw, 220px); font-size: 13.5px; }
+  :root { --sidebar-width: clamp(210px, calc(16vw + 10px), 230px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
   .brand { font-size: 27px; }
