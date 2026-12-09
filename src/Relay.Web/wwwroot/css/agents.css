@@ -708,8 +708,14 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 
 .mcp-test-action { margin-block-start: 16px; }
 
-.mcp-tool-list { display: grid; gap: 12px; list-style: none; padding: 0; margin: 16px 0 0; }
-.mcp-tool-row { display: flex; align-items: center; gap: 14px; padding: var(--studio-card-padding, 16px); }
+.mcp-tool-list { display: grid; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
+.mcp-tool-row { display: flex; align-items: center; gap: 14px; padding: var(--studio-card-padding, 16px); transition: background-color 150ms ease; }
+@media (hover: hover) {
+    .mcp-tool-row:hover { background-color: #f8faf6; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mcp-tool-row { transition: none; }
+}
 .mcp-tool-row > .studio-icon { flex: 0 0 auto; }
 .mcp-tool-identity { flex: 1; min-width: 0; }
 .mcp-tool-identity h3 { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
