@@ -14,7 +14,7 @@
             </div>
             <a class="btn primary" asp-controller="McpServers" asp-action="Connect">+ Connect MCP Server</a>
         </div>
-        <nav class="tool-profile-tabs" aria-label="Tool catalog sections"><a asp-controller="Tools" asp-action="Index" aria-current="page">All Tools</a><a asp-controller="McpServers" asp-action="Index">MCP Servers</a></nav>
+        <div class="studio-roster-controls"><a class="btn" asp-controller="McpServers" asp-action="Index">Manage MCP Servers</a></div>
     </div>
     @if (TempData["ToolNotice"] is string notice)
     {
@@ -33,12 +33,19 @@
         <section class="studio-roster" aria-labelledby="tool-roster-heading">
             <div class="studio-group-heading">
                 <h2 id="tool-roster-heading">Workspace Tools</h2>
-                <div class="studio-roster-controls"><span>@Model.Count registered</span></div>
+                <div class="studio-roster-controls">
+                    <span role="status" data-tool-roster-count>@Model.Count registered</span>
+                    <select class="studio-role-filter" aria-label="Filter tools by type" aria-controls="tool-card-grid" data-tool-type-filter hidden>
+                        <option value="">All types</option>
+                        <option value="Native">Native</option>
+                        <option value="Mcp">MCP</option>
+                    </select>
+                </div>
             </div>
-            <ul class="studio-card-grid" role="list">
+            <ul id="tool-card-grid" class="studio-card-grid" role="list">
                 @foreach (var tool in Model)
                 {
-                    <li class="panel studio-agent-card">
+                    <li class="panel studio-agent-card" data-tool-type="@tool.Type">
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
@@ -54,6 +61,11 @@
                     </li>
                 }
             </ul>
+            <div class="panel studio-empty" data-tool-filter-empty hidden><p>No tools match this type.</p></div>
         </section>
     }
 </section>
+
+@section Scripts {
+    <script defer src="~/js/tool-catalog.js" asp-append-version="true"></script>
+}
