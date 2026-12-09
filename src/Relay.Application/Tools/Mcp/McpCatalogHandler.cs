@@ -23,6 +23,9 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
         return (await remoteTools.ListByServerIdAsync(id, token)).Where(t => active.Contains(t.ToolId)).ToArray();
     }
 
+    public Task<IReadOnlyList<Tool>> ListToolDetailsAsync(Guid id, CancellationToken token) =>
+        tools.ListFilteredAsync(ToolType.Mcp, id, token);
+
     public async Task<bool> AddServerToolsAsync(Guid id, string[] selected, CancellationToken token)
     {
         if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.Ordinal).Count() != selected.Length) return false;
@@ -60,11 +63,10 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
         work.ExecuteAsync(async ct =>
         {
             var remote = await remoteTools.GetByToolIdAsync(toolId, ct);
-            if (remote is null || remote.McpServerId != id || !string.Equals(remote.RemoteName, confirmationName, StringComparison.Ordinal)) return false;
+            if (remote is null || remote.McpServerId != id) return false;
             var tool = await tools.GetByIdAsync(toolId, ct);
-            if (tool is null) return false;
+            if (tool is null || !string.Equals(tool.DisplayName, confirmationName, StringComparison.Ordinal)) return false;
             tool.SoftDelete();
-            remoteTools.Remove(remote);
             return true;
         }, true, _ => false, token);
 
