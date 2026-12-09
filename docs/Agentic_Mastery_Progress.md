@@ -53,25 +53,6 @@ K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown
 | L6.2 | Agent Studio and Development Operations / ADLC | S | S | U | Day 3 theory and documented CI lab; #28 Studio and #25 projects; build spec-to-review workflow with human gates |
 | L6.3 | Production enterprise agentic capstone | U | U | U | End-to-end governed business workflow with measurable outcomes |
 
-### Progress overview — All / Started / Remaining
-
-| View | Capabilities | Definition |
-|---|---:|---|
-| All | 22 | Entire capability inventory |
-| Started | 15 | Knowledge or engineering has started or has a baseline |
-| Remaining | 22 | Demonstrated mastery is not yet verified |
-| Not yet assessed or started | 7 | Neither knowledge nor engineering has recorded progress |
-
-Started and Remaining overlap: a capability can be in progress and still require mastery. These counts are derived from the capability matrix, not estimated completion percentages.
-
-**Started:** L0.1, L1.2, L2.1, L2.2, L2.3, L2.4, L3.1, L3.5, L4.1, L5.1, L5.2, L5.3, L5.4, L5.5, L6.2.
-
-**Not yet assessed or started:** L1.1, L3.2, L3.3, L3.4, L4.2, L6.1, L6.3.
-
-**Remaining:** All 22 capabilities currently require mastery assessment; see the evidence and remaining work column for individual gaps.
-
-Refresh this overview whenever capability statuses change.
-
 ## 4. Detailed agentic mastery roadmap
 
 The seven domains expand the level-based capability matrix into actionable modules. L0 and L1 remain prerequisites; multimodal AI remains an additional L6 capability in the matrix. Domain numbering indicates learning focus, not a strict dependency order. Security, evaluation and observability apply throughout.
@@ -95,7 +76,7 @@ The seven domains expand the level-based capability matrix into actionable modul
 | 06 | Agent Evaluation, Observability & Governance | L5 | 16 | 3 | 16 |
 | 07 | Enterprise Agentic Solutions & ADLC | L6 | 16 | 4 | 16 |
 
-Module counts are separate from the 22 parent capabilities. Started means recorded K or E progress; Remaining means mastery is not verified. Module statuses are conservative mappings from existing evidence, not new assessments. U does not imply absence. A module with no evidence remains U/U/U. Learning topics define remaining scope until verified; record specific gaps and evidence as work progresses. Refresh both overviews when statuses change.
+Module counts are separate from the 22 parent capabilities. Started means recorded K or E progress; Remaining means mastery is not verified. Module statuses are conservative mappings from existing evidence, not new assessments. U does not imply absence. A module with no evidence remains U/U/U. Learning topics define remaining scope until verified; record specific gaps and evidence as work progresses. Refresh the module overview when statuses change.
 
 ### 01. Context Engineering Mastery
 
@@ -310,6 +291,8 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected capability row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
 ## 9. Change log
+
+- 2026-12-09: Removed the parent capability progress overview to avoid duplicate summaries; retained the detailed module overview.
 
 - 2026-12-09: Expanded the seven agentic domains into 97 modules with learning topics, separate K/E/M statuses, outcomes and mastery gates; preserved the parent capability baseline.
 
