@@ -1112,8 +1112,8 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     flex: 1 1 auto;
     min-height: 0;
     /* Reserve the native scrollbar gutter from the first layout, without JS. */
-    margin-right: -15px;
-    padding-right: 6px;
+    margin-right: -14px;
+    padding-right: 5px;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-gutter: stable;
