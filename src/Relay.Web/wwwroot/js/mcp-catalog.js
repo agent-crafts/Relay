@@ -1,4 +1,7 @@
 (() => {
+    const manageDialog = document.querySelector('#mcp-manage-dialog');
+    document.querySelector('[data-mcp-manage-open]')?.addEventListener('click', () => manageDialog?.showModal());
+    manageDialog?.querySelector('[data-mcp-manage-close]')?.addEventListener('click', () => manageDialog.close());
     const filter = document.querySelector('[data-mcp-filter-form]');
     filter?.querySelector('[data-mcp-status-filter]')?.addEventListener('change', () => filter.requestSubmit());
     const form = document.querySelector('[data-mcp-import]');
