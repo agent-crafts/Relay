@@ -26,36 +26,9 @@ K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown
 | L5 | Production agentic systems | Enterprise foundations only |
 | L6 | Enterprise solutions and AI-native ADLC | Capstone target |
 
-## 3. Capability progress and remaining work
+## 3. Detailed agentic mastery roadmap
 
-| ID | Capability | K | E | M | Evidence / remaining work |
-|---|---|---|---|---|---|
-| L0.1 | Backend, HTTP, async, databases, containers, distributed systems, Python diagnostic | U | B | U | #25 persistence and unit of work; assess remaining fundamentals |
-| L1.1 | Models, inference, tokenization, sampling, context windows, fine-tuning basics | U | U | U | Explain mechanisms and limitations; run model experiments |
-| L1.2 | Model APIs, streaming, structured outputs, gateway, token/cost accounting | U | S | U | README reports live model execution; verify gateway, provider failures and schemas |
-| L2.1 | Agent loop, MAF/MAFI runtime and tool calling | S | S | U | GH-600 Days 1–2 theory complete; #18 run tool binding; inspect runtime and framework versions |
-| L2.2 | Native tools, registration, resolution and validation | S | B | U | Day 4 native function theory; #18; test schemas, errors, cancellation and independent implementation |
-| L2.3 | Tool catalog, assignment, lifecycle and authorization | U | B | U | #28; verify policy enforcement at execution boundary |
-| L2.4 | MCP discovery, transport, execution and security | S | S | U | Day 4 MCP theory; prior session reported successful import and response-size failure; reverify in Relay; test limits, timeouts and untrusted outputs |
-| L3.1 | Prompt and context engineering, assembly, prioritization, budgets, compaction | S | U | U | Prior learning focus; implement and evaluate context pipeline |
-| L3.2 | Embeddings, semantic search and vector databases | U | U | U | Compare retrieval quality and cost |
-| L3.3 | RAG, chunking, citations, hybrid retrieval, reranking, advanced RAG | U | U | U | Build retrieval evaluation dataset and grounded answers |
-| L3.4 | Memory, session state, retrieval and retention | U | U | U | Separate conversation state from long-term memory; test isolation |
-| L3.5 | Harness lifecycle, middleware, policies, dynamic tools and skills | S | S | U | Day 4 middleware theory; #18 tool binding is partial foundation; verify lifecycle and implement bounded execution |
-| L4.1 | Planning, delegation, team discovery and handoffs | S | S | U | Day 1 planning theory; #18 team discovery; verify actual delegation and plan execution |
-| L4.2 | Multi-agent orchestration, A2A and distributed coordination | U | U | U | Compare patterns; test inter-agent contracts, failures and permissions |
-| L5.1 | Durable execution, checkpoints, recovery, idempotency, approvals | S | U | U | Day 2 recovery theory; demonstrate interrupted run recovery and side-effect safety |
-| L5.2 | Security, guardrails, prompt injection, secrets and isolation | U | S | U | #25/#28 role foundations; verify agent-specific threat controls |
-| L5.3 | Evaluation, tracing, observability, regression gates | S | U | U | Days 1 and 3 evaluation and quality gate theory; create eval suite and traces; measure quality, latency and cost |
-| L5.4 | LLMOps, deployment, reliability, scalability and cost | U | S | U | Production configuration commit #20; verify deployment and load behavior |
-| L5.5 | Enterprise projects, membership, audit and persistence | U | B | U | #25/#26; verify authorization, concurrency and isolation |
-| L6.1 | Multimodal AI | U | U | U | Assess image/audio use cases and evaluate a minimal implementation |
-| L6.2 | Agent Studio and Development Operations / ADLC | S | S | U | Day 3 theory and documented CI lab; #28 Studio and #25 projects; build spec-to-review workflow with human gates |
-| L6.3 | Production enterprise agentic capstone | U | U | U | End-to-end governed business workflow with measurable outcomes |
-
-## 4. Detailed agentic mastery roadmap
-
-The seven domains expand the level-based capability matrix into actionable modules. L0 and L1 remain prerequisites; multimodal AI remains an additional L6 capability in the matrix. Domain numbering indicates learning focus, not a strict dependency order. Security, evaluation and observability apply throughout.
+The seven domains expand the maturity levels into actionable modules. L0 and L1 remain prerequisites; multimodal AI remains an additional L6 learning objective. Domain numbering indicates learning focus, not a strict dependency order. Security, evaluation and observability apply throughout.
 
 ### Module progress overview
 
@@ -76,7 +49,7 @@ The seven domains expand the level-based capability matrix into actionable modul
 | 06 | Agent Evaluation, Observability & Governance | L5 | 16 | 3 | 16 |
 | 07 | Enterprise Agentic Solutions & ADLC | L6 | 16 | 4 | 16 |
 
-Module counts are separate from the 22 parent capabilities. Started means recorded K or E progress; Remaining means mastery is not verified. Module statuses are conservative mappings from existing evidence, not new assessments. U does not imply absence. A module with no evidence remains U/U/U. Learning topics define remaining scope until verified; record specific gaps and evidence as work progresses. Refresh the module overview when statuses change.
+Started means recorded K or E progress; Remaining means mastery is not verified. Module statuses are conservative mappings from existing evidence, not new assessments. U does not imply absence. A module with no evidence remains U/U/U. Learning topics define remaining scope until verified; record specific gaps and evidence as work progresses. Refresh the module overview when statuses change.
 
 ### 01. Context Engineering Mastery
 
@@ -253,7 +226,7 @@ Module counts are separate from the 22 parent capabilities. Started means record
 **Mastery gate:** Architect, implement and operate an end-to-end governed solution with measurable business value.
 
 
-## 5. Mastery gates
+## 4. Mastery gates
 
 - L0: independently build, test, containerize and operate a backend; identify diagnostic gaps.
 - L1: build an LLM application directly against model APIs; explain inference, tokens, parameters, structured outputs and trade-offs.
@@ -265,7 +238,7 @@ Module counts are separate from the 22 parent capabilities. Started means record
 
 For every gate: Explain → Reason → Implement → Debug → Design → Operate → Transfer. Record evidence before marking mastery V.
 
-## 6. Next actions (proposed priority)
+## 5. Next actions (proposed priority)
 
 - [ ] Verify runtime source, MAF/MAFI versions, branch and existing tests; reconcile baseline.
 - [ ] Resume Day 4 external systems integration; assess L1/L2 knowledge and close critical gaps, including MCP response limits.
@@ -273,7 +246,7 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - [ ] Integrate the context pipeline into Relay's MAF runtime with traces, authorization and baseline evals.
 - [ ] Complete independent L3 assessment and record evidence; then expand to multi-agent execution.
 
-## 7. Evidence and source references
+## 6. Evidence and source references
 
 - [#18 Native tools and agent team planning](https://github.com/agent-crafts/Relay/pull/18)
 - [#28 Agent Studio tool management](https://github.com/agent-crafts/Relay/pull/28)
@@ -286,11 +259,13 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; Relay is the current implementation repository per project instructions.
 - Previous session observations: context engineering learning and MCP import/execution debugging; not independently reverified.
 
-## 8. Living update protocol
+## 7. Living update protocol
 
-At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected capability row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
+At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected module row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
-## 9. Change log
+## 8. Change log
+
+- 2026-12-09: Removed the duplicate parent capability matrix; retained the detailed module tracker and maturity levels.
 
 - 2026-12-09: Removed the parent capability progress overview to avoid duplicate summaries; retained the detailed module overview.
 
