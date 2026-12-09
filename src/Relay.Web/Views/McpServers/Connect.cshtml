@@ -8,7 +8,7 @@
         </div>
         <nav class="tool-profile-tabs" aria-label="Connection progress"><a asp-action="Connect" aria-current="@(Model is null ? "step" : null)">1. Connection</a><span aria-current="@(Model is not null ? "step" : null)">2. Select tools</span></nav>
     </div>
-    @if (ViewData["Error"] is string error) { <div class="panel studio-profile-panel" role="alert">@error</div> }
+    @if (ViewData["Error"] is string error) { <div class="panel studio-profile-panel studio-error-message" role="alert">@error</div> }
     <div class="studio-profile-grid tool-overview-grid">
         <div class="studio-profile-stack">
             <section class="panel studio-profile-panel">
@@ -22,7 +22,7 @@
             </section>
         </div>
         <div class="studio-profile-stack">
-            <section class="panel studio-profile-panel"><h2>Connection requirements</h2><p class="studio-profile-description">The endpoint must be HTTPS and configured as trusted by your host administrator.</p><h2>Import permissions</h2><p class="studio-profile-description">Imported tools and servers start disabled. Enable them and configure permissions before execution.</p></section>
+            <section class="panel studio-profile-panel"><h2>Connection requirements</h2><p class="studio-profile-description">The endpoint must be publicly reachable over HTTPS on port 443.</p><h2>Import permissions</h2><p class="studio-profile-description">Imported tools and servers start disabled. Enable them and configure permissions before execution.</p></section>
         </div>
     </div>
     @if (Model is not null)

@@ -32,7 +32,11 @@
             if (!response.ok || response.redirected) throw new Error('Request failed');
             panel.innerHTML = await response.text();
         } catch {
-            panel.textContent = 'Could not load native tools. Switch type and retry.';
+            const message = document.createElement('p');
+            message.className = 'studio-error-message';
+            message.setAttribute('role', 'alert');
+            message.textContent = 'Could not load native tools. Switch type and retry.';
+            panel.replaceChildren(message);
         } finally {
             busy = false;
             type.disabled = false;

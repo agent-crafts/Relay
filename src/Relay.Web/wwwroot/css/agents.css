@@ -517,3 +517,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 #add-tool-dialog [data-mcp-back] {
     margin-block-start: 8px;
 }
+
+/* MCP discovery and registration failures use the shared validation color. */
+.studio-error-message { color: #94362e; }
+#add-tool-dialog .studio-error-message { margin-block: 8px; }

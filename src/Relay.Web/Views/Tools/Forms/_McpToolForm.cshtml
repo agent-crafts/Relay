@@ -1,4 +1,4 @@
-@if (ViewData["Error"] is string error) { <p role="alert">@error</p> }
+@if (ViewData["Error"] is string error) { <p class="studio-error-message" role="alert">@error</p> }
 <form class="studio-form" asp-controller="McpServers" asp-action="Discover" method="post" data-add-tool-submit>
     <input type="hidden" name="dialog" value="true" />
     <div class="studio-field"><label for="add-mcp-name">Server name</label><input id="add-mcp-name" name="name" required maxlength="100" value="@ViewData["Name"]" /></div>
