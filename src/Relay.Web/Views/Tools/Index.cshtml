@@ -14,6 +14,7 @@
             </div>
         </div>
     </div>
+    <p><a class="btn" asp-controller="McpServers" asp-action="Index">MCP Servers</a> <a class="btn" asp-controller="McpServers" asp-action="Connect">Connect MCP Server</a></p>
     @if (TempData["ToolNotice"] is string notice)
     {
         <partial name="_Toast" model="(notice, false)" />

@@ -1,0 +1,19 @@
+@model Relay.Domain.Entities.McpServer
+@{ ViewData["Title"] = Model.Name; }
+<section class="agent-studio">
+    <div class="panel">
+        <h1>@Model.Name</h1>
+        <p>@Model.Endpoint</p>
+        <p>@(Model.IsEnabled ? "Enabled" : "Disabled")</p>
+        @if (TempData["McpNotice"] is string notice) { <p role="status">@notice</p> }
+        <form asp-action="Status" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" name="enabled" value="@((!Model.IsEnabled).ToString().ToLowerInvariant())" />
+            <button class="btn" type="submit">@(Model.IsEnabled ? "Disable" : "Enable") server</button>
+        </form>
+        <form asp-action="Test" asp-route-id="@Model.Id" method="post"><button class="btn" type="submit">Test connection</button></form>
+        <h2>Imported tools</h2>
+        @foreach (var tool in (IReadOnlyList<Relay.Domain.Entities.McpTool>)ViewData["RemoteTools"]!)
+        { <p>@tool.RemoteName</p> }
+        <p><a asp-action="Index">Back to MCP Servers</a></p>
+    </div>
+</section>

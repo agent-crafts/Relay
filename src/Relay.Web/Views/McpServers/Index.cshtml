@@ -1,0 +1,18 @@
+@model IReadOnlyList<Relay.Domain.Entities.McpServer>
+@{ ViewData["Title"] = "MCP Servers"; }
+<section class="agent-studio">
+    <div class="panel studio-roster-header">
+        <h1>MCP Servers</h1>
+        <p><a class="btn" asp-action="Connect">Connect MCP Server</a> <a class="btn" asp-controller="Tools" asp-action="Index">All Tools</a></p>
+    </div>
+    @if (Model.Count == 0) { <p>No MCP servers registered.</p> }
+    <ul class="studio-card-grid">
+        @foreach (var server in Model)
+        {
+            <li class="panel studio-agent-card">
+                <h2><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h2>
+                <p>@(server.IsEnabled ? "Enabled" : "Disabled")</p>
+            </li>
+        }
+    </ul>
+</section>

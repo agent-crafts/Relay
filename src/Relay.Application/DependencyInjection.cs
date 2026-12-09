@@ -25,6 +25,7 @@ public static class DependencyInjection
             .AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
             .AddScoped<INativeToolDefinition, ListEngineeringAgentsTool>()
+            .AddScoped<Relay.Application.Tools.Mcp.McpCatalogHandler>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
             .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()

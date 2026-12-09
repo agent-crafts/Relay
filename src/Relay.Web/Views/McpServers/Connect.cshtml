@@ -1,0 +1,28 @@
+@model IReadOnlyList<Relay.Agentic.Abstractions.Tools.Mcp.McpToolDescriptor>
+@{ ViewData["Title"] = "Connect MCP Server"; }
+<section class="agent-studio">
+    <div class="panel">
+        <h1>Connect MCP Server</h1>
+        <p>Only endpoints configured as trusted by the host are accepted.</p>
+        @if (ViewData["Error"] is string error) { <p role="alert">@error</p> }
+        <form asp-action="Discover" method="post">
+            <p><label for="name">Server name</label> <input id="name" name="name" required maxlength="100" value="@ViewData["Name"]" /></p>
+            <p><label for="endpoint">HTTPS endpoint</label> <input id="endpoint" name="endpoint" type="url" required maxlength="2048" value="@ViewData["Endpoint"]" /></p>
+            <button class="btn" type="submit">Connect &amp; Discover</button>
+        </form>
+        @if (Model is not null)
+        {
+            <h2>Discovered tools (@Model.Count)</h2>
+            <form asp-action="Import" method="post">
+                <input type="hidden" name="name" value="@ViewData["Name"]" />
+                <input type="hidden" name="endpoint" value="@ViewData["Endpoint"]" />
+                @foreach (var tool in Model)
+                {
+                    <p><label><input type="checkbox" name="selected" value="@tool.Name" /> @tool.Name</label> — @tool.Description</p>
+                }
+                <button class="btn" type="submit">Import selected tools</button>
+            </form>
+        }
+        <p><a asp-action="Index">Back to MCP Servers</a></p>
+    </div>
+</section>

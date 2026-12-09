@@ -11,6 +11,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IApplicationContext, HttpApplicationContext>();
 builder.Services.AddAgenticAI(options =>
 {
+    foreach (var endpoint in builder.Configuration.GetSection("AgenticAI:Mcp:TrustedEndpoints").GetChildren())
+        options.AllowTrustedMcpEndpoint(new Uri(endpoint.Value!));
     options.UseOpenAI(
         builder.Configuration["AgenticAI:OpenAI:ApiKey"],
         builder.Configuration["AgenticAI:OpenAI:DefaultModel"]);
