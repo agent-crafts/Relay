@@ -636,3 +636,58 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     overflow-wrap: anywhere;
 }
 #add-tool-dialog .tool-discovery-description { font-weight: normal; line-height: 1.5; }
+
+
+/* Catalog navigation and cards: scoped to the tool workspace. */
+.tool-catalog-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--line);
+}
+.tool-catalog-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+.tool-catalog-tabs a svg { width: 16px; height: 16px; }
+.tool-catalog-tabs a:hover { border-color: var(--line); color: inherit; }
+.tool-catalog-tabs a[aria-current="page"] {
+    background: #eaf2e6;
+    color: var(--green);
+    font-weight: 600;
+}
+.tool-catalog-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.mcp-server-grid { gap: 12px; }
+.mcp-server-card.studio-agent-card {
+    min-height: 0;
+    padding: 14px;
+    gap: 12px;
+}
+.mcp-server-card .studio-person { align-items: center; gap: 10px; }
+.mcp-server-card .studio-icon { width: 38px; height: 38px; border-radius: 9px; }
+.mcp-server-card .studio-icon svg { width: 20px; height: 20px; }
+.mcp-server-card .studio-person h3 { font-size: 15px; }
+.mcp-server-identity { min-width: 0; overflow-wrap: anywhere; }
+.mcp-server-card .studio-pill { align-self: start; margin-top: 4px; }
+.mcp-server-card .studio-card-footer {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    align-items: center;
+}
+.mcp-server-card .studio-model-badge { background: transparent; overflow-wrap: anywhere; }
+.mcp-server-card .studio-card-actions .btn { min-height: 34px; padding-inline: 12px; }
+.mcp-server-empty { display: grid; justify-items: center; gap: 8px; padding-block: 28px; text-align: center; }
+.mcp-server-empty p { margin: 0; }
+@media (pointer: coarse) {
+    .tool-catalog-tabs a, .mcp-server-card .studio-card-actions .btn { min-height: 44px; }
+}
