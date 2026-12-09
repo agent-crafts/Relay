@@ -66,41 +66,9 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 
 **How it works:**
 
-```mermaid
-flowchart TD
-    U[User] <-->|Request and response| R
-
-    subgraph AgenticSystem[Agentic System]
-        R[Agent Runtime]
-        M[Model - LLM]
-        R -->|Context and tool definitions| M
-        M -->|Tool request or final answer| R
-    end
-
-    subgraph Tools[Tool Layer]
-        N[Native Tools]
-        C[MCP Tools]
-    end
-
-    subgraph Environment
-        I[Internal Systems]
-        E[External Systems]
-    end
-
-    R <-->|Execution and result| N
-    R <-->|Execution and result| C
-
-    N <--> I
-    C <--> E
-
-    classDef model fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
-    classDef runtime fill:#dbeafe,stroke:#2563eb,color:#1e40af
-    classDef tool fill:#d1fae5,stroke:#059669,color:#065f46
-
-    class M model
-    class R runtime
-    class N,C tool
-```
+<p align="center">
+  <img src="images/agent-environment-interaction.svg" alt="Agent and environment interaction architecture" width="440" />
+</p>
 
 | Component | Responsibility |
 |---|---|
