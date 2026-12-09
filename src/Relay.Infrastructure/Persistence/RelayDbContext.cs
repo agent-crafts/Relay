@@ -9,6 +9,8 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Tool> Tools => Set<Tool>();
+    public DbSet<McpServer> McpServers => Set<McpServer>();
+    public DbSet<McpTool> McpTools => Set<McpTool>();
     public DbSet<Agent> Agents => Set<Agent>();
     public DbSet<AgentVersion> AgentVersions => Set<AgentVersion>();
 
@@ -55,6 +57,8 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
         modelBuilder.ApplyConfiguration(new UserConfiguration());
         modelBuilder.ApplyConfiguration(new AgentConfiguration());
         modelBuilder.ApplyConfiguration(new ToolConfiguration());
+        modelBuilder.ApplyConfiguration(new McpServerConfiguration());
+        modelBuilder.ApplyConfiguration(new McpToolConfiguration());
         modelBuilder.ApplyConfiguration(new AgentToolConfiguration());
         modelBuilder.ApplyConfiguration(new ToolPermissionConfiguration());
         modelBuilder.ApplyConfiguration(new AgentVersionConfiguration());

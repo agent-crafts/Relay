@@ -110,7 +110,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
 | 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Transport and lifecycle checkpoint 6/6; practical verification pending |
 | 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
-| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle |
+| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle; #31 MCP repository and EF mapping authored, migration and verification pending |
 | 3.8 | Tool Discovery & Selection | Semantic matching, dynamic sets, relevance filtering | U | U | U | — |
 | 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
