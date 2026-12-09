@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Relay.Domain.Enums;
 
 namespace Relay.Domain.Entities;
@@ -8,7 +9,7 @@ public sealed class Tool : Base
     public const int DisplayNameLimit = 100;
     public const int DescriptionLimit = 2000;
 
-    private Tool(string name, string displayName, string description, ToolType type)
+    private Tool(string name, string displayName, string description, ToolType type, string? inputSchema)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         if (name.Length > NameLimit || name.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_' && c != '-'))
@@ -17,17 +18,40 @@ public sealed class Tool : Base
         DisplayName = Agent.ValidateText(displayName, DisplayNameLimit, nameof(displayName));
         Description = Agent.ValidateText(description, DescriptionLimit, nameof(description));
         Type = Enum.IsDefined(type) ? type : throw new ArgumentOutOfRangeException(nameof(type));
+        if (type == ToolType.Mcp || inputSchema is not null)
+            InputSchema = ValidateInputSchema(inputSchema);
     }
 
     public string Name { get; private set; }
     public string DisplayName { get; private set; }
     public string Description { get; private set; }
+    public string? InputSchema { get; private set; }
     public ToolType Type { get; private set; }
     public ToolStatus Status { get; private set; } = ToolStatus.Disabled;
     public DateTimeOffset? DeletedAtUtc { get; private set; }
 
-    public static Tool Create(string name, string displayName, string description, ToolType type)
-        => new(name, displayName, description, type);
+    public static Tool Create(string name, string displayName, string description, ToolType type, string? inputSchema = null)
+        => new(name, displayName, description, type, inputSchema);
+
+    public void SetInputSchema(string inputSchema)
+    {
+        if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
+        var schema = ValidateInputSchema(inputSchema);
+        if (InputSchema == schema) return;
+        InputSchema = schema;
+        MarkUpdated();
+    }
+
+    private static string ValidateInputSchema(string? inputSchema)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(inputSchema);
+        using var document = JsonDocument.Parse(inputSchema);
+        if (document.RootElement.ValueKind != JsonValueKind.Object ||
+            !document.RootElement.TryGetProperty("type", out var type) ||
+            type.ValueKind != JsonValueKind.String || type.GetString() != "object")
+            throw new ArgumentException("An object input schema is required.", nameof(inputSchema));
+        return inputSchema;
+    }
 
     private readonly List<AgentTool> _permissions = [];
     public IReadOnlyCollection<AgentTool> Permissions => _permissions.AsReadOnly();

@@ -28,9 +28,9 @@ public class McpToolTests
     [Fact]
     public void Remote_metadata_is_linked_to_common_tool_and_server()
     {
-        var tool = Tool.Create("demo_read", "Read", "Reads data", ToolType.Mcp);
+        var tool = Tool.Create("demo_read", "Read", "Reads data", ToolType.Mcp, """{"type":"object"}""");
         var server = McpServer.Create("Demo", "https://example.com/mcp");
-        var metadata = McpTool.Create(tool, server, "read", """{"type":"object"}""");
+        var metadata = McpTool.Create(tool, server, "read");
         Assert.Equal(tool.Id, metadata.ToolId);
         Assert.Equal(server.Id, metadata.McpServerId);
         Assert.Equal("read", metadata.RemoteName);
@@ -43,17 +43,7 @@ public class McpToolTests
     {
         var tool = Tool.Create("read", "Read", "Reads data", ToolType.Native);
         var server = McpServer.Create("Demo", "https://example.com/mcp");
-        Assert.Throws<ArgumentException>(() => McpTool.Create(tool, server, "read", """{"type":"object"}"""));
+        Assert.Throws<ArgumentException>(() => McpTool.Create(tool, server, "read"));
     }
 
-    [Theory]
-    [InlineData("[]")]
-    [InlineData("{}")]
-    [InlineData("{\"type\":\"string\"}")]
-    public void Non_object_schemas_are_rejected(string schema)
-    {
-        var tool = Tool.Create("read", "Read", "Reads data", ToolType.Mcp);
-        var server = McpServer.Create("Demo", "https://example.com/mcp");
-        Assert.Throws<ArgumentException>(() => McpTool.Create(tool, server, "read", schema));
-    }
 }

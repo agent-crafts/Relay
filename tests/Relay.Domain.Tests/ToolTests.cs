@@ -6,6 +6,35 @@ namespace Relay.Domain.Tests;
 
 public class ToolTests
 {
+    [Theory]
+    [InlineData(ToolType.Native)]
+    [InlineData(ToolType.Mcp)]
+    public void Input_schema_is_common_to_both_tool_types(ToolType type)
+    {
+        const string schema = """{"type":"object"}""";
+        var tool = Tool.Create("read", "Read", "Reads data", type, schema);
+        Assert.Equal(schema, tool.InputSchema);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("{}")]
+    [InlineData("{\"type\":\"string\"}")]
+    public void Non_object_schemas_are_rejected(string schema) =>
+        Assert.Throws<ArgumentException>(() => Tool.Create("read", "Read", "Reads data", ToolType.Mcp, schema));
+
+    [Fact]
+    public void Mcp_schema_is_required_and_native_snapshot_can_be_populated_later()
+    {
+        Assert.ThrowsAny<ArgumentException>(() => Tool.Create("read", "Read", "Reads data", ToolType.Mcp));
+        var tool = Tool.Create("read", "Read", "Reads data", ToolType.Native);
+        Assert.Null(tool.InputSchema);
+        tool.SetInputSchema("""{"type":"object"}""");
+        Assert.NotNull(tool.InputSchema);
+        tool.SoftDelete();
+        Assert.Throws<InvalidOperationException>(() => tool.SetInputSchema("""{"type":"object"}"""));
+    }
+
     [Fact]
     public void User_permissions_are_explicit_and_revocable()
     {
