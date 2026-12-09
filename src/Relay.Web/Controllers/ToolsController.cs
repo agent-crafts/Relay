@@ -85,6 +85,23 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
         TempData["ToolNotice"] = "User permissions saved.";
         return RedirectToAction(nameof(Profile), new { id });
     }
+    [HttpPost("{id:guid}/rename")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Rename(Guid id, [FromForm] string? displayName, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        var result = await manageTool.RenameAsync(id, displayName, token);
+        if (result == ToolManagementResult.NotFound) return NotFound();
+        TempData["ToolNoticeError"] = result != ToolManagementResult.Saved;
+        TempData["ToolNotice"] = result switch
+        {
+            ToolManagementResult.Saved => "Tool display name saved.",
+            ToolManagementResult.Invalid => "Enter a valid display name.",
+            _ => "Tool changed concurrently. Reload and retry."
+        };
+        return RedirectToAction(nameof(Profile), new { id });
+    }
+
     [HttpPost("{id:guid}/manage")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Manage(Guid id, [FromForm] ToolManagementAction? operation, [FromForm] string? confirmationName, CancellationToken token)
