@@ -12,6 +12,9 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
     public Task<IReadOnlyList<McpServer>> ListAsync(CancellationToken token) =>
         servers.ListAsync(0, 100, token);
 
+    public Task<IReadOnlyList<McpServer>> ListByStatusAsync(bool? enabled, CancellationToken token) =>
+        servers.ListByStatusAsync(enabled, token);
+
     public Task<McpServer?> GetAsync(Guid id, CancellationToken token) => servers.GetByIdAsync(id, token);
 
     public Task<IReadOnlyList<McpTool>> ListToolsAsync(Guid id, CancellationToken token) =>
