@@ -11,20 +11,20 @@
         </div>
         @if (Model.Count > 0)
         {
-            <ul id="mcp-server-card-grid" class="studio-card-grid" role="list">
+            <ul id="mcp-server-card-grid" class="studio-card-grid mcp-server-grid" role="list">
                 @foreach (var server in Model)
                 {
-                    <li class="panel studio-agent-card">
+                    <li class="panel studio-agent-card mcp-server-card">
                         <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                            <div style="min-width:0;overflow-wrap:anywhere">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                            <div class="mcp-server-identity">
                                 <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
-                                <p class="studio-card-role">MCP Server</p>
+                                <p class="studio-card-role">@(new Uri(server.Endpoint).Host)</p>
                             </div>
                         </div>
                         <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
                         <div class="studio-card-footer">
-                            <span class="studio-model-badge" style="overflow-wrap:anywhere" title="Server host">@(new Uri(server.Endpoint).Host)</span>
+                            <span class="studio-model-badge" title="Transport">Streamable HTTP</span>
                             <div class="studio-card-actions">
                                 <a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a>
                             </div>
@@ -35,8 +35,11 @@
         }
         else
         {
-            <div class="panel studio-empty">
-                <p>No MCP servers registered.</p>
+            <div class="panel studio-empty mcp-server-empty">
+                <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                <strong>No MCP servers registered</strong>
+                <p>Connect a server to discover and import its tools.</p>
+                <a class="btn primary" asp-action="Connect">Connect MCP server</a>
             </div>
         }
     </section>
