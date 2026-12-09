@@ -1130,6 +1130,6 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     height: 17px;
 }
 
-#sidebar .sidebar-navigation:not(.has-overflow) nav > a[aria-current="page"] {
+#sidebar .sidebar-navigation:not(.has-overflow) nav > :is(a, span[role="link"]) {
     margin-right: 1px;
 }
