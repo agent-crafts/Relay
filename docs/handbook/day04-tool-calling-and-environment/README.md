@@ -115,9 +115,7 @@ Native tools can also call external systems, and MCP servers can expose internal
 **Relay example:** Atlas receives an engineer's request through Relay Studio. MAF manages the interaction with the model, while Relay controls access to native and public MCP tools. The native team-list tool retrieves internal application data; a permitted MCP tool communicates with a remote server. Results return through the runtime to the model.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The model reasons, the runtime controls, and tools connect the agentic system to its environment.
+> **Key principle:** The model reasons, the runtime controls, and tools connect the agentic system to its environment.
 
 This diagram explains the structure of the system. The [Tool calling lifecycle](#tool-calling-lifecycle) sequence diagram explains how its components interact over time.
 
@@ -141,9 +139,7 @@ The agent requests an action through authorized tools, receives observations fro
 **Relay example:** Atlas can retrieve configured engineering agents from Relay's application data through a native tool. It can also use permitted public MCP capabilities. These are real integration boundaries; merely instructing Atlas to inspect GitHub does not give it authenticated repository access.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> An environment is the world an agent interacts with; tools are the controlled interfaces into that world.
+> **Key principle:** An environment is the world an agent interacts with; tools are the controlled interfaces into that world.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
@@ -170,9 +166,7 @@ The agent requests an action through authorized tools, receives observations fro
 **Relay example:** Relay exposes list_engineering_agents as a native tool. Its implementation retrieves configured agents and returns their IDs, names, roles, descriptions and configuration status. The description explicitly excludes workload availability, so the model should not infer who is free to take a task.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> A tool definition describes a capability; its implementation performs it.
+> **Key principle:** A tool definition describes a capability; its implementation performs it.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
@@ -196,9 +190,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 **Relay example:** Relay's team-list tool is read-only. An imported MCP tool may read or modify external state, so an owner must review its behavior before enabling it. Catalog administration is not itself an agent-exposed capability.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Classify a tool by its effects and risk, not by its integration technology.
+> **Key principle:** Classify a tool by its effects and risk, not by its integration technology.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs)
 
@@ -225,9 +217,7 @@ flowchart LR
 **Relay example:** In Relay, MAF handles the function invocation mechanism. Relay supplies authorized native and MCP functions and applies execution limits and permission checks. A model request for list_engineering_agents is not itself a database query; the native implementation performs that query.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The model requests an operation; trusted software performs it and reports what actually happened.
+> **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
 
 **Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -271,9 +261,7 @@ The diagram shows the successful path. The model can answer without calling any 
 **Relay example:** An engineer asks Atlas to list configured engineering agents. The model selects `list_engineering_agents` from the authorized tools. Relay checks permission and execution limits, and the native tool retrieves the configured agents. MAF manages the interaction loop, returning the tool result to the model so it can generate an evidence-based team summary. This is an illustrative trace, not a recorded execution.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The model decides, the runtime controls, the tool executes, and the model interprets the result.
+> **Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
@@ -311,9 +299,7 @@ flowchart TD
 **Relay example:** Relay discovers native capabilities from its application providers. When an owner connects a public MCP server, Relay requests the available tool definitions and allows selected tools to be imported into its catalog. Imported tools start disabled and require explicit access configuration. Semantic ranking is not currently implemented.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
+> **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
 
 **Source reference:** [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
@@ -343,9 +329,7 @@ flowchart LR
 **Relay example:** Relay resolves tools based on the selected agent, authenticated user, role permissions and tool status. MAF exposes the resulting definitions to the model. The model can select the team-list tool when asked about configured agents, but cannot grant itself access to another tool.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Relevance guides selection; authorization remains an independent runtime responsibility.
+> **Key principle:** Relevance guides selection; authorization remains an independent runtime responsibility.
 
 **Source reference:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -371,9 +355,7 @@ For a hypothetical issue-reading tool, the contract might require a repository n
 **Relay example:** Relay generates schemas for native functions and obtains MCP schemas from remote servers. The catalog stores a schema snapshot that can be inspected in the Tool Profile Schema tab. A remote definition may change after import, so the stored schema and live schema can differ.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> A schema describes input structure; it does not establish business validity, permission or successful execution.
+> **Key principle:** A schema describes input structure; it does not establish business validity, permission or successful execution.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
@@ -404,9 +386,7 @@ flowchart LR
 **Relay example:** Relay's native team-list tool has no business arguments. Remote MCP tools provide their own input schemas. Relay independently checks tool access before invocation. The diagram represents a general validation model rather than a claim that Relay implements every possible business validation stage.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Correctly shaped arguments are not necessarily valid or authorized arguments.
+> **Key principle:** Correctly shaped arguments are not necessarily valid or authorized arguments.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
@@ -428,9 +408,7 @@ Invalid arguments may be corrected; denied access must not be bypassed. A timed-
 **Relay example:** Relay's native team-list tool returns typed engineering team records. The model can summarize those records, but must not invent workload availability. Relay does not impose a universal result envelope on every native and MCP tool.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Tool results report what happened; structured output describes how the model communicates its answer.
+> **Key principle:** Tool results report what happened; structured output describes how the model communicates its answer.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
@@ -463,9 +441,7 @@ flowchart TD
 **Relay example:** Relay uses a function wrapper to enforce its run budget and recheck authorization before invoking a native or MCP function. MAF manages the surrounding model interaction. Relay does not implement a general-purpose middleware engine.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The execution host owns the control boundary between a model request and a real operation.
+> **Key principle:** The execution host owns the control boundary between a model request and a real operation.
 
 **Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
@@ -492,9 +468,7 @@ flowchart LR
 **Relay example:** Relay's authorization wrapper checks permission before forwarding the call to the underlying function. It demonstrates interception without introducing a separate general middleware framework. Advanced execution history and observability remain outside the current scope.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Middleware handles shared execution concerns; tools retain responsibility for their business operations.
+> **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
 
 **Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -516,9 +490,7 @@ Cancellation is cooperative: it does not prove that remote work has stopped or t
 **Relay example:** Relay sets a two-minute run deadline and a ten-call invocation budget. The eleventh attempted call cancels the run. Authorization denial also prevents forwarding to the underlying function.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Fail closed when required permission cannot be established, and enforce execution limits outside the model.
+> **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
 
 **Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -541,9 +513,7 @@ The runtime obtains identity from trusted application state and uses it to evalu
 **Relay example:** Relay uses the authenticated user and selected persisted agent to resolve authorized tools. Its authorization callback rechecks access before invocation, including applicable role, assignment and tool/server status.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The model supplies business inputs; the host supplies trusted identity and authority.
+> **Key principle:** The model supplies business inputs; the host supplies trusted identity and authority.
 
 **Source reference:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -565,9 +535,7 @@ Both approaches require application-specific authorization, safe execution bound
 **Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its own policy wrapper rather than rebuilding the model invocation loop.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Reuse framework orchestration where appropriate, but keep application policies under application control.
+> **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
 
 **Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -598,9 +566,7 @@ flowchart LR
 **Relay example:** ListEngineeringAgentsTool exposes an existing application query as a native capability. Relay adapts it for framework execution while keeping business logic in its owning application layer. The Lab contains the detailed C# and direct invocation examples.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Native tools connect the model to existing business logic through a controlled function contract.
+> **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
@@ -631,9 +597,7 @@ flowchart LR
 **Relay example:** Relay integrates public MCP tools alongside native functions. It can discover and import compatible public capabilities without building a dedicated AI-facing adapter for each server. Authenticated GitHub and Jira integrations remain future possibilities.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> MCP standardizes capability communication; it does not replace agent orchestration or application security.
+> **Key principle:** MCP standardizes capability communication; it does not replace agent orchestration or application security.
 
 **Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
@@ -666,9 +630,7 @@ flowchart LR
 **Relay example:** Relay is the host, its MCP SDK client handles communication, and a connected public MCP server provides remote capabilities. Relay manages one client per endpoint per agent run and disposes clients when execution ends.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The host coordinates, the client communicates, and the server provides capabilities.
+> **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
 
 **Source reference:** [McpClientScope.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
@@ -690,9 +652,7 @@ A notification does not expect a JSON-RPC response. A request identifier correla
 **Relay example:** Relay uses the MCP SDK for message handling and Streamable HTTP communication rather than implementing JSON-RPC or transport mechanics itself.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The data layer defines what is communicated; the transport defines how it is delivered.
+> **Key principle:** The data layer defines what is communicated; the transport defines how it is delivered.
 
 **Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
@@ -715,9 +675,7 @@ Tools are often model-driven, resources application-driven and prompts user-driv
 **Relay example:** Relay currently discovers and executes MCP tools only. Resource retrieval and prompt integration are not implemented in the current catalog or runtime.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Tools perform operations, resources supply context, and prompts prepare interactions.
+> **Key principle:** Tools perform operations, resources supply context, and prompts prepare interactions.
 
 **Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
@@ -748,9 +706,7 @@ flowchart LR
 **Relay example:** Relay delegates protocol lifecycle handling to the MCP SDK. Discovery uses a temporary client, while runtime clients are scoped to the agent run. A supported capability still requires availability and application permission.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Protocol compatibility, capability availability, permission and approval are separate concerns.
+> **Key principle:** Protocol compatibility, capability availability, permission and approval are separate concerns.
 
 **Source reference:** [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs) · [McpClientScope.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs)
 
@@ -781,9 +737,7 @@ flowchart TD
 **Relay example:** Relay lets owners discover and import selected public MCP tools. Imports start disabled. Runtime exposure depends on agent assignment, user role, tool status and server status, with authorization checked again before invocation. Automatic schema synchronization is not implemented.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Discover broadly when appropriate, expose narrowly, and authorize every invocation.
+> **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
 
 **Source reference:** [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
@@ -820,9 +774,7 @@ sequenceDiagram
 **Relay example:** Relay resolves permitted MCP definitions using live discovery and exposes them through MAF. Its runtime checks access before invoking the remote function. The sequence illustrates the successful integration path, not a recorded live execution.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> The model's tool call and the MCP protocol call are different operations connected by the trusted host.
+> **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
 
 **Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
@@ -845,9 +797,7 @@ Local processes need process isolation and lifecycle management. HTTP services n
 **Relay example:** Relay supports anonymous Streamable HTTP over public HTTPS with outbound network restrictions. STDIO, private networks and authenticated MCP remain outside the current scope.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
+> **Key principle:** Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
 
 **Source reference:** [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
@@ -870,9 +820,7 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 **Relay example:** Relay uses native functions for internal engineering information and MCP for public remote capabilities. Authenticated GitHub access remains a future integration decision rather than a completed feature.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Choose the simplest boundary that meets the business need; MCP is not mandatory for every tool.
+> **Key principle:** Choose the simplest boundary that meets the business need; MCP is not mandatory for every tool.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
@@ -905,9 +853,7 @@ The diagram represents logical responsibilities rather than a complete project d
 **Relay example:** Atlas can use the native team-list tool and permitted public MCP tools through the same agent runtime. Reading GitHub issue #11 through authenticated access remains a future business capability. The Lab provides implementation examples and verification exercises.
 
 > [!IMPORTANT]
-> **Key principle**
->
-> Keep business logic, application policy, model orchestration and protocol communication separate.
+> **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
 **Source references:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
