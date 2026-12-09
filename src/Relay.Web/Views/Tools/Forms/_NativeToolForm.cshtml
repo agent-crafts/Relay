@@ -9,16 +9,18 @@
 }
 else
 {
-    <h3>Available native tools (@Model.Count)</h3>
+    <h3 class="tool-discovery-heading">Available native tools (@Model.Count)</h3>
     <form class="studio-form" asp-controller="Tools" asp-action="RegisterNative" method="post" data-add-tool-submit>
         @foreach (var tool in Model)
         {
-            <div class="studio-field">
-                <label class="tool-permission-option"><input type="checkbox" name="selected" value="@tool.Name" /> <strong>@tool.DisplayName</strong></label>
-                <p class="studio-profile-description">@tool.Name</p>
-                <p class="studio-profile-description">@tool.Description</p>
-                
-            </div>
+            <label class="tool-permission-option tool-discovery-option">
+                <input type="checkbox" name="selected" value="@tool.Name" />
+                <span class="tool-discovery-details">
+                    <strong>@tool.DisplayName</strong>
+                    <span class="tool-discovery-description">@tool.Name</span>
+                <span class="tool-discovery-description">@tool.Description</span>
+                </span>
+            </label>
         }
         <p class="studio-profile-description">Registered tools start disabled with no permissions.</p>
         <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Register selected tools</button></div>

@@ -521,3 +521,37 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 /* MCP discovery and registration failures use the shared validation color. */
 .studio-error-message { color: #94362e; }
 #add-tool-dialog .studio-error-message { margin-block: 8px; }
+
+/* Compact, fully selectable discovery rows, scoped to the Add Tool dialog. */
+#add-tool-dialog .tool-discovery-heading {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+#add-tool-dialog .tool-discovery-option {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 6px 8px;
+    gap: 8px;
+}
+#add-tool-dialog .tool-discovery-option + .tool-discovery-option {
+    margin-block-start: 6px;
+}
+#add-tool-dialog .tool-discovery-option input[type="checkbox"] {
+    margin-top: 2px;
+}
+#add-tool-dialog .tool-discovery-details {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+#add-tool-dialog .tool-discovery-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+@media (pointer: coarse) {
+    #add-tool-dialog .tool-discovery-option { min-height: 44px; }
+}
