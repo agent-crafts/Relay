@@ -2,7 +2,7 @@ using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Playground;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Abstractions.Tools;
+using Relay.Application.Tools;
 using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Application.Agents.Queries;
 using Relay.Domain.Repositories;
@@ -42,12 +42,7 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
         var instructions = PlaygroundInstructions.Compose(version.Instructions);
 
         var userId = context.UserId ?? Guid.Empty;
-        var allowedNames = (await catalog.ListAllowedNamesAsync(agent.Id, userId, ToolType.Native, token))
-            .ToHashSet(StringComparer.Ordinal);
-        IReadOnlyList<ToolDefinition> tools = nativeTools.Select(t => t.GetDefinition())
-            .Where(t => allowedNames.Contains(t.Name))
-            .Select(t => t with { Authorize = async ct => (await catalog.ListAllowedNamesAsync(agent.Id, userId, ToolType.Native, ct)).Contains(t.Name, StringComparer.Ordinal) })
-            .ToArray();
+        var tools = await new AuthorizedToolProvider(catalog, nativeTools).ResolveAsync(agent.Id, userId, token);
 
         var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, instructions,
             version.Model, (float)version.Temperature), prompt, history, tools), token);

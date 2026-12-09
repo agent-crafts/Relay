@@ -34,6 +34,9 @@ public class ListToolsTests
 
     internal sealed class Repository(Tool tool) : IToolRepository
     {
+        public async Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default) =>
+            (await ListAllowedNamesAsync(agentId, userId, ToolType.Native, token)).Count == 0
+                ? [] : [new(tool.Id, tool.Name, tool.Description, tool.Type)];
         public Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, Guid userId, ToolType type, CancellationToken token = default) =>
             Task.FromResult<IReadOnlyList<string>>(tool.Type == type && tool.Status == ToolStatus.Active
                 && tool.DeletedAtUtc is null && tool.IsAllowed(agentId) && userId != Guid.Empty && tool.UserPermissions.Any(p => p.Role == UserRole.Owner) ? [tool.Name] : []);

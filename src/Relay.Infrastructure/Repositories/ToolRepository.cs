@@ -8,6 +8,21 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class ToolRepository(RelayDbContext context) : GenericRepository<Tool>(context), IToolRepository
 {
+    public async Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default)
+    {
+        var allowed = context.Tools.AsNoTracking().Where(t => t.Status == ToolStatus.Active
+            && t.Permissions.Any(p => p.AgentId == agentId)
+            && context.Set<User>().Any(u => u.Id == userId && u.IsActive && t.UserPermissions.Any(p => p.Role == u.Role)));
+        var native = allowed.Where(t => t.Type == ToolType.Native)
+            .Select(t => new AuthorizedTool(t.Id, t.Name, t.Description, t.Type, null, null));
+        var mcp = from t in allowed
+                  join remote in context.Set<McpTool>() on t.Id equals remote.ToolId
+                  join server in context.Set<McpServer>() on remote.McpServerId equals server.Id
+                  where t.Type == ToolType.Mcp && server.IsEnabled
+                  select new AuthorizedTool(t.Id, t.Name, t.Description, t.Type, server.Endpoint, remote.RemoteName);
+        return await native.Concat(mcp).OrderBy(t => t.Name).ThenBy(t => t.Id).ToListAsync(token);
+    }
+
     public async Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, Guid userId, ToolType type, CancellationToken token = default) =>
         await context.Tools
             .Where(t => t.Type == type && t.Status == ToolStatus.Active && t.Permissions.Any(p => p.AgentId == agentId)
