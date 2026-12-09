@@ -20,11 +20,22 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromMinutes(2));
+        var invocationCount = 0;
+        void BeforeInvocation()
+        {
+            deadline.Token.ThrowIfCancellationRequested();
+            if (Interlocked.Increment(ref invocationCount) <= 10) return;
+            deadline.Cancel();
+            throw new InvalidOperationException("Agent tool invocation budget exceeded (10 calls).");
+        }
+
         var stage = "ToolResolution";
         try
         {
             await using var scope = new McpClientScope(mcpClientFactory);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, cancellationToken);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token, BeforeInvocation);
             stage = "ModelSetup";
 
             var client = _chatClientFactory.Create(request.Agent.Model);
@@ -51,9 +62,18 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             messages.Add(new ChatMessage(ChatRole.User, request.Input));
 
             stage = "AgentExecution";
-            var response = await agent.RunAsync(messages, cancellationToken: cancellationToken);
+            var response = await agent.RunAsync(messages, cancellationToken: deadline.Token);
+            deadline.Token.ThrowIfCancellationRequested();
             stage = "ToolCleanup";
             return new AgentRunResult(response.Text);
+        }
+        catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+        {
+            var failure = new TimeoutException(invocationCount > 10
+                ? "Agent tool invocation budget exceeded (10 calls)."
+                : "Agent execution exceeded the two-minute deadline.", exception);
+            failure.Data["Relay.ExecutionStage"] = stage;
+            throw failure;
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {

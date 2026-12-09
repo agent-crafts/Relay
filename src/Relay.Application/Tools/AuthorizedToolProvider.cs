@@ -32,7 +32,7 @@ public sealed class AuthorizedToolProvider(IToolRepository catalog, IEnumerable<
                     await gate.WaitAsync(ct);
                     try
                     {
-                        return (await catalog.ListAuthorizedAsync(agentId, userId, ct)).Contains(entry);
+                        return await catalog.IsAuthorizedAsync(entry, agentId, userId, ct);
                     }
                     finally { gate.Release(); }
                 }

@@ -12,7 +12,7 @@ internal static class ToolResolver
 {
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<ToolDefinition>? definitions, McpClientScope scope,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, Action? beforeInvocation = null)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
@@ -80,7 +80,7 @@ internal static class ToolResolver
                 }
                 function = new NamedFunction(remote, alias, mcp.Description);
             }
-            tools.Add(definition.Authorize is null ? function : new AuthorizedFunction(function, definition.Authorize));
+            tools.Add(definition.Authorize is null && beforeInvocation is null ? function : new AuthorizedFunction(function, definition.Authorize, beforeInvocation));
         }
         return tools.AsReadOnly();
     }
@@ -91,11 +91,12 @@ internal static class ToolResolver
         public override string Description => description;
     }
 
-    private sealed class AuthorizedFunction(AIFunction inner, Func<CancellationToken, Task<bool>> authorize) : DelegatingAIFunction(inner)
+    private sealed class AuthorizedFunction(AIFunction inner, Func<CancellationToken, Task<bool>>? authorize, Action? beforeInvocation) : DelegatingAIFunction(inner)
     {
         protected override async ValueTask<object?> InvokeCoreAsync(AIFunctionArguments arguments, CancellationToken cancellationToken)
         {
-            if (!await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
+            beforeInvocation?.Invoke();
+            if (authorize is not null && !await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
             return await inner.InvokeAsync(arguments, cancellationToken);
         }
     }
