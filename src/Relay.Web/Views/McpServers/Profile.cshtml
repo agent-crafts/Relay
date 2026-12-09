@@ -93,7 +93,19 @@
                     <button class="btn primary" type="submit">Sync / Add tools</button>
                 </form>
             </div>
-            @if (TempData["McpToolsNotice"] is string notice) { <p role="status">@notice</p> }
+            @if (TempData["McpToolsNotice"] is string notice)
+            {
+                var success = TempData["McpToolsNoticeSuccess"] is true;
+                var noticeTitle = TempData["McpToolsNoticeTitle"] as string ?? (success ? "Tools imported successfully" : "Import failed");
+                <div class="mcp-test-result @(success ? "mcp-test-success" : "mcp-test-failure")" role="@(success ? "status" : "alert")">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        @if (success) { <path d="m8 12 3 3 5-6" /> }
+                        else { <path d="m9 9 6 6m0-6-6 6" /> }
+                    </svg>
+                    <div><strong>@noticeTitle</strong><p>@notice</p></div>
+                </div>
+            }
             @if (ViewData["DiscoveryError"] is string error) { <p role="alert">@error</p> }
             @if (ViewData["DiscoveredTools"] is IReadOnlyList<Relay.Agentic.Abstractions.Tools.Mcp.McpToolDescriptor> discovered)
             {
