@@ -4,31 +4,40 @@
     @await Html.PartialAsync("_ToolCatalogHeader", "McpServers")
     <section class="studio-roster" aria-labelledby="server-list-heading">
         <div class="studio-group-heading">
-            <h2 id="server-list-heading">MCP Servers</h2>
-            <div class="studio-roster-controls"><span role="status">@Model.Count registered</span></div>
+            <h2 id="server-list-heading">Workspace MCP Servers</h2>
+            <div class="studio-roster-controls">
+                <span role="status">@Model.Count registered</span>
+            </div>
         </div>
-        <ul class="studio-card-grid" role="list">
-            @foreach (var server in Model)
-            {
-                <li class="panel studio-agent-card">
-                    <div class="studio-person">
-                        <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
-                        <div>
-                            <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
-                            <p class="studio-card-role">MCP Server · @(new Uri(server.Endpoint).Host)</p>
-                        </div>
-                    </div>
-                    <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
-                    <div class="studio-card-footer">
-                        <span class="studio-model-badge">Streamable HTTP</span>
-                        <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a></div>
-                    </div>
-                </li>
-            }
-        </ul>
-        @if (Model.Count == 0)
+        @if (Model.Count > 0)
         {
-            <div class="panel studio-empty"><p>No MCP servers registered.</p><a class="btn primary" asp-action="Connect">Connect MCP server</a></div>
+            <ul id="mcp-server-card-grid" class="studio-card-grid" role="list">
+                @foreach (var server in Model)
+                {
+                    <li class="panel studio-agent-card">
+                        <div class="studio-person">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                            <div style="min-width:0;overflow-wrap:anywhere">
+                                <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
+                                <p class="studio-card-role">MCP Server</p>
+                            </div>
+                        </div>
+                        <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
+                        <div class="studio-card-footer">
+                            <span class="studio-model-badge" style="overflow-wrap:anywhere" title="Server host">@(new Uri(server.Endpoint).Host)</span>
+                            <div class="studio-card-actions">
+                                <a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <div class="panel studio-empty">
+                <p>No MCP servers registered.</p>
+            </div>
         }
     </section>
 </section>
