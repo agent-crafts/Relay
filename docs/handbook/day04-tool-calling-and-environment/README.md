@@ -134,29 +134,7 @@ This diagram explains the structure of the system. The [Tool calling lifecycle](
 3. The runtime uses an authorized tool to interact with the relevant system.
 4. The resulting observation is returned to the model, which can revise its answer or request another action.
 
-```mermaid
-flowchart TD
-    A[Agent - reason and decide]
-    T[Authorized Tools]
-    subgraph E[Environment]
-        direction LR
-        R[Repositories]
-        D[Databases]
-        P[APIs]
-        C[CI/CD]
-    end
-    A -->|Action request| T
-    T -->|Interact| E
-    E -->|Feedback| T
-    T -->|Observation| A
-
-    classDef agent fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
-    classDef tool fill:#dbeafe,stroke:#2563eb,color:#1e40af
-    classDef environment fill:#d1fae5,stroke:#059669,color:#065f46
-    class A agent
-    class T tool
-    class R,D,P,C environment
-```
+![Agent environment interaction cycle](images/agent-environment-cycle.svg)
 
 The agent requests an action through authorized tools, receives observations from the environment and uses that feedback to decide what to do next. The environment systems shown are illustrative, not a list of all current Relay integrations.
 
