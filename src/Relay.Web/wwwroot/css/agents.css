@@ -581,6 +581,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 }
 
 /* Add Tool: segmented type selection and two-step MCP discovery. */
+#add-tool-dialog { --modal-width: 560px; width: min(calc(100% - 24px), var(--modal-width)); }
 #add-tool-dialog .tool-type-segments {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 8px;
@@ -608,7 +609,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 #add-tool-dialog .tool-connected-status { color: #174b39; font-size: 12px; }
 #add-tool-dialog .tool-connected-endpoint { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
 #add-tool-dialog .tool-discovery-list {
-    max-height: min(280px, 35vh); overflow-y: auto; padding: 3px;
+    max-height: min(340px, 40vh); overflow-y: auto; padding: 3px;
     overscroll-behavior: contain;
 }
 #add-tool-dialog .tool-selection-count { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
