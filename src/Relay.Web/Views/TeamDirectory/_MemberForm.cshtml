@@ -29,6 +29,10 @@
                 </details>
             </div>
         </div>
+        <div class="studio-field studio-wide"><label for="ReportsToId">Reports to</label><select id="ReportsToId" name="ReportsToId">
+            <option value="">Principal Engineer</option>
+            @foreach (var member in Model.Directory.Members.Where(m => m.Id != Model.Id)) { <option value="@member.Id" selected="@(member.Id == Model.Form.ReportsToId)">@member.Name</option> }
+        </select></div>
         <div class="studio-field"><label for="AgentId">Agent</label><select id="AgentId" name="AgentId" required>
             <option value="">Select agent</option>
             @foreach (var agent in Model.Agents) { <option value="@agent.Id" selected="@(agent.Id == Model.Form.AgentId)">@agent.Name</option> }
@@ -36,10 +40,6 @@
         <div class="studio-field"><label for="DepartmentId">Department</label><select id="DepartmentId" name="DepartmentId" required>
             <option value="">Select department</option>
             @foreach (var department in Model.Directory.Departments) { <option value="@department.Id" selected="@(department.Id == Model.Form.DepartmentId)">@department.Name</option> }
-        </select></div>
-        <div class="studio-field studio-wide"><label for="ReportsToId">Reports to</label><select id="ReportsToId" name="ReportsToId">
-            <option value="">Principal Engineer</option>
-            @foreach (var member in Model.Directory.Members.Where(m => m.Id != Model.Id)) { <option value="@member.Id" selected="@(member.Id == Model.Form.ReportsToId)">@member.Name</option> }
         </select></div>
         <div class="studio-field studio-wide"><label for="Description">Description</label><textarea id="Description" name="Description" maxlength="2000">@Model.Form.Description</textarea></div>
         <div class="studio-field studio-wide"><label for="AdditionalInstructions">Additional instructions</label><textarea id="AdditionalInstructions" name="AdditionalInstructions" maxlength="20000">@Model.Form.AdditionalInstructions</textarea></div>
