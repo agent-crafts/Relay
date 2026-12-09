@@ -1,5 +1,3 @@
-using Relay.Domain.Enums;
-
 namespace Relay.Domain.Entities;
 
 public sealed class McpServer : Base
@@ -20,17 +18,17 @@ public sealed class McpServer : Base
 
     public string Name { get; private set; }
     public string Endpoint { get; private set; }
-    public ToolStatus Status { get; private set; } = ToolStatus.Disabled;
+    public bool IsEnabled { get; private set; }
 
     public static McpServer Create(string name, string endpoint) => new(name, endpoint);
 
-    public void Enable() => SetStatus(ToolStatus.Active);
-    public void Disable() => SetStatus(ToolStatus.Disabled);
+    public void Enable() => SetEnabled(true);
+    public void Disable() => SetEnabled(false);
 
-    private void SetStatus(ToolStatus status)
+    private void SetEnabled(bool isEnabled)
     {
-        if (Status == status) return;
-        Status = status;
+        if (IsEnabled == isEnabled) return;
+        IsEnabled = isEnabled;
         MarkUpdated();
     }
 }

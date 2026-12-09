@@ -7,14 +7,14 @@ namespace Relay.Domain.Tests;
 public class McpToolTests
 {
     [Fact]
-    public void Server_starts_disabled_and_supports_status_changes()
+    public void Server_starts_disabled_and_supports_enable_disable()
     {
         var server = McpServer.Create("Demo", "https://example.com/mcp");
-        Assert.Equal(ToolStatus.Disabled, server.Status);
+        Assert.False(server.IsEnabled);
         server.Enable();
-        Assert.Equal(ToolStatus.Active, server.Status);
+        Assert.True(server.IsEnabled);
         server.Disable();
-        Assert.Equal(ToolStatus.Disabled, server.Status);
+        Assert.False(server.IsEnabled);
     }
 
     [Theory]
