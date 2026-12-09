@@ -26,11 +26,13 @@
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
-            <div class="studio-person">
-                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
-                <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
+            <div class="studio-profile-identity">
+                <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
+                <div><h1 id="tool-heading">@Model.DisplayName</h1><div class="studio-profile-labels"><span>@Model.Type Tool</span><span class="studio-pill" data-status="@Model.Status">@Model.Status</span></div></div>
             </div>
-            <span class="studio-pill" data-status="@Model.Status">@Model.Status</span>
+            <div class="studio-row-actions">
+                <button type="button" class="btn studio-icon-button" data-tool-edit-open aria-label="Edit profile" title="Edit profile" aria-haspopup="dialog" aria-controls="tool-edit-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
         </div>
         <nav class="tool-profile-tabs" aria-label="Tool profile sections">
             @foreach (var tab in tabs)
@@ -39,6 +41,19 @@
             }
         </nav>
     </div>
+    <dialog id="tool-edit-dialog" class="studio-profile-dialog" aria-labelledby="tool-edit-title">
+        <form class="studio-form" asp-action="Rename" asp-route-id="@Model.Id" method="post" data-tool-save>
+            <div class="studio-dialog-heading"><h2 id="tool-edit-title">Edit tool profile</h2></div>
+            <div class="studio-field">
+                <label for="tool-display-name">Display name</label>
+                <input id="tool-display-name" name="displayName" value="@Model.DisplayName" maxlength="@Relay.Domain.Entities.Tool.DisplayNameLimit" required autofocus />
+            </div>
+            <div class="studio-footer">
+                <button type="button" class="btn" data-tool-edit-close>Cancel</button>
+                <button type="submit" class="btn primary"><partial name="_SaveButtonIndicator" /> Save changes</button>
+            </div>
+        </form>
+    </dialog>
     @if (selected == "Overview")
     {
         <div class="studio-profile-grid tool-overview-grid">
