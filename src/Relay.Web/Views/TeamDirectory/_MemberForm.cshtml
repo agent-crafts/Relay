@@ -37,7 +37,7 @@
             <option value="">Select department</option>
             @foreach (var department in Model.Directory.Departments) { <option value="@department.Id" selected="@(department.Id == Model.Form.DepartmentId)">@department.Name</option> }
         </select></div>
-        <div class="studio-field"><label for="ReportsToId">Reports to</label><select id="ReportsToId" name="ReportsToId">
+        <div class="studio-field studio-wide"><label for="ReportsToId">Reports to</label><select id="ReportsToId" name="ReportsToId">
             <option value="">Principal Engineer</option>
             @foreach (var member in Model.Directory.Members.Where(m => m.Id != Model.Id)) { <option value="@member.Id" selected="@(member.Id == Model.Form.ReportsToId)">@member.Name</option> }
         </select></div>
