@@ -143,3 +143,357 @@ The historical architect-role allowlist in Lab 02 is superseded by explicit tool
 Record commit SHA, environment, prompt, expected result, actual result and pass/fail for each exercise. Run build/tests and migrations on a disposable database before live tests. Explain why discovery is not authorization, why the MCP client is scoped to a run, and why a stored schema can differ from the runtime schema. Do not mark mastery until the assessment is performed.
 
 GitHub issue #11 remains a future authenticated integration exercise. OAuth, PATs, private networks, STDIO, standalone Try Now and execution history are not part of this public MCP lab.
+
+
+## Technical reference — Day 4 source and protocol examples
+
+The following examples are retained from the previous handbook for optional implementation study. Actual source excerpts are pinned to reviewed commits; other examples are illustrative and are not independently verified. GitHub authenticated access remains a future scenario.
+
+**Agent tools and their anatomy**
+
+[Open exact source lines 17–24](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs#L17-L24)
+
+```csharp
+        var agents = await listAgents.HandleAsync(token);
+
+        return agents.Select(agent => new EngineeringTeamMember(
+            agent.Id,
+            agent.Name,
+            agent.Role.ToString(),
+            agent.Description,
+            agent.Status.ToString())).ToArray();
+```
+
+**Tool calling lifecycle**
+
+```json
+{
+  "id": "call_001",
+  "name": "get_github_issue",
+  "arguments": {
+    "owner": "agent-crafts",
+    "repository": "Relay",
+    "issueNumber": 11
+  }
+}
+```
+
+**Tool calling lifecycle**
+
+```json
+{
+  "number": 11,
+  "title": "Establish continuous integration for Relay",
+  "state": "closed",
+  "state_reason": "completed"
+}
+```
+
+**Tool selection**
+
+[Open exact source lines 20–26](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L20-L26)
+
+```csharp
+            ToolDefinition? definition = entry.Type switch
+            {
+                ToolType.Native => native.GetValueOrDefault(entry.Name),
+                ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>
+                    new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
+                _ => null
+            };
+```
+
+**Introductory C# example**
+
+```csharp
+public NativeToolDefinition GetDefinition() => new(
+    Name: ToolName,
+    Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+    Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
+```
+
+**Introductory C# example**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed class EngineeringTools
+{
+    [Description("Gets the technology stack used by Relay.")]
+    public string GetTechnologyStack()
+    {
+        return ".NET 10, ASP.NET Core, PostgreSQL";
+    }
+}
+```
+
+**Introductory C# example**
+
+```csharp
+var engineeringTools = new EngineeringTools();
+
+var tool = AIFunctionFactory.Create(
+    engineeringTools.GetTechnologyStack);
+
+var agent = chatClient.AsAIAgent(
+    new ChatClientAgentOptions
+    {
+        Name = "Atlas",
+
+        ChatOptions = new ChatOptions
+        {
+            Instructions = "You are a software architect.",
+
+            Tools = [tool]
+        }
+    });
+```
+
+**JSON Schema**
+
+```json
+{
+  "name": "get_github_issue",
+  "description": "Retrieve an existing GitHub issue.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "owner": {"type": "string", "minLength": 1},
+      "repository": {"type": "string", "minLength": 1},
+      "issueNumber": {"type": "integer", "minimum": 1}
+    },
+    "required": ["owner", "repository", "issueNumber"],
+    "additionalProperties": false
+  }
+}
+```
+
+**Native C# functions and generated metadata**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed record GitHubIssue(
+    int Number,
+    string Title,
+    string State,
+    string Url);
+
+internal sealed class GitHubTools
+{
+    [Description("Retrieves an existing GitHub issue.")]
+    public Task<GitHubIssue> GetIssueAsync(
+        [Description("Repository owner.")] string owner,
+        [Description("Repository name.")] string repository,
+        [Description("Positive issue number.")] int issueNumber,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(owner);
+        ArgumentException.ThrowIfNullOrWhiteSpace(repository);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueNumber);
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        // Delegate to an authorized integration.
+        throw new NotImplementedException();
+    }
+}
+```
+
+**Native C# functions and generated metadata**
+
+```csharp
+var githubTools = new GitHubTools();
+
+var tool = AIFunctionFactory.Create(
+    githubTools.GetIssueAsync,
+    name: "get_github_issue");
+```
+
+**Cross-cutting concerns and middleware**
+
+```csharp
+public async Task<TResult> InvokeAsync<TResult>(
+    Func<CancellationToken, Task<TResult>> next,
+    CancellationToken cancellationToken)
+{
+    logger.LogInformation("Tool invocation started");
+
+    var stopwatch = Stopwatch.StartNew();
+
+    try
+    {
+        return await next(cancellationToken);
+    }
+    finally
+    {
+        logger.LogInformation(
+            "Tool invocation finished in {Elapsed} ms",
+            stopwatch.ElapsedMilliseconds);
+    }
+}
+```
+
+**Invocation pipeline**
+
+[Open exact source lines 98–100](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs#L98-L100)
+
+```csharp
+            beforeInvocation?.Invoke();
+            if (authorize is not null && !await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
+            return await inner.InvokeAsync(arguments, cancellationToken);
+```
+
+**Short-circuiting**
+
+[Open exact source lines 23–32](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L23-L32)
+
+```csharp
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromMinutes(2));
+        var invocationCount = 0;
+        void BeforeInvocation()
+        {
+            deadline.Token.ThrowIfCancellationRequested();
+            if (Interlocked.Increment(ref invocationCount) <= 10) return;
+            deadline.Cancel();
+            throw new InvalidOperationException("Agent tool invocation budget exceeded (10 calls).");
+        }
+```
+
+**Tool execution context**
+
+[Open exact source lines 30–38](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L30-L38)
+
+```csharp
+                Authorize = async ct =>
+                {
+                    await gate.WaitAsync(ct);
+                    try
+                    {
+                        return await catalog.IsAuthorizedAsync(entry, agentId, userId, ct);
+                    }
+                    finally { gate.Release(); }
+                }
+```
+
+**Automatic versus manual function invocation**
+
+[Open exact source lines 43–52](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L43-L52)
+
+```csharp
+            var agent = client.AsAIAgent(new ChatClientAgentOptions
+            {
+                Name = request.Agent.Name,
+                ChatOptions = new ChatOptions
+                {
+                    Instructions = request.Agent.Instructions,
+                    Temperature = request.Agent.Temperature,
+                    Tools = tools.Count == 0 ? null : tools.ToList()
+                }
+            });
+```
+
+**Native function anatomy — framework deep dive**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+[Description("Adds two integer numbers.")]
+static int Add(
+    [Description("The first integer.")] int first,
+    [Description("The second integer.")] int second)
+{
+    return checked(first + second);
+}
+
+var function = AIFunctionFactory.Create(Add, name: "add");
+
+Console.WriteLine(function.Name);
+Console.WriteLine(function.Description);
+Console.WriteLine(function.JsonSchema.GetRawText());
+```
+
+**Native function anatomy — framework deep dive**
+
+```csharp
+var arguments = new AIFunctionArguments
+{
+    ["first"] = System.Text.Json.JsonSerializer.SerializeToElement(17),
+    ["second"] = System.Text.Json.JsonSerializer.SerializeToElement(25)
+};
+
+var result = await function.InvokeAsync(arguments);
+```
+
+**Data layer and transport layer**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 101,
+  "method": "tools/call",
+  "params": {
+    "name": "get_issue",
+    "arguments": {
+      "owner": "agent-crafts",
+      "repo": "Relay",
+      "issue_number": 11
+    }
+  }
+}
+```
+
+**MCP primitives**
+
+```json
+{
+  "name": "get_issue",
+  "description": "Reads a GitHub issue.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "owner": { "type": "string" },
+      "repo": { "type": "string" },
+      "issue_number": { "type": "integer" }
+    },
+    "required": ["owner", "repo", "issue_number"]
+  }
+}
+```
+
+**Discovery and exposure policy**
+
+[Open exact source lines 12–21](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs#L12-L21)
+
+```csharp
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(60));
+
+        await using var client = await clientFactory.CreateAsync(endpoint, timeout.Token);
+        var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
+
+        return tools.Select(tool => new McpToolDescriptor(
+            tool.Name,
+            tool.Description,
+            tool.JsonSchema.GetRawText())).ToArray();
+```
+
+**Native functions, MCP tools and REST APIs**
+
+```csharp
+var tool = AIFunctionFactory.Create(githubTools.GetIssueAsync);
+```
+
+**Native functions, MCP tools and REST APIs**
+
+```csharp
+var issue = await githubClient.GetIssueAsync(
+    owner,
+    repository,
+    issueNumber,
+    cancellationToken);
+```
