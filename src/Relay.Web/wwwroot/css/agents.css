@@ -690,3 +690,18 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 @media (pointer: coarse) {
     .tool-catalog-tabs a, .mcp-server-card .studio-card-actions .btn { min-height: 44px; }
 }
+
+/* MCP connection test feedback */
+.mcp-test-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-block: 12px;
+    padding: var(--studio-card-padding);
+    border: 1px solid;
+    border-radius: 8px;
+}
+.mcp-test-result svg { flex: none; }
+.mcp-test-result p { margin: 4px 0 0; color: inherit; }
+.mcp-test-success { background: #eef8ef; border-color: #bfdcc9; color: #245b3d; }
+.mcp-test-failure { background: #fdf1ef; border-color: #efcbc6; color: #813027; }
