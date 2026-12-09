@@ -9,24 +9,6 @@ namespace Relay.Application.Tools.Mcp;
 public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRepository servers,
     IMcpToolRepository remoteTools, IToolRepository tools, IUnitOfWork work)
 {
-    public async Task<IReadOnlyDictionary<Guid, McpServer>> GetToolServersAsync(IEnumerable<Guid> toolIds, CancellationToken token)
-    {
-        var result = new Dictionary<Guid, McpServer>();
-        var cache = new Dictionary<Guid, McpServer?>();
-        foreach (var id in toolIds.Distinct())
-        {
-            var remote = await remoteTools.GetByToolIdAsync(id, token);
-            if (remote is null) continue;
-            if (!cache.TryGetValue(remote.McpServerId, out var server))
-            {
-                server = await servers.GetByIdAsync(remote.McpServerId, token);
-                cache.Add(remote.McpServerId, server);
-            }
-            if (server is not null) result.Add(id, server);
-        }
-        return result;
-    }
-
     public Task<IReadOnlyList<McpServer>> ListAsync(CancellationToken token) =>
         servers.ListAsync(0, 100, token);
 

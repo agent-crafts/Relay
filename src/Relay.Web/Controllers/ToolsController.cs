@@ -13,12 +13,17 @@ namespace Relay.Web.Controllers;
 public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, Relay.Application.Tools.Mcp.McpCatalogHandler mcpCatalog) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken token)
+    public async Task<IActionResult> Index(CancellationToken token, ToolType type = ToolType.Native, Guid? serverId = null)
     {
-        var tools = await listTools.HandleAsync(token);
-        ViewData["McpToolServers"] = await mcpCatalog.GetToolServersAsync(
-            tools.Where(t => t.Type == ToolType.Mcp).Select(t => t.Id), token);
-        return View(tools);
+        if (!ModelState.IsValid || !Enum.IsDefined(type)) return BadRequest();
+        var servers = type == ToolType.Mcp
+            ? (await mcpCatalog.ListAsync(token)).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ThenBy(s => s.Id).ToArray()
+            : [];
+        var selected = servers.FirstOrDefault(s => s.Id == serverId) ?? servers.FirstOrDefault();
+        ViewData["ToolType"] = type;
+        ViewData["McpServers"] = servers;
+        ViewData["SelectedServer"] = selected;
+        return View(await listTools.HandleFilteredAsync(type, selected?.Id, token));
     }
 
     [HttpGet("{name}")]

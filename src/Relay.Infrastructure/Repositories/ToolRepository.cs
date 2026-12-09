@@ -18,6 +18,16 @@ internal sealed class ToolRepository(RelayDbContext context) : GenericRepository
     public async Task<IReadOnlyList<Tool>> ListAsync(CancellationToken token) =>
         await context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().AsNoTracking().OrderBy(tool => tool.Name).ThenBy(tool => tool.Id).ToListAsync(token);
 
+    public async Task<IReadOnlyList<Tool>> ListFilteredAsync(ToolType type, Guid? serverId, CancellationToken token)
+    {
+        if (type == ToolType.Mcp && serverId is null) return [];
+        var query = context.Tools.Where(t => t.Type == type);
+        if (type == ToolType.Mcp)
+            query = query.Where(t => context.Set<McpTool>().Any(m => m.ToolId == t.Id && m.McpServerId == serverId));
+        return await query.Include(t => t.Permissions).Include(t => t.UserPermissions)
+            .AsSplitQuery().AsNoTracking().OrderBy(t => t.Name).ThenBy(t => t.Id).ToListAsync(token);
+    }
+
     public override Task<Tool?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
         context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().SingleOrDefaultAsync(tool => tool.Id == id, cancellationToken);
 

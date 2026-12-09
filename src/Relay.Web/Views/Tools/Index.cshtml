@@ -1,9 +1,9 @@
 @model IReadOnlyList<Relay.Application.Tools.Queries.ToolSummary>
 @{
     ViewData["Title"] = "Tools";
-    var toolServers = ViewData["McpToolServers"] as IReadOnlyDictionary<Guid, Relay.Domain.Entities.McpServer>
-        ?? new Dictionary<Guid, Relay.Domain.Entities.McpServer>();
-    var servers = toolServers.Values.DistinctBy(s => s.Id).OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(s => s.Id);
+    var type = (Relay.Domain.Enums.ToolType)ViewData["ToolType"]!;
+    var servers = (IReadOnlyList<Relay.Domain.Entities.McpServer>)ViewData["McpServers"]!;
+    var selected = ViewData["SelectedServer"] as Relay.Domain.Entities.McpServer;
 }
 <section class="agent-studio" aria-labelledby="tools-heading">
     <div class="panel studio-roster-header">
@@ -23,44 +23,38 @@
     {
         <partial name="_Toast" model="(notice, false)" />
     }
-    @if (Model.Count == 0)
-    {
-        <div class="panel studio-empty">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-            <h2>No tools registered</h2>
-            <p>Tools appear here when registered in the catalog.</p>
-        </div>
-    }
-    else
-    {
-        <section class="studio-roster" aria-labelledby="tool-roster-heading">
+    <section class="studio-roster" aria-labelledby="tool-roster-heading">
             <div class="studio-group-heading">
                 <h2 id="tool-roster-heading">Workspace Tools</h2>
-                <div class="studio-roster-controls">
-                    <span role="status" data-tool-roster-count>@Model.Count registered</span>
-                    <select class="studio-role-filter" aria-label="Filter tools by type" aria-controls="tool-card-grid" data-tool-type-filter hidden>
-                        <option value="Native">Native</option>
-                        <option value="Mcp">MCP</option>
-                    </select>
-                    <select class="studio-role-filter" aria-label="Filter MCP tools by server" aria-controls="tool-card-grid" data-tool-server-filter hidden>
-                        <option value="">All servers</option>
-                        @foreach (var server in servers)
+                <form class="studio-roster-controls" asp-action="Index" method="get" data-tool-filter-form>
+                    <span role="status">@Model.Count registered</span>
+                    <select name="type" class="studio-role-filter" aria-label="Filter tools by type" data-tool-type-filter>
+                        @foreach (var option in Enum.GetValues<Relay.Domain.Enums.ToolType>())
                         {
-                            <option value="@server.Id">@server.Name</option>
+                            <option value="@option" selected="@(type == option)">@(option == Relay.Domain.Enums.ToolType.Mcp ? "MCP" : "Native")</option>
                         }
                     </select>
-                </div>
+                    @if (type == Relay.Domain.Enums.ToolType.Mcp && servers.Count > 0)
+                    {
+                        <select name="serverId" class="studio-role-filter" aria-label="Filter MCP tools by server" data-tool-server-filter>
+                            @foreach (var server in servers)
+                            {
+                                <option value="@server.Id" selected="@(selected?.Id == server.Id)">@server.Name</option>
+                            }
+                        </select>
+                    }
+                    <noscript><button class="btn" type="submit">Apply</button></noscript>
+                </form>
             </div>
             <ul id="tool-card-grid" class="studio-card-grid" role="list">
                 @foreach (var tool in Model)
                 {
-                    toolServers.TryGetValue(tool.Id, out var server);
-                    <li class="panel studio-agent-card" data-tool-type="@tool.Type" data-tool-server="@(server?.Id)">
+                    <li class="panel studio-agent-card">
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
                                 <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
-                                <p class="studio-card-role">@(tool.Type == Relay.Domain.Enums.ToolType.Mcp ? "MCP" : "Native") Tool@(server is null ? "" : $" · {server.Name}")</p>
+                                <p class="studio-card-role">@(tool.Type == Relay.Domain.Enums.ToolType.Mcp ? "MCP" : "Native") Tool@(selected is null ? "" : $" · {selected.Name}")</p>
                             </div>
                         </div>
                         <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
@@ -71,9 +65,11 @@
                     </li>
                 }
             </ul>
-            <div class="panel studio-empty" data-tool-filter-empty hidden><p>No tools match the selected filters.</p></div>
+            @if (Model.Count == 0)
+            {
+                <div class="panel studio-empty"><p>@(type == Relay.Domain.Enums.ToolType.Mcp && selected is null ? "No MCP servers registered." : "No tools registered for this selection.")</p></div>
+            }
         </section>
-    }
 </section>
 
 @section Scripts {

@@ -12,6 +12,9 @@ public sealed record ToolSummary(Guid Id, string Name, string DisplayName, strin
 
 public sealed class ListToolsHandler(IToolRepository repository)
 {
+    public async Task<IReadOnlyList<ToolSummary>> HandleFilteredAsync(ToolType type, Guid? serverId, CancellationToken token) =>
+        (await repository.ListFilteredAsync(type, serverId, token)).Select(ToolSummary.From).ToArray();
+
     public async Task<IReadOnlyList<ToolSummary>> HandleAsync(CancellationToken token = default) =>
         (await repository.ListAsync(token)).Select(ToolSummary.From).ToArray();
 }
