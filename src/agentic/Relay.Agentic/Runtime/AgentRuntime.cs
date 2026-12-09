@@ -20,34 +20,45 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
-        await using var scope = new McpClientScope(mcpClientFactory);
-        var tools = await ToolResolver.ResolveAsync(request.Tools, scope, cancellationToken);
-
-        var client = _chatClientFactory.Create(request.Agent.Model);
-
-        var agent = client.AsAIAgent(new ChatClientAgentOptions
+        var stage = "ToolResolution";
+        try
         {
-            Name = request.Agent.Name,
-            ChatOptions = new ChatOptions
+            await using var scope = new McpClientScope(mcpClientFactory);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, cancellationToken);
+            stage = "ModelSetup";
+
+            var client = _chatClientFactory.Create(request.Agent.Model);
+
+            var agent = client.AsAIAgent(new ChatClientAgentOptions
             {
-                Instructions = request.Agent.Instructions,
-                Temperature = request.Agent.Temperature,
-                Tools = tools.Count == 0 ? null : tools.ToList()
+                Name = request.Agent.Name,
+                ChatOptions = new ChatOptions
+                {
+                    Instructions = request.Agent.Instructions,
+                    Temperature = request.Agent.Temperature,
+                    Tools = tools.Count == 0 ? null : tools.ToList()
+                }
+            });
+
+            var messages = new List<ChatMessage>();
+
+            foreach (var turn in request.History ?? [])
+            {
+                messages.Add(new ChatMessage(ChatRole.User, turn.User));
+                messages.Add(new ChatMessage(ChatRole.Assistant, turn.Assistant));
             }
-        });
 
-        var messages = new List<ChatMessage>();
+            messages.Add(new ChatMessage(ChatRole.User, request.Input));
 
-        foreach (var turn in request.History ?? [])
-        {
-            messages.Add(new ChatMessage(ChatRole.User, turn.User));
-            messages.Add(new ChatMessage(ChatRole.Assistant, turn.Assistant));
+            stage = "AgentExecution";
+            var response = await agent.RunAsync(messages, cancellationToken: cancellationToken);
+            stage = "ToolCleanup";
+            return new AgentRunResult(response.Text);
         }
-
-        messages.Add(new ChatMessage(ChatRole.User, request.Input));
-
-        var response = await agent.RunAsync(messages, cancellationToken: cancellationToken);
-
-        return new AgentRunResult(response.Text);
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            exception.Data["Relay.ExecutionStage"] = stage;
+            throw;
+        }
     }
 }
