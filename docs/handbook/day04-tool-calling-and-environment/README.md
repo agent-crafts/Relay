@@ -20,10 +20,6 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 
 ## Contents
 
-- [Scenario-based architecture review](#scenario-based-architecture-review)
-  - [Filtering discovered MCP capabilities](#filtering-discovered-mcp-capabilities)
-  - [Choosing native functions or MCP](#choosing-native-functions-or-mcp)
-  - [Authorization service unavailable](#authorization-service-unavailable)
 - [Day 4 — Tool calling and environment interaction](#day-4--tool-calling-and-environment-interaction)
   - [Agent environment](#agent-environment)
   - [Agent tools and their anatomy](#agent-tools-and-their-anatomy)
@@ -65,6 +61,10 @@ Begin with the environment and tool anatomy, then follow a tool request through 
     - [Native functions, MCP tools and REST APIs](#native-functions-mcp-tools-and-rest-apis)
     - [Relay architecture and business-driven learning](#relay-architecture-and-business-driven-learning)
     - [Key takeaways and references](#key-takeaways-and-references)
+- [Scenario-based architecture review](#scenario-based-architecture-review)
+  - [Filtering discovered MCP capabilities](#filtering-discovered-mcp-capabilities)
+  - [Choosing native functions or MCP](#choosing-native-functions-or-mcp)
+  - [Authorization service unavailable](#authorization-service-unavailable)
 
 ## Day 4 — Tool calling and environment interaction
 
