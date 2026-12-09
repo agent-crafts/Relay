@@ -53,6 +53,25 @@ K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown
 | L6.2 | Agent Studio and Development Operations / ADLC | S | S | U | Day 3 theory and documented CI lab; #28 Studio and #25 projects; build spec-to-review workflow with human gates |
 | L6.3 | Production enterprise agentic capstone | U | U | U | End-to-end governed business workflow with measurable outcomes |
 
+### Progress overview — All / Started / Remaining
+
+| View | Capabilities | Definition |
+|---|---:|---|
+| All | 22 | Entire capability inventory |
+| Started | 15 | Knowledge or engineering has started or has a baseline |
+| Remaining | 22 | Demonstrated mastery is not yet verified |
+| Not yet assessed or started | 7 | Neither knowledge nor engineering has recorded progress |
+
+Started and Remaining overlap: a capability can be in progress and still require mastery. These counts are derived from the capability matrix, not estimated completion percentages.
+
+**Started:** L0.1, L1.2, L2.1, L2.2, L2.3, L2.4, L3.1, L3.5, L4.1, L5.1, L5.2, L5.3, L5.4, L5.5, L6.2.
+
+**Not yet assessed or started:** L1.1, L3.2, L3.3, L3.4, L4.2, L6.1, L6.3.
+
+**Remaining:** All 22 capabilities currently require mastery assessment; see the evidence and remaining work column for individual gaps.
+
+Refresh this overview whenever capability statuses change.
+
 ## 4. Mastery gates
 
 - L0: independently build, test, containerize and operate a backend; identify diagnostic gaps.
@@ -91,5 +110,7 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected capability row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
 ## 8. Change log
+
+- 2026-12-09: Added All / Started / Remaining overview derived from capability statuses; no assessment status changed.
 
 - 2026-12-09: Initial consolidated baseline; proposed L0–L6 structure, recent commit evidence, L3 focus and assessment gaps. Reconciled with the existing GH-600 learning tracker; pending user review.
