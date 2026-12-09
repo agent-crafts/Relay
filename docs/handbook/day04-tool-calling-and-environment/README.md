@@ -2,10 +2,6 @@
 
 [Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
 
-## Implementation baseline
-
-This handbook preserves Day 4 theory and adds examples from [PR #31](https://github.com/agent-crafts/Relay/pull/31), pinned to commit `31b28b0`. The MCP implementation is a draft branch, not merged main. Examples labelled illustrative are not execution evidence. Earlier CI passes are recorded in the mastery progress file; final build, migrations, browser and live runtime verification remain pending. No mastery status is advanced.
-
 ## Summary
 
 An agent can reason about a repository, but reasoning alone cannot retrieve a file. Tools bridge that gap.
