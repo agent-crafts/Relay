@@ -22,7 +22,7 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
 
     public async Task<bool> ImportAsync(string name, string endpoint, string[] selected, CancellationToken token)
     {
-        if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.Ordinal).Count() != selected.Length)
+        if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.OrdinalIgnoreCase).Count() != selected.Length)
             return false;
         var server = McpServer.Create(name, new Uri(endpoint, UriKind.Absolute).AbsoluteUri);
         var discovered = await DiscoverAsync(server.Endpoint, token);
@@ -31,10 +31,10 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
         {
             var descriptor = discovered.SingleOrDefault(t => t.Name == remoteName);
             if (descriptor is null) return false;
-            var identifier = "mcp_" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
-                System.Text.Encoding.UTF8.GetBytes(server.Endpoint + "\n" + remoteName))).ToLowerInvariant()[..24];
+            if (string.IsNullOrWhiteSpace(remoteName) || remoteName.Length > Tool.NameLimit ||
+                remoteName.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_' && c != '-')) return false;
             var displayName = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(remoteName.Replace('_', ' '));
-            var tool = Tool.Create(identifier, displayName,
+            var tool = Tool.Create(remoteName, displayName,
                 string.IsNullOrWhiteSpace(descriptor.Description) ? remoteName : descriptor.Description,
                 ToolType.Mcp, descriptor.InputSchema);
             entries.Add((tool, McpTool.Create(tool, server, remoteName)));
