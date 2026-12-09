@@ -55,9 +55,9 @@
 .td-name-field { flex: 1; min-width: 0; }
 .td-name-field input { width: 100%; min-height: 44px; }
 .td-avatar-dropdown { position: relative; flex: none; }
-.td-avatar-trigger { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; list-style: none; }
+.td-avatar-trigger { display: grid; place-items: center; width: var(--modal-control-height, 34px); height: var(--modal-control-height, 34px); box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; list-style: none; }
 .td-avatar-trigger::-webkit-details-marker { display: none; }
-.td-avatar-trigger img { border-radius: 6px; }
+.td-avatar-trigger img { width: calc(var(--modal-control-height, 34px) - 8px); height: calc(var(--modal-control-height, 34px) - 8px); object-fit: contain; border-radius: 6px; }
 .td-avatar-trigger [hidden] { display: none; }
 .td-avatar-trigger svg { width: 22px; height: 22px; }
 .td-avatar-popover { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); width: min(320px, calc(100vw - 80px)); padding: 12px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #0002; box-sizing: border-box; }
