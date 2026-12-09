@@ -1,6 +1,6 @@
 # Agentic Mastery Progress
 
-Last reviewed: 2026-12-09 | Baseline v0.1
+Last reviewed: 2026-12-09 | Baseline v0.2
 
 ## 1. Current status
 
@@ -72,7 +72,207 @@ Started and Remaining overlap: a capability can be in progress and still require
 
 Refresh this overview whenever capability statuses change.
 
-## 4. Mastery gates
+## 4. Detailed agentic mastery roadmap
+
+The seven domains expand the level-based capability matrix into actionable modules. L0 and L1 remain prerequisites; multimodal AI remains an additional L6 capability in the matrix. Domain numbering indicates learning focus, not a strict dependency order. Security, evaluation and observability apply throughout.
+
+### Module progress overview
+
+| View | Modules |
+|---|---:|
+| All | 97 |
+| Started | 23 |
+| Remaining mastery | 97 |
+| Not yet assessed or started | 74 |
+
+| Domain | Focus | Level | All | Started | Remaining |
+|---|---|---|---:|---:|---:|
+| 01 | Context Engineering Mastery | L3 | 12 | 1 | 12 |
+| 02 | Agent Harness Engineering | L3 | 13 | 3 | 13 |
+| 03 | Advanced Tool Engineering | L2 | 14 | 7 | 14 |
+| 04 | Multi-Agent Engineering | L4 | 13 | 3 | 13 |
+| 05 | Durable Agent Execution | L5 | 13 | 2 | 13 |
+| 06 | Agent Evaluation, Observability & Governance | L5 | 16 | 3 | 16 |
+| 07 | Enterprise Agentic Solutions & ADLC | L6 | 16 | 4 | 16 |
+
+Module counts are separate from the 22 parent capabilities. Started means recorded K or E progress; Remaining means mastery is not verified. Module statuses are conservative mappings from existing evidence, not new assessments. U does not imply absence. A module with no evidence remains U/U/U. Learning topics define remaining scope until verified; record specific gaps and evidence as work progresses. Refresh both overviews when statuses change.
+
+### 01. Context Engineering Mastery
+
+**Outcome:** Context-aware Agent Runtime
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 1.1 | Context Fundamentals | Context window, quality, context rot, information density | S | U | U | Prior context learning; GH-600 Day 1 context theory |
+| 1.2 | Context Architecture | System, user, session, environment and execution context | U | U | U | — |
+| 1.3 | Context Assembly | Sources, composition pipeline, ordering, prioritization | U | U | U | — |
+| 1.4 | Token Budget Management | Counting, allocation, reserved output tokens, overflow | U | U | U | — |
+| 1.5 | Context Selection | Relevance, filtering, deduplication, ranking | U | U | U | — |
+| 1.6 | Context Compaction | Truncation, summarization, rolling summaries, compression | U | U | U | — |
+| 1.7 | Dynamic Instructions | Instruction composition, roles, task-specific policies | U | U | U | — |
+| 1.8 | Dynamic Tool Discovery | Capability discovery, selection, progressive disclosure | U | U | U | — |
+| 1.9 | Retrieval Engineering | Embeddings, semantic search, hybrid retrieval, reranking, RAG | U | U | U | — |
+| 1.10 | Memory Engineering | Working, episodic, semantic and procedural memory | U | U | U | — |
+| 1.11 | Context Isolation | User, agent, project, session and tenant boundaries | U | U | U | — |
+| 1.12 | Context Evaluation | Relevance, groundedness, token efficiency, ablation | U | U | U | — |
+
+**Relay deliverable:** Reusable MAF context assembly pipeline with explicit budgets and measurable quality.
+
+**Mastery gate:** Design, implement and evaluate context strategies under different token and task constraints.
+
+### 02. Agent Harness Engineering
+
+**Outcome:** Reusable Agent Harness
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 2.1 | Harness Architecture | Model-runtime separation, control plane, contracts | S | S | U | GH-600 Day 2; #18 partial runtime foundation |
+| 2.2 | Agent Execution Loop | Reasoning, action, observation, iteration, termination | S | S | U | Day 1 execution loop theory; README reports model execution |
+| 2.3 | Runtime Lifecycle | Initialization, execution, suspension, completion, cancellation | U | U | U | — |
+| 2.4 | Middleware | Pre/post hooks, model and tool middleware | S | U | U | Day 4 middleware theory |
+| 2.5 | Instruction Management | Identity, system instructions, dynamic configuration | U | U | U | — |
+| 2.6 | Agent Skills | Definitions, discovery, activation, progressive loading | U | U | U | — |
+| 2.7 | Execution Policies | Iteration and token limits, timeouts, allowed actions | U | U | U | — |
+| 2.8 | Structured Outputs | JSON Schema, typed responses, validation, repair | U | U | U | — |
+| 2.9 | Execution State | Run, step, session and intermediate results | U | U | U | — |
+| 2.10 | Human-in-the-Loop | Approval hooks, interruption, feedback, escalation | U | U | U | — |
+| 2.11 | Model Abstraction | Provider adapters, routing, fallback | U | U | U | — |
+| 2.12 | Harness Extensibility | Dependency injection, plugins, extension points, contracts | U | U | U | — |
+| 2.13 | Harness Testing | Mocks, loop tests, policy enforcement, integration tests | U | U | U | — |
+
+**Relay deliverable:** Framework-aligned reusable harness with bounded execution and extensibility.
+
+**Mastery gate:** Build different agents on the same harness without changing core execution logic.
+
+### 03. Advanced Tool Engineering
+
+**Outcome:** Reliable Tool Execution Layer
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 3.1 | Tool Fundamentals | Function calling, schemas, metadata, descriptions | S | U | U | Day 4 tool contracts theory |
+| 3.2 | Native Tool Engineering | Registration, discovery, argument binding, typed results | S | B | U | Day 4 native function theory; #18 |
+| 3.3 | MCP Architecture | Hosts, clients, servers, capabilities, lifecycle | S | U | U | Day 4 MCP architecture theory |
+| 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
+| 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Day 4 MCP transport theory |
+| 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
+| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle |
+| 3.8 | Tool Discovery & Selection | Semantic matching, dynamic sets, relevance filtering | U | U | U | — |
+| 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
+| 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
+| 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
+| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | U | U | — |
+| 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | — |
+| 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
+
+**Relay deliverable:** Unified authorized native and MCP execution with consistent result processing and failures.
+
+**Mastery gate:** Integrate an external tool independently, enforce permissions and recover from realistic failures.
+
+### 04. Multi-Agent Engineering
+
+**Outcome:** Collaborative Agent Teams
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 4.1 | Multi-Agent Fundamentals | Single vs. multi-agent, specialization, coordination trade-offs | S | U | U | Day 1 agent fundamentals |
+| 4.2 | Agent Roles & Capabilities | Responsibilities, capability contracts, discovery | U | S | U | #18 team discovery |
+| 4.3 | Planning Engineering | Goal decomposition, task graphs, dependencies, validation | S | U | U | Day 1 planning theory |
+| 4.4 | Dynamic Planning | Replanning, reflection, feedback-driven execution | U | U | U | — |
+| 4.5 | Delegation | Assignment, capability matching, contracts | U | U | U | — |
+| 4.6 | Agent Handoffs | Context and responsibility transfer, validation | U | U | U | — |
+| 4.7 | Orchestration Patterns | Sequential, concurrent, hierarchical, group chat, graph-based | U | U | U | — |
+| 4.8 | Agent Communication | Message contracts, shared state, blackboard patterns | U | U | U | — |
+| 4.9 | A2A Protocol | Agent Cards, discovery, tasks, messages, artifacts, streaming | U | U | U | — |
+| 4.10 | Distributed Agent Execution | Concurrency, coordination, backpressure, failures | U | U | U | — |
+| 4.11 | Conflict Resolution | Consensus, independent review, arbitration, escalation | U | U | U | — |
+| 4.12 | Multi-Agent Security | Identity, trust boundaries, delegated permissions | U | U | U | — |
+| 4.13 | Multi-Agent Evaluation | Task success, coordination quality, communication overhead | U | U | U | — |
+
+**Relay deliverable:** Collaborative Architect, Developer, Reviewer and Project Manager workflows.
+
+**Mastery gate:** Execute validated delegation and controlled handoffs with recovery from agent failures.
+
+### 05. Durable Agent Execution
+
+**Outcome:** Resilient, Recoverable Agent Runtime
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 5.1 | Execution Persistence | Run persistence, history, durable state | U | U | U | — |
+| 5.2 | Session Persistence | Identity, continuity, restoration | U | U | U | — |
+| 5.3 | Checkpointing | Boundaries, snapshots, serialization | U | U | U | — |
+| 5.4 | Recovery & Resumption | Crash recovery, interrupted execution, resume strategies | S | U | U | Day 2 recovery theory |
+| 5.5 | Idempotency | Keys, duplicate detection, side-effect protection | S | U | U | Day 2 idempotency theory |
+| 5.6 | Retry Strategies | Transient failures, exponential backoff, policies | U | U | U | — |
+| 5.7 | Long-Running Agents | Background execution, asynchronous tasks, scheduling | U | U | U | — |
+| 5.8 | Durable Workflows | State machines, durable orchestration, graphs | U | U | U | — |
+| 5.9 | Human Approval Persistence | Suspend, approve, reject, resume | U | U | U | — |
+| 5.10 | Distributed Reliability | Message delivery, concurrency control, distributed locking | U | U | U | — |
+| 5.11 | Compensation | Sagas, compensating actions, partial failure recovery | U | U | U | — |
+| 5.12 | Execution Versioning | Agent and workflow versions, state compatibility | U | U | U | — |
+| 5.13 | Durable Execution Testing | Crash simulation, replay, recovery verification | U | U | U | — |
+
+**Relay deliverable:** Persistent runs and workflows surviving restarts, failures and delayed approvals.
+
+**Mastery gate:** Interrupt a workflow, restart and safely resume without duplicating completed side effects.
+
+### 06. Agent Evaluation, Observability & Governance
+
+**Outcome:** Production-Ready, Trustworthy Agentic Platform
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 6.1 | Evaluation Fundamentals | Objectives, metrics, success criteria | S | U | U | Day 1 evaluation theory |
+| 6.2 | Evaluation Datasets | Golden datasets, synthetic scenarios, edge cases | U | U | U | — |
+| 6.3 | Deterministic Evaluation | Assertions, schemas, business rules | U | U | U | — |
+| 6.4 | Model-Based Evaluation | LLM-as-a-judge, rubrics, bias, calibration | U | U | U | — |
+| 6.5 | Agent Trajectory Evaluation | Tool selection, intermediate steps, planning quality | U | U | U | — |
+| 6.6 | Regression Evaluation | Baselines, version comparison, CI quality gates | S | U | U | Day 3 quality gate theory |
+| 6.7 | Error Analysis | Failure taxonomy, root cause, tuning | U | U | U | — |
+| 6.8 | Agent Observability | OpenTelemetry, traces, spans, correlation IDs | U | U | U | — |
+| 6.9 | Performance Engineering | Latency, throughput, tokens, bottlenecks | U | U | U | — |
+| 6.10 | Cost Engineering | Cost per run, routing, caching, budgets | U | U | U | — |
+| 6.11 | Agent Security | Prompt injection, leakage, excessive agency | U | U | U | — |
+| 6.12 | Identity & Access Management | Agent identity, RBAC, scopes, tenant isolation | U | S | U | #25/#28 authorization foundations |
+| 6.13 | Governance & Compliance | Policies, audit trails, accountability | U | U | U | — |
+| 6.14 | Human Oversight | Approvals, intervention, escalation, emergency termination | U | U | U | — |
+| 6.15 | AgentOps & LLMOps | Deployment, monitoring, versioning, rollback, incidents | U | U | U | — |
+| 6.16 | Production Reliability | SLOs, capacity, load tests, readiness | U | U | U | — |
+
+**Relay deliverable:** Integrated evaluation, telemetry and governance across agent runs.
+
+**Mastery gate:** Measure quality, detect regressions, investigate traces and enforce policies in production-like scenarios.
+
+### 07. Enterprise Agentic Solutions & ADLC
+
+**Outcome:** Enterprise Agentic Engineering Platform
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 7.1 | Enterprise Agentic Architecture | Platform architecture, boundaries, scalability | U | U | U | — |
+| 7.2 | Agent Studio | Configuration, instructions, models, tools, skills | U | S | U | #28 Studio tool management |
+| 7.3 | Agent Lifecycle Management | Draft, version, evaluate, activate, retire | U | U | U | — |
+| 7.4 | Agent Registry | Metadata, capabilities, ownership, discovery | U | U | U | — |
+| 7.5 | Enterprise Knowledge Integration | Organizational knowledge, documents, repositories, APIs | U | U | U | — |
+| 7.6 | Enterprise Workflow Integration | Business processes, events, external systems | U | U | U | — |
+| 7.7 | Project & Workspace Isolation | Project context, membership, permissions, resources | U | B | U | #25/#26 project membership foundations |
+| 7.8 | Specification Engineering | Requirements, specifications, acceptance criteria | U | U | U | — |
+| 7.9 | Agentic Development Lifecycle | Discovery, design, implementation, verification, review | S | S | U | Day 3 ADLC theory and CI lab |
+| 7.10 | Agentic Quality Engineering | Test generation, independent review, automated validation | U | U | U | — |
+| 7.11 | Agentic Modernization | Legacy analysis, architecture discovery, incremental migration | U | U | U | — |
+| 7.12 | Enterprise Human Governance | Ownership, approval boundaries, responsibility | U | U | U | — |
+| 7.13 | Platform Extensibility | Reusable capabilities, connectors, templates, integrations | U | U | U | — |
+| 7.14 | Enterprise Deployment | Infrastructure, CI/CD, environments, configuration | U | S | U | #20 production configuration; deployment unverified |
+| 7.15 | Business Value Evaluation | Productivity, quality, cost, risk, outcomes | U | U | U | — |
+| 7.16 | Enterprise Capstone | Complete autonomous-assisted engineering workflow | U | U | U | — |
+
+**Relay deliverable:** Requirements-to-reviewed, tested and human-approved engineering outcomes.
+
+**Mastery gate:** Architect, implement and operate an end-to-end governed solution with measurable business value.
+
+
+## 5. Mastery gates
 
 - L0: independently build, test, containerize and operate a backend; identify diagnostic gaps.
 - L1: build an LLM application directly against model APIs; explain inference, tokens, parameters, structured outputs and trade-offs.
@@ -84,7 +284,7 @@ Refresh this overview whenever capability statuses change.
 
 For every gate: Explain → Reason → Implement → Debug → Design → Operate → Transfer. Record evidence before marking mastery V.
 
-## 5. Next actions (proposed priority)
+## 6. Next actions (proposed priority)
 
 - [ ] Verify runtime source, MAF/MAFI versions, branch and existing tests; reconcile baseline.
 - [ ] Resume Day 4 external systems integration; assess L1/L2 knowledge and close critical gaps, including MCP response limits.
@@ -92,7 +292,7 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - [ ] Integrate the context pipeline into Relay's MAF runtime with traces, authorization and baseline evals.
 - [ ] Complete independent L3 assessment and record evidence; then expand to multi-agent execution.
 
-## 6. Evidence and source references
+## 7. Evidence and source references
 
 - [#18 Native tools and agent team planning](https://github.com/agent-crafts/Relay/pull/18)
 - [#28 Agent Studio tool management](https://github.com/agent-crafts/Relay/pull/28)
@@ -105,11 +305,13 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; Relay is the current implementation repository per project instructions.
 - Previous session observations: context engineering learning and MCP import/execution debugging; not independently reverified.
 
-## 7. Living update protocol
+## 8. Living update protocol
 
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected capability row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
-## 8. Change log
+## 9. Change log
+
+- 2026-12-09: Expanded the seven agentic domains into 97 modules with learning topics, separate K/E/M statuses, outcomes and mastery gates; preserved the parent capability baseline.
 
 - 2026-12-09: Added All / Started / Remaining overview derived from capability statuses; no assessment status changed.
 
