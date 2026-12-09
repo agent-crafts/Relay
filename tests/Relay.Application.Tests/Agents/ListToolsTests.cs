@@ -37,6 +37,17 @@ public class ListToolsTests
         public async Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default) =>
             (await ListAllowedNamesAsync(agentId, userId, ToolType.Native, token)).Count == 0
                 ? [] : [new(tool.Id, tool.Name, tool.Description, tool.Type)];
+        public async Task<bool> IsAuthorizedAsync(AuthorizedTool candidate, Guid agentId, Guid userId, CancellationToken token = default) =>
+            (await ListAuthorizedAsync(agentId, userId, token)).Contains(candidate);
+
+        public Task<IReadOnlyList<Tool>> ListFilteredAsync(ToolType type, Guid? serverId, CancellationToken token)
+        {
+            if (type == ToolType.Mcp)
+                throw new NotSupportedException("MCP server filtering requires a repository implementation.");
+
+            return Task.FromResult<IReadOnlyList<Tool>>(tool.Type == type ? [tool] : []);
+        }
+
         public Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, Guid userId, ToolType type, CancellationToken token = default) =>
             Task.FromResult<IReadOnlyList<string>>(tool.Type == type && tool.Status == ToolStatus.Active
                 && tool.DeletedAtUtc is null && tool.IsAllowed(agentId) && userId != Guid.Empty && tool.UserPermissions.Any(p => p.Role == UserRole.Owner) ? [tool.Name] : []);
