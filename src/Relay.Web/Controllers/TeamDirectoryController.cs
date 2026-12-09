@@ -32,7 +32,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
         {
             var member = result.Members.SingleOrDefault(m => m.Id == memberId);
             if (member is null) return NotFound();
-            form = new TeamMemberForm { Name = member.Name, Icon = member.Icon, JobTitle = member.JobTitle,
+            form = new TeamMemberForm { Name = member.Name, Icon = member.Icon,
                 AgentId = member.AgentId, DepartmentId = member.DepartmentId, ReportsToId = member.ReportsToId,
                 Description = member.Description, AdditionalInstructions = await directory.GetAdditionalInstructionsAsync(memberId, token) };
         }
@@ -56,7 +56,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     [Authorize(Policy = RelayAuthentication.TeamDirectoryPolicy)]
     public Task<IActionResult> Create([FromForm] TeamMemberForm form,
         [FromServices] CreateTeamMemberHandler handler, CancellationToken token) =>
-        SaveAsync(null, form, () => handler.HandleAsync(new(form.Name, form.Icon, form.JobTitle,
+        SaveAsync(null, form, () => handler.HandleAsync(new(form.Name, form.Icon,
             form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]
@@ -64,7 +64,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
     public Task<IActionResult> Edit(Guid id, [FromForm] TeamMemberForm form,
         [FromServices] UpdateTeamMemberHandler handler, CancellationToken token) =>
         id == Guid.Empty ? Task.FromResult<IActionResult>(BadRequest()) :
-            SaveAsync(id, form, () => handler.HandleAsync(new(id, form.Name, form.Icon, form.JobTitle,
+            SaveAsync(id, form, () => handler.HandleAsync(new(id, form.Name, form.Icon,
                 form.AgentId, form.DepartmentId, form.ReportsToId, form.Description, form.AdditionalInstructions), token), token);
 
     [HttpPost]

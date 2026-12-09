@@ -18,7 +18,6 @@ internal sealed class TeamMemberConfiguration : BaseEntityConfiguration<TeamMemb
         builder.HasKey(a => a.Id).HasName("pk_team_members");
         builder.Property(a => a.Name).HasColumnName("name").HasMaxLength(TeamMember.NameLimit).IsRequired();
         builder.Property(a => a.Icon).HasColumnName("icon").HasMaxLength(TeamMember.IconLimit).IsRequired();
-        builder.Property(a => a.JobTitle).HasColumnName("job_title").HasMaxLength(TeamMember.JobTitleLimit).IsRequired();
         builder.Property(a => a.Description).HasColumnName("description").HasMaxLength(TeamMember.DescriptionLimit);
         builder.Property(a => a.AdditionalInstructions).HasColumnName("additional_instructions").HasMaxLength(TeamMember.AdditionalInstructionsLimit);
         builder.Property(a => a.ProjectId).HasColumnName("project_id");

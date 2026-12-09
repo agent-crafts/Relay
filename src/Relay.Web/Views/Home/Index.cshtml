@@ -74,10 +74,10 @@
                         <div class="office-desks">
                             @foreach (var person in room.People)
                             {
-                                <button type="button" class="office-person" data-office-person data-name="@person.Name" data-role="@person.JobTitle" data-department="@room.Name" data-status="@person.Status" data-task="Execution not connected" aria-haspopup="dialog" aria-controls="office-person-dialog">
+                                <button type="button" class="office-person" data-office-person data-name="@person.Name" data-role="@person.AgentName" data-department="@room.Name" data-status="@person.Status" data-task="Execution not connected" aria-haspopup="dialog" aria-controls="office-person-dialog">
                                     <span class="office-desk" aria-hidden="true"><span class="office-monitor"></span><span class="office-keyboard"></span><span class="office-mug"></span></span>
                                     <span class="office-seat"><img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="48" height="48" /><span class="office-led office-led--@person.Status.ToString().ToLowerInvariant()" aria-hidden="true"></span></span>
-                                    <strong>@person.Name</strong><small>@person.JobTitle</small><span class="office-person-status">@person.Status</span>
+                                    <strong>@person.Name</strong><small>@person.AgentName</small><span class="office-person-status">@person.Status</span>
                                 </button>
                             }
                         </div>
@@ -116,7 +116,7 @@
                         <img src="@Url.Content("~/images/avatars/" + person.Icon + ".svg")" alt="" width="52" height="52" loading="lazy" />
                         <div class="office-summary-identity">
                             <h4>@person.Name</h4>
-                            <small>@person.JobTitle</small>
+                            <small>@person.AgentName</small>
                             <span class="office-summary-department">@(department?.Name ?? "Unassigned department")</span>
                         </div>
                         <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>

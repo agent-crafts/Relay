@@ -324,12 +324,6 @@ namespace Relay.Infrastructure.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("icon");
 
-                    b.Property<string>("JobTitle")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("job_title");
-
                     b.Property<string>("Description")
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)")

@@ -75,3 +75,15 @@ const projectSelector = document.getElementById('sidebar-project');
 projectSelector?.addEventListener('change', () => {
     if (projectSelector.value) projectSelector.form.requestSubmit();
 });
+
+// Keep all navigation items inset when navigation does not need scrolling.
+const sidebarNavigation = sidebar.querySelector(".sidebar-navigation");
+if (sidebarNavigation) {
+    const syncNavigationOverflow = () => {
+        sidebarNavigation.classList.toggle("has-overflow", sidebarNavigation.scrollHeight > sidebarNavigation.clientHeight);
+    };
+    const navigationObserver = new ResizeObserver(syncNavigationOverflow);
+    navigationObserver.observe(sidebarNavigation);
+    sidebarNavigation.querySelectorAll("nav").forEach(nav => navigationObserver.observe(nav));
+    syncNavigationOverflow();
+}
