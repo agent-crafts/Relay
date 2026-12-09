@@ -5,6 +5,7 @@
     var statusAction = Model.IsEnabled ? "Disable" : "Enable";
     var tabs = new[] { "Overview", "Tools", "Configuration" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
+    if (ViewData["ShowDiscovery"] is true) selected = "Tools";
     var tools = (IReadOnlyList<Relay.Domain.Entities.McpTool>)ViewData["RemoteTools"]!;
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="server-heading">
@@ -86,21 +87,72 @@
     else if (selected == "Tools")
     {
         <section class="panel studio-profile-panel">
-            <h2>Imported tools (@tools.Count)</h2>
-            @if (tools.Count == 0) { <p>No tools imported.</p> }
-            <ul class="studio-card-grid" role="list">
+            <div class="studio-profile-panel-heading">
+                <div><h2>Tools</h2><p class="studio-card-role">@tools.Count imported</p></div>
+                <form asp-action="DiscoverTools" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                    <button class="btn primary" type="submit">Sync / Add tools</button>
+                </form>
+            </div>
+            @if (TempData["McpToolsNotice"] is string notice) { <p role="status">@notice</p> }
+            @if (ViewData["DiscoveryError"] is string error) { <p role="alert">@error</p> }
+            @if (ViewData["DiscoveredTools"] is IReadOnlyList<Relay.Agentic.Abstractions.Tools.Mcp.McpToolDescriptor> discovered)
+            {
+                <section class="panel studio-profile-panel">
+                    <h2>Discovered tools (@discovered.Count)</h2>
+                    <form class="studio-form" asp-action="AddTools" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                        @foreach (var item in discovered)
+                        {
+                            var imported = tools.Any(t => t.RemoteName == item.Name);
+                            <label class="tool-permission-option">
+                                <input type="checkbox" name="selected" value="@item.Name" checked="@imported" disabled="@imported" />
+                                <span>@item.Name — @(imported ? "Imported" : "Available")</span>
+                            </label>
+                        }
+                        @foreach (var missing in tools.Where(t => !discovered.Any(d => d.Name == t.RemoteName)))
+                        {
+                            <p>@missing.RemoteName — Unavailable remotely</p>
+                        }
+                        <div class="studio-footer">
+                            <a class="btn" asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="tools">Cancel</a>
+                            <button class="btn primary" type="submit">Import selected</button>
+                        </div>
+                    </form>
+                </section>
+            }
+            @if (tools.Count == 0) { <p>No tools imported. Discover available tools to get started.</p> }
+            <ul class="studio-card-grid mcp-server-grid" role="list">
                 @foreach (var tool in tools)
                 {
-                    <li class="panel studio-agent-card">
+                    <li class="panel studio-agent-card mcp-server-card">
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div><h3><a asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">@tool.RemoteName</a></h3><p class="studio-card-role">MCP Tool</p></div>
                         </div>
-                        <div class="studio-card-footer"><div class="studio-card-actions"><a class="btn" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">View tool</a></div></div>
+                        <div class="studio-card-footer"><div class="studio-card-actions">
+                            <a class="btn" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">View tool</a>
+                            <button type="button" class="btn studio-danger-link" data-mcp-dialog-open aria-controls="remove-@tool.ToolId" aria-haspopup="dialog">Remove</button>
+                        </div></div>
                     </li>
                 }
             </ul>
-            <a class="btn" asp-controller="Tools" asp-action="Index" asp-route-type="Mcp" asp-route-serverId="@Model.Id">Open tool catalog</a>
+            @foreach (var tool in tools)
+            {
+                <dialog id="remove-@tool.ToolId" class="studio-profile-dialog" aria-labelledby="remove-title-@tool.ToolId">
+                    <form class="studio-form" asp-action="RemoveTool" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                        <input type="hidden" name="toolId" value="@tool.ToolId" />
+                        <div class="studio-dialog-heading"><h2 id="remove-title-@tool.ToolId">Remove @tool.RemoteName?</h2></div>
+                        <div class="studio-delete-message"><p>This removes the local registration and prevents execution. Re-importing creates a new disabled tool without permissions.</p></div>
+                        <div class="studio-field studio-confirmation-field">
+                            <label for="confirm-@tool.ToolId">Type the exact tool name to confirm</label>
+                            <input id="confirm-@tool.ToolId" name="confirmationName" required autocomplete="off" spellcheck="false" data-expected-name="@tool.RemoteName" />
+                        </div>
+                        <div class="studio-footer">
+                            <button type="button" class="btn" data-mcp-dialog-close>Cancel</button>
+                            <button type="submit" class="btn studio-danger" disabled>Confirm removal</button>
+                        </div>
+                    </form>
+                </dialog>
+            }
         </section>
     }
     else
