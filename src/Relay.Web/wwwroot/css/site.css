@@ -1122,10 +1122,10 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 
 /* Slightly larger sidebar navigation items; keep mobile bottom navigation unchanged. */
 #sidebar .sidebar-navigation nav > :is(a, span[role="link"]) {
-    font-size: 14px;
-    padding-block: 8px;
+    font-size: 13px;
+    padding-block: 7px;
 }
 #sidebar .sidebar-navigation nav > :is(a, span[role="link"]) svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
 }
