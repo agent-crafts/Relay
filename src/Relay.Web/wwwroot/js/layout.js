@@ -76,7 +76,7 @@ projectSelector?.addEventListener('change', () => {
     if (projectSelector.value) projectSelector.form.requestSubmit();
 });
 
-// Keep the active highlight inset when navigation does not need scrolling.
+// Keep all navigation items inset when navigation does not need scrolling.
 const sidebarNavigation = sidebar.querySelector(".sidebar-navigation");
 if (sidebarNavigation) {
     const syncNavigationOverflow = () => {

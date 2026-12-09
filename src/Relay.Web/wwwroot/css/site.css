@@ -1014,7 +1014,6 @@ button:disabled {
   :root { --sidebar-width: clamp(210px, calc(16vw + 10px), 230px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
-  #sidebar > .brand { font-size: 24px; }
   header { height: 56px; padding-inline: clamp(14px, 2vw, 32px); }
   main { padding: 16px clamp(12px, 1.7vw, 26px) 24px; }
   .intro { margin-bottom: 16px; }
@@ -1120,16 +1119,21 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     overscroll-behavior-y: contain;
 }
 
-/* Slightly larger sidebar navigation items; keep mobile bottom navigation unchanged. */
+/* Sidebar sizing is owned here, not by Razor utility classes. */
+#sidebar > .brand { font-size: 23px; gap: 8px; }
+#sidebar > .brand .mark { height: 31px; }
+#sidebar > .brand .mark i { width: 5px; height: 15px; }
+#sidebar > .brand .mark i:nth-child(2) { height: 25px; }
+#sidebar > .brand .mark i:last-child { height: 19px; }
 #sidebar .sidebar-navigation nav > :is(a, span[role="link"]) {
     font-size: 13px;
-    padding-block: 7px;
+    padding: 7px 10px;
 }
 #sidebar .sidebar-navigation nav > :is(a, span[role="link"]) svg {
     width: 17px;
     height: 17px;
 }
 
-#sidebar .sidebar-navigation:not(.has-overflow) nav > :is(a, span[role="link"]) {
-    margin-right: 3px;
+#sidebar > .sidebar-navigation:not(.has-overflow) {
+    padding-right: 9px;
 }
