@@ -10,23 +10,23 @@
             <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
             <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
         </div>
-        <nav class="tool-profile-tabs" aria-label="Server navigation"><a asp-action="Index">MCP Servers</a><a asp-action="Profile" asp-route-id="@Model.Id" aria-current="page">Overview</a><a href="#imported-tools">Tools (@tools.Count)</a></nav>
+        <nav class="tool-profile-tabs" aria-label="Server navigation"><a asp-action="Index">MCP Servers</a><a asp-action="Profile" asp-route-id="@Model.Id" aria-current="page">Overview</a><a asp-controller="Tools" asp-action="Index" asp-route-type="Mcp" asp-route-serverId="@Model.Id">Tools (@tools.Count)</a><a href="#server-configuration">Configuration</a></nav>
     </div>
     @if (TempData["McpNotice"] is string notice) { <div class="panel studio-profile-panel" role="status">@notice</div> }
     <div class="studio-profile-grid tool-overview-grid">
         <div class="studio-profile-stack">
-            <section class="panel studio-profile-panel"><h2>Connection information</h2><dl class="studio-metadata"><div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div><div><dt>Transport</dt><dd>Streamable HTTP</dd></div><div><dt>Authentication</dt><dd>None</dd></div><div><dt>Imported tools</dt><dd>@tools.Count</dd></div></dl></section>
+            <section class="panel studio-profile-panel" id="server-configuration"><h2>Connection information</h2><dl class="studio-metadata"><div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div><div><dt>Transport</dt><dd>Streamable HTTP</dd></div><div><dt>Authentication</dt><dd>None</dd></div><div><dt>Imported tools</dt><dd>@tools.Count</dd></div></dl></section>
             <section class="panel studio-profile-panel" id="imported-tools"><h2>Imported tools</h2>
                 @if (tools.Count == 0) { <p>No tools imported.</p> }
                 <ul class="project-member-list" role="list">
                     @foreach (var tool in tools) { <li class="project-member-row"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span><strong>@tool.RemoteName</strong></li> }
                 </ul>
-                <a class="btn" asp-controller="Tools" asp-action="Index">Open tool catalog</a>
+                <a class="btn" asp-controller="Tools" asp-action="Index" asp-route-type="Mcp" asp-route-serverId="@Model.Id">Open tool catalog</a>
             </section>
         </div>
         <div class="studio-profile-stack">
             <section class="panel studio-profile-panel"><h2>Connection test</h2><p class="studio-profile-description">Discover tools from the remote server to verify connectivity.</p><form asp-action="Test" asp-route-id="@Model.Id" method="post" data-mcp-submit><button class="btn primary" type="submit">Test connection</button></form></section>
-            <section class="panel studio-profile-panel"><h2>Manage server</h2><p class="studio-profile-description">Change the server's configured availability. Individual tool permissions are managed in the tool catalog.</p><form asp-action="Status" asp-route-id="@Model.Id" method="post" data-mcp-submit><input type="hidden" name="enabled" value="@((!Model.IsEnabled).ToString().ToLowerInvariant())" /><button class="btn" type="submit">@(Model.IsEnabled ? "Disable" : "Enable") server</button></form></section>
+            <section class="panel studio-profile-panel"><h2>Manage server</h2><p class="studio-profile-description">Disabling this server prevents its tools from being available to agents. Individual assignments and role permissions are retained.</p><form asp-action="Status" asp-route-id="@Model.Id" method="post" data-mcp-submit><input type="hidden" name="enabled" value="@((!Model.IsEnabled).ToString().ToLowerInvariant())" /><button class="btn" type="submit">@(Model.IsEnabled ? "Disable" : "Enable") server</button></form></section>
         </div>
     </div>
 </section>

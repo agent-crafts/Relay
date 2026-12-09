@@ -9,13 +9,13 @@
             </div>
             <a class="btn primary" asp-action="Connect">+ Connect MCP Server</a>
         </div>
-        <nav class="tool-profile-tabs" aria-label="Tool catalog sections"><a asp-controller="Tools" asp-action="Index">All Tools</a><a asp-controller="McpServers" asp-action="Index" aria-current="page">MCP Servers</a></nav>
+        <partial name="_ToolCatalogTabs" model='"McpServers"' />
     </div>
     @if (Model.Count == 0)
     {
         <div class="panel studio-empty">
             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-            <h2>No MCP servers connected</h2>
+            <h2>No MCP servers registered</h2>
             <p>Connect a trusted server to discover and import its tools.</p>
             <a class="btn primary" asp-action="Connect">Connect MCP Server</a>
         </div>
@@ -23,7 +23,7 @@
     else
     {
         <section class="studio-roster" aria-labelledby="server-list-heading">
-            <div class="studio-group-heading"><h2 id="server-list-heading">Connected servers</h2><span>@Model.Count registered</span></div>
+            <div class="studio-group-heading"><h2 id="server-list-heading">Registered servers</h2><span>@Model.Count registered</span></div>
             <ul class="studio-card-grid" role="list">
                 @foreach (var server in Model)
                 {
@@ -33,7 +33,7 @@
                             <div><h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3><p class="studio-card-role">Streamable HTTP · Anonymous</p></div>
                         </div>
                         <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
-                        <div class="studio-card-footer"><span class="studio-model-badge">MCP</span><div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a></div></div>
+                        <div class="studio-card-footer"><span class="studio-model-badge">MCP</span><div class="studio-card-actions"><a class="btn" asp-controller="Tools" asp-action="Index" asp-route-type="Mcp" asp-route-serverId="@server.Id">View tools</a><a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a></div></div>
                     </li>
                 }
             </ul>

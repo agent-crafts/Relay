@@ -12,11 +12,12 @@
                 <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                 <div>
                     <h1 id="tools-heading" class="m-0 text-[18px] tracking-tight">Tools</h1>
-                    <p class="studio-roster-description">Manage Relay OS tools.</p>
+                    <p class="studio-roster-description">Manage Relay OS tools and connections.</p>
                 </div>
             </div>
             <button type="button" class="btn primary studio-add-agent studio-icon-button" aria-label="Add tool" title="Add tool" aria-haspopup="dialog" aria-controls="add-tool-dialog" data-add-tool>@await Html.PartialAsync("_SidebarIcon", "plus")</button>
         </div>
+        <partial name="_ToolCatalogTabs" model='"Tools"' />
     </div>
     <partial name="_AddToolDialog" />
     @if (TempData["ToolNotice"] is string notice)
@@ -42,6 +43,10 @@
                                 <option value="@server.Id" selected="@(selected?.Id == server.Id)">@server.Name</option>
                             }
                         </select>
+                    }
+                    @if (selected is not null)
+                    {
+                        <a class="btn" asp-controller="McpServers" asp-action="Profile" asp-route-id="@selected.Id">View server</a>
                     }
                     <noscript><button class="btn" type="submit">Apply</button></noscript>
                 </form>

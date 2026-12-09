@@ -1,0 +1,5 @@
+@model string
+<nav class="tool-profile-tabs" aria-label="Tool catalog sections">
+    <a asp-controller="Tools" asp-action="Index" aria-current="@(Model == "Tools" ? "page" : null)">All Tools</a>
+    <a asp-controller="McpServers" asp-action="Index" aria-current="@(Model == "McpServers" ? "page" : null)">MCP Servers</a>
+</nav>
