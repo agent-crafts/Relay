@@ -124,18 +124,19 @@
                 </section>
             }
             @if (tools.Count == 0) { <p>No tools imported. Discover available tools to get started.</p> }
-            <ul class="studio-card-grid mcp-server-grid" role="list">
+            <ul class="mcp-tool-list" role="list">
                 @foreach (var tool in tools)
                 {
-                    <li class="panel studio-agent-card mcp-server-card">
-                        <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
-                            <div><h3><a asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">@tool.RemoteName</a></h3><p class="studio-card-role">MCP Tool</p></div>
+                    <li class="panel mcp-tool-row">
+                        <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                        <div class="mcp-tool-identity">
+                            <h3><a asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">@tool.RemoteName</a></h3>
+                            <p class="studio-card-role">MCP Tool</p>
                         </div>
-                        <div class="studio-card-footer"><div class="studio-card-actions">
+                        <div class="mcp-tool-actions">
                             <a class="btn" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">View tool</a>
                             <button type="button" class="btn studio-danger-link" data-mcp-dialog-open aria-controls="remove-@tool.ToolId" aria-haspopup="dialog">Remove</button>
-                        </div></div>
+                        </div>
                     </li>
                 }
             </ul>
