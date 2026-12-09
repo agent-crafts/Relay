@@ -74,11 +74,17 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     {
         var server = await catalog.GetAsync(id, token);
         if (server is null) return NotFound();
-        try { TempData["McpNotice"] = $"Connection succeeded. {(await catalog.DiscoverAsync(server.Endpoint, token)).Count} tools discovered."; }
+        try
+        {
+            var discovered = await catalog.DiscoverAsync(server.Endpoint, token);
+            TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
+            TempData["McpNoticeSuccess"] = true;
+        }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP connection test failed: {ErrorType}", ex.GetType().Name);
-            TempData["McpNotice"] = "Connection test failed.";
+            TempData["McpNotice"] = "Check the server endpoint and connectivity, then try again.";
+            TempData["McpNoticeSuccess"] = false;
         }
         return RedirectToAction(nameof(Profile), new { id });
     }
