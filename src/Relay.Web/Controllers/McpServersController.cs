@@ -65,9 +65,15 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     }
 
     [HttpPost("{id:guid}/status"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Status(Guid id, bool enabled, CancellationToken token) =>
-        ModelState.IsValid && await catalog.SetEnabledAsync(id, enabled, token)
+    public async Task<IActionResult> Status(Guid id, bool enabled, string confirmationName, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        var server = await catalog.GetAsync(id, token);
+        if (server is null) return NotFound();
+        if (!string.Equals(server.Name, confirmationName, StringComparison.Ordinal)) return BadRequest();
+        return await catalog.SetEnabledAsync(id, enabled, token)
             ? RedirectToAction(nameof(Profile), new { id }) : BadRequest();
+    }
 
     [HttpPost("{id:guid}/test"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Test(Guid id, CancellationToken token)
