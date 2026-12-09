@@ -2,7 +2,7 @@
 
 [Theory](README.md) · [Progress tracker](../outline.md)
 
-**Status:** In progress; offline lab merged, live tool integration pending
+**Status:** Offline lab merged; Native/Public MCP implementation authored in draft PR #31; final verification pending
 
 ## Summary
 
@@ -56,7 +56,7 @@ Expected: function metadata and JSON schema, zero calls after creation, result 4
 
 ## Lab 02 — Agent Team Planning
 
-**Status:** Approved business direction; implementation pending.
+**Status:** Team-list capability implemented in PR #31; live verification pending. The incremental notes below are historical design milestones, not current runtime policy.
 
 An engineering manager asks Atlas to recommend a work plan using the actual agents configured in Relay. Native functions expose existing application capabilities; GitHub MCP integration will follow separately.
 
@@ -102,3 +102,44 @@ The existing OwnerPolicy protects the HTTP entry point. After existing agent eli
 The Playground role policy is expressed as a private role-to-tool-name allowlist. Roles absent from the map receive no tools; names are matched ordinally. This refactoring preserves the approved policy and existing regression tests.
 
 ToolPermissions centralizes the current Owner Playground role allowlist in Tools/Native. The handler queries the policy rather than owning the map. Other execution contexts must explicitly establish their own authorization before exposing tools.
+
+
+## Lab 03 — Unified Native and Public MCP integration
+
+**Baseline:** [PR #31](https://github.com/agent-crafts/Relay/pull/31), commit `31b28b0`. Use the feature branch for the following exercises. Do not treat these expected outcomes as observed results.
+
+```mermaid
+flowchart TD
+ A[Build and migrate test database] --> B[Register native tool]
+ B --> C[Discover public MCP server]
+ C --> D[Import selected tools]
+ D --> E[Enable and assign permissions]
+ E --> F[Run Playground]
+ F --> G[Capture evidence]
+ G --> H[Revoke access and repeat]
+```
+
+| Exercise | Expected outcome | Evidence to capture |
+|---|---|---|
+| Native registration | Generated schema and disabled catalog entry | Catalog and schema screenshot |
+| Native execution | Configured engineering team projection | Actual Playground result |
+| Public MCP discovery | Remote names, descriptions and schemas | Discovery result |
+| Import selected tools | Server and tool association persisted | Catalog and database evidence |
+| Additional import / delete / reimport | No duplicate active mapping; new import disabled | Before/after records |
+| Schema viewer | Dark default, Light switch, exact JSON copy | Browser evidence |
+| Runtime execution | Authorized remote tool result | Actual Playground output |
+| Mixed tool run | Both native and MCP functions available | Observed invocation evidence |
+| Denied permissions | Disabled or unauthorized tool cannot execute | Negative test evidence |
+| Invalid network destination | Private or loopback destination rejected | Security test result |
+| Timeout and budget | Two-minute cooperative deadline and ten-call budget enforced | Test output |
+| Schema drift | Compare stored schema with live definition | Document differences and impact |
+
+### Authorization exercise
+
+The historical architect-role allowlist in Lab 02 is superseded by explicit tool assignments and user-role permissions in PR #31. Verify an active user, permitted role, assigned agent, enabled nondeleted tool and enabled MCP server. Revoke each independently and confirm that invocation is denied.
+
+### Evidence and mastery
+
+Record commit SHA, environment, prompt, expected result, actual result and pass/fail for each exercise. Run build/tests and migrations on a disposable database before live tests. Explain why discovery is not authorization, why the MCP client is scoped to a run, and why a stored schema can differ from the runtime schema. Do not mark mastery until the assessment is performed.
+
+GitHub issue #11 remains a future authenticated integration exercise. OAuth, PATs, private networks, STDIO, standalone Try Now and execution history are not part of this public MCP lab.
