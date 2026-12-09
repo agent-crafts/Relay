@@ -33,6 +33,15 @@ public sealed class Tool : Base
     public static Tool Create(string name, string displayName, string description, ToolType type, string? inputSchema = null)
         => new(name, displayName, description, type, inputSchema);
 
+    public void Rename(string displayName)
+    {
+        if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
+        var validated = Agent.ValidateText(displayName, DisplayNameLimit, nameof(displayName));
+        if (DisplayName == validated) return;
+        DisplayName = validated;
+        MarkUpdated();
+    }
+
     public void SetInputSchema(string inputSchema)
     {
         if (DeletedAtUtc is not null) throw new InvalidOperationException("Tool is deleted.");
