@@ -4,6 +4,7 @@ using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
+using Relay.Agentic.Tools.Native;
 
 namespace Relay.Agentic.Tools;
 
@@ -52,8 +53,7 @@ internal static class ToolResolver
             AIFunction function;
             if (definition is NativeToolDefinition native)
             {
-                function = AIFunctionFactory.Create(native.Handler,
-                    name: native.Name, description: native.Description);
+                function = NativeToolFactory.Create(native);
             }
             else
             {

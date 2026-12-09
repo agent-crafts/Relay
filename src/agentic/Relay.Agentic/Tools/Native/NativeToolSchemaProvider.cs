@@ -1,11 +1,10 @@
-using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Tools.Native;
 
-namespace Relay.Agentic.Tools;
+namespace Relay.Agentic.Tools.Native;
 
 internal sealed class NativeToolSchemaProvider : INativeToolSchemaProvider
 {
     public string GetInputSchema(NativeToolDefinition definition) =>
-        AIFunctionFactory.Create(definition.Handler, name: definition.Name, description: definition.Description)
+        NativeToolFactory.Create(definition)
             .JsonSchema.GetRawText();
 }
