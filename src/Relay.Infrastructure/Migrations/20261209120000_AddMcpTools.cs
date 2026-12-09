@@ -6,6 +6,10 @@ public partial class AddMcpTools : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.DropIndex("ux_tools_name", "tools");
+        migrationBuilder.DropColumn("normalized_name", "tools");
+        migrationBuilder.CreateIndex("ux_tools_native_name", "tools", "name", unique: true, filter: "type = 0");
+
         migrationBuilder.AddColumn<string>("input_schema", "tools", type: "jsonb", nullable: true);
         migrationBuilder.AddCheckConstraint("ck_tools_mcp_schema", "tools", "type <> 1 OR input_schema IS NOT NULL");
 
@@ -54,5 +58,13 @@ public partial class AddMcpTools : Migration
         migrationBuilder.DropTable("mcp_servers");
         migrationBuilder.DropCheckConstraint("ck_tools_mcp_schema", "tools");
         migrationBuilder.DropColumn("input_schema", "tools");
+
+        migrationBuilder.DropIndex("ux_tools_native_name", "tools");
+        migrationBuilder.Sql("""
+            UPDATE tools SET name = 'mcp_' || replace(id::text, '-', '') WHERE type = 1;
+            """);
+        migrationBuilder.AddColumn<string>("normalized_name", "tools", type: "text", nullable: true,
+            computedColumnSql: "lower(name)", stored: true);
+        migrationBuilder.CreateIndex("ux_tools_name", "tools", "normalized_name", unique: true);
     }
 }
