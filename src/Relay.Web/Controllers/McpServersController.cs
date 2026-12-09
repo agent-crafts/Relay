@@ -26,7 +26,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
-            ViewData["Error"] = "Discovery failed. Check the configured trusted endpoint and server availability.";
+            ViewData["Error"] = "Discovery failed. Check that the server is reachable over public HTTPS (port 443) and supports Streamable HTTP.";
             return dialog ? PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml") : View("Connect");
         }
     }

@@ -7,8 +7,12 @@ namespace Relay.Agentic.Tests.Runtime;
 
 public sealed class McpRuntimeTests
 {
-    [Fact]
-    public async Task Discovery_UnconfiguredEndpoint_IsDenied()
+    [Theory]
+    [InlineData("https://10.0.0.1/mcp")]
+    [InlineData("https://169.254.169.254/mcp")]
+    [InlineData("https://[fc00::1]/mcp")]
+    [InlineData("https://[::ffff:192.168.1.1]/mcp")]
+    public async Task Discovery_PrivateEndpoint_IsDenied(string endpoint)
     {
         var services = new ServiceCollection();
         services.AddAgenticAI(options => options.UseOpenAI(null));
@@ -16,7 +20,7 @@ public sealed class McpRuntimeTests
         using var scope = provider.CreateScope();
         var discovery = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            discovery.DiscoverAsync(new Uri("https://example.invalid/mcp")));
+            discovery.DiscoverAsync(new Uri(endpoint)));
     }
 
     [Theory]
