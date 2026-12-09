@@ -81,7 +81,7 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
     letter-spacing: -1.8px;
     margin: 0 8px 8px
@@ -114,23 +114,23 @@ select:focus-visible {
     gap: 3px;
     align-items: center;
     transform: skew(-18deg);
-    height: 35px;
+    height: 33px;
     margin-right: 3px
 }
 
 .mark i {
     width: 6px;
-    height: 17px;
+    height: 16px;
     background: var(--lime);
     border-radius: 1px
 }
 
 .mark i:nth-child(2) {
-    height: 28px
+    height: 26px
 }
 
 .mark i:last-child {
-    height: 21px
+    height: 20px
 }
 
 .workspace,
@@ -1014,7 +1014,7 @@ button:disabled {
   :root { --sidebar-width: clamp(210px, calc(16vw + 10px), 230px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
-  .brand { font-size: 27px; }
+  .brand { font-size: 25px; }
   header { height: 56px; padding-inline: clamp(14px, 2vw, 32px); }
   main { padding: 16px clamp(12px, 1.7vw, 26px) 24px; }
   .intro { margin-bottom: 16px; }
