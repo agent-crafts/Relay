@@ -86,13 +86,15 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         if (!ModelState.IsValid) return BadRequest();
         try
         {
-            TempData["McpToolsNotice"] = await catalog.AddServerToolsAsync(id, selected ?? [], token)
-                ? "Tools imported." : "Import failed. Discover again and retry.";
+            var imported = await catalog.AddServerToolsAsync(id, selected ?? [], token);
+            TempData["McpToolsNoticeSuccess"] = imported;
+            TempData["McpToolsNotice"] = imported ? "The selected tools have been added to this server." : "Discover again and retry.";
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP tool import failed: {ErrorType}", ex.GetType().Name);
-            TempData["McpToolsNotice"] = "Import failed. Discover again and retry.";
+            TempData["McpToolsNoticeSuccess"] = false;
+            TempData["McpToolsNotice"] = "Discover again and retry.";
         }
         return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
     }
@@ -101,7 +103,9 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     public async Task<IActionResult> RemoveTool(Guid id, Guid toolId, string confirmationName, CancellationToken token)
     {
         if (!ModelState.IsValid || !await catalog.RemoveServerToolAsync(id, toolId, confirmationName, token)) return BadRequest();
-        TempData["McpToolsNotice"] = "Tool removed.";
+        TempData["McpToolsNoticeSuccess"] = true;
+        TempData["McpToolsNoticeTitle"] = "Tool removed successfully";
+        TempData["McpToolsNotice"] = "The tool has been removed from this server.";
         return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
     }
 
