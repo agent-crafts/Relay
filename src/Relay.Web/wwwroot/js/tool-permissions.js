@@ -1,4 +1,12 @@
 (() => {
+    const editDialog = document.getElementById('tool-edit-dialog');
+    const editOpener = document.querySelector('[data-tool-edit-open]');
+    if (editDialog && editOpener) {
+        const form = editDialog.querySelector('form');
+        editOpener.addEventListener('click', () => { form.reset(); editDialog.showModal(); });
+        editDialog.querySelector('[data-tool-edit-close]').addEventListener('click', () => editDialog.close());
+        editDialog.addEventListener('close', () => { form.reset(); editOpener.focus(); });
+    }
     for (const prefix of ['tool', 'user']) {
         const dialog = document.getElementById(prefix + '-permissions-dialog');
         const opener = document.querySelector('[data-' + prefix + '-permissions-open]');
