@@ -93,12 +93,16 @@ ON CONFLICT (id) DO UPDATE SET project_id = COALESCE(team_members.project_id, EX
 WHERE team_members.project_id IS NULL OR team_members.icon = 'agent-coder';
 
 -- Native tool catalog: Active=0, Native=0. Preserve existing catalog settings.
-INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc)
+INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc, input_schema)
 VALUES ('e5c726a3-83df-49f0-82c1-fd2f97a1b501', 'list_engineering_agents',
         'List Engineering Agents',
         'Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.',
-        0, 0, CURRENT_TIMESTAMP)
+        0, 0, CURRENT_TIMESTAMP, '{"type":"object","properties":{}}'::jsonb)
 ON CONFLICT DO NOTHING;
+
+-- Populate the known parameterless native tool snapshot without changing permissions or status.
+UPDATE tools SET input_schema = '{"type":"object","properties":{}}'::jsonb
+WHERE name = 'list_engineering_agents' AND type = 0 AND deleted_at_utc IS NULL AND input_schema IS NULL;
 
 -- Assign only synthetic demo architects; never grant access to real agents.
 INSERT INTO agent_tools (id, agent_id, tool_id, created_at_utc)

@@ -369,6 +369,36 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Relay.Domain.Entities.McpServer", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.Property<Guid?>("UpdatedBy").HasColumnType("uuid").HasColumnName("updated_by");
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("updated_at_utc");
+                    b.Property<string>("Name").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)").HasColumnName("name");
+                    b.Property<string>("Endpoint").IsRequired().HasMaxLength(2048).HasColumnType("character varying(2048)").HasColumnName("endpoint");
+                    b.Property<bool>("IsEnabled").HasColumnType("boolean").HasColumnName("is_enabled");
+                    b.HasKey("Id").HasName("pk_mcp_servers");
+                    b.ToTable("mcp_servers");
+                });
+
+            modelBuilder.Entity("Relay.Domain.Entities.McpTool", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
+                    b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
+                    b.Property<Guid?>("CreatedBy").HasColumnType("uuid").HasColumnName("created_by");
+                    b.Property<Guid?>("UpdatedBy").HasColumnType("uuid").HasColumnName("updated_by");
+                    b.Property<DateTimeOffset?>("UpdatedAtUtc").IsConcurrencyToken().HasColumnType("timestamp with time zone").HasColumnName("updated_at_utc");
+                    b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
+                    b.Property<Guid>("McpServerId").HasColumnType("uuid").HasColumnName("mcp_server_id");
+                    b.Property<string>("RemoteName").IsRequired().HasMaxLength(256).HasColumnType("character varying(256)").HasColumnName("remote_name");
+                    b.HasKey("Id").HasName("pk_mcp_tools");
+                    b.HasIndex("ToolId").IsUnique().HasDatabaseName("ux_mcp_tools_tool_id");
+                    b.HasIndex("McpServerId", "RemoteName").IsUnique().HasDatabaseName("ux_mcp_tools_server_remote_name");
+                    b.ToTable("mcp_tools");
+                });
+
             modelBuilder.Entity("Relay.Domain.Entities.Tool", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
@@ -380,6 +410,7 @@ namespace Relay.Infrastructure.Migrations
                     b.Property<string>("Name").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)").HasColumnName("name");
                     b.Property<string>("DisplayName").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)").HasColumnName("display_name");
                     b.Property<string>("Description").IsRequired().HasMaxLength(2000).HasColumnType("character varying(2000)").HasColumnName("description");
+                    b.Property<string>("InputSchema").HasColumnType("jsonb").HasColumnName("input_schema");
                     b.Property<int>("Type").HasColumnType("integer").HasColumnName("type");
                     b.Property<int>("Status").HasColumnType("integer").HasColumnName("status");
                     b.Property<string>("NormalizedName").ValueGeneratedOnAddOrUpdate().HasColumnType("text").HasColumnName("normalized_name").HasComputedColumnSql("lower(name)", true);
@@ -389,6 +420,7 @@ namespace Relay.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_tools_type", "type IN (0,1)");
                             t.HasCheckConstraint("ck_tools_status", "status IN (0,1)");
+                            t.HasCheckConstraint("ck_tools_mcp_schema", "type <> 1 OR input_schema IS NOT NULL");
                         });
                 });
 
@@ -520,6 +552,11 @@ namespace Relay.Infrastructure.Migrations
                     b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("UserPermissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                 });
             modelBuilder.Entity("Relay.Domain.Entities.Tool", b => { b.Navigation("Permissions"); b.Navigation("UserPermissions"); });
+            modelBuilder.Entity("Relay.Domain.Entities.McpTool", b =>
+                {
+                    b.HasOne("Relay.Domain.Entities.Tool", null).WithOne().HasForeignKey("Relay.Domain.Entities.McpTool", "ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("Relay.Domain.Entities.McpServer", null).WithMany().HasForeignKey("McpServerId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }
