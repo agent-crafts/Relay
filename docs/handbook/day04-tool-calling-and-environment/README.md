@@ -132,11 +132,30 @@ This diagram explains the structure of the system. The [Tool calling lifecycle](
 4. The resulting observation is returned to the model, which can revise its answer or request another action.
 
 ```mermaid
-flowchart LR
- A[Agent] --> T[Tools]
- T --> E[Environment]
- E -->|Evidence| A
+flowchart TD
+    A[Agent - reason and decide]
+    T[Authorized Tools]
+    subgraph E[Environment]
+        direction LR
+        R[Repositories]
+        D[Databases]
+        P[APIs]
+        C[CI/CD]
+    end
+    A -->|Action request| T
+    T -->|Interact| E
+    E -->|Feedback| T
+    T -->|Observation| A
+
+    classDef agent fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
+    classDef tool fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    classDef environment fill:#d1fae5,stroke:#059669,color:#065f46
+    class A agent
+    class T tool
+    class R,D,P,C environment
 ```
+
+The agent requests an action through authorized tools, receives observations from the environment and uses that feedback to decide what to do next. The environment systems shown are illustrative, not a list of all current Relay integrations.
 
 **Relay example:** Atlas can retrieve configured engineering agents from Relay's application data through a native tool. It can also use permitted public MCP capabilities. These are real integration boundaries; merely instructing Atlas to inspect GitHub does not give it authenticated repository access.
 
