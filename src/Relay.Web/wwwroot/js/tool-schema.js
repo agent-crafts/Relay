@@ -32,11 +32,8 @@
         for (const button of buttons)
             button.addEventListener('click', () => {
                 setTheme(button.dataset.schemaTheme);
-                try { localStorage.setItem('relay.schema.theme', button.dataset.schemaTheme); } catch {}
             });
-        let theme = 'light';
-        try { if (localStorage.getItem('relay.schema.theme') === 'dark') theme = 'dark'; } catch {}
-        setTheme(theme);
+        setTheme('dark');
         controls.hidden = false;
     }
     // Line numbers are visual only; copying always uses the original source.
