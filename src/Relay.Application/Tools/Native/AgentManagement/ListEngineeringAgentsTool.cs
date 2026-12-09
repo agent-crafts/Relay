@@ -7,7 +7,7 @@ internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : 
 {
     public const string ToolName = "list_engineering_agents";
 
-    public ToolDefinition GetDefinition() => new DelegateToolDefinition(
+    public ToolDefinition GetDefinition() => new ToolDefinition(
         Name: ToolName,
         Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
         Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);

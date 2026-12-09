@@ -19,12 +19,12 @@ public sealed class ToolDefinitionContractTests
     {
         var calls = 0;
         Func<string> handler = () => { calls++; return "team"; };
-        var definition = new DelegateToolDefinition("get_engineering_team", "Read team members", handler);
+        var definition = new ToolDefinition("get_engineering_team", "Read team members", handler);
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task",
             Tools: [definition]);
 
         Assert.Same(definition, Assert.Single(request.Tools!));
-        Assert.IsAssignableFrom<ToolDefinition>(definition);
+        Assert.IsAssignableFrom<AgentToolDefinition>(definition);
         Assert.Equal("get_engineering_team", definition.Name);
         Assert.Equal("Read team members", definition.Description);
         Assert.Same(handler, definition.Handler);

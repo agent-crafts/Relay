@@ -10,7 +10,7 @@ namespace Relay.Agentic.Tools;
 internal static class ToolResolver
 {
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
-        IReadOnlyList<ToolDefinition>? definitions, McpClientScope scope,
+        IReadOnlyList<AgentToolDefinition>? definitions, McpClientScope scope,
         CancellationToken cancellationToken, Action? beforeInvocation = null)
     {
         if (definitions is null || definitions.Count == 0)
@@ -25,12 +25,12 @@ internal static class ToolResolver
             if (definition.Name.Length > 64 || !definition.Name.All(c =>
                 char.IsAsciiLetterOrDigit(c) || c is '_' or '-'))
                 throw new ArgumentException("Invalid tool name.", nameof(definitions));
-            if (definition is DelegateToolDefinition && !names.Add(definition.Name))
+            if (definition is ToolDefinition && !names.Add(definition.Name))
                 throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
             switch (definition)
             {
-                case DelegateToolDefinition native:
+                case ToolDefinition native:
                     ArgumentNullException.ThrowIfNull(native.Handler);
                     break;
                 case McpToolDefinition mcp:
@@ -50,7 +50,7 @@ internal static class ToolResolver
         {
             cancellationToken.ThrowIfCancellationRequested();
             AIFunction function;
-            if (definition is DelegateToolDefinition native)
+            if (definition is ToolDefinition native)
             {
                 function = ToolFactory.Create(native);
             }

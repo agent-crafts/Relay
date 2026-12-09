@@ -5,6 +5,6 @@ namespace Relay.Agentic.Tools;
 
 internal static class ToolFactory
 {
-    public static AIFunction Create(DelegateToolDefinition definition) =>
+    public static AIFunction Create(ToolDefinition definition) =>
         AIFunctionFactory.Create(definition.Handler, name: definition.Name, description: definition.Description);
 }

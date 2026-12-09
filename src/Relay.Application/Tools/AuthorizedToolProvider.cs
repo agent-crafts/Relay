@@ -7,16 +7,16 @@ namespace Relay.Application.Tools;
 
 public sealed class AuthorizedToolProvider(IToolRepository catalog, IEnumerable<IToolDefinitionProvider> nativeTools)
 {
-    public async Task<IReadOnlyList<ToolDefinition>> ResolveAsync(Guid agentId, Guid userId, CancellationToken token)
+    public async Task<IReadOnlyList<AgentToolDefinition>> ResolveAsync(Guid agentId, Guid userId, CancellationToken token)
     {
         var allowed = await catalog.ListAuthorizedAsync(agentId, userId, token);
         var native = nativeTools.Select(p => p.GetDefinition()).ToDictionary(t => t.Name, StringComparer.Ordinal);
-        var result = new List<ToolDefinition>();
+        var result = new List<AgentToolDefinition>();
         // Serialize authorization reads on the scoped EF context even if the runtime invokes tools concurrently.
         var gate = new SemaphoreSlim(1, 1);
         foreach (var entry in allowed)
         {
-            ToolDefinition? definition = entry.Type switch
+            AgentToolDefinition? definition = entry.Type switch
             {
                 ToolType.Native => native.GetValueOrDefault(entry.Name),
                 ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>

@@ -4,4 +4,4 @@ using Relay.Agentic.Abstractions.Tools;
 namespace Relay.Agentic.Abstractions.Runtime;
 
 public sealed record AgentRunRequest(AgentDefinition Agent, string Input, IReadOnlyList<AgentConversationTurn>? History = null,
-    IReadOnlyList<ToolDefinition>? Tools = null);
+    IReadOnlyList<AgentToolDefinition>? Tools = null);

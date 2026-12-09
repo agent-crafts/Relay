@@ -5,4 +5,4 @@ public sealed record McpToolDefinition(
     string Name,
     string Description,
     Uri Endpoint,
-    string RemoteName) : ToolDefinition(Name, Description);
+    string RemoteName) : AgentToolDefinition(Name, Description);

@@ -71,7 +71,7 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestTool(string name) : IToolDefinitionProvider
     {
-        public ToolDefinition GetDefinition() => new DelegateToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
+        public ToolDefinition GetDefinition() => new ToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
     private sealed class CapturingRuntime : IAgentRuntime
