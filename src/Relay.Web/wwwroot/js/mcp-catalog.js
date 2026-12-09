@@ -1,4 +1,6 @@
 (() => {
+    const filter = document.querySelector('[data-mcp-filter-form]');
+    filter?.querySelector('[data-mcp-status-filter]')?.addEventListener('change', () => filter.requestSubmit());
     const form = document.querySelector('[data-mcp-import]');
     if (form) {
         const boxes = [...form.querySelectorAll('input[name="selected"]')];
