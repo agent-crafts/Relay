@@ -733,3 +733,9 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-schema-table thead th { background: #f5f7f5; color: var(--muted); font-weight: 600; }
 .tool-schema-table tbody th { font-weight: 500; }
 .tool-schema-json { margin: 12px 0 0; padding: var(--studio-card-padding, 16px); border: 1px solid var(--line); border-radius: 8px; background: #f8faf6; max-height: 60vh; overflow: auto; font-size: 12px; line-height: 1.6; white-space: pre; }
+
+.tool-schema-json { color: #24292f; background: #f6f8fa; }
+.tool-schema-json .schema-token-key { color: #8250df; }
+.tool-schema-json .schema-token-string { color: #116329; }
+.tool-schema-json .schema-token-number { color: #0550ae; }
+.tool-schema-json .schema-token-literal { color: #953800; }
