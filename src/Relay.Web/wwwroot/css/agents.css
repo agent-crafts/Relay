@@ -705,3 +705,5 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-test-result p { margin: 4px 0 0; color: inherit; }
 .mcp-test-success { background: #eef8ef; border-color: #bfdcc9; color: #245b3d; }
 .mcp-test-failure { background: #fdf1ef; border-color: #efcbc6; color: #813027; }
+
+.mcp-test-action { margin-block-start: 16px; }
