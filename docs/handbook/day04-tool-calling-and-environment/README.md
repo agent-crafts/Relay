@@ -4,7 +4,7 @@
 
 ## Summary
 
-An agent can reason about a repository, but reasoning alone cannot retrieve a file. Tools bridge that gap.
+Tools enable agents to interact with external systems, access information, and perform actions beyond reasoning.
 
 ## Business Story
 
