@@ -556,3 +556,26 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 @media (pointer: coarse) {
     #add-tool-dialog .tool-discovery-option { min-height: 44px; }
 }
+
+#add-tool-dialog .tool-discovery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 8px;
+}
+#add-tool-dialog .tool-discovery-header .tool-discovery-heading { margin: 0; }
+#add-tool-dialog .tool-discovery-select-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+#add-tool-dialog .tool-discovery-select-all input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #174b39;
+}

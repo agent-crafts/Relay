@@ -43,6 +43,18 @@
             syncFooter();
         }
     });
+    dialog.addEventListener('change', event => {
+        const input = event.target;
+        if (!input.matches('input[data-discovery-all], input[name="selected"]')) return;
+        const form = input.closest('form');
+        const all = form?.querySelector('[data-discovery-all]');
+        if (!all) return;
+        const choices = [...form.querySelectorAll('input[name="selected"]')];
+        if (input === all) choices.forEach(choice => { choice.checked = all.checked; });
+        const count = choices.filter(choice => choice.checked).length;
+        all.checked = count === choices.length && count > 0;
+        all.indeterminate = count > 0 && count < choices.length;
+    });
     dialog.addEventListener('click', event => {
         if (event.target.closest('[data-close-add-tool]') && !busy) dialog.close();
         if (event.target.closest('[data-mcp-back]') && !busy) {
