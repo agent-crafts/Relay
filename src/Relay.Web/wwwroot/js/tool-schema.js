@@ -20,77 +20,24 @@
     }
     fragment.append(document.createTextNode(source.slice(offset)));
     code.replaceChildren(fragment);
-    const tree = document.querySelector('[data-schema-tree]');
     const raw = document.querySelector('[data-schema-raw]');
     const controls = document.querySelector('[data-schema-controls]');
-    const actions = document.querySelector('[data-schema-tree-actions]');
-    // Use the original JSON tokens rather than parsing numbers into JS doubles.
-    const lex = /"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|[{}\[\],:]/g;
-    const parts = source.match(lex) || [];
-    let cursor = 0;
-    function token(value, kind) {
-        const span = document.createElement('span');
-        span.className = 'schema-token-' + kind;
-        span.textContent = value;
-        return span;
-    }
-    function node(key, depth) {
-        const value = parts[cursor++];
-        const container = value === '{' || value === '[';
-        const label = document.createDocumentFragment();
-        if (key !== null) label.append(token(key, 'key'), document.createTextNode(': '));
-        if (!container) {
-            const row = document.createElement('div');
-            row.className = 'schema-tree-leaf';
-            row.append(label, token(value, value.startsWith('"') ? 'string' : /^(true|false|null)$/.test(value) ? 'literal' : 'number'));
-            return row;
+    if (raw && controls) {
+        const buttons = controls.querySelectorAll('[data-schema-theme]');
+        function setTheme(theme) {
+            raw.dataset.theme = theme;
+            for (const button of buttons)
+                button.setAttribute('aria-pressed', String(button.dataset.schemaTheme === theme));
         }
-        const details = document.createElement('details');
-        const summary = document.createElement('summary');
-        const children = document.createElement('div');
-        children.className = 'schema-tree-children';
-        const end = value === '{' ? '}' : ']';
-        let count = 0;
-        while (cursor < parts.length && parts[cursor] !== end) {
-            let childKey;
-            if (value === '{') { childKey = parts[cursor++]; cursor++; }
-            else childKey = String(count);
-            children.append(node(childKey, depth + 1));
-            count++;
-            if (parts[cursor] === ',') cursor++;
-        }
-        cursor++;
-        const meta = document.createElement('span');
-        meta.className = 'schema-tree-meta';
-        meta.textContent = value + end + ' · ' + count + (value === '{' ? ' properties' : ' items');
-        summary.append(label, meta);
-        details.append(summary, children);
-        details.open = depth < 2;
-        return details;
-    }
-    if (tree && raw && controls && actions && parts.length <= 30000) {
-        try {
-            tree.append(node(null, 0));
-            const modes = controls.querySelectorAll('[data-schema-mode]');
-            function show(mode) {
-                tree.hidden = mode !== 'tree';
-                actions.hidden = mode !== 'tree';
-                raw.hidden = mode !== 'raw';
-                for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.schemaMode === mode));
-            }
-            for (const button of modes) button.addEventListener('click', () => show(button.dataset.schemaMode));
-            actions.querySelector('[data-schema-expand]').addEventListener('click', () => {
-                for (const item of tree.querySelectorAll('details')) item.open = true;
+        for (const button of buttons)
+            button.addEventListener('click', () => {
+                setTheme(button.dataset.schemaTheme);
+                try { localStorage.setItem('relay.schema.theme', button.dataset.schemaTheme); } catch {}
             });
-            actions.querySelector('[data-schema-collapse]').addEventListener('click', () => {
-                for (const item of tree.querySelectorAll('details')) item.open = false;
-            });
-            controls.hidden = false;
-            show('tree');
-        } catch {
-            tree.replaceChildren();
-            raw.hidden = false;
-        }
+        let theme = 'light';
+        try { if (localStorage.getItem('relay.schema.theme') === 'dark') theme = 'dark'; } catch {}
+        setTheme(theme);
+        controls.hidden = false;
     }
     // Line numbers are visual only; copying always uses the original source.
     if (raw) {
@@ -115,7 +62,7 @@
             await navigator.clipboard.writeText(source);
             status.textContent = 'Copied!';
         } catch {
-            status.textContent = 'Copy failed. Switch to Raw and select the JSON manually.';
+            status.textContent = 'Copy failed. Select the JSON to copy manually.';
         }
     });
 })();
