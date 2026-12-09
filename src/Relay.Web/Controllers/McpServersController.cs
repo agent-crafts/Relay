@@ -64,6 +64,47 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         return View(server);
     }
 
+    [HttpPost("{id:guid}/discover-tools"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DiscoverTools(Guid id, CancellationToken token)
+    {
+        var server = await catalog.GetAsync(id, token);
+        if (server is null) return NotFound();
+        ViewData["RemoteTools"] = await catalog.ListToolsAsync(id, token);
+        ViewData["ShowDiscovery"] = true;
+        try { ViewData["DiscoveredTools"] = await catalog.DiscoverAsync(server.Endpoint, token); }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            logger.LogWarning("MCP tool discovery failed: {ErrorType}", ex.GetType().Name);
+            ViewData["DiscoveryError"] = "Discovery failed. Check connectivity and try again.";
+        }
+        return View("Profile", server);
+    }
+
+    [HttpPost("{id:guid}/add-tools"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddTools(Guid id, string[] selected, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        try
+        {
+            TempData["McpToolsNotice"] = await catalog.AddServerToolsAsync(id, selected ?? [], token)
+                ? "Tools imported." : "Import failed. Discover again and retry.";
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            logger.LogWarning("MCP tool import failed: {ErrorType}", ex.GetType().Name);
+            TempData["McpToolsNotice"] = "Import failed. Discover again and retry.";
+        }
+        return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
+    }
+
+    [HttpPost("{id:guid}/remove-tool"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveTool(Guid id, Guid toolId, string confirmationName, CancellationToken token)
+    {
+        if (!ModelState.IsValid || !await catalog.RemoveServerToolAsync(id, toolId, confirmationName, token)) return BadRequest();
+        TempData["McpToolsNotice"] = "Tool removed.";
+        return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
+    }
+
     [HttpPost("{id:guid}/status"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Status(Guid id, bool enabled, string confirmationName, CancellationToken token)
     {
