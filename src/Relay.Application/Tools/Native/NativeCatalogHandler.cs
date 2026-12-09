@@ -20,8 +20,11 @@ public sealed class NativeCatalogHandler(IEnumerable<INativeToolDefinition> prov
     {
         var available = new List<NativeCatalogEntry>();
         foreach (var definition in Definitions())
-            if (await tools.GetByNameIncludingDeletedAsync(definition.Name, token) is null)
+        {
+            var existing = await tools.GetByNameIncludingDeletedAsync(definition.Name, token);
+            if (existing is null || (existing.Type == ToolType.Native && existing.DeletedAtUtc is not null))
                 available.Add(definition);
+        }
         return available;
     }
 
@@ -40,9 +43,19 @@ public sealed class NativeCatalogHandler(IEnumerable<INativeToolDefinition> prov
         }
         return await work.ExecuteAsync(async ct =>
         {
+            var registrations = new List<(Tool Entry, Tool? Existing)>();
             foreach (var entry in entries)
-                if (await tools.GetByNameIncludingDeletedAsync(entry.Name, ct) is not null) return false;
-            foreach (var entry in entries) tools.Add(entry);
+            {
+                var existing = await tools.GetByNameIncludingDeletedAsync(entry.Name, ct);
+                if (existing is not null && (existing.Type != ToolType.Native || existing.DeletedAtUtc is null))
+                    return false;
+                registrations.Add((entry, existing));
+            }
+            foreach (var (entry, existing) in registrations)
+            {
+                if (existing is null) tools.Add(entry);
+                else existing.RestoreNativeRegistration(entry.DisplayName, entry.Description, entry.InputSchema!);
+            }
             return true;
         }, true, _ => false, token);
     }

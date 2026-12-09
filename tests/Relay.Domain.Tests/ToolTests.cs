@@ -71,6 +71,29 @@ public class ToolTests
         Assert.Throws<InvalidOperationException>(tool.Disable);
     }
 
+    [Fact]
+    public void Native_reregistration_restores_identity_but_not_permissions()
+    {
+        var tool = Tool.Create("read", "Old", "Old description", ToolType.Native);
+        var id = tool.Id;
+        tool.GrantPermission(Guid.NewGuid());
+        tool.SetUserPermissions([UserRole.Owner]);
+        tool.Enable();
+        tool.SoftDelete();
+
+        tool.RestoreNativeRegistration("Read", "New description", """{"type":"object"}""");
+
+        Assert.Equal(id, tool.Id);
+        Assert.Null(tool.DeletedAtUtc);
+        Assert.Equal(ToolStatus.Disabled, tool.Status);
+        Assert.Empty(tool.Permissions);
+        Assert.Empty(tool.UserPermissions);
+        Assert.Equal("New description", tool.Description);
+        Assert.NotNull(tool.InputSchema);
+        Assert.Throws<InvalidOperationException>(() =>
+            tool.RestoreNativeRegistration("Read", "Description", """{"type":"object"}"""));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("invalid name")]

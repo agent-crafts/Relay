@@ -103,6 +103,25 @@ public sealed class Tool : Base
         MarkUpdated();
     }
 
+    public void RestoreNativeRegistration(string displayName, string description, string inputSchema)
+    {
+        if (Type != ToolType.Native || DeletedAtUtc is null)
+            throw new InvalidOperationException("Only deleted native tools can be registered again.");
+
+        var validatedName = Agent.ValidateText(displayName, DisplayNameLimit, nameof(displayName));
+        var validatedDescription = Agent.ValidateText(description, DescriptionLimit, nameof(description));
+        var validatedSchema = ValidateInputSchema(inputSchema);
+
+        DisplayName = validatedName;
+        Description = validatedDescription;
+        InputSchema = validatedSchema;
+        Status = ToolStatus.Disabled;
+        _permissions.Clear();
+        _userPermissions.Clear();
+        DeletedAtUtc = null;
+        MarkUpdated();
+    }
+
     public void SoftDelete()
     {
         if (DeletedAtUtc is not null) return;
