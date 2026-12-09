@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Queries;
@@ -69,9 +69,9 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
-    private sealed class TestTool(string name) : INativeToolDefinition
+    private sealed class TestTool(string name) : IToolDefinitionProvider
     {
-        public NativeToolDefinition GetDefinition() => new(name, "Test tool", (Func<string>)(() => "test"));
+        public ToolDefinition GetDefinition() => new DelegateToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
     private sealed class CapturingRuntime : IAgentRuntime

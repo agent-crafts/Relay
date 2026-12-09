@@ -2,13 +2,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Tools.Native;
 
 namespace Relay.Agentic.Tests.Runtime;
 
 public sealed class AgentRuntimeToolValidationTests
 {
-    private static NativeToolDefinition Create(string name = "get_team", string description = "Read team")
+    private static DelegateToolDefinition Create(string name = "get_team", string description = "Read team")
         => new(name, description, (Func<string>)(() => "team"));
 
     private static async Task RunAsync(params ToolDefinition[] tools)
@@ -49,7 +48,7 @@ public sealed class AgentRuntimeToolValidationTests
     [Fact]
     public async Task RunAsync_NullHandler_RejectsBeforeProviderCreation()
         => await Assert.ThrowsAsync<ArgumentNullException>(() => RunAsync(
-            new NativeToolDefinition("get_team", "Read team", null!)));
+            new DelegateToolDefinition("get_team", "Read team", null!)));
 
     [Fact]
     public async Task RunAsync_ValidTool_DoesNotInvokeDuringResolution()
@@ -58,7 +57,7 @@ public sealed class AgentRuntimeToolValidationTests
         Func<string> handler = () => { calls++; return "team"; };
 
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => RunAsync(
-            new NativeToolDefinition("get_team", "Read team", handler)));
+            new DelegateToolDefinition("get_team", "Read team", handler)));
 
         Assert.Equal("OpenAI API key is not configured.", error.Message);
         Assert.Equal(0, calls);

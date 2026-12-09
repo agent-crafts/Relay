@@ -1,10 +1,9 @@
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools.Native;
+using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Tools;
 
@@ -26,12 +25,12 @@ internal static class ToolResolver
             if (definition.Name.Length > 64 || !definition.Name.All(c =>
                 char.IsAsciiLetterOrDigit(c) || c is '_' or '-'))
                 throw new ArgumentException("Invalid tool name.", nameof(definitions));
-            if (definition is NativeToolDefinition && !names.Add(definition.Name))
+            if (definition is DelegateToolDefinition && !names.Add(definition.Name))
                 throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
             switch (definition)
             {
-                case NativeToolDefinition native:
+                case DelegateToolDefinition native:
                     ArgumentNullException.ThrowIfNull(native.Handler);
                     break;
                 case McpToolDefinition mcp:
@@ -51,9 +50,9 @@ internal static class ToolResolver
         {
             cancellationToken.ThrowIfCancellationRequested();
             AIFunction function;
-            if (definition is NativeToolDefinition native)
+            if (definition is DelegateToolDefinition native)
             {
-                function = NativeToolFactory.Create(native);
+                function = ToolFactory.Create(native);
             }
             else
             {

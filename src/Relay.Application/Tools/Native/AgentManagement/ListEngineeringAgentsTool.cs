@@ -1,13 +1,13 @@
-using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Queries;
 
 namespace Relay.Application.Tools.Native.AgentManagement;
 
-internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : INativeToolDefinition
+internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : IToolDefinitionProvider
 {
     public const string ToolName = "list_engineering_agents";
 
-    public NativeToolDefinition GetDefinition() => new(
+    public ToolDefinition GetDefinition() => new DelegateToolDefinition(
         Name: ToolName,
         Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
         Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);

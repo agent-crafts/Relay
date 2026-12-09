@@ -1,11 +1,10 @@
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Tools.Native;
 
 namespace Relay.Agentic.Tests.Runtime;
 
-public sealed class NativeToolContractTests
+public sealed class ToolDefinitionContractTests
 {
     [Fact]
     public void RunRequest_WithoutTools_PreservesExistingCallers()
@@ -20,7 +19,7 @@ public sealed class NativeToolContractTests
     {
         var calls = 0;
         Func<string> handler = () => { calls++; return "team"; };
-        var definition = new NativeToolDefinition("get_engineering_team", "Read team members", handler);
+        var definition = new DelegateToolDefinition("get_engineering_team", "Read team members", handler);
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task",
             Tools: [definition]);
 

@@ -3,8 +3,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools.Native;
-using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Tools;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Models;
 using Relay.Agentic.Providers.OpenAI;
 using Relay.Agentic.Runtime;
@@ -32,7 +32,7 @@ public static class DependencyInjection
         services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
-        services.TryAddScoped<INativeToolSchemaProvider, NativeToolSchemaProvider>();
+        services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;

@@ -2,7 +2,7 @@ using Relay.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Domain.Services;
 using Relay.Application.Services;
-using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Tools.Native;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;
@@ -24,7 +24,7 @@ public static class DependencyInjection
         services.AddSingleton<IConfigService, ConfigService>()
             .AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
-            .AddScoped<INativeToolDefinition, ListEngineeringAgentsTool>()
+            .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
             .AddScoped<NativeCatalogHandler>()
             .AddScoped<Relay.Application.Tools.Mcp.McpCatalogHandler>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()

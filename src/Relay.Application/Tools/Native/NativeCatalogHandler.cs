@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;
@@ -8,8 +8,8 @@ namespace Relay.Application.Tools.Native;
 
 public sealed record NativeCatalogEntry(string Name, string DisplayName, string Description, string InputSchema);
 
-public sealed class NativeCatalogHandler(IEnumerable<INativeToolDefinition> providers,
-    INativeToolSchemaProvider schemas, IToolRepository tools, IUnitOfWork work)
+public sealed class NativeCatalogHandler(IEnumerable<IToolDefinitionProvider> providers,
+    IToolSchemaProvider schemas, IToolRepository tools, IUnitOfWork work)
 {
     private IReadOnlyList<NativeCatalogEntry> Definitions() => providers.Select(p => p.GetDefinition())
         .Select(d => new NativeCatalogEntry(d.Name,
