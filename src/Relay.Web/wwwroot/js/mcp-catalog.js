@@ -1,4 +1,21 @@
 (() => {
+    const discoveryDialog = document.querySelector('[data-mcp-discovery-dialog]');
+    if (discoveryDialog) {
+        const selection = discoveryDialog.querySelector('[data-mcp-discovery-selection]');
+        const boxes = [...selection.querySelectorAll('input[name="selected"]:not(:disabled)')];
+        const submit = selection.querySelector('button[type="submit"]');
+        const update = () => {
+            const count = boxes.filter(box => box.checked).length;
+            submit.disabled = count === 0 || count > 100;
+        };
+        boxes.forEach(box => box.addEventListener('change', update));
+        update();
+        discoveryDialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            discoveryDialog.querySelector('.studio-footer a').click();
+        });
+        discoveryDialog.showModal();
+    }
     document.querySelectorAll('[data-mcp-dialog-open]').forEach(button => {
         const dialog = document.getElementById(button.getAttribute('aria-controls'));
         button.addEventListener('click', () => dialog?.showModal());
