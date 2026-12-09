@@ -2,7 +2,7 @@
 
 .agent-studio {
     --studio-padding: clamp(16px, 3vw, 26px);
-    --studio-card-padding: 10px;
+    --studio-card-padding: 16px;
     --studio-card-control-height: 30px;
     --studio-card-gap: 8px;
     overflow-wrap: anywhere;
@@ -670,7 +670,6 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-server-grid { gap: 12px; }
 .mcp-server-card.studio-agent-card {
     min-height: 0;
-    padding: 14px;
     gap: 12px;
 }
 .mcp-server-card .studio-person { align-items: center; gap: 10px; }
