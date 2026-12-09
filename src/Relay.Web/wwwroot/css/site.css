@@ -759,6 +759,14 @@ dialog:not(.studio-playground) .studio-field :is(input:not([type="checkbox"]):no
     font-size: 13px;
 }
 
+dialog:not(.studio-playground) form label {
+    margin-block-start: 0;
+}
+
+dialog:not(.studio-playground) form .studio-dialog-heading {
+    margin-block-end: 12px;
+}
+
 dialog:not(.studio-playground) .studio-field label {
     font-size: 12px;
     font-weight: 500;
