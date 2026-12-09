@@ -1,11 +1,15 @@
 @model IReadOnlyList<Relay.Application.Tools.Native.NativeCatalogEntry>
-<h3>Available native tools (@Model.Count)</h3>
 @if (Model.Count == 0)
 {
-    <p class="studio-profile-description">No unregistered native tools are available.</p>
+    <div class="studio-empty">
+        <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+        <h2>Available native tools (0)</h2>
+        <p>No unregistered native tools are available.</p>
+    </div>
 }
 else
 {
+    <h3>Available native tools (@Model.Count)</h3>
     <form class="studio-form" asp-controller="Tools" asp-action="RegisterNative" method="post" data-add-tool-submit>
         @foreach (var tool in Model)
         {
