@@ -10,7 +10,12 @@ namespace Relay.Web.Controllers;
 public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpServersController> logger) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken token) => View(await catalog.ListAsync(token));
+    public async Task<IActionResult> Index(CancellationToken token, bool? enabled = null)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        ViewData["EnabledFilter"] = enabled;
+        return View(await catalog.ListByStatusAsync(enabled, token));
+    }
 
     [HttpGet("connect")]
     public IActionResult Connect() => View();
