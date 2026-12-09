@@ -4,10 +4,20 @@
         const selection = discoveryDialog.querySelector('[data-mcp-discovery-selection]');
         const boxes = [...selection.querySelectorAll('input[name="selected"]:not(:disabled)')];
         const submit = selection.querySelector('button[type="submit"]');
+        const all = selection.querySelector('[data-discovery-all]');
+        const counter = selection.querySelector('[data-selection-count]');
         const update = () => {
             const count = boxes.filter(box => box.checked).length;
             submit.disabled = count === 0 || count > 100;
+            all.disabled = boxes.length === 0;
+            all.checked = boxes.length > 0 && count === boxes.length;
+            all.indeterminate = count > 0 && count < boxes.length;
+            counter.textContent = count + ' of ' + boxes.length + ' available tools selected';
         };
+        all.addEventListener('change', () => {
+            boxes.forEach(box => { box.checked = all.checked; });
+            update();
+        });
         boxes.forEach(box => box.addEventListener('change', update));
         update();
         discoveryDialog.addEventListener('cancel', event => {
