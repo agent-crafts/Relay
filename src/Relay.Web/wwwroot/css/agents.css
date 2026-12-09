@@ -491,3 +491,8 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .studio-dialog-heading + :is(.studio-delete-message, .studio-enable-message) {
     margin-block-start: var(--modal-gap, 8px);
 }
+
+/* The outer Add Tool form already supplies the shared dialog padding. */
+#add-tool-dialog [data-add-tool-panel] .studio-form {
+    padding: 0;
+}
