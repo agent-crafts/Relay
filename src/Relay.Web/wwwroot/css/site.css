@@ -1119,3 +1119,13 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
     scrollbar-gutter: auto;
     overscroll-behavior-y: contain;
 }
+
+/* Slightly larger sidebar navigation items; keep mobile bottom navigation unchanged. */
+#sidebar .sidebar-navigation nav > :is(a, span[role="link"]) {
+    font-size: 15px;
+    padding-block: 9px;
+}
+#sidebar .sidebar-navigation nav > :is(a, span[role="link"]) svg {
+    width: 19px;
+    height: 19px;
+}
