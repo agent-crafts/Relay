@@ -128,26 +128,47 @@ flowchart LR
 
 ### Tool calling lifecycle
 
-**Concept:** The interaction loop connecting user intent, model decisions, tool execution and feedback.
+**Concept:** The interaction loop between the user, agent runtime, model (LLM) and tools. The model decides what information or action it needs; the runtime controls execution; the tool performs the operation.
 
-**Why:** An agent may need several pieces of evidence before answering.
+**Why:** The model may need external evidence before answering, and one tool result may lead to another tool call.
 
-**How it works:** The model receives allowed tool definitions, requests a tool, receives the result and decides whether more work is needed.
+**How it works:**
+
+1. The user sends a request to the agent runtime.
+2. The runtime sends the request, context and authorized tool definitions to the model.
+3. The model decides whether to answer directly or request a tool with structured arguments.
+4. The runtime checks the requested call against its authorization and execution limits, then invokes the tool if allowed.
+5. The tool returns its result to the runtime, which passes it back to the model.
+6. The model evaluates the result and may request another tool. When ready, it generates the final answer, which the runtime delivers to the user.
+
 ```mermaid
 sequenceDiagram
- participant U as Engineer
- participant A as Agent
- participant T as Tool
- U->>A: List engineering agents
- A->>T: Request team list
- T-->>A: Configured agents
- A-->>U: Team summary
+    participant U as User
+    participant R as Agent Runtime
+    participant M as Model (LLM)
+    participant T as Tool
+
+    U->>R: Send request
+    R->>M: Request, context and authorized tools
+    loop While the model requests tools
+        M->>R: Tool call with arguments
+        R->>R: Check authorization and execution limits
+        R->>T: Execute permitted tool
+        T-->>R: Tool result
+        R->>M: Return tool result
+    end
+    M-->>R: Final answer
+    R-->>U: Deliver response
 ```
 
+The diagram shows the successful path. The model can answer without calling any tool. Denied calls must not reach the tool, and the runtime stops execution when its limits are exhausted.
 
-**Relay example:** This is an illustrative trace of Relay's team-list capability, not a recorded execution.
+**Relay example:** An engineer asks Atlas to list configured engineering agents. The model selects `list_engineering_agents` from the authorized tools. Relay checks permission and execution limits, and the native tool retrieves the configured agents. MAF manages the interaction loop, returning the tool result to the model so it can generate an evidence-based team summary. This is an illustrative trace, not a recorded execution.
+
+**Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
 
 **Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
 
 ### Tool discovery
 
