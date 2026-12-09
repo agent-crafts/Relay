@@ -2,7 +2,7 @@ using Relay.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Domain.Services;
 using Relay.Application.Services;
-using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Application.Tools.Native;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;

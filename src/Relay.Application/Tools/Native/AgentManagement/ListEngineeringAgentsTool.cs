@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Application.Agents.Queries;
 
 namespace Relay.Application.Tools.Native.AgentManagement;

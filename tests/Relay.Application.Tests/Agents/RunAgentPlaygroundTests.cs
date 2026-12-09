@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Queries;

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 
 namespace Relay.Agentic.Tools;
 

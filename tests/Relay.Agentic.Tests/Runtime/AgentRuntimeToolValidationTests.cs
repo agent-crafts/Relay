@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 
 namespace Relay.Agentic.Tests.Runtime;
 

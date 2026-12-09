@@ -3,6 +3,7 @@ using Relay.Application.Agents.Playground;
 using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Native;
 using Relay.Application.Agents.Queries;
 using Relay.Domain.Repositories;
 using Relay.Domain.Enums;
