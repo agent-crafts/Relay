@@ -1,15 +1,13 @@
 <dialog id="add-tool-dialog" class="studio-profile-dialog" aria-labelledby="add-tool-title">
     <div class="studio-form">
-    <div class="studio-dialog-heading"><h2 id="add-tool-title">Add tool</h2></div>
-        <div class="studio-field"><label for="add-tool-type">Tool type</label>
-            <select id="add-tool-type" data-add-tool-type>
-                <option value="Native">Native</option>
-                <option value="Mcp" selected>MCP</option>
-            </select>
+        <div class="studio-dialog-heading"><h2 id="add-tool-title">Add tool</h2></div>
+        <div class="tool-type-segments" role="group" aria-label="Tool type">
+            <button type="button" class="btn" data-tool-type="Native" aria-pressed="false">Native</button>
+            <button type="button" class="btn" data-tool-type="Mcp" aria-pressed="true">MCP</button>
         </div>
-    <div data-add-tool-panel="Native" data-native-url="@Url.Action("AvailableNative", "Tools")" hidden></div>
-    <div data-add-tool-panel="Mcp"><partial name="Forms/_McpToolForm" /></div>
-    <p class="studio-error-message" role="alert" data-add-tool-error hidden></p>
-    <div class="studio-footer" data-add-tool-fallback><button type="button" class="btn" data-close-add-tool>Cancel</button></div>
+        <div data-add-tool-panel="Native" data-native-url="@Url.Action("AvailableNative", "Tools")" hidden></div>
+        <div data-add-tool-panel="Mcp"><partial name="Forms/_McpToolForm" /></div>
+        <p class="studio-error-message" role="alert" data-add-tool-error hidden></p>
+        <div class="studio-footer" data-add-tool-fallback><button type="button" class="btn" data-close-add-tool>Cancel</button></div>
     </div>
 </dialog>

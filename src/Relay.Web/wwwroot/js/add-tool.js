@@ -2,7 +2,10 @@
     const dialog = document.querySelector('#add-tool-dialog');
     const trigger = document.querySelector('[data-add-tool]');
     if (!dialog || !trigger) return;
-    const type = dialog.querySelector('[data-add-tool-type]');
+    const types = [...dialog.querySelectorAll('[data-tool-type]')];
+    let selectedType = 'Mcp';
+    const lockTypes = value => types.forEach(button => { button.disabled = value; });
+    let connectionValues = null;
     const error = dialog.querySelector('[data-add-tool-error]');
     let busy = false;
     const fallback = dialog.querySelector('[data-add-tool-fallback]');
@@ -14,19 +17,19 @@
         fallback.style.display = fallback.hidden ? 'none' : '';
     };
     const swap = () => dialog.querySelectorAll('[data-add-tool-panel]').forEach(panel => {
-        panel.hidden = panel.dataset.addToolPanel !== type.value;
+        panel.hidden = panel.dataset.addToolPanel !== selectedType;
         panel.style.display = panel.hidden ? 'none' : '';
     });
-    trigger.addEventListener('click', () => { swap(); syncFooter(); dialog.showModal(); });
-    type.addEventListener('change', async () => {
+    const loadSelected = async () => {
         swap();
         syncFooter();
         error.hidden = true;
-        if (type.value !== 'Native') return;
+        if (selectedType !== 'Native') return;
         const panel = dialog.querySelector('[data-add-tool-panel="Native"]');
         panel.textContent = 'Loading native tools…';
+        syncFooter();
         busy = true;
-        type.disabled = true;
+        lockTypes(true);
         try {
             const response = await fetch(panel.dataset.nativeUrl, { credentials: 'same-origin', cache: 'no-store' });
             if (!response.ok || response.redirected) throw new Error('Request failed');
@@ -39,10 +42,17 @@
             panel.replaceChildren(message);
         } finally {
             busy = false;
-            type.disabled = false;
+            lockTypes(false);
             syncFooter();
         }
-    });
+    };
+    trigger.addEventListener('click', () => { dialog.showModal(); void loadSelected(); });
+    types.forEach(button => button.addEventListener('click', () => {
+        if (busy || selectedType === button.dataset.toolType) return;
+        selectedType = button.dataset.toolType;
+        types.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        void loadSelected();
+    }));
     dialog.addEventListener('change', event => {
         const input = event.target;
         if (!input.matches('input[data-discovery-all], input[name="selected"]')) return;
@@ -54,12 +64,20 @@
         const count = choices.filter(choice => choice.checked).length;
         all.checked = count === choices.length && count > 0;
         all.indeterminate = count > 0 && count < choices.length;
+        const status = form.querySelector('[data-selection-count]');
+        if (status) status.textContent = `${count} of ${choices.length} tools selected`;
     });
     dialog.addEventListener('click', event => {
         if (event.target.closest('[data-close-add-tool]') && !busy) dialog.close();
         if (event.target.closest('[data-mcp-back]') && !busy) {
             mcp.innerHTML = connection;
+            if (connectionValues) {
+                mcp.querySelector('[name="name"]').value = connectionValues.name;
+                mcp.querySelector('[name="endpoint"]').value = connectionValues.endpoint;
+            }
+            error.hidden = true;
             syncFooter();
+            mcp.querySelector('[name="endpoint"]').focus();
         }
     });
     dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
@@ -70,15 +88,21 @@
         event.preventDefault();
         if (busy) return;
         const data = new FormData(form);
+        if (form.closest('[data-add-tool-panel="Mcp"]') && !form.querySelector('[name="selected"]'))
+            connectionValues = { name: data.get('name'), endpoint: data.get('endpoint') };
         if (data.has('selected') || form.querySelector('[name="selected"]')) {
             const count = data.getAll('selected').length;
             if (!count || count > 100) { error.textContent = 'Select between 1 and 100 tools.'; error.hidden = false; return; }
         }
         busy = true;
         error.hidden = true;
-        type.disabled = true;
+        lockTypes(true);
         const button = form.querySelector('button[type="submit"]');
         button.disabled = true;
+        const icon = button.querySelector('[data-save-icon]');
+        const spinner = button.querySelector('.save-spinner');
+        if (icon) icon.style.display = 'none';
+        if (spinner) spinner.hidden = false;
         form.setAttribute('aria-busy', 'true');
         try {
             const response = await fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin' });
@@ -94,8 +118,10 @@
             error.hidden = false;
         } finally {
             busy = false;
-            type.disabled = false;
+            lockTypes(false);
             button.disabled = false;
+            if (icon) icon.style.display = '';
+            if (spinner) spinner.hidden = true;
             form.removeAttribute('aria-busy');
             syncFooter();
         }
