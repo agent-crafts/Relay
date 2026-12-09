@@ -707,3 +707,15 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-test-failure { background: #fdf1ef; border-color: #efcbc6; color: #813027; }
 
 .mcp-test-action { margin-block-start: 16px; }
+
+.mcp-tool-list { display: grid; gap: 12px; list-style: none; padding: 0; margin: 16px 0 0; }
+.mcp-tool-row { display: flex; align-items: center; gap: 14px; padding: var(--studio-card-padding, 16px); }
+.mcp-tool-row > .studio-icon { flex: 0 0 auto; }
+.mcp-tool-identity { flex: 1; min-width: 0; }
+.mcp-tool-identity h3 { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
+.mcp-tool-identity p { margin: 0; }
+.mcp-tool-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 600px) {
+    .mcp-tool-row { flex-wrap: wrap; }
+    .mcp-tool-actions { flex: 1 0 100%; justify-content: flex-end; }
+}
