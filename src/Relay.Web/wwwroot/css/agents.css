@@ -725,3 +725,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     .mcp-tool-row { flex-wrap: wrap; }
     .mcp-tool-actions { flex: 1 0 100%; justify-content: flex-end; }
 }
+
+/* Tool schema inspection */
+.tool-schema-table-wrap { overflow-x: auto; margin-block-start: 12px; }
+.tool-schema-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.tool-schema-table th, .tool-schema-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.tool-schema-table thead th { background: #f5f7f5; color: var(--muted); font-weight: 600; }
+.tool-schema-table tbody th { font-weight: 500; }
+.tool-schema-json { margin: 12px 0 0; padding: var(--studio-card-padding, 16px); border: 1px solid var(--line); border-radius: 8px; background: #f8faf6; max-height: 60vh; overflow: auto; font-size: 12px; line-height: 1.6; white-space: pre; }
