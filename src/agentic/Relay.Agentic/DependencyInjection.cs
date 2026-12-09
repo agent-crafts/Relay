@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Models;
 using Relay.Agentic.Providers.OpenAI;
 using Relay.Agentic.Runtime;
@@ -26,6 +28,8 @@ public static class DependencyInjection
         var defaultModel = options.DefaultModel;
 
         services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
+        services.TryAddSingleton(_ => new McpClientFactory(options.TrustedMcpEndpoints));
+        services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;

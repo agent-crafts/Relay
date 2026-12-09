@@ -1,49 +1,84 @@
 using Microsoft.Extensions.AI;
+using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Native;
+using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tools;
 
 internal static class ToolResolver
 {
-    public static IReadOnlyList<AITool> Resolve(IReadOnlyList<ToolDefinition>? definitions)
+    public static async Task<IReadOnlyList<AITool>> ResolveAsync(
+        IReadOnlyList<ToolDefinition>? definitions, McpClientScope scope,
+        CancellationToken cancellationToken)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
 
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var tools = new List<AITool>(definitions.Count);
-
         foreach (var definition in definitions)
         {
             ArgumentNullException.ThrowIfNull(definition);
             ArgumentException.ThrowIfNullOrWhiteSpace(definition.Name);
             ArgumentException.ThrowIfNullOrWhiteSpace(definition.Description);
-
             if (definition.Name.Length > 64 || !definition.Name.All(c =>
                 char.IsAsciiLetterOrDigit(c) || c is '_' or '-'))
                 throw new ArgumentException("Invalid tool name.", nameof(definitions));
-
             if (!names.Add(definition.Name))
                 throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
-            tools.Add(definition switch
+            switch (definition)
             {
-                NativeToolDefinition native => ResolveNative(native),
-                _ => throw new NotSupportedException("Unsupported tool definition type.")
-            });
+                case NativeToolDefinition native:
+                    ArgumentNullException.ThrowIfNull(native.Handler);
+                    break;
+                case McpToolDefinition mcp:
+                    ArgumentNullException.ThrowIfNull(mcp.Endpoint);
+                    ArgumentException.ThrowIfNullOrWhiteSpace(mcp.RemoteName);
+                    if (mcp.Authorize is null)
+                        throw new UnauthorizedAccessException("MCP tool authorization is required.");
+                    break;
+                default:
+                    throw new NotSupportedException("Unsupported tool definition type.");
+            }
         }
 
+        var tools = new List<AITool>(definitions.Count);
+        var discovered = new Dictionary<string, IList<McpClientTool>>(StringComparer.Ordinal);
+        foreach (var definition in definitions)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            AIFunction function;
+            if (definition is NativeToolDefinition native)
+            {
+                function = AIFunctionFactory.Create(native.Handler,
+                    name: native.Name, description: native.Description);
+            }
+            else
+            {
+                var mcp = (McpToolDefinition)definition;
+                if (!await mcp.Authorize!(cancellationToken))
+                    throw new UnauthorizedAccessException("Tool access denied.");
+                var client = await scope.GetOrCreateAsync(mcp.Endpoint, cancellationToken);
+                if (!discovered.TryGetValue(mcp.Endpoint.AbsoluteUri, out var remoteTools))
+                {
+                    remoteTools = (await client.ListToolsAsync(cancellationToken: cancellationToken)).ToList();
+                    discovered.Add(mcp.Endpoint.AbsoluteUri, remoteTools);
+                }
+                var remote = remoteTools.SingleOrDefault(t => t.Name == mcp.RemoteName)
+                    ?? throw new InvalidOperationException("Configured MCP tool was not found.");
+                function = new NamedFunction(remote, mcp.Name, mcp.Description);
+            }
+            tools.Add(definition.Authorize is null ? function : new AuthorizedFunction(function, definition.Authorize));
+        }
         return tools.AsReadOnly();
     }
 
-    private static AIFunction ResolveNative(NativeToolDefinition definition)
+    private sealed class NamedFunction(AIFunction inner, string name, string description) : DelegatingAIFunction(inner)
     {
-        ArgumentNullException.ThrowIfNull(definition.Handler);
-
-        var function = AIFunctionFactory.Create(definition.Handler,
-            name: definition.Name, description: definition.Description);
-        return definition.Authorize is null ? function : new AuthorizedFunction(function, definition.Authorize);
+        public override string Name => name;
+        public override string Description => description;
     }
 
     private sealed class AuthorizedFunction(AIFunction inner, Func<CancellationToken, Task<bool>> authorize) : DelegatingAIFunction(inner)

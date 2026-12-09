@@ -3,10 +3,11 @@ using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
 using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory) : IAgentRuntime
 {
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
@@ -19,7 +20,8 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var tools = ToolResolver.Resolve(request.Tools);
+        await using var scope = new McpClientScope(mcpClientFactory);
+        var tools = await ToolResolver.ResolveAsync(request.Tools, scope, cancellationToken);
 
         var client = _chatClientFactory.Create(request.Agent.Model);
 

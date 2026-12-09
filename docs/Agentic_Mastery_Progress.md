@@ -106,7 +106,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 |---|---|---|:---:|:---:|:---:|---|
 | 3.1 | Tool Fundamentals | Function calling, schemas, metadata, descriptions | S | U | U | Day 4 tool contracts theory |
 | 3.2 | Native Tool Engineering | Registration, discovery, argument binding, typed results | S | B | U | Day 4 native function theory; #18 |
-| 3.3 | MCP Architecture | Hosts, clients, servers, capabilities, lifecycle | S | S | U | Architecture checkpoint 4/5; domain model and Agentic MCP contracts authored; SDK and trusted-endpoint factory build/test CI passed (48292165521); discovery and native contract refactor CI passed (48296192249); per-run MCP client scope authored, verification pending |
+| 3.3 | MCP Architecture | Hosts, clients, servers, capabilities, lifecycle | S | S | U | Architecture checkpoint 4/5; domain model and Agentic MCP contracts authored; SDK and trusted-endpoint factory build/test CI passed (48292165521); discovery and native contract refactor CI passed (48296192249); per-run client scope, unified resolver and MAF runtime integration authored; verification pending |
 | 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
 | 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Transport and lifecycle checkpoint 6/6; Streamable HTTP factory authored; outbound network policy and practical verification pending |
 | 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
