@@ -18,7 +18,7 @@ internal sealed class OpenAIChatClientFactory(string? apiKey, string? defaultMod
 
         // The Responses adapter is experimental in the pinned SDK; required for reasoning with tools.
 #pragma warning disable OPENAI001
-        return new OpenAIClient(apiKey).GetResponsesClient(selectedModel).AsIChatClient();
+        return new OpenAIClient(apiKey).GetResponsesClient().AsIChatClient(selectedModel);
 #pragma warning restore OPENAI001
     }
 }
