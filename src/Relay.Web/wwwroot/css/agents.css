@@ -531,10 +531,10 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 }
 #add-tool-dialog .tool-discovery-option {
     flex-direction: row;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: flex-start;
-    padding: 6px 8px;
-    gap: 8px;
+    padding: 10px 12px;
+    gap: 12px;
 }
 #add-tool-dialog .tool-discovery-option + .tool-discovery-option {
     margin-block-start: 6px;
@@ -544,7 +544,8 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 }
 #add-tool-dialog .tool-discovery-details {
     display: grid;
-    gap: 2px;
+    flex: 1;
+    gap: 5px;
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -613,3 +614,23 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     overscroll-behavior: contain;
 }
 #add-tool-dialog .tool-selection-count { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+#add-tool-dialog .tool-discovery-details strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#add-tool-dialog .tool-discovery-name {
+    justify-self: start;
+    max-width: 100%;
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #f5f7f5;
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+#add-tool-dialog .tool-discovery-description { font-weight: 400; line-height: 1.5; }

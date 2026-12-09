@@ -18,12 +18,12 @@ else
         @foreach (var tool in Model)
         {
             <label class="tool-permission-option tool-discovery-option">
-                <input type="checkbox" name="selected" value="@tool.Name" />
                 <span class="tool-discovery-details">
                     <strong>@tool.DisplayName</strong>
-                    <span class="tool-discovery-description">@tool.Name</span>
-                <span class="tool-discovery-description">@tool.Description</span>
+                    <span class="tool-discovery-name">@tool.Name</span>
+                    <span class="tool-discovery-description">@tool.Description</span>
                 </span>
+                <input type="checkbox" name="selected" value="@tool.Name" />
             </label>
         }
         </div>
