@@ -16,29 +16,29 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     public IActionResult Connect() => View();
 
     [HttpPost("discover"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token)
+    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false)
     {
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || name.Length > 100 || string.IsNullOrWhiteSpace(endpoint) || endpoint.Length > 2048)
             return BadRequest();
-        try { return View("Connect", await catalog.DiscoverAsync(endpoint, token)); }
+        try { var discovered = await catalog.DiscoverAsync(endpoint, token); return dialog ? PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered) : View("Connect", discovered); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
             ViewData["Error"] = "Discovery failed. Check the configured trusted endpoint and server availability.";
-            return View("Connect");
+            return dialog ? PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml") : View("Connect");
         }
     }
 
     [HttpPost("import"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token)
+    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token, bool dialog = false)
     {
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(endpoint)) return BadRequest();
         try
         {
             if (await catalog.ImportAsync(name, endpoint, selected ?? [], token))
-                return RedirectToAction(nameof(Index));
+                return dialog ? Ok(new { redirect = Url.Action("Index", "Tools", new { type = "Mcp" }) }) : RedirectToAction(nameof(Index));
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {

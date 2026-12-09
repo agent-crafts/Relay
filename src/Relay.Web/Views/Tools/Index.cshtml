@@ -15,9 +15,10 @@
                     <p class="studio-roster-description">Manage Relay OS tools.</p>
                 </div>
             </div>
-            <a class="btn primary" asp-controller="McpServers" asp-action="Connect">+ Connect MCP Server</a>
+            <button type="button" class="btn primary studio-add-agent studio-icon-button" aria-label="Add tool" title="Add tool" aria-haspopup="dialog" aria-controls="add-tool-dialog" data-add-tool>@await Html.PartialAsync("_SidebarIcon", "plus")</button>
         </div>
     </div>
+    <partial name="_AddToolDialog" />
     @if (TempData["ToolNotice"] is string notice)
     {
         <partial name="_Toast" model="(notice, false)" />
@@ -72,5 +73,6 @@
 </section>
 
 @section Scripts {
+    <script defer src="~/js/add-tool.js" asp-append-version="true"></script>
     <script defer src="~/js/tool-catalog.js" asp-append-version="true"></script>
 }

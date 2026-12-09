@@ -1,0 +1,9 @@
+@if (ViewData["Error"] is string error) { <p role="alert">@error</p> }
+<form class="studio-form" asp-controller="McpServers" asp-action="Discover" method="post" data-add-tool-submit>
+    <input type="hidden" name="dialog" value="true" />
+    <div class="studio-field"><label for="add-mcp-name">Server name</label><input id="add-mcp-name" name="name" required maxlength="100" value="@ViewData["Name"]" /></div>
+    <div class="studio-field"><label for="add-mcp-endpoint">Server endpoint</label><input id="add-mcp-endpoint" name="endpoint" type="url" required maxlength="2048" placeholder="https://example.com/mcp" value="@ViewData["Endpoint"]" /></div>
+    <dl class="studio-metadata"><div><dt>Transport</dt><dd>Streamable HTTP</dd></div><div><dt>Authentication</dt><dd>None</dd></div></dl>
+    <p class="studio-profile-description">Use a trusted HTTPS endpoint. Imported servers and tools start disabled.</p>
+    <div class="studio-footer"><button class="btn primary" type="submit">Connect &amp; Discover</button></div>
+</form>
