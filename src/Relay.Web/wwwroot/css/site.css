@@ -81,7 +81,7 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 28px;
+    font-size: 27px;
     font-weight: 700;
     letter-spacing: -1.8px;
     margin: 0 8px 8px
@@ -1014,7 +1014,7 @@ button:disabled {
   :root { --sidebar-width: clamp(210px, calc(16vw + 10px), 230px); font-size: 13.5px; }
   #sidebar { width: var(--sidebar-width); padding: 22px 13px 14px; }
   .shell { margin-left: var(--sidebar-width); }
-  .brand { font-size: 25px; }
+  #sidebar > .brand { font-size: 24px; }
   header { height: 56px; padding-inline: clamp(14px, 2vw, 32px); }
   main { padding: 16px clamp(12px, 1.7vw, 26px) 24px; }
   .intro { margin-bottom: 16px; }
@@ -1131,5 +1131,5 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 }
 
 #sidebar .sidebar-navigation:not(.has-overflow) nav > :is(a, span[role="link"]) {
-    margin-right: 1px;
+    margin-right: 3px;
 }
