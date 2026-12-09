@@ -21,6 +21,7 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 ## Contents
 
 - [Part 1 — Tool calling and environment](#part-1--tool-calling-and-environment)
+  - [Agent and Environment Interaction](#agent-and-environment-interaction)
   - [Agent environment](#agent-environment)
   - [Tool anatomy](#tool-anatomy)
   - [Tool classification](#tool-classification)
@@ -56,6 +57,66 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 - [Further reading and practice](#further-reading-and-practice)
 
 ## Part 1 — Tool calling and environment
+
+### Agent and Environment Interaction
+
+**Concept:** An agentic system connects a model's reasoning to the environment through a trusted runtime and executable tools. The model interprets the user's goal and proposes actions, while the runtime manages the interaction and controls which operations can actually be performed.
+
+**Why:** Understanding these boundaries helps distinguish reasoning from execution and explains how an agent obtains real information without giving the model direct access to databases, APIs or external systems.
+
+**How it works:**
+
+```mermaid
+flowchart TD
+    U[User] <-->|Request and response| R
+
+    subgraph AgenticSystem[Agentic System]
+        R[Agent Runtime]
+        M[Model - LLM]
+        R -->|Context and tool definitions| M
+        M -->|Tool request or final answer| R
+    end
+
+    subgraph Tools[Tool Layer]
+        N[Native Tools]
+        C[MCP Tools]
+    end
+
+    subgraph Environment
+        I[Internal Systems]
+        E[External Systems]
+    end
+
+    R <-->|Execution and result| N
+    R <-->|Execution and result| C
+
+    N <--> I
+    C <--> E
+
+    classDef model fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
+    classDef runtime fill:#dbeafe,stroke:#2563eb,color:#1e40af
+    classDef tool fill:#d1fae5,stroke:#059669,color:#065f46
+
+    class M model
+    class R runtime
+    class N,C tool
+```
+
+| Component | Responsibility |
+|---|---|
+| User | Defines the goal. |
+| Model (LLM) | Reasons about the request and decides whether to request a tool or answer. |
+| Agent Runtime | Orchestrates the interaction, enforces policies and manages execution. |
+| Tools | Provide executable capabilities and return results. |
+| Environment | Provides information and receives actions. |
+
+Native tools can also call external systems, and MCP servers can expose internal systems. The diagram illustrates Relay's current integration pattern rather than a universal restriction.
+
+**Relay example:** Atlas receives an engineer's request through Relay Studio. MAF manages the interaction with the model, while Relay controls access to native and public MCP tools. The native team-list tool retrieves internal application data; a permitted MCP tool communicates with a remote server. Results return through the runtime to the model.
+
+**Key principle:** The model reasons, the runtime controls, and tools connect the agentic system to its environment.
+
+This diagram explains the structure of the system. The [Tool calling lifecycle](#tool-calling-lifecycle) sequence diagram explains how its components interact over time.
 
 ### Agent environment
 
