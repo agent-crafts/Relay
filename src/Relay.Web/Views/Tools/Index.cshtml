@@ -53,14 +53,14 @@
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
-                                <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
+                                <h3><a asp-action="Profile" asp-route-id="@tool.Id">@tool.DisplayName</a></h3>
                                 <p class="studio-card-role">@(tool.Type == Relay.Domain.Enums.ToolType.Mcp ? "MCP" : "Native") Tool@(selected is null ? "" : $" · {selected.Name}")</p>
                             </div>
                         </div>
                         <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
                         <div class="studio-card-footer">
                             <span class="studio-model-badge" title="Assigned agents">Agents: @tool.AssignedAgentIds.Count</span>
-                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-name="@tool.Name">View tool</a></div>
+                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@tool.Id">View tool</a></div>
                         </div>
                     </li>
                 }

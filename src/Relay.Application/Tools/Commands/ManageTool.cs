@@ -8,12 +8,12 @@ public enum ToolManagementResult { Saved, NotFound, Invalid, ConfirmationMismatc
 
 public sealed class ManageToolHandler(IToolRepository repository, IUnitOfWork work)
 {
-    public Task<ToolManagementResult> HandleAsync(string name, ToolManagementAction action, string? confirmationName, CancellationToken token = default)
+    public Task<ToolManagementResult> HandleAsync(Guid id, ToolManagementAction action, string? confirmationName, CancellationToken token = default)
     {
         if (!Enum.IsDefined(action)) return Task.FromResult(ToolManagementResult.Invalid);
         return work.ExecuteAsync(async ct =>
         {
-            var tool = await repository.GetByNameAsync(name, ct);
+            var tool = await repository.GetByIdAsync(id, ct);
             if (tool is null) return ToolManagementResult.NotFound;
             if (!string.Equals(tool.DisplayName, confirmationName, StringComparison.Ordinal))
                 return ToolManagementResult.ConfirmationMismatch;

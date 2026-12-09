@@ -25,7 +25,7 @@ internal static class ToolResolver
             if (definition.Name.Length > 64 || !definition.Name.All(c =>
                 char.IsAsciiLetterOrDigit(c) || c is '_' or '-'))
                 throw new ArgumentException("Invalid tool name.", nameof(definitions));
-            if (!names.Add(definition.Name))
+            if (definition is NativeToolDefinition && !names.Add(definition.Name))
                 throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
             switch (definition)
@@ -68,7 +68,17 @@ internal static class ToolResolver
                 }
                 var remote = remoteTools.SingleOrDefault(t => t.Name == mcp.RemoteName)
                     ?? throw new InvalidOperationException("Configured MCP tool was not found.");
-                function = new NamedFunction(remote, mcp.Name, mcp.Description);
+                var alias = mcp.Name;
+                if (!names.Add(alias))
+                {
+                    var suffix = 2;
+                    do
+                    {
+                        var tail = "_" + suffix++;
+                        alias = mcp.Name[..Math.Min(mcp.Name.Length, 64 - tail.Length)] + tail;
+                    } while (!names.Add(alias));
+                }
+                function = new NamedFunction(remote, alias, mcp.Description);
             }
             tools.Add(definition.Authorize is null ? function : new AuthorizedFunction(function, definition.Authorize));
         }

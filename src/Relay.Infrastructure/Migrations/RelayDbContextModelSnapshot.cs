@@ -413,9 +413,9 @@ namespace Relay.Infrastructure.Migrations
                     b.Property<string>("InputSchema").HasColumnType("jsonb").HasColumnName("input_schema");
                     b.Property<int>("Type").HasColumnType("integer").HasColumnName("type");
                     b.Property<int>("Status").HasColumnType("integer").HasColumnName("status");
-                    b.Property<string>("NormalizedName").ValueGeneratedOnAddOrUpdate().HasColumnType("text").HasColumnName("normalized_name").HasComputedColumnSql("lower(name)", true);
+
                     b.HasKey("Id").HasName("pk_tools");
-                    b.HasIndex("NormalizedName").IsUnique().HasDatabaseName("ux_tools_name");
+                    b.HasIndex("Name").IsUnique().HasFilter("type = 0").HasDatabaseName("ux_tools_native_name");
                     b.ToTable("tools", null, t =>
                         {
                             t.HasCheckConstraint("ck_tools_type", "type IN (0,1)");

@@ -35,7 +35,7 @@
         <nav class="tool-profile-tabs" aria-label="Tool profile sections">
             @foreach (var tab in tabs)
             {
-                <a asp-action="Profile" asp-route-name="@Model.Name" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
+                <a asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
             }
         </nav>
     </div>
@@ -119,7 +119,7 @@
         @foreach (var operation in new[] { statusAction, "Delete" })
         {
             <dialog id="tool-manage-@operation" class="studio-profile-dialog" aria-labelledby="tool-manage-title-@operation">
-                <form class="studio-form" asp-action="Manage" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <form class="studio-form" asp-action="Manage" asp-route-id="@Model.Id" method="post" data-tool-save>
                     <input type="hidden" name="operation" value="@operation" />
                     <div class="studio-dialog-heading"><h2 id="tool-manage-title-@operation">@operation @Model.DisplayName?</h2></div>
                     <div class="@(operation == "Enable" ? "studio-enable-message" : "studio-delete-message")">
@@ -141,7 +141,7 @@
             </dialog>
         }
         <dialog id="user-permissions-dialog" class="studio-profile-dialog" aria-labelledby="user-permissions-title">
-            <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+            <form class="studio-form" asp-action="UserPermissions" asp-route-id="@Model.Id" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>
                 <fieldset class="studio-fieldset">
                     <legend class="tool-secondary-legend">Allowed user roles</legend>
@@ -159,7 +159,7 @@
             </form>
         </dialog>
         <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
-            <form class="studio-form project-assign-body" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+            <form class="studio-form project-assign-body" asp-action="Permissions" asp-route-id="@Model.Id" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>
                 <div class="project-member-search">
                     <div class="studio-field">
@@ -176,7 +176,7 @@
                         <input type="hidden" name="agentIds" value="@id" />
                     }
                 </div>
-                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { name = Model.Name })" aria-live="polite">
+                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { id = Model.Id })" aria-live="polite">
                     <p class="tool-search-message">Search by name or role to find agents.</p>
                 </div>
                 <div class="studio-footer">

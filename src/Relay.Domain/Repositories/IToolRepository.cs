@@ -12,6 +12,5 @@ public interface IToolRepository : IGenericRepository<Tool>
         if (type == ToolType.Mcp) throw new NotSupportedException("MCP server filtering requires a repository implementation.");
         return (await ListAsync(token)).Where(t => t.Type == type).ToArray();
     }
-    Task<Tool?> GetByNameAsync(string name, CancellationToken token = default);
-    Task<Tool?> GetByNameIncludingDeletedAsync(string name, CancellationToken token = default);
+    Task<Tool?> GetNativeByNameIncludingDeletedAsync(string name, CancellationToken token = default);
 }

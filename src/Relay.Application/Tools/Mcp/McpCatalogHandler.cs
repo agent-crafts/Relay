@@ -22,7 +22,7 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
 
     public async Task<bool> ImportAsync(string name, string endpoint, string[] selected, CancellationToken token)
     {
-        if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.OrdinalIgnoreCase).Count() != selected.Length)
+        if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.Ordinal).Count() != selected.Length)
             return false;
         var server = McpServer.Create(name, new Uri(endpoint, UriKind.Absolute).AbsoluteUri);
         var discovered = await DiscoverAsync(server.Endpoint, token);
@@ -43,8 +43,6 @@ public sealed class McpCatalogHandler(IMcpToolDiscovery discovery, IMcpServerRep
         {
             if (await servers.SingleOrDefaultAsync(s => s.Endpoint == server.Endpoint, ct) is not null)
                 return false;
-            foreach (var entry in entries)
-                if (await tools.GetByNameIncludingDeletedAsync(entry.Tool.Name, ct) is not null) return false;
             servers.Add(server);
             foreach (var entry in entries)
             {

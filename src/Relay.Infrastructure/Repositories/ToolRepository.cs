@@ -31,9 +31,6 @@ internal sealed class ToolRepository(RelayDbContext context) : GenericRepository
     public override Task<Tool?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
         context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().SingleOrDefaultAsync(tool => tool.Id == id, cancellationToken);
 
-    public Task<Tool?> GetByNameAsync(string name, CancellationToken token = default) =>
-        context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().SingleOrDefaultAsync(tool => EF.Property<string>(tool, "NormalizedName") == name.ToLowerInvariant(), token);
-
-    public Task<Tool?> GetByNameIncludingDeletedAsync(string name, CancellationToken token = default) =>
-        context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().IgnoreQueryFilters().SingleOrDefaultAsync(tool => EF.Property<string>(tool, "NormalizedName") == name.ToLowerInvariant(), token);
+    public Task<Tool?> GetNativeByNameIncludingDeletedAsync(string name, CancellationToken token = default) =>
+        context.Tools.Include(t => t.Permissions).Include(t => t.UserPermissions).AsSplitQuery().IgnoreQueryFilters().SingleOrDefaultAsync(tool => tool.Type == ToolType.Native && tool.Name == name, token);
 }

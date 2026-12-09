@@ -43,54 +43,54 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
         return Ok(new { redirect = Url.Action(nameof(Index), new { type = "Native" }) });
     }
 
-    [HttpGet("{name}")]
-    public async Task<IActionResult> Profile(string name, CancellationToken token)
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> Profile(Guid id, CancellationToken token)
     {
-        var tool = await getTool.HandleAsync(name, token);
+        var tool = await getTool.HandleAsync(id, token);
         if (tool is null) return NotFound();
         ViewData["AvailableAgents"] = await listAgents.HandleAsync(token);
         return View(tool);
     }
-    [HttpGet("{name}/agents/search")]
-    public async Task<IActionResult> SearchAgents(string name, [FromQuery] string? query, CancellationToken token)
+    [HttpGet("{id:guid}/agents/search")]
+    public async Task<IActionResult> SearchAgents(Guid id, [FromQuery] string? query, CancellationToken token)
     {
         if (query?.Length > 100) return BadRequest();
-        if (await getTool.HandleAsync(name, token) is null) return NotFound();
+        if (await getTool.HandleAsync(id, token) is null) return NotFound();
         Response.Headers.CacheControl = "no-store";
         var matches = await listAgents.SearchAsync(query ?? "", token);
         return PartialView("_AgentSearchResults", matches);
     }
 
-    [HttpPost("{name}/permissions")]
+    [HttpPost("{id:guid}/permissions")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Permissions(string name, [FromForm] Guid[] agentIds, CancellationToken token)
+    public async Task<IActionResult> Permissions(Guid id, [FromForm] Guid[] agentIds, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var result = await setPermissions.HandleAsync(name, agentIds ?? [], token);
+        var result = await setPermissions.HandleAsync(id, agentIds ?? [], token);
         if (result == SetToolPermissionsResult.NotFound) return NotFound();
         if (result == SetToolPermissionsResult.Invalid) return BadRequest();
         if (result == SetToolPermissionsResult.Conflict) return Conflict("Permissions changed concurrently. Reload and retry.");
         TempData["ToolNotice"] = "Agent assignments saved.";
-        return RedirectToAction(nameof(Profile), new { name });
+        return RedirectToAction(nameof(Profile), new { id });
     }
-    [HttpPost("{name}/user-permissions")]
+    [HttpPost("{id:guid}/user-permissions")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> UserPermissions(string name, [FromForm] UserRole[] roles, CancellationToken token)
+    public async Task<IActionResult> UserPermissions(Guid id, [FromForm] UserRole[] roles, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var result = await setUserPermissions.HandleAsync(name, roles ?? [], token);
+        var result = await setUserPermissions.HandleAsync(id, roles ?? [], token);
         if (result == SetToolPermissionsResult.NotFound) return NotFound();
         if (result == SetToolPermissionsResult.Invalid) return BadRequest();
         if (result == SetToolPermissionsResult.Conflict) return Conflict("Permissions changed concurrently. Reload and retry.");
         TempData["ToolNotice"] = "User permissions saved.";
-        return RedirectToAction(nameof(Profile), new { name });
+        return RedirectToAction(nameof(Profile), new { id });
     }
-    [HttpPost("{name}/manage")]
+    [HttpPost("{id:guid}/manage")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Manage(string name, [FromForm] ToolManagementAction? operation, [FromForm] string? confirmationName, CancellationToken token)
+    public async Task<IActionResult> Manage(Guid id, [FromForm] ToolManagementAction? operation, [FromForm] string? confirmationName, CancellationToken token)
     {
         if (!ModelState.IsValid || operation is null) return BadRequest();
-        var result = await manageTool.HandleAsync(name, operation.Value, confirmationName, token);
+        var result = await manageTool.HandleAsync(id, operation.Value, confirmationName, token);
         if (result == ToolManagementResult.NotFound) return NotFound();
         if (result == ToolManagementResult.Invalid) return BadRequest();
         if (result == ToolManagementResult.Conflict) return Conflict("Tool changed concurrently. Reload and retry.");
@@ -98,7 +98,7 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
         {
             TempData["ToolNotice"] = "The name must match the tool’s current display name exactly.";
             TempData["ToolNoticeError"] = true;
-            return RedirectToAction(nameof(Profile), new { name });
+            return RedirectToAction(nameof(Profile), new { id });
         }
         TempData["ToolNotice"] = operation.Value switch
         {
@@ -106,6 +106,6 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
             ToolManagementAction.Disable => "Tool disabled.",
             _ => "Tool deleted."
         };
-        return operation == ToolManagementAction.Delete ? RedirectToAction(nameof(Index)) : RedirectToAction(nameof(Profile), new { name });
+        return operation == ToolManagementAction.Delete ? RedirectToAction(nameof(Index)) : RedirectToAction(nameof(Profile), new { id });
     }
 }

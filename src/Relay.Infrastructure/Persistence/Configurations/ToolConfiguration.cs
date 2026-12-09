@@ -23,8 +23,7 @@ internal sealed class ToolConfiguration : BaseEntityConfiguration<Tool>
         builder.Property(tool => tool.Type).HasColumnName("type").HasConversion<int>();
         builder.Property(tool => tool.Status).HasColumnName("status").HasConversion<int>();
         builder.Property(tool => tool.DeletedAtUtc).HasColumnName("deleted_at_utc").HasColumnType("timestamp with time zone").IsConcurrencyToken();
-        builder.Property<string>("NormalizedName").HasColumnName("normalized_name").HasComputedColumnSql("lower(name)", stored: true);
-        builder.HasIndex("NormalizedName").IsUnique().HasDatabaseName("ux_tools_name");
+        builder.HasIndex(t => t.Name).IsUnique().HasFilter("type = 0").HasDatabaseName("ux_tools_native_name");
         builder.HasMany(t => t.Permissions).WithOne().HasForeignKey(p => p.ToolId).OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(t => t.Permissions).HasField("_permissions").UsePropertyAccessMode(PropertyAccessMode.Field);
         builder.HasMany(t => t.UserPermissions).WithOne().HasForeignKey(p => p.ToolId).OnDelete(DeleteBehavior.Cascade);
