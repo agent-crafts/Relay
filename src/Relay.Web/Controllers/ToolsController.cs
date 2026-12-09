@@ -10,10 +10,16 @@ namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
-public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool) : Controller
+public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, Relay.Application.Tools.Mcp.McpCatalogHandler mcpCatalog) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(CancellationToken token) => View(await listTools.HandleAsync(token));
+    public async Task<IActionResult> Index(CancellationToken token)
+    {
+        var tools = await listTools.HandleAsync(token);
+        ViewData["McpToolServers"] = await mcpCatalog.GetToolServersAsync(
+            tools.Where(t => t.Type == ToolType.Mcp).Select(t => t.Id), token);
+        return View(tools);
+    }
 
     [HttpGet("{name}")]
     public async Task<IActionResult> Profile(string name, CancellationToken token)

@@ -1,6 +1,9 @@
 @model IReadOnlyList<Relay.Application.Tools.Queries.ToolSummary>
 @{
     ViewData["Title"] = "Tools";
+    var toolServers = ViewData["McpToolServers"] as IReadOnlyDictionary<Guid, Relay.Domain.Entities.McpServer>
+        ?? new Dictionary<Guid, Relay.Domain.Entities.McpServer>();
+    var servers = toolServers.Values.DistinctBy(s => s.Id).OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(s => s.Id);
 }
 <section class="agent-studio" aria-labelledby="tools-heading">
     <div class="panel studio-roster-header">
@@ -36,21 +39,28 @@
                 <div class="studio-roster-controls">
                     <span role="status" data-tool-roster-count>@Model.Count registered</span>
                     <select class="studio-role-filter" aria-label="Filter tools by type" aria-controls="tool-card-grid" data-tool-type-filter hidden>
-                        <option value="">All types</option>
                         <option value="Native">Native</option>
                         <option value="Mcp">MCP</option>
+                    </select>
+                    <select class="studio-role-filter" aria-label="Filter MCP tools by server" aria-controls="tool-card-grid" data-tool-server-filter hidden>
+                        <option value="">All servers</option>
+                        @foreach (var server in servers)
+                        {
+                            <option value="@server.Id">@server.Name</option>
+                        }
                     </select>
                 </div>
             </div>
             <ul id="tool-card-grid" class="studio-card-grid" role="list">
                 @foreach (var tool in Model)
                 {
-                    <li class="panel studio-agent-card" data-tool-type="@tool.Type">
+                    toolServers.TryGetValue(tool.Id, out var server);
+                    <li class="panel studio-agent-card" data-tool-type="@tool.Type" data-tool-server="@(server?.Id)">
                         <div class="studio-person">
                             <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
                             <div>
                                 <h3><a asp-action="Profile" asp-route-name="@tool.Name">@tool.DisplayName</a></h3>
-                                <p class="studio-card-role">@tool.Type Tool</p>
+                                <p class="studio-card-role">@(tool.Type == Relay.Domain.Enums.ToolType.Mcp ? "MCP" : "Native") Tool@(server is null ? "" : $" · {server.Name}")</p>
                             </div>
                         </div>
                         <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
@@ -61,7 +71,7 @@
                     </li>
                 }
             </ul>
-            <div class="panel studio-empty" data-tool-filter-empty hidden><p>No tools match this type.</p></div>
+            <div class="panel studio-empty" data-tool-filter-empty hidden><p>No tools match the selected filters.</p></div>
         </section>
     }
 </section>
