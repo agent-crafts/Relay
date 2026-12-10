@@ -1,7 +1,8 @@
 (() => {
     const dialog = document.querySelector('#add-tool-dialog');
-    const trigger = document.querySelector('[data-add-tool]');
-    if (!dialog || !trigger) return;
+    const triggers = [...document.querySelectorAll('[data-add-tool]')];
+    if (!dialog || !triggers.length) return;
+    let trigger = triggers[0];
     const types = [...dialog.querySelectorAll('[data-tool-type]')];
     let selectedType = 'Mcp';
     const lockTypes = value => types.forEach(button => { button.disabled = value; });
@@ -46,7 +47,7 @@
             syncFooter();
         }
     };
-    trigger.addEventListener('click', () => { dialog.showModal(); void loadSelected(); });
+    triggers.forEach(item => item.addEventListener('click', () => { trigger = item; dialog.showModal(); void loadSelected(); }));
     types.forEach(button => button.addEventListener('click', () => {
         if (busy || selectedType === button.dataset.toolType) return;
         selectedType = button.dataset.toolType;
@@ -88,6 +89,7 @@
         event.preventDefault();
         if (busy) return;
         const data = new FormData(form);
+        if (dialog.dataset.fromServers === 'true') data.set('fromServers', 'true');
         if (form.closest('[data-add-tool-panel="Mcp"]') && !form.querySelector('[name="selected"]'))
             connectionValues = { name: data.get('name'), endpoint: data.get('endpoint') };
         if (data.has('selected') || form.querySelector('[name="selected"]')) {

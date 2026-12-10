@@ -2,6 +2,7 @@
 @{ ViewData["Title"] = "Tools"; var enabled = ViewData["EnabledFilter"] as bool?; }
 <section class="agent-studio" aria-labelledby="tools-heading">
     @await Html.PartialAsync("_ToolCatalogHeader", "McpServers")
+    <partial name="~/Views/Tools/_AddToolDialog.cshtml" />
     <section class="studio-roster" aria-labelledby="server-list-heading">
         <div class="studio-group-heading">
             <h2 id="server-list-heading">Workspace MCP Servers</h2>
@@ -51,11 +52,11 @@
                 else
                 {
                     <p>Connect a server to discover and import its tools.</p>
-                    <a class="btn primary" asp-action="Connect">Connect MCP server</a>
+                    <button type="button" class="btn primary" data-add-tool aria-haspopup="dialog" aria-controls="add-tool-dialog">Connect MCP server</button>
                 }
             </div>
         }
     </section>
 </section>
 
-@section Scripts { <script defer src="~/js/mcp-catalog.js" asp-append-version="true"></script> }
+@section Scripts { <script defer src="~/js/add-tool.js" asp-append-version="true"></script> <script defer src="~/js/mcp-catalog.js" asp-append-version="true"></script> }

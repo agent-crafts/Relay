@@ -28,7 +28,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     }
 
     [HttpGet("connect")]
-    public IActionResult Connect() => View();
+    public IActionResult Connect() => RedirectToAction(nameof(Index));
 
     [HttpPost("discover"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false)
@@ -37,23 +37,23 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         ViewData["Endpoint"] = endpoint;
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || name.Length > 100 || string.IsNullOrWhiteSpace(endpoint) || endpoint.Length > 2048)
             return BadRequest();
-        try { var discovered = await discoverMcpTools.HandleAsync(endpoint, token); return dialog ? PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered) : View("Connect", discovered); }
+        try { var discovered = await discoverMcpTools.HandleAsync(endpoint, token); return PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
             ViewData["Error"] = "Discovery failed. Check that the server is reachable over public HTTPS (port 443) and supports Streamable HTTP.";
-            return dialog ? PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml") : View("Connect");
+            return PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml");
         }
     }
 
     [HttpPost("import"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token, bool dialog = false)
+    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token, bool dialog = false, bool fromServers = false)
     {
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(endpoint)) return BadRequest();
         try
         {
             if (await importMcpServer.HandleAsync(name, endpoint, selected ?? [], token))
-                return dialog ? Ok(new { redirect = Url.Action("Index", "Tools", new { type = "Mcp" }) }) : RedirectToAction(nameof(Index));
+                return dialog ? Ok(new { redirect = fromServers ? Url.Action(nameof(Index)) : Url.Action("Index", "Tools", new { type = "Mcp" }) }) : RedirectToAction(nameof(Index));
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
@@ -62,7 +62,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
         ViewData["Error"] = "Import failed. Discover again and check for duplicate servers or invalid metadata.";
-        return View("Connect");
+        return PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml");
     }
 
     [HttpGet("{id:guid}")]

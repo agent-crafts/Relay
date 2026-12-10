@@ -10,7 +10,7 @@
             </div>
             @if (Model == "McpServers")
             {
-                <a class="btn primary studio-add-agent studio-icon-button" asp-controller="McpServers" asp-action="Connect" aria-label="Connect MCP server" title="Connect MCP server">@await Html.PartialAsync("_SidebarIcon", "plus")</a>
+                <button type="button" class="btn primary studio-add-agent studio-icon-button" aria-label="Connect MCP server" title="Connect MCP server" aria-haspopup="dialog" aria-controls="add-tool-dialog" data-add-tool>@await Html.PartialAsync("_SidebarIcon", "plus")</button>
             }
             else
             {
