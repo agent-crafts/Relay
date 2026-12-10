@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Tools.Queries;
 using Relay.Application.Tools.Commands;
+using Relay.Application.Tools.Mcp.Queries;
+using Relay.Application.Tools.Native.Commands;
+using Relay.Application.Tools.Native.Queries;
 using Relay.Application.Agents.Queries;
 using Relay.Domain.Enums;
 using Relay.Web.Authentication;
@@ -10,14 +13,14 @@ namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
-public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, Relay.Application.Tools.Mcp.McpCatalogHandler mcpCatalog, Relay.Application.Tools.Native.NativeCatalogHandler nativeCatalog) : Controller
+public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, RenameToolHandler renameTool, ListMcpServersHandler listMcpServers, DiscoverNativeToolsHandler discoverNativeTools, RegisterNativeToolsHandler registerNativeTools) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token, ToolType type = ToolType.Native, Guid? serverId = null)
     {
         if (!ModelState.IsValid || !Enum.IsDefined(type)) return BadRequest();
         var servers = type == ToolType.Mcp
-            ? (await mcpCatalog.ListAsync(token)).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ThenBy(s => s.Id).ToArray()
+            ? (await listMcpServers.HandleAsync(token)).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ThenBy(s => s.Id).ToArray()
             : [];
         var selected = servers.FirstOrDefault(s => s.Id == serverId) ?? servers.FirstOrDefault();
         ViewData["ToolType"] = type;
@@ -30,14 +33,14 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
     public async Task<IActionResult> AvailableNative(CancellationToken token)
     {
         Response.Headers.CacheControl = "no-store";
-        return PartialView("Forms/_NativeToolForm", await nativeCatalog.DiscoverAsync(token));
+        return PartialView("Forms/_NativeToolForm", await discoverNativeTools.HandleAsync(token));
     }
 
     [HttpPost("native/register"), ValidateAntiForgeryToken]
     public async Task<IActionResult> RegisterNative(string[] selected, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        if (!await nativeCatalog.RegisterAsync(selected ?? [], token))
+        if (!await registerNativeTools.HandleAsync(selected ?? [], token))
             return Conflict("Tools are unavailable or already registered.");
         TempData["ToolNotice"] = "Native tools registered.";
         return Ok(new { redirect = Url.Action(nameof(Index), new { type = "Native" }) });
@@ -90,7 +93,7 @@ public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler g
     public async Task<IActionResult> Rename(Guid id, [FromForm] string? displayName, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var result = await manageTool.RenameAsync(id, displayName, token);
+        var result = await renameTool.HandleAsync(id, displayName, token);
         if (result == ToolManagementResult.NotFound) return NotFound();
         TempData["ToolNoticeError"] = result != ToolManagementResult.Saved;
         TempData["ToolNotice"] = result switch

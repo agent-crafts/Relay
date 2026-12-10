@@ -1,20 +1,30 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Tools.Mcp;
+using Relay.Application.Tools.Mcp.Commands;
+using Relay.Application.Tools.Mcp.Queries;
 using Relay.Web.Authentication;
 
 namespace Relay.Web.Controllers;
 
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/mcp-servers")]
-public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpServersController> logger) : Controller
+public sealed class McpServersController(ListMcpServersByStatusHandler listMcpServersByStatus,
+    GetMcpServerHandler getMcpServer,
+    ListMcpServerToolsHandler listMcpServerTools,
+    ListMcpServerToolDetailsHandler listMcpServerToolDetails,
+    DiscoverMcpToolsHandler discoverMcpTools,
+    AddMcpServerToolsHandler addMcpServerTools,
+    RemoveMcpServerToolHandler removeMcpServerTool,
+    ImportMcpServerHandler importMcpServer,
+    SetMcpServerStatusHandler setMcpServerStatus,
+    ILogger<McpServersController> logger) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token, bool? enabled = null)
     {
         if (!ModelState.IsValid) return BadRequest();
         ViewData["EnabledFilter"] = enabled;
-        return View(await catalog.ListByStatusAsync(enabled, token));
+        return View(await listMcpServersByStatus.HandleAsync(enabled, token));
     }
 
     [HttpGet("connect")]
@@ -27,7 +37,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         ViewData["Endpoint"] = endpoint;
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || name.Length > 100 || string.IsNullOrWhiteSpace(endpoint) || endpoint.Length > 2048)
             return BadRequest();
-        try { var discovered = await catalog.DiscoverAsync(endpoint, token); return dialog ? PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered) : View("Connect", discovered); }
+        try { var discovered = await discoverMcpTools.HandleAsync(endpoint, token); return dialog ? PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered) : View("Connect", discovered); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
@@ -42,7 +52,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(endpoint)) return BadRequest();
         try
         {
-            if (await catalog.ImportAsync(name, endpoint, selected ?? [], token))
+            if (await importMcpServer.HandleAsync(name, endpoint, selected ?? [], token))
                 return dialog ? Ok(new { redirect = Url.Action("Index", "Tools", new { type = "Mcp" }) }) : RedirectToAction(nameof(Index));
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
@@ -58,22 +68,22 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Profile(Guid id, CancellationToken token)
     {
-        var server = await catalog.GetAsync(id, token);
+        var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
-        ViewData["RemoteTools"] = await catalog.ListToolsAsync(id, token);
-        ViewData["ToolDetails"] = await catalog.ListToolDetailsAsync(id, token);
+        ViewData["RemoteTools"] = await listMcpServerTools.HandleAsync(id, token);
+        ViewData["ToolDetails"] = await listMcpServerToolDetails.HandleAsync(id, token);
         return View(server);
     }
 
     [HttpPost("{id:guid}/discover-tools"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DiscoverTools(Guid id, CancellationToken token)
     {
-        var server = await catalog.GetAsync(id, token);
+        var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
-        ViewData["RemoteTools"] = await catalog.ListToolsAsync(id, token);
-        ViewData["ToolDetails"] = await catalog.ListToolDetailsAsync(id, token);
+        ViewData["RemoteTools"] = await listMcpServerTools.HandleAsync(id, token);
+        ViewData["ToolDetails"] = await listMcpServerToolDetails.HandleAsync(id, token);
         ViewData["ShowDiscovery"] = true;
-        try { ViewData["DiscoveredTools"] = await catalog.DiscoverAsync(server.Endpoint, token); }
+        try { ViewData["DiscoveredTools"] = await discoverMcpTools.HandleAsync(server.Endpoint, token); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP tool discovery failed: {ErrorType}", ex.GetType().Name);
@@ -88,7 +98,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
         if (!ModelState.IsValid) return BadRequest();
         try
         {
-            var imported = await catalog.AddServerToolsAsync(id, selected ?? [], token);
+            var imported = await addMcpServerTools.HandleAsync(id, selected ?? [], token);
             TempData["McpToolsNoticeError"] = !imported;
             TempData["McpToolsNotice"] = imported ? "Tools imported." : "Import failed. Discover again and retry.";
         }
@@ -105,7 +115,7 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     public async Task<IActionResult> RemoveTool(Guid id, Guid toolId, string confirmationName, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var deleted = await catalog.RemoveServerToolAsync(id, toolId, confirmationName, token);
+        var deleted = await removeMcpServerTool.HandleAsync(id, toolId, confirmationName, token);
         TempData["McpToolsNoticeError"] = !deleted;
         TempData["McpToolsNotice"] = deleted ? "Tool deleted." : "Unable to delete tool. Check the exact name and try again.";
         return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
@@ -115,21 +125,21 @@ public sealed class McpServersController(McpCatalogHandler catalog, ILogger<McpS
     public async Task<IActionResult> Status(Guid id, bool enabled, string confirmationName, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
-        var server = await catalog.GetAsync(id, token);
+        var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
         if (!string.Equals(server.Name, confirmationName, StringComparison.Ordinal)) return BadRequest();
-        return await catalog.SetEnabledAsync(id, enabled, token)
+        return await setMcpServerStatus.HandleAsync(id, enabled, token)
             ? RedirectToAction(nameof(Profile), new { id }) : BadRequest();
     }
 
     [HttpPost("{id:guid}/test"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Test(Guid id, CancellationToken token)
     {
-        var server = await catalog.GetAsync(id, token);
+        var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
         try
         {
-            var discovered = await catalog.DiscoverAsync(server.Endpoint, token);
+            var discovered = await discoverMcpTools.HandleAsync(server.Endpoint, token);
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
             TempData["McpNoticeSuccess"] = true;
         }

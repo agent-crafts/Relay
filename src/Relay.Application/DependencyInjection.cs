@@ -5,6 +5,10 @@ using Relay.Domain.Services;
 using Relay.Application.Services;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Tools.Native;
+using Relay.Application.Tools.Native.Commands;
+using Relay.Application.Tools.Native.Queries;
+using Relay.Application.Tools.Mcp.Commands;
+using Relay.Application.Tools.Mcp.Queries;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Queries;
 using Relay.Application.TeamDirectory.Queries;
@@ -27,13 +31,25 @@ public static class DependencyInjection
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
             .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
             .AddScoped<AuthorizedToolProvider>()
-            .AddScoped<NativeCatalogHandler>()
-            .AddScoped<Relay.Application.Tools.Mcp.McpCatalogHandler>()
+            .AddScoped<NativeToolDefinitions>()
+            .AddScoped<DiscoverNativeToolsHandler>()
+            .AddScoped<RegisterNativeToolsHandler>()
+            .AddScoped<ListMcpServersHandler>()
+            .AddScoped<ListMcpServersByStatusHandler>()
+            .AddScoped<GetMcpServerHandler>()
+            .AddScoped<ListMcpServerToolsHandler>()
+            .AddScoped<ListMcpServerToolDetailsHandler>()
+            .AddScoped<DiscoverMcpToolsHandler>()
+            .AddScoped<AddMcpServerToolsHandler>()
+            .AddScoped<RemoveMcpServerToolHandler>()
+            .AddScoped<ImportMcpServerHandler>()
+            .AddScoped<SetMcpServerStatusHandler>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
             .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolUserPermissionsHandler>()
             .AddScoped<Relay.Application.Tools.Commands.ManageToolHandler>()
+            .AddScoped<Relay.Application.Tools.Commands.RenameToolHandler>()
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()
