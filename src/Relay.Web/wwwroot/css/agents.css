@@ -546,6 +546,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-details {
     font-weight: normal;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     flex: 1;
     gap: 5px;
     min-width: 0;
@@ -761,11 +762,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-discovery-schema .schema-hide-label, .tool-discovery-schema[open] .schema-show-label { display: none; }
 .tool-discovery-schema[open] .schema-hide-label { display: inline; }
 
-.tool-discovery-schema-container { display: grid; grid-template-columns: fit-content(100%) auto minmax(0, 1fr); align-items: start; column-gap: 6px; min-width: 0; }
-.tool-discovery-schema-container .tool-discovery-schema { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: subgrid; }
-.tool-discovery-schema-container .tool-discovery-schema summary { grid-column: 1; min-height: 30px; }
-.tool-discovery-schema-container .tool-schema-json { grid-column: 1 / -1; }
-.tool-discovery-schema-actions { display: none; grid-column: 2; grid-row: 1; align-items: center; gap: 6px; z-index: 1; }
-.tool-discovery-schema[open] + .tool-discovery-schema-actions { display: flex; }
-.tool-discovery-schema-actions .btn.studio-icon-button { width: 26px; min-height: 26px; }
-@media (pointer: coarse) { .tool-discovery-schema-actions .btn.studio-icon-button { width: 44px; min-height: 44px; } }
+.tool-discovery-schema { display: block; max-width: 100%; }
+.tool-discovery-schema summary > .tool-discovery-name { min-width: 0; }
+.tool-discovery-schema-badge { flex: none; }
+.tool-discovery-schema summary > [data-schema-copy] { display: none; flex: none; width: 26px; min-height: 26px; }
+.tool-discovery-schema[open] summary > [data-schema-copy] { display: inline-flex; align-items: center; justify-content: center; }
+.tool-discovery-schema .tool-schema-json { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; overflow: auto; }
+.tool-discovery-schema [data-schema-copy-status]:empty { display: none; }
+@media (pointer: coarse) { .tool-discovery-schema summary > [data-schema-copy] { width: 44px; min-height: 44px; } }
