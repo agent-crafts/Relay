@@ -4,4 +4,5 @@ namespace Relay.Agentic.Abstractions.Tools;
 public sealed record ToolInvocationContext(
     string AgentName,
     string ToolName,
-    IReadOnlyDictionary<string, object?> Arguments);
+    IReadOnlyDictionary<string, object?> Arguments,
+    Action<string> AbortRun);

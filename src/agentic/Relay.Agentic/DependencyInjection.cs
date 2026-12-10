@@ -36,6 +36,7 @@ public static class DependencyInjection
         foreach (var middlewareType in options.MiddlewareTypes)
             services.AddScoped(typeof(IToolMiddleware), middlewareType);
 
+        services.TryAddSingleton(options);
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;

@@ -11,11 +11,8 @@ using Relay.Agentic.Tools.Mcp;
 namespace Relay.Agentic.Runtime;
 
 internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
-    IServiceScopeFactory scopeFactory) : IAgentRuntime
+    IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRuntime
 {
-    private const int MaxToolInvocations = 10;
-    private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes(2);
-
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
     public async Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
@@ -23,7 +20,13 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         ValidateRequest(request, cancellationToken);
 
         using var deadline = CreateDeadline(cancellationToken);
-        var budgetMiddleware = new ExecutionBudgetMiddleware(MaxToolInvocations, deadline);
+        string? abortReason = null;
+        void AbortRun(string reason)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(reason);
+            Interlocked.CompareExchange(ref abortReason, reason, null);
+            deadline.Cancel();
+        }
         var stage = "ToolResolution";
 
         try
@@ -34,9 +37,8 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             stage = "ModelSetup";
             await using var middlewareScope = scopeFactory.CreateAsyncScope();
             var builder = CreateAgent(request, tools).AsBuilder();
-            builder.Use(new ToolMiddlewareAdapter(budgetMiddleware, request.Agent.Name).InvokeAsync);
             foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
-                builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name).InvokeAsync);
+                builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name, AbortRun, deadline.Token).InvokeAsync);
             var agent = builder.Build();
             var messages = BuildMessages(request);
 
@@ -49,7 +51,7 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         }
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            throw CreateTimeoutException(exception, stage, budgetMiddleware.IsExceeded);
+            throw CreateTimeoutException(exception, stage, Volatile.Read(ref abortReason));
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -68,10 +70,10 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         cancellationToken.ThrowIfCancellationRequested();
     }
 
-    private static CancellationTokenSource CreateDeadline(CancellationToken cancellationToken)
+    private CancellationTokenSource CreateDeadline(CancellationToken cancellationToken)
     {
         var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        deadline.CancelAfter(RunTimeout);
+        deadline.CancelAfter(options.RunTimeout);
         return deadline;
     }
 
@@ -105,11 +107,9 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         return messages;
     }
 
-    private static TimeoutException CreateTimeoutException(Exception exception, string stage, bool budgetExceeded)
+    private static TimeoutException CreateTimeoutException(Exception exception, string stage, string? abortReason)
     {
-        var failure = new TimeoutException(budgetExceeded
-            ? $"Agent tool invocation budget exceeded ({MaxToolInvocations} calls maximum)."
-            : "Agent execution exceeded the two-minute deadline.", exception);
+        var failure = new TimeoutException(abortReason ?? "Agent execution exceeded the configured deadline.", exception);
 
         failure.Data["Relay.ExecutionStage"] = stage;
         return failure;

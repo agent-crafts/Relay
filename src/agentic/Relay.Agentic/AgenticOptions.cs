@@ -12,6 +12,15 @@ public sealed class AgenticOptions
             MiddlewareTypes.Add(typeof(TMiddleware));
     }
 
+    internal TimeSpan RunTimeout { get; private set; } = TimeSpan.FromMinutes(2);
+
+    public void UseRunTimeout(TimeSpan timeout)
+    {
+        if (timeout <= TimeSpan.Zero || timeout.TotalMilliseconds > uint.MaxValue - 1)
+            throw new ArgumentOutOfRangeException(nameof(timeout));
+        RunTimeout = timeout;
+    }
+
     internal string? ApiKey { get; private set; }
     internal string? DefaultModel { get; private set; }
     internal bool OpenAIConfigured { get; private set; }

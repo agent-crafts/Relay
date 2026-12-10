@@ -1,3 +1,4 @@
+using Relay.Application.Tools.Execution.Middleware;
 using Relay.Agentic;
 using Relay.Application;
 using Relay.Infrastructure;
@@ -14,6 +15,8 @@ builder.Services.AddAgenticAI(options =>
     options.UseOpenAI(
         builder.Configuration["AgenticAI:OpenAI:ApiKey"],
         builder.Configuration["AgenticAI:OpenAI:DefaultModel"]);
+    options.UseRunTimeout(TimeSpan.FromMinutes(2));
+    options.UseMiddleware<ExecutionBudgetMiddleware>();
 });
 
 builder.Services.AddInfrastructure(builder.Configuration);
