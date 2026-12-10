@@ -186,7 +186,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 > [!IMPORTANT]
 > **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
 
-**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Tool calling lifecycle
 
@@ -298,7 +298,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Relevance guides selection; authorization remains an independent runtime responsibility.
 
-**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ## Part 2 — Tool contracts and structured arguments
 
@@ -353,7 +353,7 @@ These checks are distinct; their exact ordering depends on the operation. Author
 > [!IMPORTANT]
 > **Key principle:** Correctly shaped arguments are not necessarily valid or authorized arguments.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool results and structured output
 
@@ -403,7 +403,7 @@ The exact stages depend on the operation; resource-specific rules remain at the 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
 
-**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ### Middleware and cross-cutting concerns
 
@@ -432,7 +432,7 @@ These are general middleware patterns; not every system implements every stage.
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
 
-**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Short-circuiting and execution limits
 
@@ -454,7 +454,7 @@ Cancellation is cooperative: it does not prove that remote work has stopped or t
 > [!IMPORTANT]
 > **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
 
-**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Tool execution context
 
@@ -481,7 +481,7 @@ The runtime obtains identity from trusted application state and uses it to evalu
 > [!IMPORTANT]
 > **Key principle:** The model supplies business inputs; the host supplies trusted identity and authority.
 
-**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Automatic versus manual invocation
 
@@ -509,7 +509,7 @@ Both approaches require application-specific authorization, safe execution bound
 > [!IMPORTANT]
 > **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
 
-**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ## Part 4 — Native functions
 
@@ -539,7 +539,7 @@ Creating the function does not execute it. Direct invocation tests the function 
 > [!IMPORTANT]
 > **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ## Part 5 — Model Context Protocol (MCP)
 
@@ -710,7 +710,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
 
-**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### End-to-end MCP execution
 
@@ -747,7 +747,7 @@ sequenceDiagram
 > [!IMPORTANT]
 > **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
 
-**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ### MCP transports
 
@@ -826,7 +826,7 @@ The diagram represents logical responsibilities rather than a complete project d
 > [!IMPORTANT]
 > **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
-**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ## Scenario-based architecture review
 

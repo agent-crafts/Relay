@@ -4,7 +4,7 @@ using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
-using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Resolution;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
 

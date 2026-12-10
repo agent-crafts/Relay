@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools;
+namespace Relay.Agentic.Tools.Resolution;
 
 internal static class ToolFactory
 {

@@ -81,7 +81,7 @@ Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions
 
 The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs).
+Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs).
 
 ### Step 03 — Runtime binding
 
@@ -338,7 +338,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline**
 
-[Open exact source lines 98–100](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+[Open exact source lines 98–100](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ```csharp
             beforeInvocation?.Invoke();

@@ -5,7 +5,7 @@ using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Execution;
 
-namespace Relay.Agentic.Tools;
+namespace Relay.Agentic.Tools.Resolution;
 
 internal static class ToolResolver
 {

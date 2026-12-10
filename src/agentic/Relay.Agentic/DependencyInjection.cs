@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Schema;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Models;
 using Relay.Agentic.Providers.OpenAI;
