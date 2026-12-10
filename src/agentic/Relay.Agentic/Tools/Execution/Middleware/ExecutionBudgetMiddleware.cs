@@ -5,7 +5,7 @@ namespace Relay.Agentic.Tools.Execution.Middleware;
 
 internal sealed class ExecutionBudgetMiddleware(
     int maxInvocations,
-    CancellationTokenSource deadline)
+    CancellationTokenSource deadline) : IToolMiddleware
 {
     private readonly int _maxInvocations = maxInvocations > 0 ? maxInvocations : throw new ArgumentOutOfRangeException(nameof(maxInvocations));
     private readonly CancellationTokenSource _deadline = deadline ?? throw new ArgumentNullException(nameof(deadline));

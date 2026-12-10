@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
@@ -8,7 +9,8 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
+    IServiceScopeFactory scopeFactory) : IAgentRuntime
 {
     private const int MaxToolInvocations = 10;
     private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes(2);
@@ -29,10 +31,12 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
 
             stage = "ModelSetup";
-            var agent = CreateAgent(request, tools)
-                .AsBuilder()
-                .Use(budgetMiddleware.InvokeAsync)
-                .Build();
+            await using var middlewareScope = scopeFactory.CreateAsyncScope();
+            var builder = CreateAgent(request, tools).AsBuilder();
+            builder.Use(budgetMiddleware.InvokeAsync);
+            foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
+                builder.Use(middleware.InvokeAsync);
+            var agent = builder.Build();
             var messages = BuildMessages(request);
 
             stage = "AgentExecution";
