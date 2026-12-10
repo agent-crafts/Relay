@@ -776,3 +776,9 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-header .tool-discovery-select-all { margin-left: auto; }
 @media (pointer: coarse) { :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-filter { height: 34px; } }
 :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-option[hidden] { display: none; }
+
+/* Profile text follows the workspace font, including technical metadata.
+   Keep dedicated JSON and Playground code viewers in their editor typography. */
+.studio-profile :is(code, pre, .mono, .tag):not(:where(.tool-schema-json, .tool-schema-json *, .playground-markdown, .playground-markdown *)) {
+    font-family: inherit;
+}
