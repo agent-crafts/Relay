@@ -1,10 +1,10 @@
+using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Execution;
-using Relay.Agentic.Tools.Execution.Policies;
 
 namespace Relay.Agentic.Tools;
 
@@ -12,7 +12,7 @@ internal static class ToolResolver
 {
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<AgentToolDefinition>? definitions, McpClientScope scope,
-        CancellationToken cancellationToken, Action? beforeInvocation = null)
+        CancellationToken cancellationToken, Action? beforeInvocation = null, IPolicy<AuthorizationContext, bool>? policy = null)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
@@ -58,8 +58,10 @@ internal static class ToolResolver
             else
             {
                 var mcp = (McpToolDefinition)definition;
-                if (!await new AuthorizationPolicy(mcp.Authorize).IsAllowedAsync(cancellationToken))
+                if (!await mcp.Authorize!(cancellationToken) ||
+                    (policy is not null && !await policy.EvaluateAsync(new AuthorizationContext(mcp.Name, true), cancellationToken)))
                     throw new UnauthorizedAccessException("Tool access denied.");
+                cancellationToken.ThrowIfCancellationRequested();
                 var client = await scope.GetOrCreateAsync(mcp.Endpoint, cancellationToken);
                 if (!discovered.TryGetValue(mcp.Endpoint.AbsoluteUri, out var remoteTools))
                 {
@@ -80,7 +82,7 @@ internal static class ToolResolver
                 }
                 function = new NamedFunction(remote, alias, mcp.Description);
             }
-            tools.Add(definition.Authorize is null && beforeInvocation is null ? function : new AuthorizedFunction(function, definition.Authorize, beforeInvocation));
+            tools.Add(definition.Authorize is null && beforeInvocation is null && policy is null ? function : new AuthorizedFunction(function, definition.Authorize, beforeInvocation, policy, definition.Name));
         }
         return tools.AsReadOnly();
     }
