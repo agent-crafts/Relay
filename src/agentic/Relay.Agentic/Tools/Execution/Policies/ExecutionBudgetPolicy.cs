@@ -1,14 +1,12 @@
+using Relay.Agentic.Abstractions.Policies;
+ 
 namespace Relay.Agentic.Tools.Execution.Policies;
 
-internal sealed class ExecutionBudgetPolicy(int maxInvocations)
+internal sealed class ExecutionBudgetPolicy : IPolicy<ExecutionBudgetContext, bool>
 {
-    private int _invocationCount;
-
-    public int MaxInvocations { get; } = maxInvocations > 0
-        ? maxInvocations
-        : throw new ArgumentOutOfRangeException(nameof(maxInvocations));
-
-    public bool IsExceeded => Volatile.Read(ref _invocationCount) > MaxInvocations;
-
-    public bool TryConsume() => Interlocked.Increment(ref _invocationCount) <= MaxInvocations;
+    public ValueTask<bool> EvaluateAsync(ExecutionBudgetContext context, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return ValueTask.FromResult(context.InvocationCount <= context.MaxInvocations);
+    }
 }
