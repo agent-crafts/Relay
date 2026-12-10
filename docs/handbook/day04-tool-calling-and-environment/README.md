@@ -111,7 +111,7 @@ The agent requests an action through authorized tools, receives observations fro
 > [!IMPORTANT]
 > **Key principle:** An environment is the world an agent interacts with; tools are the controlled interfaces into that world.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ### Tool anatomy
 
@@ -138,7 +138,7 @@ The agent requests an action through authorized tools, receives observations fro
 > [!IMPORTANT]
 > **Key principle:** A tool definition describes a capability; its implementation performs it.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ### Tool classification
 
@@ -162,7 +162,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 > [!IMPORTANT]
 > **Key principle:** Classify a tool by its effects and risk, not by its integration technology.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs)
 
 ### Tool calling versus tool execution
 
@@ -186,7 +186,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 > [!IMPORTANT]
 > **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
 
-**Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ### Tool calling lifecycle
 
@@ -230,7 +230,7 @@ The diagram shows the successful path. The model can answer without calling any 
 > [!IMPORTANT]
 > **Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 
 ### Tool discovery
@@ -268,7 +268,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
 
-**Source reference:** [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool selection
 
@@ -298,7 +298,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Relevance guides selection; authorization remains an independent runtime responsibility.
 
-**Source reference:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ## Part 2 — Tool contracts and structured arguments
 
@@ -324,7 +324,7 @@ For a hypothetical issue-reading tool, the contract might require a repository n
 > [!IMPORTANT]
 > **Key principle:** A schema describes input structure; it does not establish business validity, permission or successful execution.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ### Structured arguments and validation
 
@@ -353,7 +353,7 @@ These checks are distinct; their exact ordering depends on the operation. Author
 > [!IMPORTANT]
 > **Key principle:** Correctly shaped arguments are not necessarily valid or authorized arguments.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool results and structured output
 
@@ -375,7 +375,7 @@ Invalid arguments may be corrected; denied access must not be bypassed. A timed-
 > [!IMPORTANT]
 > **Key principle:** Tool results report what happened; structured output describes how the model communicates its answer.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ## Part 3 — Tool execution and middleware
 
@@ -403,7 +403,7 @@ The exact stages depend on the operation; resource-specific rules remain at the 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
 
-**Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ### Middleware and cross-cutting concerns
 
@@ -430,7 +430,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
 
-**Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ### Short-circuiting and execution limits
 
@@ -452,7 +452,7 @@ Cancellation is cooperative: it does not prove that remote work has stopped or t
 > [!IMPORTANT]
 > **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
 
-**Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ### Tool execution context
 
@@ -475,7 +475,7 @@ The runtime obtains identity from trusted application state and uses it to evalu
 > [!IMPORTANT]
 > **Key principle:** The model supplies business inputs; the host supplies trusted identity and authority.
 
-**Source reference:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ### Automatic versus manual invocation
 
@@ -497,7 +497,7 @@ Both approaches require application-specific authorization, safe execution bound
 > [!IMPORTANT]
 > **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
 
-**Source reference:** [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ## Part 4 — Native functions
 
@@ -528,7 +528,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ## Part 5 — Model Context Protocol (MCP)
 
@@ -559,7 +559,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** MCP standardizes capability communication; it does not replace agent orchestration or application security.
 
-**Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
 ### Host client and server
 
@@ -592,7 +592,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
 
-**Source reference:** [McpClientScope.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ### Data layer and transport layer
 
@@ -614,7 +614,7 @@ A notification does not expect a JSON-RPC response. A request identifier correla
 > [!IMPORTANT]
 > **Key principle:** The data layer defines what is communicated; the transport defines how it is delivered.
 
-**Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
 ### MCP primitives
 
@@ -637,7 +637,7 @@ Tools are often model-driven, resources application-driven and prompts user-driv
 > [!IMPORTANT]
 > **Key principle:** Tools perform operations, resources supply context, and prompts prepare interactions.
 
-**Source reference:** [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ### Lifecycle and capability negotiation
 
@@ -668,7 +668,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Protocol compatibility, capability availability, permission and approval are separate concerns.
 
-**Source reference:** [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs) · [McpClientScope.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs)
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs) · [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs)
 
 ### MCP discovery and authorization
 
@@ -699,7 +699,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
 
-**Source reference:** [McpCatalogHandler.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ### End-to-end MCP execution
 
@@ -736,7 +736,7 @@ sequenceDiagram
 > [!IMPORTANT]
 > **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
 
-**Source reference:** [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ### MCP transports
 
@@ -759,7 +759,7 @@ Local processes need process isolation and lifecycle management. HTTP services n
 > [!IMPORTANT]
 > **Key principle:** Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
 
-**Source reference:** [McpClientFactory.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
 
 ### Native functions MCP and REST
 
@@ -782,7 +782,7 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 > [!IMPORTANT]
 > **Key principle:** Choose the simplest boundary that meets the business need; MCP is not mandatory for every tool.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ## Part 6 — Relay architecture
 
@@ -815,7 +815,7 @@ The diagram represents logical responsibilities rather than a complete project d
 > [!IMPORTANT]
 > **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
-**Source references:** [AuthorizedToolProvider.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
+**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ## Scenario-based architecture review
 
