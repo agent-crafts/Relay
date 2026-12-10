@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 305" width="340" height="305" font-family="Arial,sans-serif">
+<title>Automatic invocation: MAF and Relay responsibility boundaries</title><desc>MAF manages the model-function interaction loop while Relay enforces application policies before native or MCP invocation. Logical responsibilities, not deployment units.</desc>
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#475569"/></marker></defs>
+<rect width="340" height="305" rx="8" fill="white"/>
+<g fill="#1e293b" text-anchor="middle" font-size="11">
+<rect x="10" y="5" width="320" height="128" rx="8" fill="#faf5ff" stroke="#8b5cf6"/>
+<text x="170" y="24" font-size="12" font-weight="bold" fill="#7c3aed">Microsoft Agent Framework</text>
+<rect x="28" y="39" width="120" height="39" rx="5" fill="#ede9fe" stroke="#8b5cf6"/><text x="88" y="63">Model</text>
+<rect x="192" y="39" width="120" height="39" rx="5" fill="#ede9fe" stroke="#8b5cf6"/><text x="252" y="55">Invocation</text><text x="252" y="68">Loop</text>
+<path d="M148 49 H192" stroke="#475569" marker-end="url(#a)"/><path d="M192 68 H148" stroke="#475569" marker-end="url(#a)"/>
+<text x="170" y="104" font-size="10">Tool requests, results and repeated calls</text>
+<rect x="10" y="151" width="320" height="149" rx="8" fill="#f8fbff" stroke="#3b82f6"/>
+<path d="M252 78 V151" stroke="#475569" marker-end="url(#a)"/><path d="M238 151 V78" stroke="#475569" marker-end="url(#a)"/>
+<text x="170" y="171" font-size="12" font-weight="bold" fill="#2563eb">Relay</text>
+<rect x="30" y="182" width="280" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6"/><text x="170" y="200" font-size="12" font-weight="bold">Execution Controls</text><text x="170" y="216" font-size="10">Authorization · Deadline · Budget</text>
+<path d="M170 230 V245 H95 V257" stroke="#475569" fill="none" marker-end="url(#a)"/><path d="M170 245 H245 V257" stroke="#475569" fill="none" marker-end="url(#a)"/>
+<rect x="25" y="257" width="140" height="30" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="95" y="276">Native Function</text>
+<rect x="175" y="257" width="140" height="30" rx="5" fill="#f0fdf4" stroke="#16a34a"/><text x="245" y="276">MCP Function</text>
+</g></svg>
