@@ -223,7 +223,7 @@ public class AgentManagementTests
         var enableDialog = await enableResponse.Content.ReadAsStringAsync();
         Assert.DoesNotContain("<!doctype", enableDialog);
         Assert.Contains("Enable Mira Updated?", enableDialog);
-        Assert.Contains("Coordinates plans.", enableDialog);
+        Assert.DoesNotContain("Coordinates plans.", enableDialog);
         Assert.Contains("name=\"status\" value=\"Active\"", enableDialog);
         var enableToken = Token(enableDialog);
         using var rejectedEnable = await ConfirmAsync(client, disable, enableToken, null, "Active");
