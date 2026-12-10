@@ -83,7 +83,6 @@ select:focus-visible {
     gap: 10px;
     font-size: 27px;
     font-weight: 700;
-    letter-spacing: -1.8px;
     margin: 0 8px 8px
 }
 
@@ -339,13 +338,11 @@ p {
 h1 {
     font-size: clamp(29px, 3vw, 42px);
     line-height: 1.14;
-    letter-spacing: -1.8px;
     margin: 5px 0
 }
 
 h2 {
     font-size: 19px;
-    letter-spacing: -.6px
 }
 
 h3 {
@@ -418,7 +415,6 @@ h3 {
 
 .hero h2 {
     font-size: clamp(23px, 2.3vw, 34px);
-    letter-spacing: -1.1px;
     line-height: 1.15;
     margin: 9px 0
 }
@@ -507,7 +503,6 @@ h3 {
     display: block;
     font-size: 32px;
     line-height: 1.2;
-    letter-spacing: -1.5px
 }
 
 .metric small {
@@ -1137,3 +1132,7 @@ html.relay-loading #relay-page-loader { display:flex; position:fixed; inset:0; z
 #sidebar > .sidebar-navigation:not(.has-overflow) {
     padding-right: 12px;
 }
+
+/* Shared checkbox interaction states. */
+input[type="checkbox"]:enabled { cursor: pointer; }
+input[type="checkbox"]:disabled { cursor: not-allowed; }

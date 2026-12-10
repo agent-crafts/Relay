@@ -15,7 +15,7 @@
     ViewData["ShowToolsBreadcrumb"] = true;
     var disabled = Model.Status == Relay.Domain.Enums.ToolStatus.Disabled;
     var statusAction = disabled ? "Enable" : "Disable";
-    var tabs = new[] { "Overview", "Schema", "Activity" };
+    var tabs = new[] { "Overview", "About", "Schema" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
@@ -26,19 +26,34 @@
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
-            <div class="studio-person">
-                <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
-                <div><h1 id="tool-heading">@Model.DisplayName</h1><p class="studio-card-role">@Model.Type Tool</p></div>
+            <div class="studio-profile-identity">
+                <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", toolIcon)</span>
+                <div><h1 id="tool-heading">@Model.DisplayName</h1><div class="studio-profile-labels"><span>@Model.Type Tool</span><span class="studio-pill" data-status="@Model.Status">@Model.Status</span></div></div>
             </div>
-            <span class="studio-pill" data-status="@Model.Status">@Model.Status</span>
+            <div class="studio-row-actions">
+                <button type="button" class="btn studio-icon-button" data-tool-edit-open aria-label="Edit profile" title="Edit profile" aria-haspopup="dialog" aria-controls="tool-edit-dialog">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
+            </div>
         </div>
         <nav class="tool-profile-tabs" aria-label="Tool profile sections">
             @foreach (var tab in tabs)
             {
-                <a asp-action="Profile" asp-route-name="@Model.Name" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
+                <a asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
             }
         </nav>
     </div>
+    <dialog id="tool-edit-dialog" class="studio-profile-dialog" aria-labelledby="tool-edit-title">
+        <form class="studio-form" asp-action="Rename" asp-route-id="@Model.Id" method="post" data-tool-save>
+            <div class="studio-dialog-heading"><h2 id="tool-edit-title">Edit tool profile</h2></div>
+            <div class="studio-field">
+                <label for="tool-display-name">Display name</label>
+                <input id="tool-display-name" name="displayName" value="@Model.DisplayName" maxlength="@Relay.Domain.Entities.Tool.DisplayNameLimit" required autofocus />
+            </div>
+            <div class="studio-footer">
+                <button type="button" class="btn" data-tool-edit-close>Cancel</button>
+                <button type="submit" class="btn primary"><partial name="_SaveButtonIndicator" /> Save changes</button>
+            </div>
+        </form>
+    </dialog>
     @if (selected == "Overview")
     {
         <div class="studio-profile-grid tool-overview-grid">
@@ -79,17 +94,6 @@
         </section>
         </div>
         <div class="studio-profile-stack">
-        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
-            <h2 id="about-heading">About</h2>
-            <p class="studio-profile-description">@Model.Description</p>
-            <dl class="studio-metadata">
-                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
-                @if (Model.UpdatedAtUtc is { } updated)
-                {
-                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
-                }
-            </dl>
-        </section>
         <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="user-permissions-heading">Permissions</h2>
@@ -119,14 +123,13 @@
         @foreach (var operation in new[] { statusAction, "Delete" })
         {
             <dialog id="tool-manage-@operation" class="studio-profile-dialog" aria-labelledby="tool-manage-title-@operation">
-                <form class="studio-form" asp-action="Manage" asp-route-name="@Model.Name" method="post" data-tool-save>
+                <form class="studio-form" asp-action="Manage" asp-route-id="@Model.Id" method="post" data-tool-save>
                     <input type="hidden" name="operation" value="@operation" />
                     <div class="studio-dialog-heading"><h2 id="tool-manage-title-@operation">@operation @Model.DisplayName?</h2></div>
                     <div class="@(operation == "Enable" ? "studio-enable-message" : "studio-delete-message")">
                         <p>@(operation == "Delete" ? "This tool will be removed from the catalog and cannot be executed. Its record is retained." : operation == "Enable" ? "Existing assignments and user permissions will apply again." : "This tool will no longer be available for execution. Existing assignments and permissions are retained.")</p>
                         <dl class="studio-metadata studio-confirmation-details">
                             <div><dt>Name</dt><dd>@Model.DisplayName</dd></div>
-                            <div><dt>Description</dt><dd class="studio-profile-description">@Model.Description</dd></div>
                         </dl>
                     </div>
                     <div class="studio-field studio-confirmation-field">
@@ -141,7 +144,7 @@
             </dialog>
         }
         <dialog id="user-permissions-dialog" class="studio-profile-dialog" aria-labelledby="user-permissions-title">
-            <form class="studio-form" asp-action="UserPermissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+            <form class="studio-form" asp-action="UserPermissions" asp-route-id="@Model.Id" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="user-permissions-title">Edit user permissions</h2></div>
                 <fieldset class="studio-fieldset">
                     <legend class="tool-secondary-legend">Allowed user roles</legend>
@@ -159,7 +162,7 @@
             </form>
         </dialog>
         <dialog id="tool-permissions-dialog" class="studio-profile-dialog" aria-labelledby="tool-permissions-title">
-            <form class="studio-form project-assign-body" asp-action="Permissions" asp-route-name="@Model.Name" method="post" data-tool-save>
+            <form class="studio-form project-assign-body" asp-action="Permissions" asp-route-id="@Model.Id" method="post" data-tool-save>
                 <div class="studio-dialog-heading"><h2 id="tool-permissions-title">Edit assigned agents</h2><p>Choose which agents can access this tool.</p></div>
                 <div class="project-member-search">
                     <div class="studio-field">
@@ -176,7 +179,7 @@
                         <input type="hidden" name="agentIds" value="@id" />
                     }
                 </div>
-                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { name = Model.Name })" aria-live="polite">
+                <div data-member-search-results data-search-url="@Url.Action("SearchAgents", new { id = Model.Id })" aria-live="polite">
                     <p class="tool-search-message">Search by name or role to find agents.</p>
                 </div>
                 <div class="studio-footer">
@@ -189,16 +192,27 @@
             </form>
         </dialog>
     }
-    else
+    else if (selected == "About")
     {
-        <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", selected == "Activity" ? "reports" : "tool-native")</span>
-            <h2 id="section-heading">@(selected == "Activity" ? "Execution history" : "Tool schema")</h2>
-            <p>@(selected == "Activity" ? "Execution tracking is not available yet." : "Schema inspection is not available yet.")</p>
+        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p class="studio-profile-description">@Model.Description</p>
+            <dl class="studio-metadata">
+                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                @if (Model.UpdatedAtUtc is { } updated)
+                {
+                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
+                }
+            </dl>
         </section>
+    }
+    else if (selected == "Schema")
+    {
+        <partial name="_ToolSchema" model="Model" />
     }
 </section>
 
 @section Scripts {
     <script defer src="~/js/tool-permissions.js" asp-append-version="true"></script>
+    <script defer src="~/js/tool-schema.js" asp-append-version="true"></script>
 }

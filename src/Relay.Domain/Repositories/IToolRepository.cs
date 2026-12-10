@@ -3,10 +3,14 @@ using Relay.Domain.Enums;
 
 namespace Relay.Domain.Repositories;
 
+public sealed record AuthorizedTool(Guid Id, string Name, string Description, ToolType Type, string? Endpoint = null, string? RemoteName = null);
+
 public interface IToolRepository : IGenericRepository<Tool>
 {
+    Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default);
+    Task<bool> IsAuthorizedAsync(AuthorizedTool tool, Guid agentId, Guid userId, CancellationToken token = default);
     Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, Guid userId, ToolType type, CancellationToken token = default);
     Task<IReadOnlyList<Tool>> ListAsync(CancellationToken token);
-    Task<Tool?> GetByNameAsync(string name, CancellationToken token = default);
-    Task<Tool?> GetByNameIncludingDeletedAsync(string name, CancellationToken token = default);
+    Task<IReadOnlyList<Tool>> ListFilteredAsync(ToolType type, Guid? serverId, CancellationToken token);
+    Task<Tool?> GetNativeByNameIncludingDeletedAsync(string name, CancellationToken token = default);
 }

@@ -4,6 +4,7 @@ using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Queries;
+using Relay.Application.Tools;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
@@ -30,14 +31,19 @@ public class RunAgentPlaygroundTests
         agent.Activate(agent.AddDraft("Test instructions", "test-model", 0.2m));
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")], Catalog(allowed ? agent.Id : Guid.NewGuid()), new TestContext());
+            new AuthorizedToolProvider(Catalog(allowed ? agent.Id : Guid.NewGuid()),
+                [new TestTool("list_engineering_agents"), new TestTool("create_agent_draft")]), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
         Assert.Equal(PlaygroundResultStatus.Completed, result.Status);
         var request = Assert.IsType<AgentRunRequest>(runtime.Request);
         if (allowed)
-            Assert.Equal("list_engineering_agents", Assert.Single(request.Tools!).Name);
+        {
+            var tool = Assert.IsType<ToolDefinition>(Assert.Single(request.Tools!));
+            Assert.Equal("list_engineering_agents", tool.Name);
+            Assert.NotNull(tool.Authorize);
+        }
         else
             Assert.Empty(request.Tools!);
     }
@@ -50,7 +56,7 @@ public class RunAgentPlaygroundTests
         agent.Update(agent.Name, agent.Role, null, AgentStatus.Disabled);
         var runtime = new CapturingRuntime();
         var handler = new RunAgentPlaygroundHandler(new GetAgentHandler(new TestRepository(agent)), runtime,
-            [new TestTool("list_engineering_agents")], Catalog(agent.Id), new TestContext());
+            new AuthorizedToolProvider(Catalog(agent.Id), [new TestTool("list_engineering_agents")]), new TestContext());
 
         var result = await handler.HandleAsync(agent.Id, "Plan a feature", [], null, default);
 
@@ -69,9 +75,9 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
-    private sealed class TestTool(string name) : INativeToolDefinition
+    private sealed class TestTool(string name) : IToolDefinitionProvider
     {
-        public NativeToolDefinition GetDefinition() => new(name, "Test tool", (Func<string>)(() => "test"));
+        public ToolDefinition GetDefinition() => new ToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
     private sealed class CapturingRuntime : IAgentRuntime

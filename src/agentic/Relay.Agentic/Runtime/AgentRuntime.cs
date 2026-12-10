@@ -1,16 +1,66 @@
+using Relay.Agentic.Abstractions.Tools;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
-using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Resolution;
+using Relay.Agentic.Tools.Execution.Middleware;
+using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
+    IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRuntime
 {
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
     public async Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+    {
+        ValidateRequest(request, cancellationToken);
+
+        using var deadline = CreateDeadline(cancellationToken);
+        string? abortReason = null;
+        void AbortRun(string reason)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(reason);
+            Interlocked.CompareExchange(ref abortReason, reason, null);
+            deadline.Cancel();
+        }
+        var stage = "ToolResolution";
+
+        try
+        {
+            await using var scope = new McpClientScope(mcpClientFactory);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
+
+            stage = "ModelSetup";
+            await using var middlewareScope = scopeFactory.CreateAsyncScope();
+            var builder = CreateAgent(request, tools).AsBuilder();
+            foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
+                builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name, AbortRun, deadline.Token).InvokeAsync);
+            var agent = builder.Build();
+            var messages = BuildMessages(request);
+
+            stage = "AgentExecution";
+            var response = await agent.RunAsync(messages, cancellationToken: deadline.Token);
+            deadline.Token.ThrowIfCancellationRequested();
+
+            stage = "ToolCleanup";
+            return new AgentRunResult(response.Text);
+        }
+        catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+        {
+            throw CreateTimeoutException(exception, stage, Volatile.Read(ref abortReason));
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            exception.Data["Relay.ExecutionStage"] = stage;
+            throw;
+        }
+    }
+
+    private static void ValidateRequest(AgentRunRequest request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(request.Agent);
@@ -18,12 +68,20 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Agent.Instructions);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Input);
         cancellationToken.ThrowIfCancellationRequested();
+    }
 
-        var tools = ToolResolver.Resolve(request.Tools);
+    private CancellationTokenSource CreateDeadline(CancellationToken cancellationToken)
+    {
+        var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(options.RunTimeout);
+        return deadline;
+    }
 
+    private AIAgent CreateAgent(AgentRunRequest request, IReadOnlyList<AITool> tools)
+    {
         var client = _chatClientFactory.Create(request.Agent.Model);
 
-        var agent = client.AsAIAgent(new ChatClientAgentOptions
+        return client.AsAIAgent(new ChatClientAgentOptions
         {
             Name = request.Agent.Name,
             ChatOptions = new ChatOptions
@@ -33,7 +91,10 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
                 Tools = tools.Count == 0 ? null : tools.ToList()
             }
         });
+    }
 
+    private static List<ChatMessage> BuildMessages(AgentRunRequest request)
+    {
         var messages = new List<ChatMessage>();
 
         foreach (var turn in request.History ?? [])
@@ -43,9 +104,14 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory) : IAgen
         }
 
         messages.Add(new ChatMessage(ChatRole.User, request.Input));
+        return messages;
+    }
 
-        var response = await agent.RunAsync(messages, cancellationToken: cancellationToken);
+    private static TimeoutException CreateTimeoutException(Exception exception, string stage, string? abortReason)
+    {
+        var failure = new TimeoutException(abortReason ?? "Agent execution exceeded the configured deadline.", exception);
 
-        return new AgentRunResult(response.Text);
+        failure.Data["Relay.ExecutionStage"] = stage;
+        return failure;
     }
 }

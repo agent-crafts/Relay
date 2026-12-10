@@ -1,0 +1,34 @@
+@model IReadOnlyList<Relay.Application.Tools.Native.NativeCatalogEntry>
+@if (Model.Count == 0)
+{
+    <div class="studio-empty">
+        <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+        <h2>Available native tools (0)</h2>
+        <p>No unregistered native tools are available.</p>
+    </div>
+}
+else
+{
+    <form class="studio-form" asp-controller="Tools" asp-action="RegisterNative" method="post" data-add-tool-submit>
+        <div class="tool-discovery-header">
+            <h3 class="tool-discovery-heading">Available native tools (@Model.Count)</h3>
+            <label class="tool-discovery-select-all"><input type="checkbox" data-discovery-all /> Select all</label>
+        </div>
+        <div class="tool-discovery-list" role="group" aria-label="Available native tools">
+        @foreach (var tool in Model)
+        {
+            <label class="tool-permission-option tool-discovery-option">
+                <span class="tool-discovery-details">
+                    <strong>@tool.DisplayName</strong>
+                    <span class="tool-discovery-name">@tool.Name</span>
+                    <span class="tool-discovery-description">@tool.Description</span>
+                </span>
+                <input type="checkbox" name="selected" value="@tool.Name" />
+            </label>
+        }
+        </div>
+        <p class="tool-selection-count" aria-live="polite" data-selection-count>0 of @Model.Count tools selected</p>
+        <p class="studio-profile-description">Registered tools start disabled with no permissions.</p>
+        <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Register</button></div>
+    </form>
+}

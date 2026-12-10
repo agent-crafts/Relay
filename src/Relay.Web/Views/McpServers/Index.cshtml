@@ -1,0 +1,62 @@
+@model IReadOnlyList<Relay.Domain.Entities.McpServer>
+@{ ViewData["Title"] = "Tools"; var enabled = ViewData["EnabledFilter"] as bool?; }
+<section class="agent-studio" aria-labelledby="tools-heading">
+    @await Html.PartialAsync("_ToolCatalogHeader", "McpServers")
+    <partial name="~/Views/Tools/_AddToolDialog.cshtml" />
+    <section class="studio-roster" aria-labelledby="server-list-heading">
+        <div class="studio-group-heading">
+            <h2 id="server-list-heading">Workspace MCP Servers</h2>
+            <form class="studio-roster-controls" asp-action="Index" method="get" data-mcp-filter-form>
+                <span role="status">@Model.Count @(enabled.HasValue ? "matching" : "registered")</span>
+                <select name="enabled" class="studio-role-filter" aria-label="Filter servers by status" data-mcp-status-filter>
+                    <option value="" selected="@(!enabled.HasValue)">All statuses</option>
+                    <option value="true" selected="@(enabled == true)">Enabled</option>
+                    <option value="false" selected="@(enabled == false)">Disabled</option>
+                </select>
+                <noscript><button class="btn" type="submit">Apply</button></noscript>
+            </form>
+        </div>
+        @if (Model.Count > 0)
+        {
+            <ul id="mcp-server-card-grid" class="studio-card-grid mcp-server-grid" role="list">
+                @foreach (var server in Model)
+                {
+                    <li class="panel studio-agent-card mcp-server-card">
+                        <div class="studio-person">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                            <div class="mcp-server-identity">
+                                <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
+                                <p class="studio-card-role">@(new Uri(server.Endpoint).Host)</p>
+                            </div>
+                        </div>
+                        <span class="studio-pill" data-status="@(server.IsEnabled ? "Active" : "Disabled")">@(server.IsEnabled ? "Enabled" : "Disabled")</span>
+                        <div class="studio-card-footer">
+                            <span class="studio-model-badge" title="Transport">Streamable HTTP</span>
+                            <div class="studio-card-actions">
+                                <a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@server.Id" aria-label="View server" title="View server">@await Html.PartialAsync("_SidebarIcon", "eye")</a>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <div class="panel studio-empty mcp-server-empty">
+                <span class="studio-icon" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                <strong>@(enabled.HasValue ? "No matching MCP servers" : "No MCP servers registered")</strong>
+                @if (enabled.HasValue)
+                {
+                    <a class="btn" asp-action="Index">Clear filter</a>
+                }
+                else
+                {
+                    <p>Connect a server to discover and import its tools.</p>
+                    <button type="button" class="btn primary" data-add-tool aria-haspopup="dialog" aria-controls="add-tool-dialog">Connect MCP server</button>
+                }
+            </div>
+        }
+    </section>
+</section>
+
+@section Scripts { <script defer src="~/js/tool-schema.js" asp-append-version="true"></script> <script defer src="~/js/add-tool.js" asp-append-version="true"></script> <script defer src="~/js/mcp-catalog.js" asp-append-version="true"></script> }

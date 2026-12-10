@@ -87,3 +87,53 @@ if (sidebarNavigation) {
     sidebarNavigation.querySelectorAll("nav").forEach(nav => navigationObserver.observe(nav));
     syncNavigationOverflow();
 }
+
+// Provide native tooltips for named icon actions, including dynamically rendered dialogs.
+// Explicit titles remain authoritative; generated titles follow accessible label changes.
+(() => {
+    const selector = 'button, a, [role="button"]';
+    const generated = new WeakMap();
+    function sync(control) {
+        if (!control.matches(selector)) return;
+        const previous = generated.get(control);
+        const title = control.getAttribute('title');
+        if (title && title !== previous) {
+            generated.delete(control);
+            return;
+        }
+        const label = control.getAttribute('aria-label')?.trim();
+        const icon = control.querySelector('svg, img, [data-icon]') ||
+            control.matches('.studio-icon-button, .tool-discovery-copy');
+        if (label && icon) {
+            if (title !== label) control.setAttribute('title', label);
+            generated.set(control, label);
+        } else if (previous !== undefined) {
+            control.removeAttribute('title');
+            generated.delete(control);
+        }
+    }
+    function scan(root) {
+        if (!(root instanceof Element)) return;
+        const control = root.closest(selector);
+        if (control) sync(control);
+        root.querySelectorAll(selector).forEach(sync);
+    }
+    scan(document.body);
+    const observer = new MutationObserver(records => {
+        for (const record of records) {
+            if (record.type === 'attributes') {
+                sync(record.target);
+            } else {
+                const control = record.target instanceof Element && record.target.closest(selector);
+                if (control) sync(control);
+                record.addedNodes.forEach(scan);
+            }
+        }
+    });
+    observer.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['aria-label']
+    });
+})();

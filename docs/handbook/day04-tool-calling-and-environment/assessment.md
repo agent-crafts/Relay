@@ -63,7 +63,7 @@ A valid request violates a business rule. Which approach best satisfies the requ
 
 Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
-Authorization middleware cannot reach its policy service. Which approach best satisfies the requirement?
+An invocation-time authorization check cannot reach its policy service. Which approach best satisfies the requirement?
 
 - **A.** Use the last successful authorization decision regardless of its scope or expiry.
 - **B.** Execute read-only tools automatically and audit them afterward.

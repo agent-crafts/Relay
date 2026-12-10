@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 390" width="340" height="390" font-family="Arial,sans-serif">
+<title>Middleware wrapping pattern</title><desc>General middleware pattern showing the successful forwarding path.</desc>
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#475569"/></marker></defs>
+<rect width="340" height="390" rx="8" fill="white"/>
+<g fill="#1e293b" font-size="11" text-anchor="middle">
+<rect x="85" y="8" width="170" height="34" rx="6" fill="#ede9fe" stroke="#8b5cf6"/><text x="170" y="29" font-size="12" font-weight="bold">Tool Invocation</text>
+<rect x="10" y="60" width="320" height="274" rx="10" fill="#f8fbff" stroke="#3b82f6" stroke-dasharray="5 4"/><text x="23" y="77" text-anchor="start" font-size="12" font-weight="bold" fill="#2563eb">Middleware</text>
+<path d="M170 42 V90" stroke="#475569" marker-end="url(#a)"/>
+<rect x="30" y="90" width="280" height="75" rx="6" fill="#eff6ff" stroke="#3b82f6"/><text x="170" y="108" font-size="12" font-weight="bold">Before Execution</text>
+<text x="48" y="125" text-anchor="start" font-size="10">• Authorization</text><text x="48" y="140" text-anchor="start" font-size="10">• Execution limits</text><text x="48" y="155" text-anchor="start" font-size="10">• Logging / timing</text>
+<path d="M170 165 V190" stroke="#475569" marker-end="url(#a)"/><text x="182" y="180" text-anchor="start" font-size="10">Forward request</text>
+<rect x="55" y="190" width="230" height="46" rx="7" fill="#f0fdf4" stroke="#16a34a"/><text x="170" y="209" font-size="12" font-weight="bold">Tool Implementation</text><text x="170" y="224" font-size="10">Business logic</text>
+<path d="M170 236 V255" stroke="#475569" marker-end="url(#a)"/>
+<rect x="30" y="255" width="280" height="67" rx="6" fill="#eff6ff" stroke="#3b82f6"/><text x="170" y="273" font-size="12" font-weight="bold">After Execution</text>
+<text x="48" y="287" text-anchor="start" font-size="10">• Inspect result or failure</text><text x="48" y="300" text-anchor="start" font-size="10">• Record execution duration</text><text x="48" y="313" text-anchor="start" font-size="10">• Handle outcome</text>
+<path d="M170 322 V350" stroke="#475569" marker-end="url(#a)"/><rect x="85" y="350" width="170" height="32" rx="6" fill="#ede9fe" stroke="#8b5cf6"/><text x="170" y="370" font-size="12" font-weight="bold">Return Outcome</text>
+</g></svg>

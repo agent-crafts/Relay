@@ -25,7 +25,7 @@
           "example": "Expose an issue-reading function.",
           "source": {
             "file": "README.md",
-            "anchor": "agent-tools-and-their-anatomy"
+            "anchor": "tool-anatomy"
           },
           "status": "theory"
         },
@@ -59,6 +59,17 @@
           "source": {
             "file": "README.md",
             "anchor": "tool-selection"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept13",
+          "title": "Agent and environment interaction",
+          "definition": "Model reasoning connects to the environment through a trusted runtime.",
+          "example": "Separate the model, runtime and tools.",
+          "source": {
+            "file": "README.md",
+            "anchor": "agent-and-environment-interaction"
           },
           "status": "theory"
         }
@@ -97,7 +108,7 @@
           "example": "Validate schema and authorization independently.",
           "source": {
             "file": "README.md",
-            "anchor": "tool-contract"
+            "anchor": "tool-contract-and-json-schema"
           },
           "status": "theory"
         },
@@ -108,7 +119,7 @@
           "example": "Record requested and executed separately.",
           "source": {
             "file": "README.md",
-            "anchor": "tool-invocation-and-execution-host"
+            "anchor": "execution-host-and-invocation-pipeline"
           },
           "status": "theory"
         },
@@ -119,7 +130,73 @@
           "example": "Wrap a C# method with AIFunctionFactory.",
           "source": {
             "file": "README.md",
-            "anchor": "native-function-anatomy--framework-deep-dive"
+            "anchor": "native-function-anatomy"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept14",
+          "title": "Structured arguments",
+          "definition": "Validate model-generated inputs before business execution.",
+          "example": "Reject an invalid issue number.",
+          "source": {
+            "file": "README.md",
+            "anchor": "structured-arguments-and-validation"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept15",
+          "title": "Tool results",
+          "definition": "Interpret actual tool outcomes rather than assuming success.",
+          "example": "Inspect a returned business error.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-results-and-structured-output"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept16",
+          "title": "Middleware",
+          "definition": "Intercept invocations for shared execution concerns.",
+          "example": "Register optional budget middleware.",
+          "source": {
+            "file": "README.md",
+            "anchor": "middleware-and-cross-cutting-concerns"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept17",
+          "title": "Execution limits",
+          "definition": "Short-circuit when required conditions or budgets fail.",
+          "example": "Request cancellation on the eleventh attempt.",
+          "source": {
+            "file": "README.md",
+            "anchor": "short-circuiting-and-execution-limits"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept18",
+          "title": "Execution context",
+          "definition": "Separate trusted host identity from untrusted model arguments.",
+          "example": "Bind authenticated identity in an authorization callback.",
+          "source": {
+            "file": "README.md",
+            "anchor": "tool-execution-context"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept19",
+          "title": "Automatic invocation",
+          "definition": "The framework manages the model-tool interaction loop.",
+          "example": "MAF invokes permitted functions.",
+          "source": {
+            "file": "README.md",
+            "anchor": "automatic-versus-manual-invocation"
           },
           "status": "theory"
         }
@@ -136,7 +213,7 @@
           "example": "Discover GitHub capabilities through MCP.",
           "source": {
             "file": "README.md",
-            "anchor": "business-motivation-and-definition"
+            "anchor": "what-is-mcp"
           },
           "status": "theory"
         },
@@ -147,7 +224,7 @@
           "example": "Filter and authorize every invocation.",
           "source": {
             "file": "README.md",
-            "anchor": "filtering-discovered-mcp-capabilities"
+            "anchor": "mcp-discovery-and-authorization"
           },
           "status": "theory"
         },
@@ -158,7 +235,95 @@
           "example": "Do not execute a write after policy timeout.",
           "source": {
             "file": "README.md",
-            "anchor": "authorization-service-unavailable"
+            "anchor": "scenario-based-architecture-review"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept20",
+          "title": "MCP roles",
+          "definition": "Host, client and server have distinct integration responsibilities.",
+          "example": "Relay hosts a client for a remote server.",
+          "source": {
+            "file": "README.md",
+            "anchor": "host-client-and-server"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept21",
+          "title": "MCP layers",
+          "definition": "Protocol messages are distinct from transport.",
+          "example": "JSON-RPC over Streamable HTTP.",
+          "source": {
+            "file": "README.md",
+            "anchor": "data-layer-and-transport-layer"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept22",
+          "title": "MCP primitives",
+          "definition": "Tools, resources and prompts serve different purposes.",
+          "example": "Discover callable tools.",
+          "source": {
+            "file": "README.md",
+            "anchor": "mcp-primitives"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept23",
+          "title": "MCP lifecycle",
+          "definition": "Initialize and negotiate capabilities before normal operations.",
+          "example": "Discover tools after connection setup.",
+          "source": {
+            "file": "README.md",
+            "anchor": "lifecycle-and-capability-negotiation"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept24",
+          "title": "MCP execution",
+          "definition": "Resolve and invoke remote capabilities through a client.",
+          "example": "Return remote tool results to MAF.",
+          "source": {
+            "file": "README.md",
+            "anchor": "end-to-end-mcp-execution"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept25",
+          "title": "MCP transports",
+          "definition": "Transport carries protocol messages between client and server.",
+          "example": "Relay supports public HTTPS Streamable HTTP.",
+          "source": {
+            "file": "README.md",
+            "anchor": "mcp-transports"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept26",
+          "title": "Integration choices",
+          "definition": "Native functions, MCP and REST address different integration needs.",
+          "example": "Use native functions for local business logic.",
+          "source": {
+            "file": "README.md",
+            "anchor": "native-functions-mcp-and-rest"
+          },
+          "status": "theory"
+        },
+        {
+          "id": "concept27",
+          "title": "Relay architecture",
+          "definition": "Application authorization and business logic remain separate from framework integration.",
+          "example": "Resolve authorized definitions before MAF execution.",
+          "source": {
+            "file": "README.md",
+            "anchor": "part-6--relay-architecture"
           },
           "status": "theory"
         }
@@ -249,6 +414,76 @@
         "concept10"
       ],
       "alt": "day4 mcp architecture"
+    },
+    {
+      "file": "images/agent-environment-interaction.svg",
+      "concepts": [
+        "concept13"
+      ],
+      "alt": "Agent and environment interaction"
+    },
+    {
+      "file": "images/structured-arguments-validation.svg",
+      "concepts": [
+        "concept14"
+      ],
+      "alt": "Structured arguments"
+    },
+    {
+      "file": "images/middleware-wrapping-pattern.svg",
+      "concepts": [
+        "concept16"
+      ],
+      "alt": "Middleware"
+    },
+    {
+      "file": "images/tool-execution-context.svg",
+      "concepts": [
+        "concept18"
+      ],
+      "alt": "Execution context"
+    },
+    {
+      "file": "images/automatic-invocation-responsibilities.svg",
+      "concepts": [
+        "concept19"
+      ],
+      "alt": "Automatic invocation"
+    },
+    {
+      "file": "images/day4-mcp-execution.svg",
+      "concepts": [
+        "concept24"
+      ],
+      "alt": "MCP execution"
+    },
+    {
+      "file": "images/day4-mcp-relay.svg",
+      "concepts": [
+        "concept27"
+      ],
+      "alt": "Relay architecture"
+    },
+    {
+      "file": "images/native-function-anatomy.svg",
+      "concepts": [
+        "concept9"
+      ],
+      "alt": "Native function anatomy"
+    },
+    {
+      "file": "images/execution-host-invocation-pipeline.svg",
+      "concepts": [
+        "concept8"
+      ],
+      "alt": "Execution host and invocation pipeline"
+    },
+    {
+      "file": "images/tool-calling-execution-boundary.svg",
+      "concepts": [
+        "concept5"
+      ],
+      "alt": "Tool calling execution boundary"
     }
   ]
 }

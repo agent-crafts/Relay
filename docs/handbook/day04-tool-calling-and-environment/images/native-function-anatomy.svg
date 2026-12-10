@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 365" width="340" height="365" font-family="Arial,sans-serif">
+<title>Native function anatomy: contract and implementation</title><desc>The model sees metadata through the framework. The trusted runtime binds arguments and invokes the application handler.</desc>
+<defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#475569"/></marker></defs>
+<rect width="340" height="365" rx="8" fill="white"/>
+<g fill="#1e293b" text-anchor="middle" font-size="11">
+<rect x="85" y="8" width="170" height="35" rx="6" fill="#ede9fe" stroke="#8b5cf6"/><text x="170" y="30" font-size="12" font-weight="bold">Model (LLM)</text>
+<rect x="10" y="67" width="320" height="235" rx="9" fill="#f8fbff" stroke="#3b82f6"/>
+<path d="M160 43 V67" stroke="#475569" marker-end="url(#a)"/><path d="M180 67 V43" stroke="#475569" marker-end="url(#a)"/>
+<text x="170" y="87" font-size="13" font-weight="bold" fill="#2563eb">AIFunction</text>
+<rect x="25" y="99" width="290" height="87" rx="6" fill="#f5f3ff" stroke="#8b5cf6"/><text x="170" y="117" font-size="12" font-weight="bold">Model-facing Contract</text>
+<text x="170" y="135">Tool name</text><text x="170" y="151">Tool description</text><text x="170" y="167">Input JSON Schema</text>
+<path d="M20 200 H320" stroke="#d97706" stroke-dasharray="5 4"/><rect x="112" y="191" width="116" height="17" rx="3" fill="#fef3c7"/><text x="170" y="203" font-size="10" fill="#92400e">Execution boundary</text>
+<rect x="25" y="215" width="290" height="73" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="170" y="234" font-size="12" font-weight="bold">Runtime-facing Implementation</text>
+<text x="170" y="251" font-size="10">Argument binding</text><text x="170" y="265" font-size="10">Handler invocation</text><text x="170" y="279" font-size="10">Cancellation propagation</text>
+<path d="M170 302 V324" stroke="#475569" marker-end="url(#a)"/><rect x="45" y="324" width="250" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="170" y="345" font-size="12" font-weight="bold">Application Business Logic</text>
+</g></svg>

@@ -49,7 +49,7 @@
                             <div><h3><a asp-action="Profile" asp-route-id="@project.Id">@project.Name</a></h3><p>@project.Description</p></div>
                         </div>
                         <div class="studio-card-footer">
-                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@project.Id">View project</a></div>
+                            <div class="studio-card-actions"><a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@project.Id" aria-label="View project" title="View project">@await Html.PartialAsync("_SidebarIcon", "eye")</a></div>
                         </div>
                     </li>
                 }

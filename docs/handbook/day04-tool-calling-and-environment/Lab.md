@@ -2,7 +2,7 @@
 
 [Theory](README.md) · [Progress tracker](../outline.md)
 
-**Status:** In progress; offline lab merged, live tool integration pending
+**Status:** Offline lab merged; Native/Public MCP implementation authored in draft PR #31; final verification pending
 
 ## Summary
 
@@ -56,7 +56,7 @@ Expected: function metadata and JSON schema, zero calls after creation, result 4
 
 ## Lab 02 — Agent Team Planning
 
-**Status:** Approved business direction; implementation pending.
+**Status:** Team-list capability implemented in PR #31; live verification pending. The incremental notes below are historical design milestones, not current runtime policy.
 
 An engineering manager asks Atlas to recommend a work plan using the actual agents configured in Relay. Native functions expose existing application capabilities; GitHub MCP integration will follow separately.
 
@@ -73,15 +73,15 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 ### Step 01 — Native tool registration contract
 
-The common ToolDefinition carries a stable name and semantic description. NativeToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
+The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs), [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/INativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/ToolDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/AgentToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
 The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs).
+Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs).
 
 ### Step 03 — Runtime binding
 
@@ -93,7 +93,7 @@ The existing agent summary and repository projection now include the nullable ag
 
 ### Step 05 — Native tool registration and discovery
 
-AddApplication registers ListEngineeringAgentsTool as a scoped INativeToolDefinition. Consumers can discover registered providers through IEnumerable<INativeToolDefinition> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
+AddApplication registers ListEngineeringAgentsTool as a scoped IToolDefinitionProvider. Consumers can discover registered providers through IEnumerable<IToolDefinitionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
 
 ### Step 06 — Owner Playground role-based authorization
 
@@ -102,3 +102,427 @@ The existing OwnerPolicy protects the HTTP entry point. After existing agent eli
 The Playground role policy is expressed as a private role-to-tool-name allowlist. Roles absent from the map receive no tools; names are matched ordinally. This refactoring preserves the approved policy and existing regression tests.
 
 ToolPermissions centralizes the current Owner Playground role allowlist in Tools/Native. The handler queries the policy rather than owning the map. Other execution contexts must explicitly establish their own authorization before exposing tools.
+
+
+## Lab 03 — Unified Native and Public MCP integration
+
+**Baseline:** [PR #31](https://github.com/agent-crafts/Relay/pull/31), commit `31b28b0`. Use the feature branch for the following exercises. Do not treat these expected outcomes as observed results.
+
+```mermaid
+flowchart TD
+ A[Build and migrate test database] --> B[Register native tool]
+ B --> C[Discover public MCP server]
+ C --> D[Import selected tools]
+ D --> E[Enable and assign permissions]
+ E --> F[Run Playground]
+ F --> G[Capture evidence]
+ G --> H[Revoke access and repeat]
+```
+
+| Exercise | Expected outcome | Evidence to capture |
+|---|---|---|
+| Native registration | Generated schema and disabled catalog entry | Catalog and schema screenshot |
+| Native execution | Configured engineering team projection | Actual Playground result |
+| Public MCP discovery | Remote names, descriptions and schemas | Discovery result |
+| Import selected tools | Server and tool association persisted | Catalog and database evidence |
+| Additional import / delete / reimport | No duplicate active mapping; new import disabled | Before/after records |
+| Schema viewer | Dark default, Light switch, exact JSON copy | Browser evidence |
+| Runtime execution | Authorized remote tool result | Actual Playground output |
+| Mixed tool run | Both native and MCP functions available | Observed invocation evidence |
+| Denied permissions | Disabled or unauthorized tool cannot execute | Negative test evidence |
+| Invalid network destination | Private or loopback destination rejected | Security test result |
+| Timeout and budget | Two-minute cooperative deadline and ten-call budget enforced | Test output |
+| Schema drift | Compare stored schema with live definition | Document differences and impact |
+
+### Authorization exercise
+
+The historical architect-role allowlist in Lab 02 is superseded by explicit tool assignments and user-role permissions in PR #31. Verify an active user, permitted role, assigned agent, enabled nondeleted tool and enabled MCP server. Revoke each independently and confirm that invocation is denied.
+
+### Evidence and mastery
+
+Record commit SHA, environment, prompt, expected result, actual result and pass/fail for each exercise. Run build/tests and migrations on a disposable database before live tests. Explain why discovery is not authorization, why the MCP client is scoped to a run, and why a stored schema can differ from the runtime schema. Do not mark mastery until the assessment is performed.
+
+GitHub issue #11 remains a future authenticated integration exercise. OAuth, PATs, private networks, STDIO, standalone Try Now and execution history are not part of this public MCP lab.
+
+
+## Technical reference — Day 4 source and protocol examples
+
+The following examples are retained from the previous handbook for optional implementation study. Source links point to the current branch; snippets are illustrative or abbreviated and are not independently executed. Lab 02 records incremental historical delivery, not the current feature status. GitHub authenticated access remains a future scenario.
+
+**Agent tools and their anatomy**
+
+[Open source](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+
+```csharp
+        var agents = await listAgents.HandleAsync(token);
+
+        return agents.Select(agent => new EngineeringTeamMember(
+            agent.Id,
+            agent.Name,
+            agent.Role.ToString(),
+            agent.Description,
+            agent.Status.ToString())).ToArray();
+```
+
+**Tool calling lifecycle**
+
+```json
+{
+  "id": "call_001",
+  "name": "get_github_issue",
+  "arguments": {
+    "owner": "agent-crafts",
+    "repository": "Relay",
+    "issueNumber": 11
+  }
+}
+```
+
+**Tool calling lifecycle**
+
+```json
+{
+  "number": 11,
+  "title": "Establish continuous integration for Relay",
+  "state": "closed",
+  "state_reason": "completed"
+}
+```
+
+**Tool selection**
+
+[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+
+```csharp
+            var definition = ResolveDefinition(entry, native);
+```
+
+**Introductory C# example**
+
+```csharp
+public ToolDefinition GetDefinition() => new(
+    Name: ToolName,
+    Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+    Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
+```
+
+**Introductory C# example**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed class EngineeringTools
+{
+    [Description("Gets the technology stack used by Relay.")]
+    public string GetTechnologyStack()
+    {
+        return ".NET 10, ASP.NET Core, PostgreSQL";
+    }
+}
+```
+
+**Introductory C# example**
+
+```csharp
+var engineeringTools = new EngineeringTools();
+
+var tool = AIFunctionFactory.Create(
+    engineeringTools.GetTechnologyStack);
+
+var agent = chatClient.AsAIAgent(
+    new ChatClientAgentOptions
+    {
+        Name = "Atlas",
+
+        ChatOptions = new ChatOptions
+        {
+            Instructions = "You are a software architect.",
+
+            Tools = [tool]
+        }
+    });
+```
+
+**JSON Schema**
+
+```json
+{
+  "name": "get_github_issue",
+  "description": "Retrieve an existing GitHub issue.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "owner": {"type": "string", "minLength": 1},
+      "repository": {"type": "string", "minLength": 1},
+      "issueNumber": {"type": "integer", "minimum": 1}
+    },
+    "required": ["owner", "repository", "issueNumber"],
+    "additionalProperties": false
+  }
+}
+```
+
+**Native C# functions and generated metadata**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+internal sealed record GitHubIssue(
+    int Number,
+    string Title,
+    string State,
+    string Url);
+
+internal sealed class GitHubTools
+{
+    [Description("Retrieves an existing GitHub issue.")]
+    public Task<GitHubIssue> GetIssueAsync(
+        [Description("Repository owner.")] string owner,
+        [Description("Repository name.")] string repository,
+        [Description("Positive issue number.")] int issueNumber,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(owner);
+        ArgumentException.ThrowIfNullOrWhiteSpace(repository);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueNumber);
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        // Delegate to an authorized integration.
+        throw new NotImplementedException();
+    }
+}
+```
+
+**Native C# functions and generated metadata**
+
+```csharp
+var githubTools = new GitHubTools();
+
+var tool = AIFunctionFactory.Create(
+    githubTools.GetIssueAsync,
+    name: "get_github_issue");
+```
+
+**Cross-cutting concerns and middleware**
+
+```csharp
+public async Task<TResult> InvokeAsync<TResult>(
+    Func<CancellationToken, Task<TResult>> next,
+    CancellationToken cancellationToken)
+{
+    logger.LogInformation("Tool invocation started");
+
+    var stopwatch = Stopwatch.StartNew();
+
+    try
+    {
+        return await next(cancellationToken);
+    }
+    finally
+    {
+        logger.LogInformation(
+            "Tool invocation finished in {Elapsed} ms",
+            stopwatch.ElapsedMilliseconds);
+    }
+}
+```
+
+**Invocation pipeline — authorization decorator**
+
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/AuthorizedFunction.cs)
+
+```csharp
+using Microsoft.Extensions.AI;
+
+namespace Relay.Agentic.Tools.Execution;
+
+internal sealed class AuthorizedFunction(
+    AIFunction inner,
+    Func<CancellationToken, Task<bool>> authorize)
+    : DelegatingAIFunction(inner)
+{
+    protected override async ValueTask<object?> InvokeCoreAsync(
+        AIFunctionArguments arguments,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (!await authorize(cancellationToken))
+            throw new UnauthorizedAccessException("Tool access denied.");
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return await inner.InvokeAsync(arguments, cancellationToken);
+    }
+}
+```
+
+**Short-circuiting — optional built-in budget**
+
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/Middleware/ExecutionBudgetMiddleware.cs)
+
+```csharp
+using Relay.Agentic.Abstractions.Tools;
+
+namespace Relay.Agentic.Tools.Execution.Middleware;
+
+internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
+{
+    private int _invocationCount;
+
+    public async ValueTask<object?> InvokeAsync(
+        ToolInvocationContext context,
+        Func<CancellationToken, ValueTask<object?>> next,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var attempt = Interlocked.Increment(ref _invocationCount);
+        if (attempt <= 0 || attempt > maxToolInvocations)
+        {
+            var reason = $"Agent tool invocation budget exceeded ({maxToolInvocations} calls maximum).";
+            context.AbortRun(reason);
+            throw new InvalidOperationException(reason);
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return await next(cancellationToken);
+    }
+}
+```
+
+Consumer configuration (Relay Web):
+
+```csharp
+options.UseRunTimeout(TimeSpan.FromMinutes(2));
+options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
+```
+
+**Tool execution context**
+
+[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+
+```csharp
+                Authorize = ct => AuthorizeAsync(entry, agentId, userId, gate, ct)
+```
+
+**Automatic versus manual function invocation**
+
+[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+```csharp
+            var agent = client.AsAIAgent(new ChatClientAgentOptions
+            {
+                Name = request.Agent.Name,
+                ChatOptions = new ChatOptions
+                {
+                    Instructions = request.Agent.Instructions,
+                    Temperature = request.Agent.Temperature,
+                    Tools = tools.Count == 0 ? null : tools.ToList()
+                }
+            });
+```
+
+**Native function anatomy — framework deep dive**
+
+```csharp
+using System.ComponentModel;
+using Microsoft.Extensions.AI;
+
+[Description("Adds two integer numbers.")]
+static int Add(
+    [Description("The first integer.")] int first,
+    [Description("The second integer.")] int second)
+{
+    return checked(first + second);
+}
+
+var function = AIFunctionFactory.Create(Add, name: "add");
+
+Console.WriteLine(function.Name);
+Console.WriteLine(function.Description);
+Console.WriteLine(function.JsonSchema.GetRawText());
+```
+
+**Native function anatomy — framework deep dive**
+
+```csharp
+var arguments = new AIFunctionArguments
+{
+    ["first"] = System.Text.Json.JsonSerializer.SerializeToElement(17),
+    ["second"] = System.Text.Json.JsonSerializer.SerializeToElement(25)
+};
+
+var result = await function.InvokeAsync(arguments);
+```
+
+**Data layer and transport layer**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 101,
+  "method": "tools/call",
+  "params": {
+    "name": "get_issue",
+    "arguments": {
+      "owner": "agent-crafts",
+      "repo": "Relay",
+      "issue_number": 11
+    }
+  }
+}
+```
+
+**MCP primitives**
+
+```json
+{
+  "name": "get_issue",
+  "description": "Reads a GitHub issue.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "owner": { "type": "string" },
+      "repo": { "type": "string" },
+      "issue_number": { "type": "integer" }
+    },
+    "required": ["owner", "repo", "issue_number"]
+  }
+}
+```
+
+**Discovery and exposure policy**
+
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+
+```csharp
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(60));
+
+        await using var client = await clientFactory.CreateAsync(endpoint, timeout.Token);
+        var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
+
+        return tools.Select(tool => new McpToolDescriptor(
+            tool.Name,
+            tool.Description,
+            tool.JsonSchema.GetRawText())).ToArray();
+```
+
+**Native functions, MCP tools and REST APIs**
+
+```csharp
+var tool = AIFunctionFactory.Create(githubTools.GetIssueAsync);
+```
+
+**Native functions, MCP tools and REST APIs**
+
+```csharp
+var issue = await githubClient.GetIssueAsync(
+    owner,
+    repository,
+    issueNumber,
+    cancellationToken);
+```

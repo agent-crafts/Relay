@@ -6,6 +6,63 @@ namespace Relay.Domain.Tests;
 
 public class ToolTests
 {
+    [Theory]
+    [InlineData(ToolType.Native)]
+    [InlineData(ToolType.Mcp)]
+    public void Rename_changes_only_display_name(ToolType type)
+    {
+        const string schema = """{"type":"object"}""";
+        var tool = Tool.Create("read", "Read", "Reads data", type, schema);
+        var id = tool.Id;
+        var agentId = Guid.NewGuid();
+        tool.GrantPermission(agentId);
+        tool.SetUserPermissions([UserRole.Owner]);
+        tool.Enable();
+        tool.Rename("Read repository");
+        Assert.Equal("Read repository", tool.DisplayName);
+        Assert.Equal(id, tool.Id);
+        Assert.Equal("read", tool.Name);
+        Assert.Equal("Reads data", tool.Description);
+        Assert.Equal(schema, tool.InputSchema);
+        Assert.Equal(type, tool.Type);
+        Assert.Equal(ToolStatus.Active, tool.Status);
+        Assert.True(tool.IsAllowed(agentId));
+        Assert.Single(tool.UserPermissions);
+        Assert.ThrowsAny<ArgumentException>(() => tool.Rename(" "));
+        Assert.ThrowsAny<ArgumentException>(() => tool.Rename(new string('a', 101)));
+        tool.SoftDelete();
+        Assert.Throws<InvalidOperationException>(() => tool.Rename("Other"));
+    }
+
+    [Theory]
+    [InlineData(ToolType.Native)]
+    [InlineData(ToolType.Mcp)]
+    public void Input_schema_is_common_to_both_tool_types(ToolType type)
+    {
+        const string schema = """{"type":"object"}""";
+        var tool = Tool.Create("read", "Read", "Reads data", type, schema);
+        Assert.Equal(schema, tool.InputSchema);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("{}")]
+    [InlineData("{\"type\":\"string\"}")]
+    public void Non_object_schemas_are_rejected(string schema) =>
+        Assert.Throws<ArgumentException>(() => Tool.Create("read", "Read", "Reads data", ToolType.Mcp, schema));
+
+    [Fact]
+    public void Mcp_schema_is_required_and_native_snapshot_can_be_populated_later()
+    {
+        Assert.ThrowsAny<ArgumentException>(() => Tool.Create("read", "Read", "Reads data", ToolType.Mcp));
+        var tool = Tool.Create("read", "Read", "Reads data", ToolType.Native);
+        Assert.Null(tool.InputSchema);
+        tool.SetInputSchema("""{"type":"object"}""");
+        Assert.NotNull(tool.InputSchema);
+        tool.SoftDelete();
+        Assert.Throws<InvalidOperationException>(() => tool.SetInputSchema("""{"type":"object"}"""));
+    }
+
     [Fact]
     public void User_permissions_are_explicit_and_revocable()
     {
@@ -40,6 +97,29 @@ public class ToolTests
         Assert.Equal(deleted, tool.DeletedAtUtc);
         Assert.Throws<InvalidOperationException>(tool.Enable);
         Assert.Throws<InvalidOperationException>(tool.Disable);
+    }
+
+    [Fact]
+    public void Native_reregistration_restores_identity_but_not_permissions()
+    {
+        var tool = Tool.Create("read", "Old", "Old description", ToolType.Native);
+        var id = tool.Id;
+        tool.GrantPermission(Guid.NewGuid());
+        tool.SetUserPermissions([UserRole.Owner]);
+        tool.Enable();
+        tool.SoftDelete();
+
+        tool.RestoreNativeRegistration("Read", "New description", """{"type":"object"}""");
+
+        Assert.Equal(id, tool.Id);
+        Assert.Null(tool.DeletedAtUtc);
+        Assert.Equal(ToolStatus.Disabled, tool.Status);
+        Assert.Empty(tool.Permissions);
+        Assert.Empty(tool.UserPermissions);
+        Assert.Equal("New description", tool.Description);
+        Assert.NotNull(tool.InputSchema);
+        Assert.Throws<InvalidOperationException>(() =>
+            tool.RestoreNativeRegistration("Read", "Description", """{"type":"object"}"""));
     }
 
     [Theory]

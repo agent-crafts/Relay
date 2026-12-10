@@ -68,9 +68,27 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         {
             return StatusCode(504, new { error = "Execution timed out." });
         }
-        catch (Exception) when (!token.IsCancellationRequested)
+        catch (Exception exception) when (!token.IsCancellationRequested)
         {
-            return StatusCode(502, new { error = "Execution failed. Check OpenAI configuration and model access." });
+            var logger = HttpContext.RequestServices.GetRequiredService<ILogger<AgentsController>>();
+            var environment = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
+            var reference = HttpContext.TraceIdentifier;
+            var stage = exception.Data["Relay.ExecutionStage"] as string ?? "Application";
+            var error = stage switch
+            {
+                "ToolResolution" => "Tool resolution failed. Check tool availability and MCP connectivity.",
+                "ModelSetup" => "Model setup failed. Check model configuration.",
+                "AgentExecution" => "Agent execution failed. Check model access and tool execution logs.",
+                "ToolCleanup" => "Tool session cleanup failed.",
+                _ => "Execution failed. Check application logs."
+            };
+            // Full exception details are restricted to development logs, never the HTTP response.
+            if (environment.IsDevelopment())
+                logger.LogError(exception, "Playground failed at {Stage} for agent {AgentId}. Reference: {Reference}", stage, id, reference);
+            else
+                logger.LogError("Playground failed at {Stage} for agent {AgentId}. Exception type: {ExceptionType}. Reference: {Reference}",
+                    stage, id, exception.GetType().FullName, reference);
+            return StatusCode(502, new { error = $"{error} Reference: {reference}", stage, reference });
         }
     }
 

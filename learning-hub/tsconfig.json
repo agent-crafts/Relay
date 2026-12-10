@@ -4,7 +4,8 @@
     "strict": true,
     "types": [
       "@docusaurus/module-type-aliases",
-      "@docusaurus/theme-classic"
+      "@docusaurus/theme-classic",
+      "@docusaurus/theme-mermaid"
     ]
   },
   "include": [

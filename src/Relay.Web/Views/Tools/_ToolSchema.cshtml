@@ -1,0 +1,78 @@
+@model Relay.Application.Tools.Queries.ToolSummary
+@using System.Text.Json
+@{
+    JsonElement root = default;
+    string? formatted = null;
+    if (!string.IsNullOrWhiteSpace(Model.InputSchema))
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(Model.InputSchema);
+            root = document.RootElement.Clone();
+            formatted = JsonSerializer.Serialize(root, new JsonSerializerOptions { WriteIndented = true });
+        }
+        catch (JsonException) { }
+    }
+    var required = new HashSet<string>(StringComparer.Ordinal);
+    if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("required", out var requiredItems) && requiredItems.ValueKind == JsonValueKind.Array)
+        foreach (var item in requiredItems.EnumerateArray())
+            if (item.ValueKind == JsonValueKind.String && item.GetString() is { } name) required.Add(name);
+    var properties = root.ValueKind == JsonValueKind.Object && root.TryGetProperty("properties", out var fields) && fields.ValueKind == JsonValueKind.Object
+        ? fields.EnumerateObject().ToArray() : Array.Empty<JsonProperty>();
+}
+@if (formatted is null)
+{
+    <section class="panel studio-profile-panel tool-profile-empty">
+        <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-native")</span>
+        <h2>Input schema unavailable</h2>
+        <p>@(string.IsNullOrWhiteSpace(Model.InputSchema) ? "No input schema has been stored for this tool." : "The stored schema could not be parsed.")</p>
+    </section>
+}
+else
+{
+    <div class="studio-profile-stack">
+        <section class="panel studio-profile-panel" aria-labelledby="schema-parameters-heading">
+            <div class="studio-profile-panel-heading">
+                <h2 id="schema-parameters-heading">Input parameters</h2>
+                <span class="studio-card-role">@properties.Length declared</span>
+            </div>
+            @if (properties.Length == 0)
+            {
+                <p>No named input properties are declared. Refer to the JSON Schema for other constraints.</p>
+            }
+            else
+            {
+                <div class="tool-schema-table-wrap">
+                    <table class="tool-schema-table">
+                        <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Requirement</th><th scope="col">Description</th></tr></thead>
+                        <tbody>
+                        @foreach (var property in properties)
+                        {
+                            var value = property.Value;
+                            var isObject = value.ValueKind == JsonValueKind.Object;
+                            var type = isObject && value.TryGetProperty("type", out var t)
+                                ? (t.ValueKind == JsonValueKind.String ? t.GetString() : t.GetRawText()) : "Not specified";
+                            var description = isObject && value.TryGetProperty("description", out var d) && d.ValueKind == JsonValueKind.String
+                                ? d.GetString() : null;
+                            <tr>
+                                <th scope="row"><code>@property.Name</code></th>
+                                <td><code>@type</code></td>
+                                <td><span class="studio-pill">@(required.Contains(property.Name) ? "Required" : "Optional")</span></td>
+                                <td>@(string.IsNullOrWhiteSpace(description) ? "—" : description)</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <p class="studio-card-role">Top-level properties only. Conditional rules, nested properties and other constraints are preserved in the full schema below.</p>
+        </section>
+        <section class="panel studio-profile-panel" aria-labelledby="schema-json-heading">
+            <div class="studio-profile-panel-heading"><h2 id="schema-json-heading">JSON Schema</h2><div class="studio-row-actions"><div class="schema-view-switch" role="group" aria-label="JSON viewer theme" data-schema-controls hidden>
+                <button type="button" class="btn" data-schema-theme="light" aria-pressed="false">Light</button>
+                <button type="button" class="btn" data-schema-theme="dark" aria-pressed="true">Dark</button>
+            </div><span class="studio-card-role" data-schema-copy-status role="status"></span><button type="button" class="btn studio-icon-button" data-schema-copy aria-label="Copy JSON Schema" title="Copy JSON Schema" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div></div>
+            <pre class="tool-schema-json" data-schema-raw data-theme="dark" tabindex="0" aria-label="JSON Schema"><code data-schema-json>@formatted</code></pre>
+        </section>
+    </div>
+}

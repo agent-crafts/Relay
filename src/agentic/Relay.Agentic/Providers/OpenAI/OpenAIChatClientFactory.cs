@@ -16,6 +16,9 @@ internal sealed class OpenAIChatClientFactory(string? apiKey, string? defaultMod
         if (string.IsNullOrWhiteSpace(selectedModel))
             throw new InvalidOperationException("OpenAI model is not configured.");
 
-        return new OpenAIClient(apiKey).GetChatClient(selectedModel).AsIChatClient();
+        // The Responses adapter is experimental in the pinned SDK; required for reasoning with tools.
+#pragma warning disable OPENAI001
+        return new OpenAIClient(apiKey).GetResponsesClient().AsIChatClient(selectedModel);
+#pragma warning restore OPENAI001
     }
 }
