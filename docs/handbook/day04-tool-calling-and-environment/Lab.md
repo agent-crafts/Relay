@@ -151,7 +151,7 @@ The following examples are retained from the previous handbook for optional impl
 
 **Agent tools and their anatomy**
 
-[Open exact source lines 17–24](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs#L17-L24)
+[Open exact source lines 17–24](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ```csharp
         var agents = await listAgents.HandleAsync(token);
@@ -191,7 +191,7 @@ The following examples are retained from the previous handbook for optional impl
 
 **Tool selection**
 
-[Open exact source lines 20–26](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L20-L26)
+[Open exact source lines 20–26](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
             ToolDefinition? definition = entry.Type switch
@@ -338,7 +338,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline**
 
-[Open exact source lines 98–100](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/ToolResolver.cs#L98-L100)
+[Open exact source lines 98–100](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs)
 
 ```csharp
             beforeInvocation?.Invoke();
@@ -348,7 +348,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Short-circuiting**
 
-[Open exact source lines 23–32](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L23-L32)
+[Open exact source lines 23–32](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ```csharp
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -365,7 +365,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Tool execution context**
 
-[Open exact source lines 30–38](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/Relay.Application/Tools/AuthorizedToolProvider.cs#L30-L38)
+[Open exact source lines 30–38](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
                 Authorize = async ct =>
@@ -381,7 +381,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Automatic versus manual function invocation**
 
-[Open exact source lines 43–52](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs#L43-L52)
+[Open exact source lines 43–52](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -467,7 +467,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open exact source lines 12–21](https://github.com/agent-crafts/Relay/blob/2005178d1e67681f3170afae8c6c7a3be1d78121/src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs#L12-L21)
+[Open exact source lines 12–21](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
