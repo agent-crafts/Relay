@@ -3,7 +3,7 @@ using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Execution;
 
 namespace Relay.Agentic.Tools;
 
@@ -88,15 +88,5 @@ internal static class ToolResolver
     {
         public override string Name => name;
         public override string Description => description;
-    }
-
-    private sealed class AuthorizedFunction(AIFunction inner, Func<CancellationToken, Task<bool>>? authorize, Action? beforeInvocation) : DelegatingAIFunction(inner)
-    {
-        protected override async ValueTask<object?> InvokeCoreAsync(AIFunctionArguments arguments, CancellationToken cancellationToken)
-        {
-            beforeInvocation?.Invoke();
-            if (authorize is not null && !await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
-            return await inner.InvokeAsync(arguments, cancellationToken);
-        }
     }
 }
