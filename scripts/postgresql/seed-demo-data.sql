@@ -1,46 +1,47 @@
--- Synthetic demo data only. Run manually on a migrated development database.
--- No real Google identities, owner changes, or execution history.
+-- Fictional operating-workspace fixtures for an isolated, migrated development database.
+-- Project delivery narratives and duty states are illustrative, not execution or deployment evidence.
+-- No real identities, owner changes, or execution history. Do not run against production.
 BEGIN;
 
 INSERT INTO users (id, google_subject, display_name, email, role, is_active, created_at_utc)
-SELECT md5('relay-demo-user-' || n)::uuid, 'relay-demo-subject-' || n,
-       names[n], 'demo.user' || n || '@example.com', CASE WHEN n IN (1, 6, 11) THEN 2 ELSE 1 END, true,
+SELECT md5('relay-workspace-user-' || n)::uuid, 'relay-workspace-subject-' || n,
+       names[n], 'workspace.user' || n || '@example.com', CASE WHEN n IN (1, 6, 11) THEN 2 ELSE 1 END, true,
        now() - interval '5 months' + n * interval '2 days'
 FROM generate_series(1,15) AS n
 CROSS JOIN (SELECT ARRAY['Adam Morgan','Sarah Mitchell','Omar Hassan','Emma Wilson','Daniel Brooks','Lina Ahmed','James Carter','Sophia Clark','Youssef Ali','Olivia Parker','Noah Bennett','Maya Ibrahim','Lucas Reed','Nora Khaled','Ethan Cooper'] AS names) data
-ON CONFLICT (id) DO UPDATE SET role = EXCLUDED.role WHERE users.google_subject = EXCLUDED.google_subject AND users.role <> 0;
+ON CONFLICT DO NOTHING;
 
-INSERT INTO departments (id,name,is_active,created_at_utc)
-SELECT md5('relay-demo-department-' || n)::uuid,name,true,
+INSERT INTO departments (id,name,description,is_active,created_at_utc)
+SELECT md5('relay-workspace-department-' || n)::uuid,name,description,true,
        now() - interval '5 months' + n * interval '1 day'
-FROM (VALUES (1,'Demo - Software Engineering'),(2,'Demo - Quality Engineering'),(3,'Demo - Platform Engineering'),(4,'Demo - Architecture'),(5,'Demo - Product Engineering')) data(n,name)
+FROM (VALUES (1,'Software Engineering','Owns implementation and service maintenance.'),(2,'Quality Engineering','Owns regression coverage and release validation.'),(3,'Platform Engineering','Owns delivery pipelines and operational reliability.'),(4,'Architecture','Owns technical design and engineering standards.'),(5,'Product Engineering','Owns delivery planning and acceptance criteria.')) data(n,name,description)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO projects (id,name,description,logo_url,is_active,created_at_utc,updated_at_utc)
-SELECT md5('relay-demo-project-' || n)::uuid,name,description,NULL,true,
-       now() - interval '5 months' + n * interval '15 days',now() - n * interval '2 days'
+SELECT md5('relay-workspace-project-' || n)::uuid,name,description,NULL,true,
+       now() - interval '14 months' + n * interval '25 days',now() - n * interval '2 days'
 FROM (VALUES
-(1,'Demo - AgentForge','AI agent orchestration and management platform.'),
-(2,'Demo - Atlas','Distributed systems modernization.'),
-(3,'Demo - Nexus','API gateway and integration platform.'),
-(4,'Demo - Sentinel','Observability and security monitoring.'),
-(5,'Demo - Pulse','Engineering productivity and analytics.'),
-(6,'Demo - Horizon','AI-native software delivery platform.')
+(1,'AgentForge','Agent orchestration platform in ongoing service. Delivered agent registry and tool catalog; current focus is execution reliability and context budgets.'),
+(2,'Atlas','Modernization program with migrated service boundaries and contract tests; current work covers remaining legacy integrations.'),
+(3,'Nexus','Established integration platform with versioned API contracts and gateway policies; current work covers partner onboarding.'),
+(4,'Sentinel','Operational monitoring platform with alert routing and service dashboards; current work covers trace coverage and incident readiness.'),
+(5,'Pulse','Engineering analytics workspace with delivery dashboards and recurring reporting; current work covers data quality and trend analysis.'),
+(6,'Horizon','Active delivery program with specification and review workflows; current work covers automated acceptance checks.')
 ) data(n,name,description)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO project_members (id,project_id,user_id,created_at_utc)
-SELECT md5('relay-demo-membership-' || p.n || '-' || u.n)::uuid,p.id,u.id,
+SELECT md5('relay-workspace-membership-' || p.n || '-' || u.n)::uuid,p.id,u.id,
        greatest(p.created_at_utc,u.created_at_utc) + interval '1 day'
-FROM (SELECT n,id,created_at_utc FROM generate_series(1,6) n JOIN projects ON id=md5('relay-demo-project-' || n)::uuid) p
-CROSS JOIN (SELECT n,id,created_at_utc FROM generate_series(1,15) n JOIN users ON id=md5('relay-demo-user-' || n)::uuid AND google_subject='relay-demo-subject-' || n) u
+FROM (SELECT n,id,created_at_utc FROM generate_series(1,6) n JOIN projects ON id=md5('relay-workspace-project-' || n)::uuid) p
+CROSS JOIN (SELECT n,id,created_at_utc FROM generate_series(1,15) n JOIN users ON id=md5('relay-workspace-user-' || n)::uuid AND google_subject='relay-workspace-subject-' || n) u
 WHERE mod(u.n+p.n,5) IN (0,1)
 ON CONFLICT DO NOTHING;
 
 -- AgentRole: Architect=0, Coder=1, Qa=2, Reviewer=3,
 -- Researcher=4, Docs=5, DevOps=6, Planner=7. Active=0.
 INSERT INTO agents (id,name,description,role,status,created_at_utc,updated_at_utc)
-SELECT md5('relay-demo-agent-' || n)::uuid,'Demo - ' || name,description,role,0,
+SELECT md5('relay-workspace-agent-' || n)::uuid,'' || name,description,role,0,
        now() - interval '5 months' + n * interval '3 days',now() - n * interval '1 day'
 FROM (VALUES
 (1,'Engineering Planner','Engineering planning and task decomposition.',7),
@@ -66,31 +67,59 @@ FROM (VALUES
 ) data(n,name,description,role)
 ON CONFLICT DO NOTHING;
 
--- Version history: archived, active, draft. Model is a demo placeholder;
+-- Version history: archived, active, draft. Verify model availability;
 -- configure a supported runtime model before executing these agents.
 INSERT INTO agent_versions (id,agent_id,version_number,instructions,model,temperature,status,created_at_utc,updated_at_utc,activated_at_utc)
-SELECT md5('relay-demo-version-' || a.n || '-' || v.n)::uuid,a.id,v.n,
+SELECT md5('relay-workspace-version-' || a.n || '-' || v.n)::uuid,a.id,v.n,
        concat('You are ',a.name,'. ',a.description,' Provide clear, actionable and verifiable results.'),
        'gpt-4.1-mini',0.20,CASE v.n WHEN 1 THEN 2 WHEN 2 THEN 1 ELSE 0 END,
        a.created_at_utc + (v.n-1)*interval '20 days',
        a.created_at_utc + v.n*interval '20 days',
        CASE WHEN v.n IN (1,2) THEN a.created_at_utc+(v.n-1)*interval '20 days'+interval '2 days' END
-FROM (SELECT n,id,name,description,created_at_utc FROM generate_series(1,20) n JOIN agents ON id=md5('relay-demo-agent-' || n)::uuid) a
+FROM (SELECT n,id,name,description,created_at_utc FROM generate_series(1,20) n JOIN agents ON id=md5('relay-workspace-agent-' || n)::uuid) a
 CROSS JOIN generate_series(1,3) v(n)
 ON CONFLICT DO NOTHING;
 
--- Offline status: no simulated live activity.
-INSERT INTO team_members (id,name,icon,job_title,description,additional_instructions,project_id,agent_id,department_id,reports_to_id,status,is_active,created_at_utc)
-SELECT md5('relay-demo-team-member-' || n)::uuid,replace(a.name,'Demo - ',''),'avatar-' || lpad((mod(n-1,24)+1)::text,2,'0'),
-       replace(a.name,'Demo - ',''),a.description,'Follow the assigned engineering responsibilities.',
-       p.id,a.id,d.id,NULL,0,true,greatest(a.created_at_utc,d.created_at_utc)+interval '1 day'
-FROM generate_series(1,20) n
-JOIN projects p ON p.id=md5('relay-demo-project-' || (mod(n-1,6)+1))::uuid
-JOIN agents a ON a.id=md5('relay-demo-agent-' || n)::uuid
-JOIN departments d ON d.id=md5('relay-demo-department-' || (mod(n-1,5)+1))::uuid
-ON CONFLICT (id) DO UPDATE SET project_id = COALESCE(team_members.project_id, EXCLUDED.project_id),
-    icon = CASE WHEN team_members.icon = 'agent-coder' THEN EXCLUDED.icon ELSE team_members.icon END
-WHERE team_members.project_id IS NULL OR team_members.icon = 'agent-coder';
+-- Six established project teams, each with a planner, architect, engineers and quality specialists.
+-- Duty states are fictional fixture values, not evidence of running agent executions.
+-- Insert leaders first so reporting references always exist.
+INSERT INTO team_members (id,name,icon,description,additional_instructions,project_id,agent_id,department_id,reports_to_id,status,is_active,created_at_utc,updated_at_utc)
+SELECT md5('relay-workspace-team-' || p.n || '-1')::uuid,
+       (ARRAY['Atlas','Morgan','Jordan','Taylor','Casey','Riley'])[p.n],
+       'avatar-' || lpad(p.n::text,2,'0'),
+       'Coordinates delivery, prioritizes the backlog and reviews acceptance criteria for ' || p.name || '.',
+       'Coordinate the team and require human approval for releases.',p.id,a.id,d.id,NULL,2,true,
+       greatest(p.created_at_utc,a.created_at_utc,d.created_at_utc)+interval '1 day',now()-interval '2 hours'
+FROM generate_series(1,6) n
+JOIN projects p0 ON p0.id=md5('relay-workspace-project-' || n)::uuid
+CROSS JOIN LATERAL (SELECT n AS n,p0.id,p0.name,p0.created_at_utc) p
+JOIN agents a ON a.id=md5('relay-workspace-agent-1')::uuid
+JOIN departments d ON d.id=md5('relay-workspace-department-5')::uuid
+ON CONFLICT DO NOTHING;
+
+INSERT INTO team_members (id,name,icon,description,additional_instructions,project_id,agent_id,department_id,reports_to_id,status,is_active,created_at_utc,updated_at_utc)
+SELECT md5('relay-workspace-team-' || p.n || '-' || s.slot)::uuid,
+       s.member_name,'avatar-' || lpad((mod(p.n*7+s.slot,24)+1)::text,2,'0'),
+       s.responsibility || ' Project: ' || p.name || '.',
+       'Work within the project scope; report evidence and blockers to the delivery lead.',
+       p.id,a.id,d.id,lead.id,CASE WHEN mod(p.n+s.slot,4)=0 THEN 1 ELSE 2 END,true,
+       greatest(lead.created_at_utc,a.created_at_utc,d.created_at_utc)+interval '1 day',now()-interval '1 hour'
+FROM generate_series(1,6) n
+JOIN projects p0 ON p0.id=md5('relay-workspace-project-' || n)::uuid
+CROSS JOIN LATERAL (SELECT n AS n,p0.id,p0.name) p
+CROSS JOIN (VALUES
+ (2,'Alex',5,4,'Maintains architecture decisions and reviews service boundaries.'),
+ (3,'Sam',2,1,'Implements backlog items and maintains service APIs.'),
+ (4,'Jamie',10,1,'Owns integration contracts and partner interfaces.'),
+ (5,'Drew',4,2,'Maintains regression suites and validates acceptance criteria.'),
+ (6,'Robin',3,2,'Reviews changes and tracks engineering quality.'),
+ (7,'Cameron',6,3,'Maintains delivery pipelines and release readiness.'),
+ (8,'Avery',8,5,'Maintains engineering documentation and release notes.')
+) s(slot,member_name,agent_number,department_number,responsibility)
+JOIN agents a ON a.id=md5('relay-workspace-agent-' || s.agent_number)::uuid
+JOIN departments d ON d.id=md5('relay-workspace-department-' || s.department_number)::uuid
+JOIN team_members lead ON lead.id=md5('relay-workspace-team-' || p.n || '-1')::uuid AND lead.project_id=p.id AND lead.is_active
+ON CONFLICT DO NOTHING;
 
 -- Native tool catalog: Active=0, Native=0. Preserve existing catalog settings.
 INSERT INTO tools (id, name, display_name, description, type, status, created_at_utc)
@@ -100,12 +129,12 @@ VALUES ('e5c726a3-83df-49f0-82c1-fd2f97a1b501', 'list_engineering_agents',
         0, 0, CURRENT_TIMESTAMP)
 ON CONFLICT DO NOTHING;
 
--- Assign only synthetic demo architects; never grant access to real agents.
+-- Assign only fixture architects; never grant access to real agents.
 INSERT INTO agent_tools (id, agent_id, tool_id, created_at_utc)
-SELECT md5('relay-demo-agent-tool-' || a.id::text || '-' || t.id::text)::uuid,
+SELECT md5('relay-workspace-agent-tool-' || a.id::text || '-' || t.id::text)::uuid,
        a.id, t.id, CURRENT_TIMESTAMP
-FROM (VALUES (5), (13)) demo(n)
-JOIN agents a ON a.id = md5('relay-demo-agent-' || demo.n)::uuid
+FROM (VALUES (5), (13)) fixture(n)
+JOIN agents a ON a.id = md5('relay-workspace-agent-' || fixture.n)::uuid
 JOIN tools t ON t.name = 'list_engineering_agents' AND t.type = 0
 WHERE a.role = 0 AND a.deleted_at_utc IS NULL AND t.deleted_at_utc IS NULL
 ON CONFLICT DO NOTHING;
