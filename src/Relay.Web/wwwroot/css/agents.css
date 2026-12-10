@@ -760,3 +760,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-discovery-schema .tool-schema-json { margin: 6px 0; max-height: 220px; white-space: pre; overflow-wrap: normal; padding: 8px; font-family: Consolas, "Courier New", monospace; }
 .tool-discovery-schema .schema-hide-label, .tool-discovery-schema[open] .schema-show-label { display: none; }
 .tool-discovery-schema[open] .schema-hide-label { display: inline; }
+
+.tool-discovery-schema-actions { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; }
+.tool-discovery-schema-actions .btn.studio-icon-button { width: 30px; min-height: 30px; }
+@media (pointer: coarse) { .tool-discovery-schema-actions .btn.studio-icon-button { width: 44px; min-height: 44px; } }
