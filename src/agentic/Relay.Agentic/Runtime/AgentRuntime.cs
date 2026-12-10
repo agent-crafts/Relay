@@ -3,6 +3,7 @@ using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
 using Relay.Agentic.Tools;
+using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
@@ -25,11 +26,15 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         try
         {
             await using var scope = new McpClientScope(mcpClientFactory);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token,
-                () => CheckInvocationBudget(deadline, ref invocationCount));
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
 
             stage = "ModelSetup";
-            var agent = CreateAgent(request, tools);
+            var budgetMiddleware = new ExecutionBudgetMiddleware(
+                () => CheckInvocationBudget(deadline, ref invocationCount));
+            var agent = CreateAgent(request, tools)
+                .AsBuilder()
+                .Use(budgetMiddleware.InvokeAsync)
+                .Build();
             var messages = BuildMessages(request);
 
             stage = "AgentExecution";
