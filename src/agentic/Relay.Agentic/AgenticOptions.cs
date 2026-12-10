@@ -1,4 +1,4 @@
-using Relay.Agentic.Tools.Execution.Middleware;
+using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic;
 

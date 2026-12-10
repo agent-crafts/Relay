@@ -1,5 +1,4 @@
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
+using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
@@ -15,9 +14,8 @@ internal sealed class ExecutionBudgetMiddleware(
     public bool IsExceeded => Volatile.Read(ref _exceeded) != 0;
 
     public async ValueTask<object?> InvokeAsync(
-        AIAgent agent,
-        FunctionInvocationContext context,
-        Func<FunctionInvocationContext, CancellationToken, ValueTask<object?>> next,
+        ToolInvocationContext context,
+        Func<CancellationToken, ValueTask<object?>> next,
         CancellationToken cancellationToken)
     {
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _deadline.Token);
@@ -29,7 +27,7 @@ internal sealed class ExecutionBudgetMiddleware(
             RejectExecution();
 
         token.ThrowIfCancellationRequested();
-        return await next(context, token);
+        return await next(token);
     }
 
     private void RejectExecution()

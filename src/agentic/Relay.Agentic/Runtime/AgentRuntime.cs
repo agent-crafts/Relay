@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Tools;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -33,9 +34,9 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             stage = "ModelSetup";
             await using var middlewareScope = scopeFactory.CreateAsyncScope();
             var builder = CreateAgent(request, tools).AsBuilder();
-            builder.Use(budgetMiddleware.InvokeAsync);
+            builder.Use(new ToolMiddlewareAdapter(budgetMiddleware, request.Agent.Name).InvokeAsync);
             foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
-                builder.Use(middleware.InvokeAsync);
+                builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name).InvokeAsync);
             var agent = builder.Build();
             var messages = BuildMessages(request);
 
