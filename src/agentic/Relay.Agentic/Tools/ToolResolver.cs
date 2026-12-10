@@ -4,6 +4,7 @@ using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Execution;
+using Relay.Agentic.Tools.Execution.Policies;
 
 namespace Relay.Agentic.Tools;
 
@@ -57,7 +58,7 @@ internal static class ToolResolver
             else
             {
                 var mcp = (McpToolDefinition)definition;
-                if (!await mcp.Authorize!(cancellationToken))
+                if (!await new AuthorizationPolicy(mcp.Authorize).IsAllowedAsync(cancellationToken))
                     throw new UnauthorizedAccessException("Tool access denied.");
                 var client = await scope.GetOrCreateAsync(mcp.Endpoint, cancellationToken);
                 if (!discovered.TryGetValue(mcp.Endpoint.AbsoluteUri, out var remoteTools))
