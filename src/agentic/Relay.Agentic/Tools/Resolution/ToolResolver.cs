@@ -14,8 +14,7 @@ internal static class ToolResolver
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<AgentToolDefinition>? definitions,
         McpClientScope scope,
-        CancellationToken cancellationToken,
-        Action? beforeInvocation = null)
+        CancellationToken cancellationToken)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
@@ -31,7 +30,7 @@ internal static class ToolResolver
             var function = await ResolveFunctionAsync(
                 definition, scope, names, discovered, cancellationToken);
 
-            tools.Add(ApplyInvocationGuard(function, definition, beforeInvocation));
+            tools.Add(ApplyAuthorization(function, definition));
         }
 
         return tools.AsReadOnly();
@@ -155,15 +154,14 @@ internal static class ToolResolver
         return alias;
     }
 
-    private static AIFunction ApplyInvocationGuard(
+    private static AIFunction ApplyAuthorization(
         AIFunction function,
-        AgentToolDefinition definition,
-        Action? beforeInvocation)
+        AgentToolDefinition definition)
     {
-        if (definition.Authorize is null && beforeInvocation is null)
+        if (definition.Authorize is not { } authorize)
             return function;
 
-        return new AuthorizedFunction(function, definition.Authorize, beforeInvocation);
+        return new AuthorizedFunction(function, authorize);
     }
 
     private sealed class NamedFunction(AIFunction inner, string name, string description)
