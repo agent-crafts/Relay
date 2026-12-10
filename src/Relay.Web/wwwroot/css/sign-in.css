@@ -13,7 +13,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #c58721; outline-offs
 .brand small { font: 700 10px Consolas, monospace; border: 1px solid #809780; padding: 3px; border-radius: 4px; }
 .studio-copy { margin-top: clamp(36px, 6vw, 76px); }
 .eyebrow, .plate { font: 700 11px/1.5 Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
-.studio h2, .access h1 { letter-spacing: -.045em; line-height: 1.1; margin: 12px 0; }
+.studio h2, .access h1 {  line-height: 1.1; margin: 12px 0; }
 .studio h2 { font-size: clamp(30px, 3.2vw, 46px); }
 .studio p { max-width: 33ch; color: #def0db; margin: 0; }
 .floorplan { display: block; width: 100%; color: #b3cdad; margin: 20px 0 4px; }
