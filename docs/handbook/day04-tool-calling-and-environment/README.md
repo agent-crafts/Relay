@@ -472,6 +472,10 @@ Cancellation is cooperative: it does not prove that remote work has stopped or t
 
 The runtime obtains identity from trusted application state and uses it to evaluate the requested operation. Credentials should not be supplied through model-generated arguments.
 
+<p align="center">
+  <img src="./images/tool-execution-context.svg" alt="Model-generated business arguments and trusted host-controlled execution context converge at the execution host." width="340" />
+</p>
+
 **Relay example:** Relay uses the authenticated user and selected persisted agent to resolve authorized tools. Its authorization callback rechecks access before invocation, including applicable role, assignment and tool/server status.
 
 > [!IMPORTANT]
