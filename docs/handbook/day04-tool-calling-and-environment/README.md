@@ -177,12 +177,9 @@ Classify tools by their actual behavior, not just their names. Use the classific
 3. If allowed, the runtime invokes the implementation.
 4. The result or failure is returned for interpretation. A denied request must not reach the implementation.
 
-```mermaid
-flowchart LR
- M[Model request] --> R[Runtime checks]
- R --> T[Tool execution]
- T --> O[Actual result]
-```
+<p align="center">
+  <img src="images/tool-calling-execution-boundary.svg" alt="Model tool request crosses a trust boundary into runtime checks; denied requests are rejected and allowed requests execute." width="340" />
+</p>
 
 **Relay example:** In Relay, MAF handles the function invocation mechanism. Relay supplies authorized native and MCP functions and applies execution limits and permission checks. A model request for list_engineering_agents is not itself a database query; the native implementation performs that query.
 

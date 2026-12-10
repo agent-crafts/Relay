@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 345" width="340" height="345" font-family="Arial, sans-serif">
+<title>Tool calling versus tool execution: trust boundary</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#475569"/></marker></defs>
+<rect width="340" height="345" rx="8" fill="#ffffff"/>
+<g font-size="11" fill="#1e293b" text-anchor="middle">
+<rect x="90" y="8" width="160" height="36" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+<text x="170" y="30" font-size="12" font-weight="bold">Model (LLM)</text>
+<path d="M170 44 V81" stroke="#475569" marker-end="url(#arrow)"/>
+<text x="181" y="61" text-anchor="start" font-size="10">Tool call request</text>
+<path d="M8 72 H332" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="12" y="66" text-anchor="start" font-size="9" fill="#92400e">Trust boundary</text>
+<rect x="55" y="83" width="230" height="92" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+<text x="170" y="103" font-size="12" font-weight="bold">Agent Runtime</text>
+<g text-anchor="start"><text x="83" y="123" fill="#15803d">✓</text><text x="99" y="123">Tool resolution</text><text x="83" y="141" fill="#15803d">✓</text><text x="99" y="141">Authorization checks</text><text x="83" y="159" fill="#15803d">✓</text><text x="99" y="159">Execution limits</text></g>
+<path d="M170 175 V187" stroke="#475569" marker-end="url(#arrow)"/>
+<path d="M170 187 L232 215 L170 243 L108 215 Z" fill="#fffbeb" stroke="#d97706"/>
+<text x="170" y="219">Allowed?</text>
+<path d="M108 215 H75 V264" stroke="#dc2626" fill="none" marker-end="url(#arrow)"/>
+<text x="87" y="207" fill="#b91c1c">No</text>
+<path d="M232 215 H265 V264" stroke="#16a34a" fill="none" marker-end="url(#arrow)"/>
+<text x="252" y="207" fill="#15803d">Yes</text>
+<rect x="10" y="264" width="130" height="38" rx="6" fill="#fef2f2" stroke="#dc2626"/>
+<text x="75" y="287">Reject request</text>
+<rect x="200" y="264" width="130" height="38" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="265" y="287">Execute tool</text>
+<path d="M75 302 V317 M265 302 V317" stroke="#475569"/>
+<text x="75" y="332" font-size="10" fill="#b91c1c">No execution</text>
+<text x="265" y="332" font-size="10" fill="#15803d">Actual result or failure</text>
+</g></svg>
