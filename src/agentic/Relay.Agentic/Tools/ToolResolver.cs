@@ -1,4 +1,4 @@
-using Relay.Agentic.Tools.Execution.Policies.Authorization;
+using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;

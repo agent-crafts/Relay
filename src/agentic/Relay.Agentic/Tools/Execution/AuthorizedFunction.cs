@@ -1,5 +1,5 @@
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Tools.Execution.Policies.Authorization;
+using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Extensions.AI;
 
 namespace Relay.Agentic.Tools.Execution;
