@@ -10,6 +10,9 @@ internal sealed class ExecutionBudgetPolicy : IToolPolicy<ExecutionBudgetContext
     public Task<bool> EvaluateAsync(ExecutionBudgetContext context, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult(context.InvocationCount <= context.MaxInvocations);
+        ArgumentNullException.ThrowIfNull(context);
+        return Task.FromResult(context.InvocationCount > 0 &&
+            context.MaxInvocations > 0 &&
+            context.InvocationCount <= context.MaxInvocations);
     }
 }
