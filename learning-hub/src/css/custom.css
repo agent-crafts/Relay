@@ -71,7 +71,7 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 .studio .lesson-document :is(h3,h4,h5,h6){color:var(--reading-subheading);line-height:1.45}
 .studio .lesson-document :is(p,li,td,dd),.studio .simulation p{color:var(--reading-body)}
 .studio .lesson-document :is(strong,b,dt),.studio .simulation strong{color:var(--reading-title);font-weight:650}
-.studio .lesson-document :is(p,ul,ol){max-width:92ch}
+.studio .lesson-document :is(p,ul,ol){max-width:none}
 .studio .lesson-document > h2:not(:first-child){padding-top:18px;border-top:1px solid var(--line)}
 .studio .lesson-document > :is(h1,h2):first-child{margin-top:0;padding-top:0;border-top:0}
 .studio .lesson-document li+li{margin-top:5px}
