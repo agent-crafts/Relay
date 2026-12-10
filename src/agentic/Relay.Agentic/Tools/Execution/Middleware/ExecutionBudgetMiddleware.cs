@@ -1,14 +1,20 @@
+using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Tools.Execution.Policies;
 
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
 internal sealed class ExecutionBudgetMiddleware(
-    ExecutionBudgetPolicy policy,
+    IPolicy<ExecutionBudgetContext, bool> policy,
+    int maxInvocations,
     CancellationTokenSource deadline)
 {
-    public ValueTask<object?> InvokeAsync(
+    private int _invocationCount;
+    private int _exceeded;
+
+    public bool IsExceeded => Volatile.Read(ref _exceeded) != 0;
+
+    public async ValueTask<object?> InvokeAsync(
         AIAgent agent,
         FunctionInvocationContext context,
         Func<FunctionInvocationContext, CancellationToken, ValueTask<object?>> next,
@@ -17,12 +23,17 @@ internal sealed class ExecutionBudgetMiddleware(
         cancellationToken.ThrowIfCancellationRequested();
         deadline.Token.ThrowIfCancellationRequested();
 
-        if (!policy.TryConsume())
+        var attempt = Interlocked.Increment(ref _invocationCount);
+        if (attempt > maxInvocations ||
+            !await policy.EvaluateAsync(new ExecutionBudgetContext(attempt, maxInvocations), cancellationToken))
         {
+            Interlocked.Exchange(ref _exceeded, 1);
             deadline.Cancel();
-            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({policy.MaxInvocations} calls).");
+            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({maxInvocations} calls maximum).");
         }
 
-        return next(context, cancellationToken);
+        deadline.Token.ThrowIfCancellationRequested();
+        cancellationToken.ThrowIfCancellationRequested();
+        return await next(context, cancellationToken);
     }
 }
