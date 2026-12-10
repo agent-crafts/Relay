@@ -1,15 +1,17 @@
+using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
 using Relay.Agentic.Models;
 using Relay.Agentic.Tools;
 using Relay.Agentic.Tools.Execution.Middleware;
-using Relay.Agentic.Tools.Execution.Policies;
 using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
+    IPolicy<ExecutionBudgetContext, bool> budgetPolicy,
+    IPolicy<AuthorizationContext, bool> authorizationPolicy) : IAgentRuntime
 {
     private const int MaxToolInvocations = 10;
     private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes(2);
@@ -21,16 +23,15 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         ValidateRequest(request, cancellationToken);
 
         using var deadline = CreateDeadline(cancellationToken);
-        var budget = new ExecutionBudgetPolicy(MaxToolInvocations);
+        var budgetMiddleware = new ExecutionBudgetMiddleware(budgetPolicy, MaxToolInvocations, deadline);
         var stage = "ToolResolution";
 
         try
         {
             await using var scope = new McpClientScope(mcpClientFactory);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token, policy: authorizationPolicy);
 
             stage = "ModelSetup";
-            var budgetMiddleware = new ExecutionBudgetMiddleware(budget, deadline);
             var agent = CreateAgent(request, tools)
                 .AsBuilder()
                 .Use(budgetMiddleware.InvokeAsync)
@@ -46,7 +47,7 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         }
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            throw CreateTimeoutException(exception, stage, budget.IsExceeded);
+            throw CreateTimeoutException(exception, stage, budgetMiddleware.IsExceeded);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -105,7 +106,7 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
     private static TimeoutException CreateTimeoutException(Exception exception, string stage, bool budgetExceeded)
     {
         var failure = new TimeoutException(budgetExceeded
-            ? $"Agent tool invocation budget exceeded ({MaxToolInvocations} calls)."
+            ? $"Agent tool invocation budget exceeded ({MaxToolInvocations} calls maximum)."
             : "Agent execution exceeded the two-minute deadline.", exception);
 
         failure.Data["Relay.ExecutionStage"] = stage;
