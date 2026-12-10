@@ -12,8 +12,15 @@ using Relay.Agentic.Runtime;
 
 namespace Relay.Agentic;
 
+/// <summary>Dependency injection extensions for the Relay agentic runtime.</summary>
 public static class DependencyInjection
 {
+    /// <summary>Registers the agent runtime, provider, tool discovery, schema services and configured middleware.</summary>
+    /// <param name="services">Application service collection.</param>
+    /// <param name="configure">Configuration callback; select an AI provider here.</param>
+    /// <returns>The service collection for further registration.</returns>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="InvalidOperationException">No AI provider is configured.</exception>
     public static IServiceCollection AddAgenticAI(
         this IServiceCollection services,
         Action<AgenticOptions> configure)
