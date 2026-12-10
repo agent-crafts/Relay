@@ -1,12 +1,13 @@
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Policies;
- 
+
 namespace Relay.Agentic.Tools.Execution.Policies;
 
-internal sealed class ExecutionBudgetPolicy : IPolicy<ExecutionBudgetContext, bool>
+internal sealed class ExecutionBudgetPolicy : IToolPolicy<ExecutionBudgetContext, bool>
 {
-    public ValueTask<bool> EvaluateAsync(ExecutionBudgetContext context, CancellationToken cancellationToken = default)
+    public Task<bool> EvaluateAsync(ExecutionBudgetContext context, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return ValueTask.FromResult(context.InvocationCount <= context.MaxInvocations);
+        return Task.FromResult(context.InvocationCount <= context.MaxInvocations);
     }
 }
