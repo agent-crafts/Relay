@@ -761,4 +761,6 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-discovery-schema summary::-webkit-details-marker { display: none; }
 .tool-discovery-schema-badge { border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; font-size: 11px; font-weight: 500; color: #174b39; }
 .tool-discovery-schema[open] .tool-discovery-schema-badge { background: #edf5ef; }
-.tool-discovery-schema .tool-schema-json { margin: 6px 0; max-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tool-discovery-schema .tool-schema-json { margin: 6px 0; max-height: 220px; white-space: pre; overflow-wrap: normal; padding: 8px; font-family: Consolas, "Courier New", monospace; }
+.tool-discovery-schema .schema-hide-label, .tool-discovery-schema[open] .schema-show-label { display: none; }
+.tool-discovery-schema[open] .schema-hide-label { display: inline; }
