@@ -668,20 +668,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     font-weight: 600;
 }
 .tool-catalog-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.mcp-server-grid { gap: 12px; }
-.mcp-server-card.studio-agent-card {
-    min-height: 0;
-    gap: 12px;
-}
-.mcp-server-card .studio-person { align-items: center; gap: 10px; }
-.mcp-server-card .studio-icon { width: 38px; height: 38px; border-radius: 9px; }
-.mcp-server-card .studio-icon svg { width: 20px; height: 20px; }
-.mcp-server-card .studio-person h3 { font-size: 15px; }
+.mcp-server-card.studio-agent-card { min-height: 0; }
 .mcp-server-identity { min-width: 0; overflow-wrap: anywhere; }
-.mcp-server-card .studio-pill { align-self: start; margin-top: 4px; }
+.mcp-server-card .studio-pill { align-self: start; }
 .mcp-server-card .studio-card-footer { align-items: center; }
 .mcp-server-card .studio-model-badge { background: transparent; overflow-wrap: anywhere; }
-.mcp-server-card .studio-card-actions .btn { min-height: 34px; padding-inline: 12px; }
 .mcp-server-empty { display: grid; justify-items: center; gap: 8px; padding-block: 28px; text-align: center; }
 .mcp-server-empty p { margin: 0; }
 @media (pointer: coarse) {
@@ -705,20 +696,23 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 
 .mcp-test-action { margin-block-start: 16px; }
 
-.mcp-tool-list { display: grid; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
-.mcp-tool-list > .mcp-tool-row { margin: 0; display: flex; align-items: center; gap: 14px; padding: var(--studio-card-padding, 16px); transition: background-color 150ms ease; }
+.mcp-tool-list { display: grid; gap: 0; list-style: none; padding: 0; margin: 8px 0 0; }
+.mcp-tool-list > .mcp-tool-row { margin: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; transition: background-color 150ms ease; }
+.mcp-tool-list > .mcp-tool-row:last-child { border-bottom: 0; }
 @media (hover: hover) {
     .mcp-tool-row:hover { background-color: #f8faf6; }
 }
 @media (prefers-reduced-motion: reduce) {
     .mcp-tool-row { transition: none; }
 }
-.mcp-tool-row > .studio-icon { flex: 0 0 auto; }
+.mcp-tool-row > .studio-icon { flex: 0 0 auto; width: 28px; height: 28px; }
+.mcp-tool-row > .studio-icon svg { width: 16px; height: 16px; }
 .mcp-tool-identity { flex: 1; min-width: 0; }
-.mcp-tool-identity h3 { margin: 0 0 4px; font-size: 15px; overflow-wrap: anywhere; }
-.mcp-tool-identity p { margin: 0; }
-.mcp-tool-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-@media (max-width: 600px) {
+.mcp-tool-identity h3 { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.mcp-tool-identity p { margin: 2px 0 0; font-size: 12px; line-height: 1.4; }
+.mcp-tool-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mcp-tool-actions .btn { min-height: var(--studio-card-control-height); padding: 3px 8px; font-size: 12px; font-weight: 500; }
+@media (max-width: 420px) {
     .mcp-tool-row { flex-wrap: wrap; }
     .mcp-tool-actions { flex: 1 0 100%; justify-content: flex-end; }
 }
