@@ -152,7 +152,7 @@
     <dialog class="studio-profile-dialog" id="project-delete-@project.Id" aria-labelledby="project-delete-title-@project.Id">
         <form class="studio-form" asp-action="Delete" asp-route-id="@project.Id" method="post" data-agent-save>
             <div class="studio-dialog-heading"><h2 id="project-delete-title-@project.Id">Delete project?</h2></div>
-            @await Html.PartialAsync("_DeleteConfirmationDetails", ("Removes the project from the available projects. Its record and existing member assignments are retained, but it can no longer be edited or managed in Projects.", project.Name, project.Description, true))
+            @await Html.PartialAsync("_DeleteConfirmationDetails", ("Removes the project from the available projects. Its record and existing member assignments are retained, but it can no longer be edited or managed in Projects.", project.Name))
                     @await Html.PartialAsync("_DeleteNameConfirmation", ($"project-confirmation-{project.Id}", project.Name, "project"))
             <div class="studio-footer">
                 <button type="button" class="btn" data-close-project-dialog>Cancel</button>
