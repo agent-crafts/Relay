@@ -186,3 +186,13 @@ html:has(.studio),body:has(.studio){overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.studio-pwa-progress i{animation:none}}
 
 .studio .brand-mark img{display:block;width:36px;height:36px;border-radius:8px}
+
+/* GitHub-style alerts and rendered Mermaid diagrams in fetched lessons. */
+.studio .lesson-document .lesson-alert{--alert-color:var(--reading-section);border-left:3px solid var(--alert-color);padding:14px 18px;margin:16px 0;background:var(--raised);border-radius:0 8px 8px 0}
+.studio .lesson-document .lesson-alert-title{color:var(--alert-color);font-weight:650;margin-bottom:6px}
+.studio .lesson-document .lesson-alert-important{--alert-color:var(--reading-code)}
+.studio .lesson-document .lesson-alert-tip{--alert-color:var(--reading-success)}
+.studio .lesson-document .lesson-alert-warning{--alert-color:var(--reading-note)}
+.studio .lesson-document .lesson-alert-caution{--alert-color:var(--reading-error)}
+.studio .lesson-document .lesson-mermaid{width:100%;min-width:0;overflow-x:auto;padding:16px 0;margin:16px 0;text-align:center}
+.studio .lesson-document .lesson-mermaid svg{max-width:100%;height:auto}
