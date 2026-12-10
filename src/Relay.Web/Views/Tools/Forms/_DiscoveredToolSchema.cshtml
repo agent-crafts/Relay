@@ -1,0 +1,15 @@
+@model Relay.Agentic.Abstractions.Tools.Mcp.McpToolDescriptor
+@using System.Text.Json
+@{
+    var schema = Model.InputSchema;
+    try
+    {
+        using var document = JsonDocument.Parse(schema);
+        schema = JsonSerializer.Serialize(document.RootElement, new JsonSerializerOptions { WriteIndented = true });
+    }
+    catch (JsonException) { }
+}
+<details class="tool-discovery-schema">
+    <summary><span class="tool-discovery-name">@Model.Name</span><span class="tool-discovery-schema-badge">View Schema</span></summary>
+    <pre class="tool-schema-json" tabindex="0" aria-label="Input schema for @Model.Name"><code>@schema</code></pre>
+</details>

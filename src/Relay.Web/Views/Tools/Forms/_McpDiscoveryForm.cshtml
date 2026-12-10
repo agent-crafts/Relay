@@ -27,14 +27,14 @@ else
         <div class="tool-discovery-list" role="group" aria-label="Discovered tools">
         @foreach (var tool in Model)
         {
-            <label class="tool-permission-option tool-discovery-option">
-                <span class="tool-discovery-details">
+            <div class="tool-permission-option tool-discovery-option">
+                <div class="tool-discovery-details">
                     <strong>@(System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(tool.Name.Replace('_', ' ')))</strong>
-                    <span class="tool-discovery-name">@tool.Name</span>
+                    <partial name="~/Views/Tools/Forms/_DiscoveredToolSchema.cshtml" model="tool" />
                     <span class="tool-discovery-description">@tool.Description</span>
-                </span>
-                <input type="checkbox" name="selected" value="@tool.Name" />
-            </label>
+                </div>
+                <input type="checkbox" aria-label="Select @tool.Name" name="selected" value="@tool.Name" />
+            </div>
         }
         </div>
         <p class="tool-selection-count" aria-live="polite" data-selection-count>0 of @Model.Count tools selected</p>

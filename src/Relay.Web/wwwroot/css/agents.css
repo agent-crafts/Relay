@@ -754,3 +754,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-schema-json[data-theme="dark"] .schema-token-number { color: #b5cea8; }
 .tool-schema-json[data-theme="dark"] .schema-token-literal { color: #569cd6; }
 .tool-schema-json[data-theme="dark"] .schema-code-line::before { color: #999; }
+
+/* Discovered MCP input schema: independent of tool selection. */
+.tool-discovery-schema { min-width: 0; }
+.tool-discovery-schema summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; cursor: pointer; list-style: none; }
+.tool-discovery-schema summary::-webkit-details-marker { display: none; }
+.tool-discovery-schema-badge { border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; font-size: 11px; font-weight: 500; color: #174b39; }
+.tool-discovery-schema[open] .tool-discovery-schema-badge { background: #edf5ef; }
+.tool-discovery-schema .tool-schema-json { margin: 6px 0; max-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere; }

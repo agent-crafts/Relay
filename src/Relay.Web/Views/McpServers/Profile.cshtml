@@ -118,15 +118,15 @@
                             @foreach (var item in discovered)
                             {
                                 var imported = tools.Any(t => t.RemoteName == item.Name);
-                                <label class="tool-permission-option tool-discovery-option">
-                                    <span class="tool-discovery-details">
+                                <div class="tool-permission-option tool-discovery-option">
+                                    <div class="tool-discovery-details">
                                         <strong>@(System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(item.Name.Replace('_', ' ')))</strong>
-                                        <span class="tool-discovery-name">@item.Name</span>
+                                        <partial name="~/Views/Tools/Forms/_DiscoveredToolSchema.cshtml" model="item" />
                                         <span class="tool-discovery-description">@item.Description</span>
                                         @if (imported) { <span class="tool-discovery-name">Already imported</span> }
-                                    </span>
-                                    <input type="checkbox" name="selected" value="@item.Name" checked="@imported" disabled="@imported" />
-                                </label>
+                                    </div>
+                                    <input type="checkbox" aria-label="Select @item.Name" name="selected" value="@item.Name" checked="@imported" disabled="@imported" />
+                                </div>
                             }
                         </div>
                         @if (discovered.Count == 0) { <p>No tools were returned.</p> }
