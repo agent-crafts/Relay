@@ -1,9 +1,12 @@
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
+using Relay.Agentic.Tools.Execution.Policies;
 
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
-internal sealed class ExecutionBudgetMiddleware(Action checkBudget)
+internal sealed class ExecutionBudgetMiddleware(
+    ExecutionBudgetPolicy policy,
+    CancellationTokenSource deadline)
 {
     public ValueTask<object?> InvokeAsync(
         AIAgent agent,
@@ -12,7 +15,14 @@ internal sealed class ExecutionBudgetMiddleware(Action checkBudget)
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        checkBudget();
+        deadline.Token.ThrowIfCancellationRequested();
+
+        if (!policy.TryConsume())
+        {
+            deadline.Cancel();
+            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({policy.MaxInvocations} calls).");
+        }
+
         return next(context, cancellationToken);
     }
 }
