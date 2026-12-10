@@ -80,9 +80,9 @@ CROSS JOIN generate_series(1,3) v(n)
 ON CONFLICT DO NOTHING;
 
 -- Offline status: no simulated live activity.
-INSERT INTO team_members (id,name,icon,job_title,description,additional_instructions,project_id,agent_id,department_id,reports_to_id,status,is_active,created_at_utc)
+INSERT INTO team_members (id,name,icon,description,additional_instructions,project_id,agent_id,department_id,reports_to_id,status,is_active,created_at_utc)
 SELECT md5('relay-demo-team-member-' || n)::uuid,replace(a.name,'Demo - ',''),'avatar-' || lpad((mod(n-1,24)+1)::text,2,'0'),
-       replace(a.name,'Demo - ',''),a.description,'Follow the assigned engineering responsibilities.',
+       a.description,'Follow the assigned engineering responsibilities.',
        p.id,a.id,d.id,NULL,0,true,greatest(a.created_at_utc,d.created_at_utc)+interval '1 day'
 FROM generate_series(1,20) n
 JOIN projects p ON p.id=md5('relay-demo-project-' || (mod(n-1,6)+1))::uuid
