@@ -765,13 +765,19 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .tool-discovery-schema { display: block; max-width: 100%; }
 .tool-discovery-schema summary > .tool-discovery-name { min-width: 0; }
 .tool-discovery-schema-badge { flex: none; }
-.tool-discovery-schema summary > [data-schema-copy] { display: none; flex: none; width: 26px; min-height: 26px; }
-.tool-discovery-schema[open] summary > [data-schema-copy] { display: inline-flex; align-items: center; justify-content: center; }
+.tool-discovery-schema summary > .tool-discovery-copy { display: none; flex: none; width: auto; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #174b39; cursor: pointer; line-height: 1; }
+.tool-discovery-schema .tool-discovery-copy svg { display: block; width: 16px; height: 16px; }
+.tool-discovery-schema .tool-discovery-copy:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tool-discovery-schema summary > [data-schema-copy-status] { display: none; font-size: 11px; color: #174b39; }
+.tool-discovery-schema[open] summary > [data-schema-copy-status]:not(:empty) { display: inline; }
+.tool-discovery-schema[open] summary > .tool-discovery-copy { display: inline-flex; align-items: center; justify-content: center; }
 .tool-discovery-schema .tool-schema-json { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; overflow: auto; }
 .tool-discovery-schema [data-schema-copy-status]:empty { display: none; }
-@media (pointer: coarse) { .tool-discovery-schema summary > [data-schema-copy] { width: 44px; min-height: 44px; } }
+
 
 /* Keep discovery filtering local to the tool list. */
-:is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-header { flex-wrap: wrap; gap: 6px; }
-:is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-filter { flex: 1 1 100px; width: 100px; min-width: 0; max-width: 180px; font-size: 12px; }
+:is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-header { justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+:is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-filter { flex: 0 1 130px; width: 130px; min-width: 80px; max-width: 100%; box-sizing: border-box; height: 26px; min-height: 0; padding: 2px 7px; font-size: 12px; line-height: 20px; }
+:is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-header .tool-discovery-select-all { margin-left: auto; }
+@media (pointer: coarse) { :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-filter { height: 34px; } }
 :is(#add-tool-dialog, #mcp-discovered-tools) .tool-discovery-option[hidden] { display: none; }
