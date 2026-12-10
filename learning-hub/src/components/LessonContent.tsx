@@ -6,6 +6,12 @@ import rehypeRaw from 'rehype-raw';
 import rehypeHighlight from 'rehype-highlight';
 import CodeBlock from './CodeBlock';
 import Mermaid from '@theme/Mermaid';
+
+class DiagramBoundary extends React.Component<{chart:string;children:React.ReactNode},{failed:boolean}>{
+ state={failed:false};
+ static getDerivedStateFromError(){return {failed:true};}
+ render(){return this.state.failed?<details><summary>Diagram unavailable — view Mermaid source</summary><pre>{this.props.chart}</pre></details>:this.props.children;}
+}
 import {lessonAlerts, nodeText} from './lessonMarkdown';
 import rehypeSlug from 'rehype-slug';
 import rehypeSanitize,{defaultSchema} from 'rehype-sanitize';
@@ -22,7 +28,8 @@ export default function LessonContent({slug,tab,onNavigate,anchor}:{anchor?:stri
  pre:({node,children,...props})=>{
   const code=node?.children.find(child=>child.type==='element'&&child.tagName==='code');
   if(code?.type==='element'&&Array.isArray(code.properties.className)&&code.properties.className.includes('language-mermaid')){
-   return <div className="lesson-mermaid"><Mermaid chart={nodeText(code).trim()}/></div>;
+   const chart=nodeText(code).trim();
+   return <div className="lesson-mermaid"><DiagramBoundary key={chart} chart={chart}><Mermaid value={chart}/></DiagramBoundary></div>;
   }
   return <CodeBlock {...props}>{children}</CodeBlock>;
  },
