@@ -498,6 +498,12 @@ The runtime obtains identity from trusted application state and uses it to evalu
 
 Both approaches require application-specific authorization, safe execution boundaries and resource limits. Automatic invocation is not automatic permission.
 
+<p align="center">
+  <img src="./images/automatic-invocation-responsibilities.svg" alt="MAF manages automatic invocation while Relay controls authorization, deadline and budget for native and MCP functions." width="340" />
+</p>
+
+*Relay automatic invocation: logical responsibility boundaries, not separate deployment units.*
+
 **Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its own policy wrapper rather than rebuilding the model invocation loop.
 
 > [!IMPORTANT]
