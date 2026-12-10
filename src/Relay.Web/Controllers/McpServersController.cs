@@ -11,7 +11,6 @@ namespace Relay.Web.Controllers;
 public sealed class McpServersController(ListMcpServersByStatusHandler listMcpServersByStatus,
     GetMcpServerHandler getMcpServer,
     ListMcpServerToolsHandler listMcpServerTools,
-    ListMcpServerToolDetailsHandler listMcpServerToolDetails,
     DiscoverMcpToolsHandler discoverMcpTools,
     AddMcpServerToolsHandler addMcpServerTools,
     RemoveMcpServerToolHandler removeMcpServerTool,
@@ -70,8 +69,9 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     {
         var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
-        ViewData["RemoteTools"] = await listMcpServerTools.HandleAsync(id, token);
-        ViewData["ToolDetails"] = await listMcpServerToolDetails.HandleAsync(id, token);
+        var catalog = await listMcpServerTools.HandleAsync(id, token);
+        ViewData["RemoteTools"] = catalog.Select(row => row.RemoteTool).ToArray();
+        ViewData["ToolDetails"] = catalog.Select(row => row.Detail).ToArray();
         return View(server);
     }
 
@@ -80,8 +80,9 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     {
         var server = await getMcpServer.HandleAsync(id, token);
         if (server is null) return NotFound();
-        ViewData["RemoteTools"] = await listMcpServerTools.HandleAsync(id, token);
-        ViewData["ToolDetails"] = await listMcpServerToolDetails.HandleAsync(id, token);
+        var catalog = await listMcpServerTools.HandleAsync(id, token);
+        ViewData["RemoteTools"] = catalog.Select(row => row.RemoteTool).ToArray();
+        ViewData["ToolDetails"] = catalog.Select(row => row.Detail).ToArray();
         ViewData["ShowDiscovery"] = true;
         try { ViewData["DiscoveredTools"] = await discoverMcpTools.HandleAsync(server.Endpoint, token); }
         catch (Exception ex) when (!token.IsCancellationRequested)
