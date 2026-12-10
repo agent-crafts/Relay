@@ -1,4 +1,3 @@
-using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Runtime;
@@ -34,8 +33,6 @@ public static class DependencyInjection
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
         services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
-        services.TryAddSingleton<IToolPolicy<ExecutionBudgetContext, bool>, ExecutionBudgetPolicy>();
-        services.TryAddSingleton<IToolPolicy<AuthorizationContext, bool>, AuthorizationPolicy>();
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;

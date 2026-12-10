@@ -1,4 +1,3 @@
-using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
@@ -12,7 +11,7 @@ internal static class ToolResolver
 {
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<AgentToolDefinition>? definitions, McpClientScope scope,
-        CancellationToken cancellationToken, Action? beforeInvocation = null, IToolPolicy<AuthorizationContext, bool>? policy = null)
+        CancellationToken cancellationToken, Action? beforeInvocation = null)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
@@ -58,8 +57,7 @@ internal static class ToolResolver
             else
             {
                 var mcp = (McpToolDefinition)definition;
-                if (!await mcp.Authorize!(cancellationToken) ||
-                    (policy is not null && !await policy.EvaluateAsync(new AuthorizationContext(mcp.Name, true), cancellationToken)))
+                if (!await mcp.Authorize!(cancellationToken))
                     throw new UnauthorizedAccessException("Tool access denied.");
                 cancellationToken.ThrowIfCancellationRequested();
                 var client = await scope.GetOrCreateAsync(mcp.Endpoint, cancellationToken);
@@ -82,7 +80,7 @@ internal static class ToolResolver
                 }
                 function = new NamedFunction(remote, alias, mcp.Description);
             }
-            tools.Add(definition.Authorize is null && beforeInvocation is null && policy is null ? function : new AuthorizedFunction(function, definition.Authorize, beforeInvocation, policy, definition.Name));
+            tools.Add(definition.Authorize is null && beforeInvocation is null ? function : new AuthorizedFunction(function, definition.Authorize, beforeInvocation));
         }
         return tools.AsReadOnly();
     }

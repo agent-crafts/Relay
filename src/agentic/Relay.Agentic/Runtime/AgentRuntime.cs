@@ -1,5 +1,3 @@
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Runtime;
@@ -10,9 +8,7 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
-    IToolPolicy<ExecutionBudgetContext, bool> budgetPolicy,
-    IToolPolicy<AuthorizationContext, bool> authorizationPolicy) : IAgentRuntime
+internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory) : IAgentRuntime
 {
     private const int MaxToolInvocations = 10;
     private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes(2);
@@ -24,13 +20,13 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
         ValidateRequest(request, cancellationToken);
 
         using var deadline = CreateDeadline(cancellationToken);
-        var budgetMiddleware = new ExecutionBudgetMiddleware(budgetPolicy, MaxToolInvocations, deadline);
+        var budgetMiddleware = new ExecutionBudgetMiddleware(MaxToolInvocations, deadline);
         var stage = "ToolResolution";
 
         try
         {
             await using var scope = new McpClientScope(mcpClientFactory);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token, policy: authorizationPolicy);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
 
             stage = "ModelSetup";
             var agent = CreateAgent(request, tools)

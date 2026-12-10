@@ -1,16 +1,12 @@
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Tools.Execution.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
 internal sealed class ExecutionBudgetMiddleware(
-    IToolPolicy<ExecutionBudgetContext, bool> policy,
     int maxInvocations,
     CancellationTokenSource deadline)
 {
-    private readonly IToolPolicy<ExecutionBudgetContext, bool> _policy = policy ?? throw new ArgumentNullException(nameof(policy));
     private readonly int _maxInvocations = maxInvocations > 0 ? maxInvocations : throw new ArgumentOutOfRangeException(nameof(maxInvocations));
     private readonly CancellationTokenSource _deadline = deadline ?? throw new ArgumentNullException(nameof(deadline));
     private int _invocationCount;
@@ -28,11 +24,8 @@ internal sealed class ExecutionBudgetMiddleware(
         var token = linked.Token;
         token.ThrowIfCancellationRequested();
 
-        var budgetContext = new ExecutionBudgetContext(
-            Interlocked.Increment(ref _invocationCount), _maxInvocations);
-
-        if (!ExecutionBudgetPolicy.IsWithinLimit(budgetContext) ||
-            !await _policy.EvaluateAsync(budgetContext, token))
+        var attempt = Interlocked.Increment(ref _invocationCount);
+        if (attempt <= 0 || attempt > _maxInvocations)
             RejectExecution();
 
         token.ThrowIfCancellationRequested();
