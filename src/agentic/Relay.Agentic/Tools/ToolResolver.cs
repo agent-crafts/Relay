@@ -12,7 +12,7 @@ internal static class ToolResolver
 {
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<AgentToolDefinition>? definitions, McpClientScope scope,
-        CancellationToken cancellationToken, Action? beforeInvocation = null, IPolicy<AuthorizationContext, bool>? policy = null)
+        CancellationToken cancellationToken, Action? beforeInvocation = null, IToolPolicy<AuthorizationContext, bool>? policy = null)
     {
         if (definitions is null || definitions.Count == 0)
             return [];
