@@ -678,11 +678,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-server-card .studio-person h3 { font-size: 15px; }
 .mcp-server-identity { min-width: 0; overflow-wrap: anywhere; }
 .mcp-server-card .studio-pill { align-self: start; margin-top: 4px; }
-.mcp-server-card .studio-card-footer {
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    align-items: center;
-}
+.mcp-server-card .studio-card-footer { align-items: center; }
 .mcp-server-card .studio-model-badge { background: transparent; overflow-wrap: anywhere; }
 .mcp-server-card .studio-card-actions .btn { min-height: 34px; padding-inline: 12px; }
 .mcp-server-empty { display: grid; justify-items: center; gap: 8px; padding-block: 28px; text-align: center; }
