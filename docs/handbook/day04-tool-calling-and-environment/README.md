@@ -342,13 +342,11 @@ For a hypothetical issue-reading tool, the contract might require a repository n
 
 These checks are distinct; their exact ordering depends on the operation. Authorization must precede sensitive lookups.
 
-```mermaid
-flowchart LR
- A[Arguments] --> S[Structure]
- S --> B[Business meaning]
- B --> P[Permission]
- P --> T[Execution]
-```
+<p align="center">
+  <img src="images/structured-arguments-validation.svg" alt="Illustrative user request becomes structured tool arguments, then undergoes structural, authorization and semantic checks before execution or rejection." width="340" />
+</p>
+
+The `get_issue` request in the diagram is illustrative, not an implemented Relay native tool.
 
 **Relay example:** Relay's native team-list tool has no business arguments. Remote MCP tools provide their own input schemas. Relay independently checks tool access before invocation. The diagram represents a general validation model rather than a claim that Relay implements every possible business validation stage.
 
