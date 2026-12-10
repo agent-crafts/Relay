@@ -10,6 +10,9 @@ internal sealed class ExecutionBudgetMiddleware(
     int maxInvocations,
     CancellationTokenSource deadline)
 {
+    private readonly IToolPolicy<ExecutionBudgetContext, bool> _policy = policy ?? throw new ArgumentNullException(nameof(policy));
+    private readonly int _maxInvocations = maxInvocations > 0 ? maxInvocations : throw new ArgumentOutOfRangeException(nameof(maxInvocations));
+    private readonly CancellationTokenSource _deadline = deadline ?? throw new ArgumentNullException(nameof(deadline));
     private int _invocationCount;
     private int _exceeded;
 
@@ -21,20 +24,20 @@ internal sealed class ExecutionBudgetMiddleware(
         Func<FunctionInvocationContext, CancellationToken, ValueTask<object?>> next,
         CancellationToken cancellationToken)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        deadline.Token.ThrowIfCancellationRequested();
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _deadline.Token);
+        var token = linked.Token;
+        token.ThrowIfCancellationRequested();
 
         var attempt = Interlocked.Increment(ref _invocationCount);
-        if (attempt > maxInvocations ||
-            !await policy.EvaluateAsync(new ExecutionBudgetContext(attempt, maxInvocations), cancellationToken))
+        if (attempt > _maxInvocations ||
+            !await _policy.EvaluateAsync(new ExecutionBudgetContext(attempt, _maxInvocations), token))
         {
             Interlocked.Exchange(ref _exceeded, 1);
-            deadline.Cancel();
-            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({maxInvocations} calls maximum).");
+            _deadline.Cancel();
+            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({_maxInvocations} calls maximum).");
         }
 
-        deadline.Token.ThrowIfCancellationRequested();
-        cancellationToken.ThrowIfCancellationRequested();
-        return await next(context, cancellationToken);
+        token.ThrowIfCancellationRequested();
+        return await next(context, token);
     }
 }
