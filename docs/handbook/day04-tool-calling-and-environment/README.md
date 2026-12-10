@@ -415,15 +415,11 @@ The exact stages depend on the operation; resource-specific rules remain at the 
 
 Before execution, middleware may check permissions or limits. It can then forward the request to the tool, or stop it if a condition fails. After execution, it may inspect the result, classify failures or record duration. These are general patterns; not every system implements every stage.
 
-```mermaid
-flowchart LR
- A[Invocation] --> B[Before execution]
- B --> C{Allowed?}
- C -->|Yes| T[Tool]
- C -->|No| X[Stop]
- T --> P[After execution]
- P --> R[Result]
-```
+<p align="center">
+  <img src="./images/middleware-wrapping-pattern.svg" alt="Middleware wraps tool business logic with before and after execution concerns." width="340" />
+</p>
+
+*General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
 
 **Relay example:** Relay's authorization wrapper checks permission before forwarding the call to the underlying function. It demonstrates interception without introducing a separate general middleware framework. Advanced execution history and observability remain outside the current scope.
 
