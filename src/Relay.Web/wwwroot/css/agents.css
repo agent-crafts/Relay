@@ -668,7 +668,6 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     font-weight: 600;
 }
 .tool-catalog-tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.mcp-server-card.studio-agent-card { min-height: 0; }
 .mcp-server-identity { min-width: 0; overflow-wrap: anywhere; }
 .mcp-server-card .studio-pill { align-self: start; }
 .mcp-server-card .studio-card-footer { align-items: center; }
