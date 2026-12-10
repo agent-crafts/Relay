@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -10,8 +11,8 @@ using Relay.Agentic.Tools.Mcp;
 namespace Relay.Agentic.Runtime;
 
 internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
-    IPolicy<ExecutionBudgetContext, bool> budgetPolicy,
-    IPolicy<AuthorizationContext, bool> authorizationPolicy) : IAgentRuntime
+    IToolPolicy<ExecutionBudgetContext, bool> budgetPolicy,
+    IToolPolicy<AuthorizationContext, bool> authorizationPolicy) : IAgentRuntime
 {
     private const int MaxToolInvocations = 10;
     private static readonly TimeSpan RunTimeout = TimeSpan.FromMinutes(2);
