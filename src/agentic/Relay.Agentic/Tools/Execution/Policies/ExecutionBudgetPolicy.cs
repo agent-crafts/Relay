@@ -11,8 +11,11 @@ internal sealed class ExecutionBudgetPolicy : IToolPolicy<ExecutionBudgetContext
     {
         cancellationToken.ThrowIfCancellationRequested();
         ArgumentNullException.ThrowIfNull(context);
-        return Task.FromResult(context.InvocationCount > 0 &&
-            context.MaxInvocations > 0 &&
-            context.InvocationCount <= context.MaxInvocations);
+        return Task.FromResult(IsWithinLimit(context));
     }
+
+    internal static bool IsWithinLimit(ExecutionBudgetContext context) =>
+        context.InvocationCount > 0 &&
+        context.MaxInvocations > 0 &&
+        context.InvocationCount <= context.MaxInvocations;
 }

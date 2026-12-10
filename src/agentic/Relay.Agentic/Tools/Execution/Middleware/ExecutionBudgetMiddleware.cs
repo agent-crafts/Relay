@@ -28,16 +28,21 @@ internal sealed class ExecutionBudgetMiddleware(
         var token = linked.Token;
         token.ThrowIfCancellationRequested();
 
-        var attempt = Interlocked.Increment(ref _invocationCount);
-        if (attempt > _maxInvocations ||
-            !await _policy.EvaluateAsync(new ExecutionBudgetContext(attempt, _maxInvocations), token))
-        {
-            Interlocked.Exchange(ref _exceeded, 1);
-            _deadline.Cancel();
-            throw new InvalidOperationException($"Agent tool invocation budget exceeded ({_maxInvocations} calls maximum).");
-        }
+        var budgetContext = new ExecutionBudgetContext(
+            Interlocked.Increment(ref _invocationCount), _maxInvocations);
+
+        if (!ExecutionBudgetPolicy.IsWithinLimit(budgetContext) ||
+            !await _policy.EvaluateAsync(budgetContext, token))
+            RejectExecution();
 
         token.ThrowIfCancellationRequested();
         return await next(context, token);
+    }
+
+    private void RejectExecution()
+    {
+        Interlocked.Exchange(ref _exceeded, 1);
+        _deadline.Cancel();
+        throw new InvalidOperationException($"Agent tool invocation budget exceeded ({_maxInvocations} calls maximum).");
     }
 }
