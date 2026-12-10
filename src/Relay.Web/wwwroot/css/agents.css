@@ -711,6 +711,8 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-tool-identity p { margin: 2px 0 0; font-size: 12px; line-height: 1.4; }
 .mcp-tool-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .mcp-tool-actions .btn { min-height: var(--studio-card-control-height); padding: 3px 8px; font-size: 12px; font-weight: 500; }
+.mcp-tool-actions .btn.studio-icon-button { width: var(--studio-card-control-height); height: var(--studio-card-control-height); padding: 0; }
+.mcp-tool-actions .btn.studio-icon-button svg { width: 20px; height: 20px; }
 @media (max-width: 420px) {
     .mcp-tool-row { flex-wrap: wrap; }
     .mcp-tool-actions { flex: 1 0 100%; justify-content: flex-end; }

@@ -155,7 +155,7 @@
                             <p class="studio-card-role">MCP Tool</p>
                         </div>
                         <div class="mcp-tool-actions">
-                            <a class="btn" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId">View tool</a>
+                            <a class="btn studio-icon-button" asp-controller="Tools" asp-action="Profile" asp-route-id="@tool.ToolId" aria-label="View tool" title="View tool">@await Html.PartialAsync("_SidebarIcon", "eye")</a>
                             <button type="button" class="btn studio-danger-link" data-mcp-dialog-open aria-controls="remove-@tool.ToolId" aria-haspopup="dialog">Delete tool</button>
                         </div>
                     </li>
