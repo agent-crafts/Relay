@@ -162,7 +162,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 > [!IMPORTANT]
 > **Key principle:** Classify a tool by its effects and risk, not by its integration technology.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ImportMcpServer.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServer.cs) · [DiscoverMcpTools.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpTools.cs)
 
 ### Tool calling versus tool execution
 
@@ -268,7 +268,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
 
-**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ImportMcpServer.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServer.cs) · [DiscoverMcpTools.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpTools.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool selection
 
@@ -398,7 +398,7 @@ The exact stages depend on the operation; resource-specific rules remain at the 
   <img src="./images/execution-host-invocation-pipeline.svg" alt="Execution host controls pre-execution checks, native or MCP invocation, rejection and outcome handling." width="340" />
 </p>
 
-**Relay example:** Relay uses a function wrapper to enforce its run budget and recheck authorization before invoking a native or MCP function. MAF manages the surrounding model interaction. Relay does not implement a general-purpose middleware engine.
+**Relay example:** Relay uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and AuthorizedFunction independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
@@ -427,7 +427,7 @@ These are general middleware patterns; not every system implements every stage.
 
 *General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
 
-**Relay example:** Relay's authorization wrapper checks permission before forwarding the call to the underlying function. It demonstrates interception without introducing a separate general middleware framework. Advanced execution history and observability remain outside the current scope.
+**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ExecutionBudgetMiddleware counts invocation attempts per run. AuthorizedFunction remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
 
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
@@ -449,7 +449,7 @@ These are general middleware patterns; not every system implements every stage.
 
 Cancellation is cooperative: it does not prove that remote work has stopped or that an external write was undone.
 
-**Relay example:** Relay sets a two-minute run deadline and a ten-call invocation budget. The eleventh attempted call cancels the run. Authorization denial also prevents forwarding to the underlying function.
+**Relay example:** Relay Web configures a two-minute run deadline and opts into a ten-attempt tool invocation budget using UseExecutionBudget. The eleventh attempt requests cooperative run cancellation. The budget counts attempts, not tokens or seconds; other consumers can omit or replace it. Authorization denial also prevents forwarding to the underlying function.
 
 > [!IMPORTANT]
 > **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
@@ -504,7 +504,7 @@ Both approaches require application-specific authorization, safe execution bound
 
 *Relay automatic invocation: logical responsibility boundaries, not separate deployment units.*
 
-**Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its own policy wrapper rather than rebuilding the model invocation loop.
+**Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its configurable middleware and authorization decorator rather than rebuilding the model invocation loop.
 
 > [!IMPORTANT]
 > **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
@@ -710,7 +710,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
 
-**Source reference:** [McpCatalogHandler.cs](../../../src/Relay.Application/Tools/Mcp/McpCatalogHandler.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Source reference:** [ImportMcpServer.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServer.cs) · [DiscoverMcpTools.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpTools.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### End-to-end MCP execution
 

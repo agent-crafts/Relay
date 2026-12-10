@@ -73,9 +73,9 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 ### Step 01 — Native tool registration contract
 
-The common ToolDefinition carries a stable name and semantic description. NativeToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
+The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/ToolDefinition.cs), [NativeToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/INativeToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/ToolDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/AgentToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
@@ -93,7 +93,7 @@ The existing agent summary and repository projection now include the nullable ag
 
 ### Step 05 — Native tool registration and discovery
 
-AddApplication registers ListEngineeringAgentsTool as a scoped INativeToolDefinition. Consumers can discover registered providers through IEnumerable<INativeToolDefinition> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
+AddApplication registers ListEngineeringAgentsTool as a scoped IToolDefinitionProvider. Consumers can discover registered providers through IEnumerable<IToolDefinitionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
 
 ### Step 06 — Owner Playground role-based authorization
 
@@ -147,11 +147,11 @@ GitHub issue #11 remains a future authenticated integration exercise. OAuth, PAT
 
 ## Technical reference — Day 4 source and protocol examples
 
-The following examples are retained from the previous handbook for optional implementation study. Actual source excerpts are pinned to reviewed commits; other examples are illustrative and are not independently verified. GitHub authenticated access remains a future scenario.
+The following examples are retained from the previous handbook for optional implementation study. Source links point to the current branch; snippets are illustrative or abbreviated and are not independently executed. Lab 02 records incremental historical delivery, not the current feature status. GitHub authenticated access remains a future scenario.
 
 **Agent tools and their anatomy**
 
-[Open exact source lines 17–24](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+[Open source](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ```csharp
         var agents = await listAgents.HandleAsync(token);
@@ -191,22 +191,16 @@ The following examples are retained from the previous handbook for optional impl
 
 **Tool selection**
 
-[Open exact source lines 20–26](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
-            ToolDefinition? definition = entry.Type switch
-            {
-                ToolType.Native => native.GetValueOrDefault(entry.Name),
-                ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>
-                    new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
-                _ => null
-            };
+            var definition = ResolveDefinition(entry, native);
 ```
 
 **Introductory C# example**
 
 ```csharp
-public NativeToolDefinition GetDefinition() => new(
+public ToolDefinition GetDefinition() => new(
     Name: ToolName,
     Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
     Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
@@ -336,52 +330,87 @@ public async Task<TResult> InvokeAsync<TResult>(
 }
 ```
 
-**Invocation pipeline**
+**Invocation pipeline — authorization decorator**
 
-[Open exact source lines 98–100](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/AuthorizedFunction.cs)
 
 ```csharp
-            beforeInvocation?.Invoke();
-            if (authorize is not null && !await authorize(cancellationToken)) throw new UnauthorizedAccessException("Tool access denied.");
-            return await inner.InvokeAsync(arguments, cancellationToken);
+using Microsoft.Extensions.AI;
+
+namespace Relay.Agentic.Tools.Execution;
+
+internal sealed class AuthorizedFunction(
+    AIFunction inner,
+    Func<CancellationToken, Task<bool>> authorize)
+    : DelegatingAIFunction(inner)
+{
+    protected override async ValueTask<object?> InvokeCoreAsync(
+        AIFunctionArguments arguments,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (!await authorize(cancellationToken))
+            throw new UnauthorizedAccessException("Tool access denied.");
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return await inner.InvokeAsync(arguments, cancellationToken);
+    }
+}
 ```
 
-**Short-circuiting**
+**Short-circuiting — optional built-in budget**
 
-[Open exact source lines 23–32](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/Middleware/ExecutionBudgetMiddleware.cs)
 
 ```csharp
-        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        deadline.CancelAfter(TimeSpan.FromMinutes(2));
-        var invocationCount = 0;
-        void BeforeInvocation()
+using Relay.Agentic.Abstractions.Tools;
+
+namespace Relay.Agentic.Tools.Execution.Middleware;
+
+internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
+{
+    private int _invocationCount;
+
+    public async ValueTask<object?> InvokeAsync(
+        ToolInvocationContext context,
+        Func<CancellationToken, ValueTask<object?>> next,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var attempt = Interlocked.Increment(ref _invocationCount);
+        if (attempt <= 0 || attempt > maxToolInvocations)
         {
-            deadline.Token.ThrowIfCancellationRequested();
-            if (Interlocked.Increment(ref invocationCount) <= 10) return;
-            deadline.Cancel();
-            throw new InvalidOperationException("Agent tool invocation budget exceeded (10 calls).");
+            var reason = $"Agent tool invocation budget exceeded ({maxToolInvocations} calls maximum).";
+            context.AbortRun(reason);
+            throw new InvalidOperationException(reason);
         }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return await next(cancellationToken);
+    }
+}
+```
+
+Consumer configuration (Relay Web):
+
+```csharp
+options.UseRunTimeout(TimeSpan.FromMinutes(2));
+options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 ```
 
 **Tool execution context**
 
-[Open exact source lines 30–38](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
-                Authorize = async ct =>
-                {
-                    await gate.WaitAsync(ct);
-                    try
-                    {
-                        return await catalog.IsAuthorizedAsync(entry, agentId, userId, ct);
-                    }
-                    finally { gate.Release(); }
-                }
+                Authorize = ct => AuthorizeAsync(entry, agentId, userId, gate, ct)
 ```
 
 **Automatic versus manual function invocation**
 
-[Open exact source lines 43–52](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -467,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open exact source lines 12–21](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
