@@ -2,7 +2,7 @@
     const initialize = code => {
     if (code.dataset.schemaInitialized) return;
     code.dataset.schemaInitialized = 'true';
-    const scope = code.closest('.tool-discovery-schema, .studio-profile-panel') || document;
+    const scope = code.closest('.tool-discovery-schema-container, .studio-profile-panel') || document;
     const copy = scope.querySelector('[data-schema-copy]');
     const status = scope.querySelector('[data-schema-copy-status]');
         const source = code.textContent;

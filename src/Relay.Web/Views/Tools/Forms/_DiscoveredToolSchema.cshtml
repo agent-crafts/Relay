@@ -9,11 +9,13 @@
     }
     catch (JsonException) { }
 }
+<div class="tool-discovery-schema-container">
 <details class="tool-discovery-schema">
     <summary><span class="tool-discovery-name">@Model.Name</span><span class="tool-discovery-schema-badge"><span class="schema-show-label">View Schema</span><span class="schema-hide-label">Hide Schema</span></span></summary>
+    <pre class="tool-schema-json" data-schema-raw data-theme="dark" tabindex="0" aria-label="Input schema for @Model.Name"><code data-schema-json>@schema</code></pre>
+</details>
     <div class="studio-row-actions tool-discovery-schema-actions">
         <span class="studio-card-role" data-schema-copy-status role="status"></span>
         <button type="button" class="btn studio-icon-button" data-schema-copy aria-label="Copy JSON Schema" title="Copy JSON Schema" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
     </div>
-    <pre class="tool-schema-json" data-schema-raw data-theme="dark" tabindex="0" aria-label="Input schema for @Model.Name"><code data-schema-json>@schema</code></pre>
-</details>
+</div>
