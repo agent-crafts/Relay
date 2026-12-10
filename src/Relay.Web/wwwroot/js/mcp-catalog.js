@@ -20,9 +20,16 @@
         });
         boxes.forEach(box => box.addEventListener('change', update));
         update();
+        const close = () => {
+            if (selection.getAttribute('aria-busy') === 'true') return;
+            discoveryDialog.close();
+            discoveryDialog.remove();
+            document.querySelector('[data-mcp-discover-trigger] button[type="submit"]')?.focus();
+        };
+        discoveryDialog.querySelector('[data-mcp-discovery-close]').addEventListener('click', close);
         discoveryDialog.addEventListener('cancel', event => {
             event.preventDefault();
-            discoveryDialog.querySelector('.studio-footer a').click();
+            close();
         });
         discoveryDialog.showModal();
     }

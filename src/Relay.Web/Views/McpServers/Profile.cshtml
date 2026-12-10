@@ -95,7 +95,7 @@
         <section class="panel studio-profile-panel">
             <div class="studio-profile-panel-heading">
                 <div><h2>Tools</h2><p class="studio-card-role">@tools.Count imported</p></div>
-                <form asp-action="DiscoverTools" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                <form asp-action="DiscoverTools" asp-route-id="@Model.Id" method="post" data-mcp-submit data-mcp-discover-trigger>
                     <button class="btn primary" type="submit">Sync / Add tools</button>
                 </form>
             </div>
@@ -138,7 +138,7 @@
                         <p data-discovery-empty hidden role="status">No matching tools.</p>
                         <p class="tool-selection-count" aria-live="polite" data-selection-count>0 tools selected</p>
                         <div class="studio-footer">
-                            <a class="btn" asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="tools">Cancel</a>
+                            <button type="button" class="btn" data-mcp-discovery-close>Cancel</button>
                             <button class="btn primary" type="submit" disabled><partial name="_SaveButtonIndicator" /> Import</button>
                         </div>
                     </form>
