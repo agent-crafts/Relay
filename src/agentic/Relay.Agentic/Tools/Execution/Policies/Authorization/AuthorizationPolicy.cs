@@ -1,7 +1,6 @@
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Policies;
 
-namespace Relay.Agentic.Tools.Execution.Policies;
+namespace Relay.Agentic.Tools.Execution.Policies.Authorization;
 
 internal sealed class AuthorizationPolicy : IToolPolicy<AuthorizationContext, bool>
 {
