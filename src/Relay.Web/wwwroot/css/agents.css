@@ -482,7 +482,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .studio-agent-card .studio-card-actions .btn { min-height: var(--studio-card-control-height); padding: 3px 8px; font-size: 12px; font-weight: 500; }
 .studio-agent-card .studio-card-actions .btn.studio-icon-button { width: var(--studio-card-control-height); height: var(--studio-card-control-height); flex-basis: var(--studio-card-control-height); padding: 0; }
 .studio-agent-card .studio-card-actions .btn.studio-version-button { height: var(--studio-card-control-height); padding: 0 3px; }
-.studio-agent-card .studio-card-actions .btn svg { width: 16px; height: 16px; }
+.studio-agent-card .studio-card-actions .btn svg { width: 20px; height: 20px; }
 .studio-profile-panel h2 { font-size: 14px; }
 @media (pointer: coarse) {
     .agent-studio { --studio-card-control-height: 44px; }
