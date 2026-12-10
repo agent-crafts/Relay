@@ -67,6 +67,22 @@
             }
         });
     };
+    document.addEventListener('input', event => {
+        const input = event.target;
+        if (!input.matches('[data-discovery-filter]')) return;
+        const form = input.closest('form');
+        const query = input.value.trim().toLowerCase().replace(/_/g, ' ');
+        let matches = 0;
+        form.querySelectorAll('.tool-discovery-option').forEach(card => {
+            const name = card.querySelector('input[name="selected"]').value.toLowerCase().replace(/_/g, ' ');
+            card.hidden = !name.includes(query);
+            if (!card.hidden) matches++;
+        });
+        form.querySelector('[data-discovery-empty]').hidden = matches !== 0;
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && event.target.matches('[data-discovery-filter]')) event.preventDefault();
+    });
     document.querySelectorAll('[data-schema-json]').forEach(initialize);
     document.addEventListener('toggle', event => {
         if (event.target.matches?.('.tool-discovery-schema[open]'))

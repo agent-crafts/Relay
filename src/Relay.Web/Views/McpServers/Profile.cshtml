@@ -112,6 +112,7 @@
                         </div>
                         <div class="tool-discovery-header">
                             <h3 class="tool-discovery-heading">Discovered tools (@discovered.Count)</h3>
+                            <input type="search" class="tool-discovery-filter" data-discovery-filter aria-label="Filter tools by name" placeholder="Filter tools…" autocomplete="off" />
                             <label class="tool-discovery-select-all"><input type="checkbox" data-discovery-all /> Select all</label>
                         </div>
                         <div class="tool-discovery-list" role="group" aria-label="Discovered tools">
@@ -134,6 +135,7 @@
                         {
                             <p>@missing.RemoteName — Unavailable remotely</p>
                         }
+                        <p data-discovery-empty hidden role="status">No matching tools.</p>
                         <p class="tool-selection-count" aria-live="polite" data-selection-count>0 tools selected</p>
                         <div class="studio-footer">
                             <a class="btn" asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="tools">Cancel</a>
