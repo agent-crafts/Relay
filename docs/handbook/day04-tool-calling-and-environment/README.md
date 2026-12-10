@@ -413,7 +413,13 @@ The exact stages depend on the operation; resource-specific rules remain at the 
 
 **How it works:**
 
-Before execution, middleware may check permissions or limits. It can then forward the request to the tool, or stop it if a condition fails. After execution, it may inspect the result, classify failures or record duration. These are general patterns; not every system implements every stage.
+- **Before execution:** Check permissions, validate execution conditions, and enforce applicable limits.
+- **Forward execution:** Pass the request to the underlying tool when all required conditions are satisfied.
+- **Short-circuit execution:** Stop the request before invoking the tool if any required condition fails.
+- **After execution:** Inspect the result, classify failures, or record execution duration.
+- **Return outcome:** Return the result or failure to the caller.
+
+These are general middleware patterns; not every system implements every stage.
 
 <p align="center">
   <img src="./images/middleware-wrapping-pattern.svg" alt="Middleware wraps tool business logic with before and after execution concerns." width="340" />
