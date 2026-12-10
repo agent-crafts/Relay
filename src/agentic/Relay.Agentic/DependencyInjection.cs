@@ -35,8 +35,8 @@ public static class DependencyInjection
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
         services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
-        services.TryAddSingleton<IPolicy<ExecutionBudgetContext, bool>, ExecutionBudgetPolicy>();
-        services.TryAddSingleton<IPolicy<AuthorizationContext, bool>, AuthorizationPolicy>();
+        services.TryAddSingleton<IToolPolicy<ExecutionBudgetContext, bool>, ExecutionBudgetPolicy>();
+        services.TryAddSingleton<IToolPolicy<AuthorizationContext, bool>, AuthorizationPolicy>();
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();
 
         return services;
