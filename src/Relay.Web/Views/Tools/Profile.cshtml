@@ -15,7 +15,7 @@
     ViewData["ShowToolsBreadcrumb"] = true;
     var disabled = Model.Status == Relay.Domain.Enums.ToolStatus.Disabled;
     var statusAction = disabled ? "Enable" : "Disable";
-    var tabs = new[] { "Overview", "Schema", "Activity" };
+    var tabs = new[] { "Overview", "About", "Schema" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="tool-heading">
@@ -94,17 +94,6 @@
         </section>
         </div>
         <div class="studio-profile-stack">
-        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
-            <h2 id="about-heading">About</h2>
-            <p class="studio-profile-description">@Model.Description</p>
-            <dl class="studio-metadata">
-                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
-                @if (Model.UpdatedAtUtc is { } updated)
-                {
-                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
-                }
-            </dl>
-        </section>
         <section class="panel studio-profile-panel" aria-labelledby="user-permissions-heading">
             <div class="studio-profile-panel-heading">
                 <h2 id="user-permissions-heading">Permissions</h2>
@@ -203,17 +192,23 @@
             </form>
         </dialog>
     }
+    else if (selected == "About")
+    {
+        <section class="panel studio-profile-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p class="studio-profile-description">@Model.Description</p>
+            <dl class="studio-metadata">
+                <div><dt>Created (UTC)</dt><dd><time datetime="@Model.CreatedAtUtc.ToString("O")">@Model.CreatedAtUtc.ToString("MMM d, yyyy")</time></dd></div>
+                @if (Model.UpdatedAtUtc is { } updated)
+                {
+                    <div><dt>Last updated (UTC)</dt><dd><time datetime="@updated.ToString("O")">@updated.ToString("MMM d, yyyy")</time></dd></div>
+                }
+            </dl>
+        </section>
+    }
     else if (selected == "Schema")
     {
         <partial name="_ToolSchema" model="Model" />
-    }
-    else
-    {
-        <section class="panel studio-profile-panel tool-profile-empty" aria-labelledby="section-heading">
-            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "reports")</span>
-            <h2 id="section-heading">Execution history</h2>
-            <p>Execution tracking is not available yet.</p>
-        </section>
     }
 </section>
 
