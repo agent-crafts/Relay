@@ -1,3 +1,4 @@
+using Relay.Agentic.Tools.Execution.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Runtime;
@@ -34,7 +35,17 @@ public static class DependencyInjection
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
         services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
         foreach (var middlewareType in options.MiddlewareTypes)
-            services.AddScoped(typeof(IToolMiddleware), middlewareType);
+        {
+            if (middlewareType == typeof(ExecutionBudgetMiddleware))
+            {
+                var limit = options.ExecutionBudgetLimit;
+                services.AddScoped<IToolMiddleware>(_ => new ExecutionBudgetMiddleware(limit));
+            }
+            else
+            {
+                services.AddScoped(typeof(IToolMiddleware), middlewareType);
+            }
+        }
 
         services.TryAddSingleton(options);
         services.TryAddScoped<IAgentRuntime, AgentRuntime>();

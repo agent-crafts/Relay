@@ -1,11 +1,9 @@
 using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Application.Tools.Execution.Middleware;
+namespace Relay.Agentic.Tools.Execution.Middleware;
 
-/// <summary>Relay's per-run tool invocation budget.</summary>
-public sealed class ExecutionBudgetMiddleware : IToolMiddleware
+internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
 {
-    private const int MaxToolInvocations = 10;
     private int _invocationCount;
 
     public async ValueTask<object?> InvokeAsync(
@@ -14,9 +12,10 @@ public sealed class ExecutionBudgetMiddleware : IToolMiddleware
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (Interlocked.Increment(ref _invocationCount) > MaxToolInvocations)
+        var attempt = Interlocked.Increment(ref _invocationCount);
+        if (attempt <= 0 || attempt > maxToolInvocations)
         {
-            const string reason = "Agent tool invocation budget exceeded (10 calls maximum).";
+            var reason = $"Agent tool invocation budget exceeded ({maxToolInvocations} calls maximum).";
             context.AbortRun(reason);
             throw new InvalidOperationException(reason);
         }

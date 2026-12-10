@@ -17,7 +17,8 @@ public sealed class AgentRuntimeTests
     {
         var exported = typeof(DependencyInjection).Assembly.GetExportedTypes();
 
-        Assert.Equal(2, exported.Length);
+        Assert.Equal(3, exported.Length);
+        Assert.Contains(typeof(Relay.Agentic.Tools.Execution.Middleware.ExecutionBudgetOptions), exported);
         Assert.Contains(typeof(DependencyInjection), exported);
         Assert.Contains(typeof(AgenticOptions), exported);
     }

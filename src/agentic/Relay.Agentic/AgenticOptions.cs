@@ -1,3 +1,4 @@
+using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic;
@@ -10,6 +11,19 @@ public sealed class AgenticOptions
     {
         if (!MiddlewareTypes.Contains(typeof(TMiddleware)))
             MiddlewareTypes.Add(typeof(TMiddleware));
+    }
+
+    internal int ExecutionBudgetLimit { get; private set; }
+
+    public void UseExecutionBudget(Action<ExecutionBudgetOptions>? configure = null)
+    {
+        var budget = new ExecutionBudgetOptions();
+        configure?.Invoke(budget);
+        if (budget.MaxToolInvocations <= 0)
+            throw new ArgumentOutOfRangeException(nameof(budget.MaxToolInvocations));
+
+        ExecutionBudgetLimit = budget.MaxToolInvocations;
+        UseMiddleware<ExecutionBudgetMiddleware>();
     }
 
     internal TimeSpan RunTimeout { get; private set; } = TimeSpan.FromMinutes(2);
