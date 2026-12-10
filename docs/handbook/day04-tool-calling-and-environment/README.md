@@ -394,14 +394,9 @@ Invalid arguments may be corrected; denied access must not be bypassed. A timed-
 
 The exact stages depend on the operation; resource-specific rules remain at the appropriate business boundary.
 
-```mermaid
-flowchart TD
- A[Tool request] --> B[Runtime checks]
- B --> C{Allowed?}
- C -->|Yes| D[Execute tool]
- C -->|No| E[Stop]
- D --> F[Return result]
-```
+<p align="center">
+  <img src="./images/execution-host-invocation-pipeline.svg" alt="Execution host controls pre-execution checks, native or MCP invocation, rejection and outcome handling." width="340" />
+</p>
 
 **Relay example:** Relay uses a function wrapper to enforce its run budget and recheck authorization before invoking a native or MCP function. MAF manages the surrounding model interaction. Relay does not implement a general-purpose middleware engine.
 
