@@ -49,7 +49,7 @@
                         <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
                         <div class="studio-card-footer">
                             <span class="studio-model-badge" title="Assigned agents">Agents: @tool.AssignedAgentIds.Count</span>
-                            <div class="studio-card-actions"><a class="btn" asp-action="Profile" asp-route-id="@tool.Id">View tool</a></div>
+                            <div class="studio-card-actions"><a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@tool.Id" aria-label="View tool" title="View tool">@await Html.PartialAsync("_SidebarIcon", "eye")</a></div>
                         </div>
                     </li>
                 }

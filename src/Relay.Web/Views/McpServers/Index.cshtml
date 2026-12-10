@@ -33,7 +33,7 @@
                         <div class="studio-card-footer">
                             <span class="studio-model-badge" title="Transport">Streamable HTTP</span>
                             <div class="studio-card-actions">
-                                <a class="btn" asp-action="Profile" asp-route-id="@server.Id">View server</a>
+                                <a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@server.Id" aria-label="View server" title="View server">@await Html.PartialAsync("_SidebarIcon", "eye")</a>
                             </div>
                         </div>
                     </li>
