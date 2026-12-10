@@ -1,10 +1,12 @@
+using Relay.Agentic.Abstractions.Policies;
+
 namespace Relay.Agentic.Tools.Execution.Policies;
 
-internal sealed class AuthorizationPolicy(Func<CancellationToken, Task<bool>>? authorize)
+internal sealed class AuthorizationPolicy : IPolicy<AuthorizationContext, bool>
 {
-    public async Task<bool> IsAllowedAsync(CancellationToken cancellationToken)
+    public ValueTask<bool> EvaluateAsync(AuthorizationContext context, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return authorize is null || await authorize(cancellationToken);
+        return ValueTask.FromResult(true);
     }
 }
