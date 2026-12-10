@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -5,7 +6,7 @@ using Microsoft.Extensions.AI;
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
 internal sealed class ExecutionBudgetMiddleware(
-    IPolicy<ExecutionBudgetContext, bool> policy,
+    IToolPolicy<ExecutionBudgetContext, bool> policy,
     int maxInvocations,
     CancellationTokenSource deadline)
 {
