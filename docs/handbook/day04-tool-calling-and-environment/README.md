@@ -528,12 +528,11 @@ Both approaches require application-specific authorization, safe execution bound
 
 Creating the function does not execute it. Direct invocation tests the function independently; model-driven invocation also tests selection and argument generation.
 
-```mermaid
-flowchart LR
- B[Business method] --> F[AI function]
- F --> A[MAF agent]
- A -->|Invoke| F
-```
+<p align="center">
+  <img src="./images/native-function-anatomy.svg" alt="Native AI function separates model-facing metadata from runtime-facing invocation and application business logic." width="340" />
+</p>
+
+*Logical function anatomy: the framework mediates model interaction; the model cannot directly invoke the application handler.*
 
 **Relay example:** ListEngineeringAgentsTool exposes an existing application query as a native capability. Relay adapts it for framework execution while keeping business logic in its owning application layer. The Lab contains the detailed C# and direct invocation examples.
 
