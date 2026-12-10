@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Policies;
 using Microsoft.Extensions.AI;
 
@@ -7,7 +8,7 @@ internal sealed class AuthorizedFunction(
     AIFunction inner,
     Func<CancellationToken, Task<bool>>? authorize,
     Action? beforeInvocation,
-    IPolicy<AuthorizationContext, bool>? policy = null,
+    IToolPolicy<AuthorizationContext, bool>? policy = null,
     string? configuredName = null) : DelegatingAIFunction(inner)
 {
     protected override async ValueTask<object?> InvokeCoreAsync(AIFunctionArguments arguments, CancellationToken cancellationToken)
