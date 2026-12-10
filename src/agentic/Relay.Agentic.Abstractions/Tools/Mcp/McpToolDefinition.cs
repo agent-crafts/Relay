@@ -1,6 +1,10 @@
 namespace Relay.Agentic.Abstractions.Tools.Mcp;
 
-/// <summary>Identifies a remote capability to resolve for an agent run.</summary>
+/// <summary>Identifies a remote MCP capability to resolve for an agent run. An authorization callback is required.</summary>
+/// <param name="Name">Model-facing tool identifier; runtime may disambiguate collisions.</param>
+/// <param name="Description">Description presented to the model.</param>
+/// <param name="Endpoint">Trusted public HTTPS MCP server endpoint.</param>
+/// <param name="RemoteName">Exact tool name advertised by the server.</param>
 public sealed record McpToolDefinition(
     string Name,
     string Description,
