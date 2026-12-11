@@ -94,7 +94,7 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [ ] Part 9 — Atlas reads real GitHub issue and repository context
 - [ ] Part 10 — Integrated verification and mastery assessment
 - [ ] Part 11 — Relay architecture (initial inspection complete; final synthesis after integration verification)
-- Session conceptual checkpoints: Part 6 4/4, Part 7 5/5, Part 8 8/8 (17/17; not a completed daily assessment). Advanced reliability solution was explained, not independently demonstrated. Part 5 assessment and practical verification remain pending. M3 enterprise integration planned on `feature/m3-enterprise-tool-integration`.
+- Session conceptual checkpoints: Part 6 4/4, Part 7 5/5, Part 8 8/8 (17/17; not a completed daily assessment). Advanced reliability solution was explained, not independently demonstrated. Part 5 assessment and practical verification remain pending. M3 enterprise integration in draft PR #34 on `feature/m3-enterprise-tool-integration`. Connection definition and bearer credential provider contract authored; provider implementation, transport wiring, tests and live verification pending.
 - [ ] Synchronize PR #15 with main and verify CI before authorized merge
 - [ ] [Lab](day04-tool-calling-and-environment/Lab.md)
 - [ ] [Daily Assessment](day04-tool-calling-and-environment/assessment.md)
