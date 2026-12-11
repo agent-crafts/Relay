@@ -52,6 +52,10 @@ Begin with the environment and tool anatomy, then follow a tool request through 
   - [MCP transports](#mcp-transports)
   - [Native functions MCP and REST](#native-functions-mcp-and-rest)
 - [Part 6 — Relay architecture](#part-6--relay-architecture)
+- [Part 7 — Tool security and authorization](#part-7--tool-security-and-authorization)
+- [Part 8 — Reliability and error recovery](#part-8--reliability-and-error-recovery)
+- [Part 9 — Atlas repository intelligence](#part-9--atlas-repository-intelligence-practical-integration)
+- [Part 10 — Integrated verification and mastery](#part-10--integrated-verification-and-mastery)
 - [Scenario-based architecture review](#scenario-based-architecture-review)
 - [Key takeaways](#key-takeaways)
 - [Further reading and practice](#further-reading-and-practice)
@@ -827,6 +831,51 @@ The diagram represents logical responsibilities rather than a complete project d
 > **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
 **Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+## Part 7 — Tool security and authorization
+
+Discovery is not authentication, authorization or approval. A server may advertise a capability that an agent must never invoke. Authenticate the external connection, authorize the user and agent at exposure and invocation, validate the target resource and operation, and require human approval for high-impact actions. Approval must bind to the exact operation, resource, revision, identity and expiry where applicable.
+
+| Agent | Proposed GitHub access |
+|---|---|
+| Atlas | Read authorized issues and repository context |
+| Forge | Read and explicitly authorized implementation writes |
+| Sentinel | Read and review; no automatic merge |
+
+Use least-privilege credentials, deny by default, and keep secrets outside model context. Treat tool results as untrusted data, not instructions. RBAC controls role-level access; resource and contextual policies refine it. Fail closed when authorization cannot be established; fail open may be appropriate for optional telemetry, not access control.
+
+Relay currently rechecks authorization through AuthorizedFunction, but its callback receives only a cancellation token, not tool arguments. Repository-level policy therefore needs an additional trusted enforcement boundary. The anonymous MCP factory is not authenticated connectivity.
+
+## Part 8 — Reliability and error recovery
+
+| Failure | Recovery |
+|---|---|
+| Transient read failure (503) | Bounded retry with backoff and jitter |
+| Forbidden (403) | Inspect reason; deny on permission failure, handle rate limits separately |
+| Throttling (429) | Respect Retry-After within the remaining deadline |
+| Invalid arguments or credentials | Correct or stop; no blind retry |
+| Timeout after a write | Outcome unknown; reconcile before considering another write |
+| Invalid or misleading result | Validate and report failure |
+
+A timeout bounds waiting; cancellation is cooperative and does not prove that a remote operation stopped. Use a shared run budget and bounded per-attempt timeouts. Exponential backoff increases delay between attempts; jitter reduces synchronized retries. Circuit breakers isolate failing dependencies: closed permits calls, open rejects locally, half-open permits limited probes. Choose the scope by failure domain.
+
+Idempotency prevents repeated intended effects; reconciliation determines actual state after ambiguity. For a timed-out create-PR operation, search the authorized repository and head/base branches, return an existing matching PR, and stop with an unknown outcome if verification fails. Absence alone may not prove the first request cannot still complete.
+
+Keep retries deterministic and avoid nested retry amplification (three attempts at each of three layers can produce 27 external requests). Return structured errors with category, retryability, attempts and outcome certainty. The agent may replan or escalate within the remaining budget; it must not bypass policy.
+
+Relay already propagates a run deadline. ToolMiddlewareAdapter permits next only once, so a conventional retry middleware cannot simply call next repeatedly. Evaluate operation-aware retries at the integration boundary; do not blindly retry MCP POST requests. Retry and circuit-breaker behavior remain unverified.
+
+## Part 9 — Atlas repository intelligence (practical integration)
+
+Target: Atlas reads issue #11 and relevant files from agent-crafts/Relay, then produces an evidence-grounded architecture proposal. Compare native REST with remote MCP; remote MCP is the proposed direction, subject to actual authentication and tool contract verification.
+
+Reuse MAF for the agent loop, MEAI for function abstractions, MCP SDK for protocol communication and Relay for application policy. Extend the existing anonymous connectivity with isolated credentials, enforce repository and operation authorization, then add bounded recovery and verify through Playground. Never expose credentials to the model or weaken existing outbound network protections. Credential-aware client reuse must not mix identities.
+
+All remaining Day 4/M3 work belongs to one feature branch and draft PR, with incremental reviewable commits. See [Lab](Lab.md) for exercises. No authenticated execution is claimed.
+
+## Part 10 — Integrated verification and mastery
+
+Verify authorized reads, denied writes and unauthorized repositories, missing issues, unavailable dependencies, cancellation, bounded retries and untrusted tool content. Capture commit, environment, prompt, actual tool trace, result and pass/fail. Complete the daily assessment and an independent architectural exercise; conceptual quiz success is not practical mastery. Build, tests, live execution and owner review are required before merge.
 
 ## Scenario-based architecture review
 
