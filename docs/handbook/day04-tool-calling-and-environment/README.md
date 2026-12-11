@@ -806,7 +806,11 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 
 **Why:** External systems provide current, authoritative context and controlled operations. Integration choices should reflect ownership, security, operational cost and reuse.
 
-**How it works:** Choose a native function backed by an API client when a narrow provider-specific contract or domain operation needs direct control. Choose MCP when standardized discovery and reusable external tool contracts provide value. A hybrid runtime can support both without exposing transport details to the model.
+**How it works:**
+
+1. **Native functions:** Choose a native function backed by an API client when a narrow provider-specific contract or domain operation needs direct control.
+2. **MCP integration:** Choose MCP when standardized discovery and reusable external tool contracts provide value.
+3. **Hybrid integration:** Support both approaches within the same runtime without exposing transport details to the model.
 
 | Scenario | Appropriate approach |
 |---|---|
