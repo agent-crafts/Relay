@@ -51,11 +51,12 @@ Begin with the environment and tool anatomy, then follow a tool request through 
   - [End-to-end MCP execution](#end-to-end-mcp-execution)
   - [MCP transports](#mcp-transports)
   - [Native functions MCP and REST](#native-functions-mcp-and-rest)
-- [Part 6 — Relay architecture](#part-6--relay-architecture)
+- [Part 6 — External systems integration](#part-6--external-systems-integration)
 - [Part 7 — Tool security and authorization](#part-7--tool-security-and-authorization)
 - [Part 8 — Reliability and error recovery](#part-8--reliability-and-error-recovery)
 - [Part 9 — Atlas repository intelligence](#part-9--atlas-repository-intelligence-practical-integration)
 - [Part 10 — Integrated verification and mastery](#part-10--integrated-verification-and-mastery)
+- [Part 11 — Relay architecture](#part-11--relay-architecture)
 - [Scenario-based architecture review](#scenario-based-architecture-review)
 - [Key takeaways](#key-takeaways)
 - [Further reading and practice](#further-reading-and-practice)
@@ -799,38 +800,24 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 
 **Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
 
-## Part 6 — Relay architecture
+## Part 6 — External systems integration
 
-**Concept:** Relay separates the responsibilities of business capabilities, application policies and AI framework integration. The application decides which operations are available and permitted. The Agentic runtime manages interaction with the model and adapts native and MCP capabilities into functions that MAF can invoke.
+**Concept:** Connect agents to external systems through trusted application integrations rather than relying on model knowledge alone.
 
-**Why:** Business rules should not depend on the details of a particular model provider or protocol SDK. Separating these boundaries allows Relay to add capabilities and evolve integrations without duplicating authorization logic or coupling every business service to the AI framework.
+**Why:** External systems provide current, authoritative context and controlled operations. Integration choices should reflect ownership, security, operational cost and reuse.
 
-**How it works:**
+**How it works:** Choose a native function backed by an API client when a narrow provider-specific contract or domain operation needs direct control. Choose MCP when standardized discovery and reusable external tool contracts provide value. A hybrid runtime can support both without exposing transport details to the model.
 
-1. Relay Studio receives the user's request and selected agent.
-2. The application resolves capabilities permitted for that user and agent.
-3. The Agentic runtime adapts native and MCP definitions and exposes them to the model through MAF.
-4. When the model requests a tool, Relay applies execution controls and invokes the appropriate implementation.
-5. The result returns through the runtime to the model, which continues reasoning or generates its final answer.
+| Scenario | Appropriate approach |
+|---|---|
+| List configured engineering agents | Native function |
+| Calculate project cost deterministically | Native function |
+| Read GitHub issues | MCP or native REST, depending on requirements |
+| Enterprise runtime with internal and external capabilities | Hybrid integration |
 
-```mermaid
-flowchart TD
- U[Relay Studio] --> A[Application and permissions]
- A --> R[Agentic runtime / MAF]
- R --> N[Native functions]
- R --> M[MCP client]
- N --> D[Internal systems]
- M --> E[External servers]
-```
+Native REST offers direct control over contracts and provider-specific behavior; remote MCP reduces repeated adapter work but adds a protocol and trust boundary. Local MCP additionally requires process or hosting lifecycle management. Neither MCP discovery nor a tool schema grants permission. Keep credentials, resource authorization and execution policies in trusted software.
 
-The diagram represents logical responsibilities rather than a complete project dependency graph. Microsoft Agent Framework manages the agent interaction loop; Microsoft.Extensions.AI provides function abstractions; the MCP SDK handles remote protocol communication. Relay owns business capabilities and application authorization.
-
-**Relay example:** Atlas can use the native team-list tool and permitted public MCP tools through the same agent runtime. Reading GitHub issue #11 through authenticated access remains a future business capability. The Lab provides implementation examples and verification exercises.
-
-> [!IMPORTANT]
-> **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
-
-**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Key principle:** The model requests, the runtime controls, and the integration executes. See Part 11 for the concrete Relay architecture.
 
 ## Part 7 — Tool security and authorization
 
@@ -876,6 +863,41 @@ All remaining Day 4/M3 work belongs to one feature branch and draft PR, with inc
 ## Part 10 — Integrated verification and mastery
 
 Verify authorized reads, denied writes and unauthorized repositories, missing issues, unavailable dependencies, cancellation, bounded retries and untrusted tool content. Capture commit, environment, prompt, actual tool trace, result and pass/fail. Complete the daily assessment and an independent architectural exercise; conceptual quiz success is not practical mastery. Build, tests, live execution and owner review are required before merge.
+
+## Part 11 — Relay architecture
+
+**Concept:** Relay separates the responsibilities of business capabilities, application policies and AI framework integration. The application decides which operations are available and permitted. The Agentic runtime manages interaction with the model and adapts native and MCP capabilities into functions that MAF can invoke.
+
+**Why:** Business rules should not depend on the details of a particular model provider or protocol SDK. Separating these boundaries allows Relay to add capabilities and evolve integrations without duplicating authorization logic or coupling every business service to the AI framework.
+
+**How it works:**
+
+1. Relay Studio receives the user's request and selected agent.
+2. The application resolves capabilities permitted for that user and agent.
+3. The Agentic runtime adapts native and MCP definitions and exposes them to the model through MAF.
+4. When the model requests a tool, Relay applies execution controls and invokes the appropriate implementation.
+5. The result returns through the runtime to the model, which continues reasoning or generates its final answer.
+
+```mermaid
+flowchart TD
+ U[Relay Studio] --> A[Application and permissions]
+ A --> R[Agentic runtime / MAF]
+ R --> N[Native functions]
+ R --> M[MCP client]
+ N --> D[Internal systems]
+ M --> E[External servers]
+```
+
+The diagram represents logical responsibilities rather than a complete project dependency graph. Microsoft Agent Framework manages the agent interaction loop; Microsoft.Extensions.AI provides function abstractions; the MCP SDK handles remote protocol communication. Relay owns business capabilities and application authorization.
+
+**Relay example:** Atlas can use the native team-list tool and permitted public MCP tools through the same agent runtime. Reading GitHub issue #11 through authenticated access remains a future business capability. The Lab provides implementation examples and verification exercises.
+
+> [!IMPORTANT]
+> **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
+
+**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+**Current and target boundaries:** The existing runtime supports native and anonymous public MCP tools. Authenticated connectivity, resource-level authorization and operation-aware recovery are proposed M3 extensions, not verified capabilities. See Parts 7–10 and the Lab for constraints and verification criteria.
 
 ## Scenario-based architecture review
 
