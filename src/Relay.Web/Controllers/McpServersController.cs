@@ -35,10 +35,13 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     public IActionResult Connect() => RedirectToAction(nameof(Index));
 
     private ITimeLimitedDataProtector WizardProtector => dataProtection.CreateProtector("Relay.McpRegistration.v1", User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? throw new UnauthorizedAccessException()).ToTimeLimitedDataProtector();
+    private static DateTimeOffset? ToExpirationUtc(DateOnly? date) =>
+        date is { } value ? new DateTimeOffset(value.ToDateTime(TimeOnly.MaxValue), TimeSpan.Zero) : null;
+
     private sealed record PendingConnection(string Name, string Endpoint, McpAuthenticationType AuthenticationType, string? BearerToken, DateTimeOffset? ExpiresAtUtc);
 
     [HttpPost("discover"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false, McpAuthenticationType authenticationType = McpAuthenticationType.None, string? bearerToken = null, DateTimeOffset? expiresAtUtc = null)
+    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false, McpAuthenticationType authenticationType = McpAuthenticationType.None, string? bearerToken = null, DateOnly? expirationDate = null)
     {
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
@@ -47,6 +50,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         ViewData["AuthenticationType"] = authenticationType;
         try
         {
+            var expiresAtUtc = ToExpirationUtc(expirationDate);
             var discovered = await discoverMcpTools.HandleAsync(endpoint, authenticationType, bearerToken, expiresAtUtc, token);
             ViewData["PendingConnection"] = WizardProtector.Protect(JsonSerializer.Serialize(new PendingConnection(name, endpoint, authenticationType, bearerToken, expiresAtUtc)), TimeSpan.FromMinutes(10));
             return PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered);
@@ -152,12 +156,12 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
 
     [HttpPost("{id:guid}/authentication"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Authentication(Guid id, McpAuthenticationType authenticationType,
-        string? bearerToken, DateTimeOffset? expiresAtUtc, bool removeCredential, CancellationToken token)
+        string? bearerToken, DateOnly? expirationDate, bool removeCredential, CancellationToken token)
     {
         if (!ModelState.IsValid) return BadRequest();
         try
         {
-            var saved = await configureAuthentication.HandleAsync(id, authenticationType, bearerToken, expiresAtUtc, removeCredential, token);
+            var saved = await configureAuthentication.HandleAsync(id, authenticationType, bearerToken, ToExpirationUtc(expirationDate), removeCredential, token);
             TempData["McpToolsNoticeError"] = !saved;
             TempData["McpToolsNotice"] = saved ? "Authentication updated." : "Invalid authentication settings.";
         }
