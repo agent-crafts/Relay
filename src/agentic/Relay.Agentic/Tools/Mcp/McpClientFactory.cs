@@ -1,13 +1,16 @@
 using ModelContextProtocol.Client;
+using Relay.Agentic.Abstractions.Tools.Mcp;
 using System.Net;
 using System.Net.Sockets;
 
 namespace Relay.Agentic.Tools.Mcp;
 
-/// <summary>Creates anonymous MCP clients with public HTTPS outbound access only.</summary>
+/// <summary>Creates anonymous and authenticated MCP clients with public HTTPS outbound access only.</summary>
 internal sealed class McpClientFactory : IDisposable
 {
-    private readonly HttpClient _http = new(new SocketsHttpHandler
+    private readonly HttpClient _http = new(CreatePublicHandler());
+
+    private static SocketsHttpHandler CreatePublicHandler() => new()
     {
         AllowAutoRedirect = false,
         UseProxy = false,
@@ -16,7 +19,7 @@ internal sealed class McpClientFactory : IDisposable
         PooledConnectionLifetime = TimeSpan.FromMinutes(2),
         MaxResponseHeadersLength = 64,
         ConnectCallback = ConnectPublicAsync
-    });
+    };
 
     public async Task<McpClient> CreateAsync(Uri endpoint, CancellationToken cancellationToken = default)
     {
@@ -38,6 +41,39 @@ internal sealed class McpClientFactory : IDisposable
             ConnectionTimeout = TimeSpan.FromSeconds(30)
         }, _http, ownsHttpClient: false);
         return await McpClient.CreateAsync(transport, cancellationToken: cancellationToken);
+    }
+
+    public async Task<McpClient> CreateAuthenticatedAsync(
+        McpConnectionDefinition connection,
+        IMcpCredentialProvider credentialProvider,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(connection);
+        ArgumentNullException.ThrowIfNull(credentialProvider);
+        if (!connection.RequiresAuthentication)
+            throw new ArgumentException("An authenticated MCP connection is required.", nameof(connection));
+
+        if (IPAddress.TryParse(connection.Endpoint.IdnHost.Trim('[', ']'), out var literal) && !IsPublic(literal))
+            throw new UnauthorizedAccessException("Non-public MCP addresses are prohibited.");
+
+        cancellationToken.ThrowIfCancellationRequested();
+        var http = new HttpClient(new McpBearerAuthenticationHandler(
+            connection, credentialProvider, CreatePublicHandler()));
+        try
+        {
+            var transport = new HttpClientTransport(new HttpClientTransportOptions
+            {
+                Endpoint = connection.Endpoint,
+                TransportMode = HttpTransportMode.StreamableHttp,
+                ConnectionTimeout = TimeSpan.FromSeconds(30)
+            }, http, ownsHttpClient: true);
+            return await McpClient.CreateAsync(transport, cancellationToken: cancellationToken);
+        }
+        catch
+        {
+            http.Dispose();
+            throw;
+        }
     }
 
     private static async ValueTask<Stream> ConnectPublicAsync(SocketsHttpConnectionContext context, CancellationToken token)
