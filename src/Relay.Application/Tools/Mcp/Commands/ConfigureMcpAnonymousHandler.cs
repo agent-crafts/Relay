@@ -4,6 +4,8 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
+public sealed record ConfigureMcpAnonymousCommand(Guid ServerId) : ICommand<McpAuthenticationResult>;
+
 public sealed class ConfigureMcpAnonymousHandler(IMcpServerRepository servers, IUnitOfWork unitOfWork)
     : ICommandHandler<ConfigureMcpAnonymousCommand, McpAuthenticationResult>
 {

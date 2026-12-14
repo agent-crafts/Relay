@@ -4,6 +4,8 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Queries;
 
+public sealed record ListMcpServersByStatusQuery(bool? Enabled) : IQuery<IReadOnlyList<McpServer>>;
+
 public sealed class ListMcpServersByStatusHandler(
     IMcpServerRepository servers) : IQueryHandler<ListMcpServersByStatusQuery, IReadOnlyList<McpServer>>
 {

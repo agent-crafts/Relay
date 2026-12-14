@@ -4,6 +4,8 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
+public sealed record RemoveMcpServerToolCommand(Guid ServerId, Guid ToolId, string ConfirmationName) : ICommand<bool>;
+
 public sealed class RemoveMcpServerToolHandler(
     IMcpToolRepository remoteTools,
     IToolRepository tools,

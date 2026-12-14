@@ -4,6 +4,8 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
+public sealed record SetMcpServerStatusCommand(Guid ServerId, bool Enabled) : ICommand<bool>;
+
 public sealed class SetMcpServerStatusHandler(
     IMcpServerRepository servers,
     IUnitOfWork unitOfWork) : ICommandHandler<SetMcpServerStatusCommand, bool>

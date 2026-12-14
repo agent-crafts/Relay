@@ -5,6 +5,8 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
+public sealed record RemoveMcpCredentialCommand(Guid ServerId) : ICommand<McpAuthenticationResult>;
+
 public sealed class RemoveMcpCredentialHandler(IMcpServerRepository servers, IUnitOfWork unitOfWork)
     : ICommandHandler<RemoveMcpCredentialCommand, McpAuthenticationResult>
 {

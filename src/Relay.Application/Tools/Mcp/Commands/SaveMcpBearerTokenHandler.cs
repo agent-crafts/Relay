@@ -7,6 +7,11 @@ using Relay.Domain.Services;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
+public sealed record SaveMcpBearerTokenCommand(Guid ServerId, string? BearerToken, DateTimeOffset? ExpiresAtUtc) : ICommand<McpAuthenticationResult>
+{
+    public override string ToString() => nameof(SaveMcpBearerTokenCommand);
+}
+
 public sealed class SaveMcpBearerTokenHandler(
     IMcpServerRepository servers,
     ISecretProtector protector,
