@@ -1,31 +1,39 @@
 using ModelContextProtocol.Client;
+using Relay.Agentic.Abstractions.Tools.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
 
-/// <summary>Owns MCP clients for one agent run using trusted, anonymous endpoints.
+/// <summary>Owns MCP clients for one agent run using trusted connection identities.
 /// Resolve sequentially before running the agent; dispose after execution completes.
 /// </summary>
-internal sealed class McpClientScope(McpClientFactory clientFactory) : IAsyncDisposable
+internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredentialProvider? credentialProvider = null) : IAsyncDisposable
 {
-    private readonly Dictionary<string, McpClient> _clients = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Endpoint, string? CredentialReference), McpClient> _clients = new();
     private bool _disposed;
 
-    public async Task<McpClient> GetOrCreateAsync(
+    public Task<McpClient> GetOrCreateAsync(
         Uri endpoint,
+        CancellationToken cancellationToken = default) =>
+        GetOrCreateAsync(new McpConnectionDefinition(endpoint), cancellationToken);
+
+    public async Task<McpClient> GetOrCreateAsync(
+        McpConnectionDefinition connection,
         CancellationToken cancellationToken = default)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
-        ArgumentNullException.ThrowIfNull(endpoint);
+        ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (!endpoint.IsAbsoluteUri)
-            throw new ArgumentException("An absolute MCP endpoint is required.", nameof(endpoint));
-
-        var key = endpoint.AbsoluteUri;
+        var key = (connection.Endpoint.AbsoluteUri, connection.CredentialReference);
         if (_clients.TryGetValue(key, out var existing))
             return existing;
 
-        var client = await clientFactory.CreateAsync(endpoint, cancellationToken);
+        var client = connection.RequiresAuthentication
+            ? await clientFactory.CreateAuthenticatedAsync(connection,
+                credentialProvider ?? throw new UnauthorizedAccessException("MCP credential provider is required."),
+                cancellationToken)
+            : await clientFactory.CreateAsync(connection.Endpoint, cancellationToken);
+
         _clients.Add(key, client);
         return client;
     }
