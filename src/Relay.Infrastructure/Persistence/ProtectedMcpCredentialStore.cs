@@ -13,10 +13,10 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
     public async Task<McpCredentialMetadata?> GetMetadataAsync(Guid serverId, CancellationToken cancellationToken)
     {
         var record = await credentials.FindByServerIdAsync(serverId, cancellationToken);
-        return record is null ? null : new McpCredentialMetadata(record.McpServerId, record.ExpiresAtUtc, record.Revoked);
+        return record is null ? null : new McpCredentialMetadata(record.McpServerId, record.ExpiresAtUtc);
     }
 
-    public async Task SaveAsync(Guid serverId, Uri endpoint, string bearerToken, DateTimeOffset expiresAtUtc, CancellationToken cancellationToken)
+    public async Task SaveAsync(Guid serverId, Uri endpoint, string bearerToken, DateTimeOffset? expiresAtUtc, CancellationToken cancellationToken)
     {
         if (!endpoint.IsAbsoluteUri || endpoint.Scheme != "https" || endpoint.Port != 443 ||
             endpoint.UserInfo.Length != 0 || endpoint.Fragment.Length != 0 || endpoint.IsLoopback ||
@@ -38,11 +38,11 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
         else record.Rotate(Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
     }
 
-    public async Task RevokeAsync(Guid serverId, CancellationToken cancellationToken)
+    public async Task RemoveAsync(Guid serverId, CancellationToken cancellationToken)
     {
         var record = await credentials.GetByServerIdAsync(serverId, cancellationToken);
         if (record is null) return;
-        record.Revoke();
+        credentials.Remove(record);
     }
 
     public async Task<string> ResolveAsync(Guid serverId, Uri endpoint, CancellationToken cancellationToken)
@@ -51,7 +51,7 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
         if (server is null || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
             throw new UnauthorizedAccessException("Credential destination is not authorized.");
         var record = await credentials.FindByServerIdAsync(serverId, cancellationToken);
-        if (record is null || record.Revoked || record.ExpiresAtUtc <= DateTimeOffset.UtcNow)
+        if (record is null || record.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized.");
         try { return Protector(serverId, endpoint.AbsoluteUri).Unprotect(record.ProtectedToken); }
         catch (System.Security.Cryptography.CryptographicException)
