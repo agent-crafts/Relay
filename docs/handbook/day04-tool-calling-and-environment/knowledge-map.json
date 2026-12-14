@@ -323,7 +323,7 @@
           "example": "Resolve authorized definitions before MAF execution.",
           "source": {
             "file": "README.md",
-            "anchor": "part-6--relay-architecture"
+            "anchor": "part-11--relay-architecture"
           },
           "status": "theory"
         }
