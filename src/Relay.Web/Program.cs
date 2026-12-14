@@ -9,6 +9,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IApplicationContext, HttpApplicationContext>();
+builder.Services.AddScoped<McpRegistrationTicketProtector>();
 builder.Services.AddAgenticAI(options =>
 {
     options.UseOpenAI(
