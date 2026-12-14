@@ -171,7 +171,615 @@ Classify tools by their actual behavior, not just their names. Use the classific
 
 ### Tool calling versus tool execution
 
-**Concept:** Tool calling is the model producing a structured request to use a capability. Tool execut…9941 tokens truncated… application code as an AI capability. MCP defines a standard AI-facing protocol for discovering and using external capabilities. REST is a general-purpose HTTP API approach that can be used by applications with or without agents.
+**Concept:** Tool calling is the model producing a structured request to use a capability. Tool execution is the trusted application or external service carrying out that request. These are separate events: the model can request an operation without having the ability or permission to perform it itself.
+
+**Why:** This distinction establishes a security and reliability boundary. A model saying that it created a pull request does not prove that a pull request exists. The application must obtain an actual execution outcome before treating the operation as successful.
+
+**How it works:**
+
+1. The model selects an exposed tool and supplies arguments.
+2. The runtime resolves the requested capability and checks applicable policies.
+3. If allowed, the runtime invokes the implementation.
+4. The result or failure is returned for interpretation. A denied request must not reach the implementation.
+
+<p align="center">
+  <img src="images/tool-calling-execution-boundary.svg" alt="Model tool request crosses a trust boundary into runtime checks; denied requests are rejected and allowed requests execute." width="340" />
+</p>
+
+**Relay example:** In Relay, MAF handles the function invocation mechanism. Relay supplies authorized native and MCP functions and applies execution limits and permission checks. A model request for list_engineering_agents is not itself a database query; the native implementation performs that query.
+
+> [!IMPORTANT]
+> **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
+
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+### Tool calling lifecycle
+
+**Concept:** The interaction loop between the user, agent runtime, model (LLM) and tools. The model decides what information or action it needs; the runtime controls execution; the tool performs the operation.
+
+**Why:** The model may need external evidence before answering, and one tool result may lead to another tool call.
+
+**How it works:**
+
+1. The user sends a request to the agent runtime.
+2. The runtime sends the request, context and authorized tool definitions to the model.
+3. The model decides whether to answer directly or request a tool with structured arguments.
+4. The runtime checks the requested call against its authorization and execution limits, then invokes the tool if allowed.
+5. The tool returns its result to the runtime, which passes it back to the model.
+6. The model evaluates the result and may request another tool. When ready, it generates the final answer, which the runtime delivers to the user.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant R as Agent Runtime
+    participant M as Model (LLM)
+    participant T as Tool
+
+    U->>R: Send request
+    R->>M: Request, context and authorized tools
+    loop While the model requests tools
+        M->>R: Tool call with arguments
+        R->>R: Check authorization and execution limits
+        R->>T: Execute permitted tool
+        T-->>R: Tool result
+        R->>M: Return tool result
+    end
+    M-->>R: Final answer
+    R-->>U: Deliver response
+```
+
+The diagram shows the successful path. The model can answer without calling any tool. Denied calls must not reach the tool, and the runtime stops execution when its limits are exhausted.
+
+**Relay example:** An engineer asks Atlas to list configured engineering agents. The model selects `list_engineering_agents` from the authorized tools. Relay checks permission and execution limits, and the native tool retrieves the configured agents. MAF manages the interaction loop, returning the tool result to the model so it can generate an evidence-based team summary. This is an illustrative trace, not a recorded execution.
+
+> [!IMPORTANT]
+> **Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
+
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+
+### Tool discovery
+
+**Concept:** Tool discovery is the process by which an agentic application identifies available capabilities and obtains the metadata needed to describe them to a model. The model does not automatically know which tools exist, what operations they support or which inputs they require. Discovery makes that information available to the application before it decides which definitions to expose.
+
+**Why:** An application may connect to many systems, each offering different capabilities. Hardcoding every external operation into agent instructions makes integrations difficult to maintain. Discovery allows capabilities to evolve independently of the model's reasoning logic.
+
+**How it works:**
+
+1. Identify capabilities from registered native providers or connected external systems.
+2. Retrieve their names, descriptions and input schemas.
+3. Register or organize selected capabilities in a catalog when the application uses one.
+4. Apply authorization and relevance filters before exposing definitions to the model.
+
+| Pattern | Meaning |
+|---|---|
+| Static registration | The application defines its available tools in advance. |
+| Dynamic discovery | The application queries a provider for available capabilities. |
+| Semantic retrieval | The application retrieves relevant definitions based on the meaning of a task. |
+
+These patterns can be combined. Semantic retrieval is a relevance mechanism, not a permission check.
+
+```mermaid
+flowchart TD
+ N[Native providers] --> D[Discover metadata]
+ M[MCP server] --> D
+ D --> C[Tool catalog]
+ C --> P[Authorization and filtering]
+ P --> L[Model receives allowed definitions]
+```
+
+**Relay example:** Relay discovers native capabilities from its application providers. When an owner connects a public MCP server, Relay requests the available tool definitions and allows selected tools to be imported into its catalog. Imported tools start disabled and require explicit access configuration. Semantic ranking is not currently implemented.
+
+> [!IMPORTANT]
+> **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
+
+**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+
+### Tool selection
+
+**Concept:** Tool selection is the process of choosing a capability that fits the current task. Discovery may produce many candidates, but only some are relevant or permitted. The model can use tool names, descriptions, input schemas and conversation context to choose among the definitions supplied by the runtime.
+
+**Why:** Exposing every tool increases ambiguity and context usage and may expose unnecessary capabilities. Clear descriptions and carefully scoped tool sets help the model distinguish similar operations while preserving application control.
+
+**How it works:**
+
+| Pattern | Who chooses? |
+|---|---|
+| Model-driven | The model selects from exposed definitions. |
+| Deterministic | Application rules select a required operation. |
+| Hybrid | Application policy narrows the candidates and the model chooses among them. |
+
+In a hybrid flow, the application first filters by permissions, the model proposes a suitable call, and the runtime independently rechecks access before execution.
+
+```mermaid
+flowchart LR
+ C[Catalog] --> P[Allowed tools]
+ P --> M[Model chooses]
+ M --> V[Runtime recheck]
+```
+
+**Relay example:** Relay resolves tools based on the selected agent, authenticated user, role permissions and tool status. MAF exposes the resulting definitions to the model. The model can select the team-list tool when asked about configured agents, but cannot grant itself access to another tool.
+
+> [!IMPORTANT]
+> **Key principle:** Relevance guides selection; authorization remains an independent runtime responsibility.
+
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+## Part 2 — Tool contracts and structured arguments
+
+### Tool contract and JSON Schema
+
+**Concept:** A tool contract defines how a capability is used and what its caller can expect. It includes descriptive metadata, input requirements and the meaning of its results. JSON Schema is a declarative way to describe the structure of JSON inputs, including property names, types and required fields. It is one part of the wider contract, not the implementation.
+
+**Why:** Models generate arguments from descriptions and context. A clear schema reduces ambiguity and helps the runtime interpret requests. Without a contract, a model may supply missing fields, incorrect types or values that the implementation cannot understand.
+
+**How it works:**
+
+For a hypothetical issue-reading tool, the contract might require a repository name and an integer issue number. The schema describes those fields; business rules determine whether the repository and issue are valid, and authorization determines whether access is permitted.
+
+| Contract element | Question answered |
+|---|---|
+| Name and description | What does the tool do? |
+| Input schema | What arguments are expected? |
+| Result semantics | What does the returned data mean? |
+| Execution policy | Under what conditions may it run? |
+
+**Relay example:** Relay generates schemas for native functions and obtains MCP schemas from remote servers. The catalog stores a schema snapshot that can be inspected in the Tool Profile Schema tab. A remote definition may change after import, so the stored schema and live schema can differ.
+
+> [!IMPORTANT]
+> **Key principle:** A schema describes input structure; it does not establish business validity, permission or successful execution.
+
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+
+### Structured arguments and validation
+
+**Concept:** Structured arguments are the named input values a model supplies when requesting a tool. Argument binding translates these values into the inputs expected by the underlying implementation. Validation determines whether the request is acceptable before sensitive work is performed.
+
+**Why:** A request can have the correct JSON structure while still being meaningless or unauthorized. For example, an integer issue number may refer to a nonexistent issue, and a valid repository name may refer to a repository the user cannot access.
+
+**How it works:**
+
+| Concern | Question | Example |
+|---|---|---|
+| Structural validation | Are the fields and types correct? | Issue number is an integer. |
+| Semantic validation | Do the values make business sense? | The issue reference is valid. |
+| Authorization | Is this operation allowed? | The user may access the repository. |
+
+These checks are distinct; their exact ordering depends on the operation. Authorization must precede sensitive lookups.
+
+<p align="center">
+  <img src="./images/structured-arguments-validation.svg" alt="Illustrative user request becomes structured tool arguments, then undergoes structural, authorization and semantic checks before execution or rejection." width="340" />
+</p>
+
+*Illustrative example: the model transforms a user request into structured arguments; trusted software validates them before execution. `get_issue` is not an implemented Relay native tool.*
+
+**Relay example:** Relay's native team-list tool has no business arguments. Remote MCP tools provide their own input schemas. Relay independently checks tool access before invocation. The diagram represents a general validation model rather than a claim that Relay implements every possible business validation stage.
+
+> [!IMPORTANT]
+> **Key principle:** Correctly shaped arguments are not necessarily valid or authorized arguments.
+
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+
+### Tool results and structured output
+
+**Concept:** A tool result is the outcome returned by an executed capability, such as retrieved records, a calculation or a failure. Structured output is a model-generated response arranged in a predictable machine-readable format. A tool result supplies evidence; structured output organizes the model's answer for another consumer.
+
+**Why:** An application must distinguish actual external outcomes from model-generated statements. A valid response format does not prove that an operation happened or that its claims are correct.
+
+**How it works:**
+
+1. A tool returns data or a failure to the runtime.
+2. The runtime supplies the appropriate result to the model.
+3. The model interprets the evidence and may produce a structured response.
+4. The application can validate that response separately.
+
+Invalid arguments may be corrected; denied access must not be bypassed. A timed-out write may already have succeeded, so reconcile external state before retrying.
+
+**Relay example:** Relay's native team-list tool returns typed engineering team records. The model can summarize those records, but must not invent workload availability. Relay does not impose a universal result envelope on every native and MCP tool.
+
+> [!IMPORTANT]
+> **Key principle:** Tool results report what happened; structured output describes how the model communicates its answer.
+
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+
+## Part 3 — Tool execution and middleware
+
+### Execution host and invocation pipeline
+
+**Concept:** The execution host is the trusted software responsible for running a requested tool. An invocation pipeline is the sequence of processing stages around that operation, including checks before execution and handling of the outcome afterward. The model is a caller, not the execution host.
+
+**Why:** Without a consistent execution boundary, each tool would need to independently manage permissions, limits and failures. A shared invocation mechanism helps enforce common policies while allowing each tool to retain its own business logic.
+
+**How it works:**
+
+1. Resolve the requested tool to an available implementation.
+2. Establish trusted execution context and enforce applicable checks.
+3. Invoke the tool only when the required conditions are satisfied.
+4. Capture the result or failure and return it to the caller.
+
+The exact stages depend on the operation; resource-specific rules remain at the appropriate business boundary.
+
+<p align="center">
+  <img src="./images/execution-host-invocation-pipeline.svg" alt="Execution host controls pre-execution checks, native or MCP invocation, rejection and outcome handling." width="340" />
+</p>
+
+**Relay example:** Relay uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and AuthorizedFunction independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
+
+> [!IMPORTANT]
+> **Key principle:** The execution host owns the control boundary between a model request and a real operation.
+
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+### Middleware and cross-cutting concerns
+
+**Concept:** Cross-cutting concerns are responsibilities shared by many operations, such as authorization, logging, timing and error handling. Middleware is a pattern for intercepting an operation so these responsibilities can be applied before, after or instead of the underlying work.
+
+**Why:** If every tool implements the same checks independently, behavior becomes inconsistent and maintenance becomes harder. Shared interception allows common policies to evolve without rewriting each business capability.
+
+**How it works:**
+
+- **Before execution:** Check permissions, validate execution conditions, and enforce applicable limits.
+- **Forward execution:** Pass the request to the underlying tool when all required conditions are satisfied.
+- **Short-circuit execution:** Stop the request before invoking the tool if any required condition fails.
+- **After execution:** Inspect the result, classify failures, or record execution duration.
+- **Return outcome:** Return the result or failure to the caller.
+
+These are general middleware patterns; not every system implements every stage.
+
+<p align="center">
+  <img src="./images/middleware-wrapping-pattern.svg" alt="Middleware wraps tool business logic with before and after execution concerns." width="340" />
+</p>
+
+*General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
+
+**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ExecutionBudgetMiddleware counts invocation attempts per run. AuthorizedFunction remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
+
+> [!IMPORTANT]
+> **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
+
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+### Short-circuiting and execution limits
+
+**Concept:** Short-circuiting means ending an invocation before the underlying operation executes because a required condition is not satisfied. Execution limits constrain how long an agent run may continue or how many tool calls it may attempt. Together they prevent unauthorized or unbounded execution.
+
+**Why:** A model may repeatedly request tools, or permissions may change after a tool was exposed. The runtime needs independent controls that do not depend on the model voluntarily stopping.
+
+**How it works:**
+
+1. Check the remaining execution budget and applicable permissions.
+2. If a required condition fails, stop before invoking the underlying tool.
+3. If allowed, continue execution within the remaining limits.
+4. Propagate cancellation when a deadline expires.
+
+Cancellation is cooperative: it does not prove that remote work has stopped or that an external write was undone.
+
+**Relay example:** Relay Web configures a two-minute run deadline and opts into a ten-attempt tool invocation budget using UseExecutionBudget. The eleventh attempt requests cooperative run cancellation. The budget counts attempts, not tokens or seconds; other consumers can omit or replace it. Authorization denial also prevents forwarding to the underlying function.
+
+> [!IMPORTANT]
+> **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
+
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+### Tool execution context
+
+**Concept:** Tool execution context is the trusted information the host associates with an invocation. It identifies the user, agent and applicable policies, and may include cancellation, budgets and correlation identifiers. It is different from the business arguments generated by the model.
+
+**Why:** A model can generate arbitrary input values. If the application accepted a model-supplied user identity or administrator flag as authoritative, the model could accidentally or deliberately bypass access controls.
+
+**How it works:**
+
+| Model-generated arguments | Host-controlled context |
+|---|---|
+| Repository name | Authenticated user identity |
+| Issue number | Selected agent identity |
+| Requested business values | Permissions and execution limits |
+
+The runtime obtains identity from trusted application state and uses it to evaluate the requested operation. Credentials should not be supplied through model-generated arguments.
+
+<p align="center">
+  <img src="./images/tool-execution-context.svg" alt="Model-generated business arguments and trusted host-controlled execution context converge at the execution host." width="340" />
+</p>
+
+**Relay example:** Relay uses the authenticated user and selected persisted agent to resolve authorized tools. Its authorization callback rechecks access before invocation, including applicable role, assignment and tool/server status.
+
+> [!IMPORTANT]
+> **Key principle:** The model supplies business inputs; the host supplies trusted identity and authority.
+
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+### Automatic versus manual invocation
+
+**Concept:** Automatic function invocation means a framework manages the repeated exchange between model tool requests, tool execution and returned results. Manual invocation means the application explicitly processes model requests, invokes functions and submits results back to the model.
+
+**Why:** Managing the interaction loop involves more than executing a method. The application must preserve the relationship between requests and results, handle repeated calls and decide when execution ends. Framework support reduces duplicated infrastructure.
+
+**How it works:**
+
+| Approach | Responsibility |
+|---|---|
+| Automatic | The framework manages the model-function interaction loop. |
+| Manual | Application code manages the loop explicitly. |
+
+Both approaches require application-specific authorization, safe execution boundaries and resource limits. Automatic invocation is not automatic permission.
+
+<p align="center">
+  <img src="./images/automatic-invocation-responsibilities.svg" alt="MAF manages automatic invocation while Relay controls authorization, deadline and budget for native and MCP functions." width="340" />
+</p>
+
+*Relay automatic invocation: logical responsibility boundaries, not separate deployment units.*
+
+**Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its configurable middleware and authorization decorator rather than rebuilding the model invocation loop.
+
+> [!IMPORTANT]
+> **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
+
+**Source reference:** [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+## Part 4 — Native functions
+
+### Native function anatomy
+
+**Concept:** A native function is a method or delegate implemented in the host application and exposed as a tool an AI system can request. The framework adapts ordinary application code into an AI-facing function with descriptive metadata, an input contract and an invocation mechanism.
+
+**Why:** Many useful agent capabilities already exist as business services. Exposing a controlled function lets an agent reuse those services without duplicating business logic or introducing an unnecessary remote server.
+
+**How it works:**
+
+1. Define or reuse an application method that performs the business operation.
+2. Supply a meaningful tool name and description.
+3. Adapt the method into an AI function with generated metadata using Microsoft.Extensions.AI.
+4. Register the permitted function with MAF for agent execution.
+
+Creating the function does not execute it. Direct invocation tests the function independently; model-driven invocation also tests selection and argument generation.
+
+<p align="center">
+  <img src="./images/native-function-anatomy.svg" alt="Native AI function separates model-facing metadata from runtime-facing invocation and application business logic." width="340" />
+</p>
+
+*Logical function anatomy: the framework mediates model interaction; the model cannot directly invoke the application handler.*
+
+**Relay example:** ListEngineeringAgentsTool exposes an existing application query as a native capability. Relay adapts it for framework execution while keeping business logic in its owning application layer. The Lab contains the detailed C# and direct invocation examples.
+
+> [!IMPORTANT]
+> **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
+
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+## Part 5 — Model Context Protocol (MCP)
+
+### What is MCP
+
+**Concept:** The Model Context Protocol (MCP) is an open protocol defining how AI applications communicate with capability providers. It standardizes the discovery and use of tools, resources and prompts so that an application can integrate compatible servers through a common AI-facing interface.
+
+**Why:** Without a common protocol, each external integration may require its own discovery mechanism and AI-facing adapter. MCP provides a shared boundary, while provider-specific operations and access controls remain necessary behind that boundary.
+
+**How it works:**
+
+1. An AI application acts as the host and establishes communication through an MCP client.
+2. The client discovers supported capabilities from the server.
+3. The host decides which capabilities to expose or use.
+4. The client sends requests to the server, which executes or delegates the operation and returns the result.
+
+MCP is not a language model, agent runtime or authorization engine.
+
+```mermaid
+flowchart LR
+ A[AI application] --> C[MCP client]
+ C --> S[MCP server]
+ S --> E[External system]
+```
+
+**Relay example:** Relay integrates public MCP tools alongside native functions. It can discover and import compatible public capabilities without building a dedicated AI-facing adapter for each server. Authenticated GitHub and Jira integrations remain future possibilities.
+
+> [!IMPORTANT]
+> **Key principle:** MCP standardizes capability communication; it does not replace agent orchestration or application security.
+
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+
+### Host client and server
+
+**Concept:** MCP separates three roles. The host is the AI application that coordinates models and manages capability exposure. The client is the protocol component that communicates with a server. The server advertises capabilities and performs or delegates the requested operations.
+
+**Why:** Separating these responsibilities prevents the model from becoming responsible for network connections, protocol details or access policy. It also lets the host manage several server relationships while keeping a consistent application boundary.
+
+**How it works:**
+
+| Component | Responsibility |
+|---|---|
+| Host | Manage the AI application, clients and exposure policy. |
+| Client | Exchange protocol messages and invoke server capabilities. |
+| Server | Advertise capabilities and execute or delegate operations. |
+
+The model belongs to the host's reasoning workflow; it is not the MCP client.
+
+```mermaid
+flowchart LR
+ subgraph H[Relay host]
+ M[Model] <--> R[Agent runtime]
+ R <--> C[MCP client]
+ end
+ C <--> S[MCP server]
+ S <--> E[External system]
+```
+
+**Relay example:** Relay is the host, its MCP SDK client handles communication, and a connected public MCP server provides remote capabilities. Relay manages one client per endpoint per agent run and disposes clients when execution ends.
+
+> [!IMPORTANT]
+> **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
+
+**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+### Data layer and transport layer
+
+**Concept:** The MCP data layer defines the meaning and structure of protocol messages, including operations, arguments, results and errors. The transport layer defines how those messages move between client and server. JSON-RPC provides the request, response and notification message conventions used by MCP.
+
+**Why:** Separating message meaning from delivery lets compatible operations work across different supported transports. A tool invocation can have the same logical purpose whether messages travel through a local process or HTTP.
+
+**How it works:**
+
+1. The client constructs a protocol request, such as a tool discovery or invocation request.
+2. The transport delivers that message to the server.
+3. The server processes the operation and returns a response or error.
+4. The client correlates the response with the original request.
+
+A notification does not expect a JSON-RPC response. A request identifier correlates messages; it does not guarantee safe retries or prevent duplicate business effects.
+
+**Relay example:** Relay uses the MCP SDK for message handling and Streamable HTTP communication rather than implementing JSON-RPC or transport mechanics itself.
+
+> [!IMPORTANT]
+> **Key principle:** The data layer defines what is communicated; the transport defines how it is delivered.
+
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+
+### MCP primitives
+
+**Concept:** MCP primitives are the fundamental kinds of capabilities a server can expose. Tools represent executable operations, resources represent addressable information, and prompts represent reusable message templates. They serve different purposes within an AI application's workflow.
+
+**Why:** Not every piece of external information needs to be represented as an executable operation. Separating these primitives helps an application choose whether it needs an action, context data or a reusable interaction pattern.
+
+**How it works:**
+
+| Primitive | Purpose | Illustrative example |
+|---|---|---|
+| Tools | Execute a capability with inputs | Read an issue |
+| Resources | Retrieve addressable context | Architecture guidelines |
+| Prompts | Prepare reusable messages | Architecture review template |
+
+Tools are often model-driven, resources application-driven and prompts user-driven, but these are typical patterns rather than mandatory restrictions. A prompt template does not itself run a model.
+
+**Relay example:** Relay currently discovers and executes MCP tools only. Resource retrieval and prompt integration are not implemented in the current catalog or runtime.
+
+> [!IMPORTANT]
+> **Key principle:** Tools perform operations, resources supply context, and prompts prepare interactions.
+
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+
+### Lifecycle and capability negotiation
+
+**Concept:** The MCP lifecycle describes how a client and server establish compatible communication, use supported capabilities and release resources. Capability negotiation identifies the protocol version and features supported by the participants in initialization-based revisions.
+
+**Why:** Clients and servers may support different features or protocol revisions. Establishing compatibility avoids assuming that every server supports every operation or that a capability is currently available.
+
+**How it works:**
+
+1. Establish communication with the server.
+2. Negotiate protocol compatibility and supported features where required by the revision.
+3. Discover available capabilities.
+4. Invoke supported operations when authorized.
+5. Release communication resources when no longer needed.
+
+Consult the versioned specification for exact messages and lifecycle behavior; do not assume all revisions use identical initialization or session semantics.
+
+```mermaid
+flowchart LR
+ C[Connect] --> N[Negotiate]
+ N --> D[Discover]
+ D --> I[Invoke]
+ I --> X[Release]
+```
+
+**Relay example:** Relay delegates protocol lifecycle handling to the MCP SDK. Discovery uses a temporary client, while runtime clients are scoped to the agent run. A supported capability still requires availability and application permission.
+
+> [!IMPORTANT]
+> **Key principle:** Protocol compatibility, capability availability, permission and approval are separate concerns.
+
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs) · [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs)
+
+### MCP discovery and authorization
+
+**Concept:** MCP discovery retrieves the capabilities advertised by a server, including tool names, descriptions and input schemas. Authorization is the independent application decision about whether a particular user and agent may access a capability. A discovered definition is metadata, not a grant of authority.
+
+**Why:** A server may advertise operations that are irrelevant, sensitive or destructive. Automatically exposing everything to a model would give it unnecessary capabilities and weaken the application's control boundary.
+
+**How it works:**
+
+1. Connect to a server and retrieve its available tool definitions.
+2. Select and register the capabilities needed by the application.
+3. Enable approved tools and configure agent and user access.
+4. Expose only permitted definitions to the model.
+5. Recheck authorization when a model requests execution.
+
+Server-side access controls remain necessary; application filtering does not replace them.
+
+```mermaid
+flowchart TD
+ A[Discover server tools] --> B[Import selected tools]
+ B --> C[Enable and assign access]
+ C --> D[Expose allowed tools]
+ D --> E[Recheck before execution]
+```
+
+**Relay example:** Relay lets owners discover and import selected public MCP tools. Imports start disabled. Runtime exposure depends on agent assignment, user role, tool status and server status, with authorization checked again before invocation. Automatic schema synchronization is not implemented.
+
+> [!IMPORTANT]
+> **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
+
+**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+
+### End-to-end MCP execution
+
+**Concept:** End-to-end MCP execution connects two different interactions: the model requesting an AI tool and the MCP client requesting a remote server operation. The host translates between these boundaries and returns the remote outcome to the model.
+
+**Why:** The model should not directly manage remote connections or decide whether it has permission. The host needs to control the operation while preserving the actual result or failure as evidence for the model.
+
+**How it works:**
+
+1. The runtime exposes authorized tool definitions to the model.
+2. The model requests a tool with arguments.
+3. The host checks policy and execution limits.
+4. The MCP client sends the invocation to the server.
+5. The server executes or delegates the operation and returns a result or error.
+6. The host returns the outcome to the model, which may request more tools or generate an answer.
+
+```mermaid
+sequenceDiagram
+ participant M as Model
+ participant H as Relay runtime
+ participant C as MCP client
+ participant S as MCP server
+ M->>H: Tool request with arguments
+ H->>H: Check permission and limits
+ H->>C: Invoke permitted tool
+ C->>S: tools/call
+ S-->>C: Result or error
+ C-->>H: Tool outcome
+ H-->>M: Return result
+```
+
+**Relay example:** Relay resolves permitted MCP definitions using live discovery and exposes them through MAF. Its runtime checks access before invoking the remote function. The sequence illustrates the successful integration path, not a recorded live execution.
+
+> [!IMPORTANT]
+> **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
+
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRuntime.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+
+### MCP transports
+
+**Concept:** An MCP transport is the communication mechanism that carries protocol messages between a client and server. It determines how messages are sent and received, not the business meaning of a tool or the permissions needed to execute it.
+
+**Why:** Local processes and remote services have different deployment, reliability and security requirements. Choosing the appropriate transport affects connection management, failure handling and the controls needed around communication.
+
+**How it works:**
+
+| Transport | How it communicates | Typical use |
+|---|---|---|
+| stdio | Standard input and output of a process | Local tool server |
+| Streamable HTTP | HTTP requests with optional streaming | Local or remote HTTP service |
+| Legacy HTTP+SSE | Older HTTP and event-stream mechanism | Compatibility with older implementations |
+
+Local processes need process isolation and lifecycle management. HTTP services need network and application security. Consult the supported protocol revision and SDK.
+
+**Relay example:** Relay supports anonymous Streamable HTTP over public HTTPS with outbound network restrictions. STDIO, private networks and authenticated MCP remain outside the current scope.
+
+> [!IMPORTANT]
+> **Key principle:** Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
+
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientFactory.cs)
+
+### Native functions MCP and REST
+
+**Concept:** Native functions, MCP and REST represent different integration boundaries. A native function exposes host application code as an AI capability. MCP defines a standard AI-facing protocol for discovering and using external capabilities. REST is a general-purpose HTTP API approach that can be used by applications with or without agents.
 
 **Why:** Choosing the wrong boundary introduces unnecessary complexity. A local calculation does not need a remote server, while a reusable external integration may benefit from standardized discovery. A direct API can be appropriate when precise provider-specific behavior is required.
 
