@@ -10,4 +10,11 @@ public interface IMcpToolDiscovery
     Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
         Uri endpoint,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Discovers tools using a trusted authenticated connection and execution-scoped provider.</summary>
+    Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
+        McpConnectionDefinition connection,
+        IMcpCredentialProvider credentialProvider,
+        CancellationToken cancellationToken = default) =>
+        throw new NotSupportedException("Authenticated MCP discovery is not supported by this implementation.");
 }
