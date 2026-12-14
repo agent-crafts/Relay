@@ -33,7 +33,7 @@ public static class DependencyInjection
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
             .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
             .AddScoped<AuthorizedToolProvider>()
-            .AddScoped<IMcpCredentialProvider, ConfiguredMcpCredentialProvider>()
+            .AddScoped<IMcpCredentialProvider, StoredMcpCredentialProvider>()
             .AddScoped<NativeToolDefinitions>()
             .AddScoped<DiscoverNativeToolsHandler>()
             .AddScoped<RegisterNativeToolsHandler>()
