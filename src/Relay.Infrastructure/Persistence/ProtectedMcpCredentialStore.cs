@@ -32,10 +32,10 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
         var record = await credentials.GetByServerIdAsync(serverId, cancellationToken);
         if (record is null)
         {
-            record = McpCredential.Create(serverId, endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
+            record = McpCredential.Create(serverId, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
             credentials.Add(record);
         }
-        else record.Rotate(endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
+        else record.Rotate(Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
     }
 
     public async Task RevokeAsync(Guid serverId, CancellationToken cancellationToken)
@@ -47,11 +47,13 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
 
     public async Task<string> ResolveAsync(Guid serverId, Uri endpoint, CancellationToken cancellationToken)
     {
+        var server = await servers.GetByIdAsync(serverId, cancellationToken);
+        if (server is null || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
+            throw new UnauthorizedAccessException("Credential destination is not authorized.");
         var record = await credentials.FindByServerIdAsync(serverId, cancellationToken);
-        if (record is null || record.Revoked || record.ExpiresAtUtc <= DateTimeOffset.UtcNow ||
-            record.Endpoint != endpoint.AbsoluteUri)
+        if (record is null || record.Revoked || record.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized.");
-        try { return Protector(serverId, record.Endpoint).Unprotect(record.ProtectedToken); }
+        try { return Protector(serverId, endpoint.AbsoluteUri).Unprotect(record.ProtectedToken); }
         catch (System.Security.Cryptography.CryptographicException)
         { throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized."); }
     }
