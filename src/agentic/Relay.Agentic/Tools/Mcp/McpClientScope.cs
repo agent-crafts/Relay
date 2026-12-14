@@ -24,7 +24,7 @@ internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredent
         ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var key = (connection.Endpoint.AbsoluteUri, connection.CredentialReference);
+        var key = connection.CacheKey;
         if (_clients.TryGetValue(key, out var existing))
             return existing;
 
