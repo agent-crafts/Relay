@@ -7,6 +7,7 @@ using Relay.Domain.Repositories;
 using Relay.Domain.Services;
 using Relay.Infrastructure;
 using Relay.Infrastructure.Persistence;
+using Relay.IntegrationTests.Repositories;
 
 namespace Relay.IntegrationTests.Tools.Mcp;
 

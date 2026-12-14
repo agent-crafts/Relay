@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 5851)
-Total output lines: 284
-
 # Agentic Mastery Progress
 
 Last reviewed: 2026-12-09 | Baseline v0.2
@@ -119,7 +116,53 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
 | 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
 | 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | B | U | Stored MCP credential lookups now use a fresh projected query; PostgreSQL regression covers rotation and removal during a run. CI pending. |
-| 3.13 | Tool Observability | Traces, late…851 tokens truncated… U | — |
+| 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | Proposed per-run OpenTelemetry inspector; deferred by owner |
+| 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
+
+**Relay deliverable:** Unified authorized native and MCP execution with consistent result processing and failures.
+
+**Mastery gate:** Integrate an external tool independently, enforce permissions and recover from realistic failures.
+
+### 04. Multi-Agent Engineering
+
+**Outcome:** Collaborative Agent Teams
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 4.1 | Multi-Agent Fundamentals | Single vs. multi-agent, specialization, coordination trade-offs | S | U | U | Day 1 agent fundamentals |
+| 4.2 | Agent Roles & Capabilities | Responsibilities, capability contracts, discovery | U | S | U | #18 team discovery |
+| 4.3 | Planning Engineering | Goal decomposition, task graphs, dependencies, validation | S | U | U | Day 1 planning theory |
+| 4.4 | Dynamic Planning | Replanning, reflection, feedback-driven execution | U | U | U | — |
+| 4.5 | Delegation | Assignment, capability matching, contracts | U | U | U | — |
+| 4.6 | Agent Handoffs | Context and responsibility transfer, validation | U | U | U | — |
+| 4.7 | Orchestration Patterns | Sequential, concurrent, hierarchical, group chat, graph-based | U | U | U | — |
+| 4.8 | Agent Communication | Message contracts, shared state, blackboard patterns | U | U | U | — |
+| 4.9 | A2A Protocol | Agent Cards, discovery, tasks, messages, artifacts, streaming | U | U | U | — |
+| 4.10 | Distributed Agent Execution | Concurrency, coordination, backpressure, failures | U | U | U | — |
+| 4.11 | Conflict Resolution | Consensus, independent review, arbitration, escalation | U | U | U | — |
+| 4.12 | Multi-Agent Security | Identity, trust boundaries, delegated permissions | U | U | U | — |
+| 4.13 | Multi-Agent Evaluation | Task success, coordination quality, communication overhead | U | U | U | — |
+
+**Relay deliverable:** Collaborative Architect, Developer, Reviewer and Project Manager workflows.
+
+**Mastery gate:** Execute validated delegation and controlled handoffs with recovery from agent failures.
+
+### 05. Durable Agent Execution
+
+**Outcome:** Resilient, Recoverable Agent Runtime
+
+| ID | Module | Learning topics | K | E | M | Evidence |
+|---|---|---|:---:|:---:|:---:|---|
+| 5.1 | Execution Persistence | Run persistence, history, durable state | U | U | U | — |
+| 5.2 | Session Persistence | Identity, continuity, restoration | U | U | U | — |
+| 5.3 | Checkpointing | Boundaries, snapshots, serialization | U | U | U | — |
+| 5.4 | Recovery & Resumption | Crash recovery, interrupted execution, resume strategies | S | U | U | Day 2 recovery theory |
+| 5.5 | Idempotency | Keys, duplicate detection, side-effect protection | S | U | U | Day 2 idempotency theory |
+| 5.6 | Retry Strategies | Transient failures, exponential backoff, policies | U | U | U | — |
+| 5.7 | Long-Running Agents | Background execution, asynchronous tasks, scheduling | U | U | U | — |
+| 5.8 | Durable Workflows | State machines, durable orchestration, graphs | U | U | U | — |
+| 5.9 | Human Approval Persistence | Suspend, approve, reject, resume | U | U | U | — |
+| 5.10 | Distributed Reliability | Message delivery, concurrency control, distributed locking | U | U | U | — |
 | 5.11 | Compensation | Sagas, compensating actions, partial failure recovery | U | U | U | — |
 | 5.12 | Execution Versioning | Agent and workflow versions, state compatibility | U | U | U | — |
 | 5.13 | Durable Execution Testing | Crash simulation, replay, recovery verification | U | U | U | — |
