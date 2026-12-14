@@ -19,7 +19,7 @@ internal sealed class StoredMcpCredentialProvider(
         if (!Guid.TryParse(connection.CredentialReference, out var serverId))
             throw new UnauthorizedAccessException("Invalid MCP credential reference.");
 
-        var server = await servers.SingleOrDefaultAsync(candidate => candidate.Id == serverId, cancellationToken);
+        var server = await servers.GetCredentialAsync(serverId, cancellationToken);
         var endpoint = connection.Endpoint.AbsoluteUri;
 
         if (server is null ||

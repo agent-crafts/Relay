@@ -113,6 +113,9 @@ public sealed class McpAuthenticationCommandTests
             return Task.FromResult(id == server.Id ? server.Endpoint : null);
         }
 
+        public Task<McpServerCredential?> GetCredentialAsync(Guid id, CancellationToken token) =>
+            throw new NotSupportedException();
+
         public Task<McpServer?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
             Assert.True(InTransaction);
