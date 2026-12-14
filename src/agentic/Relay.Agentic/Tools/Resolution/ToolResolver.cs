@@ -130,7 +130,7 @@ internal static class ToolResolver
         CancellationToken cancellationToken)
     {
         var client = await scope.GetOrCreateAsync(connection, cancellationToken);
-        var key = (connection.Endpoint.AbsoluteUri, connection.CredentialReference);
+        var key = connection.CacheKey;
 
         if (!discovered.TryGetValue(key, out var remoteTools))
         {
