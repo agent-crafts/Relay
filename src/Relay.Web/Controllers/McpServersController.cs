@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Tools.Mcp.Commands;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Web.Authentication;
+using Relay.Domain.Enums;
 
 namespace Relay.Web.Controllers;
 
@@ -16,6 +17,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     RemoveMcpServerToolHandler removeMcpServerTool,
     ImportMcpServerHandler importMcpServer,
     SetMcpServerStatusHandler setMcpServerStatus,
+    ConfigureMcpAuthenticationHandler configureAuthentication,
     ILogger<McpServersController> logger) : Controller
 {
     [HttpGet]
@@ -131,6 +133,26 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         if (!string.Equals(server.Name, confirmationName, StringComparison.Ordinal)) return BadRequest();
         return await setMcpServerStatus.HandleAsync(id, enabled, token)
             ? RedirectToAction(nameof(Profile), new { id }) : BadRequest();
+    }
+
+    [HttpPost("{id:guid}/authentication"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> Authentication(Guid id, McpAuthenticationType authenticationType,
+        string? bearerToken, DateTimeOffset? expiresAtUtc, bool removeCredential, CancellationToken token)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        try
+        {
+            var saved = await configureAuthentication.HandleAsync(id, authenticationType, bearerToken, expiresAtUtc, removeCredential, token);
+            TempData["McpToolsNoticeError"] = !saved;
+            TempData["McpToolsNotice"] = saved ? "Authentication updated." : "Invalid authentication settings.";
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            logger.LogWarning("MCP authentication update failed: {ErrorType}", ex.GetType().Name);
+            TempData["McpToolsNoticeError"] = true;
+            TempData["McpToolsNotice"] = "Unable to update authentication.";
+        }
+        return RedirectToAction(nameof(Profile), new { id, tab = "configuration" });
     }
 
     [HttpPost("{id:guid}/test"), ValidateAntiForgeryToken]
