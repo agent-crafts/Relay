@@ -4,7 +4,8 @@ namespace Relay.Agentic.Tools.Execution;
 
 internal sealed class AuthorizedFunction(
     AIFunction inner,
-    Func<CancellationToken, Task<bool>> authorize)
+    Func<CancellationToken, Task<bool>> authorize,
+    Func<IReadOnlyDictionary<string, object?>, bool>? authorizeArguments = null)
     : DelegatingAIFunction(inner)
 {
     protected override async ValueTask<object?> InvokeCoreAsync(
@@ -13,7 +14,8 @@ internal sealed class AuthorizedFunction(
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (!await authorize(cancellationToken))
+        if (!await authorize(cancellationToken) ||
+            (authorizeArguments is not null && !authorizeArguments(arguments.ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal))))
             throw new UnauthorizedAccessException("Tool access denied.");
 
         cancellationToken.ThrowIfCancellationRequested();
