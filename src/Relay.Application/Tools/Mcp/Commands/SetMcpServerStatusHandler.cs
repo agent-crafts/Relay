@@ -1,22 +1,25 @@
+using Mediator;
 using Relay.Domain.Extensions;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Commands;
 
-public sealed class SetMcpServerStatusHandler(IMcpServerRepository servers, IUnitOfWork unitOfWork)
+public sealed class SetMcpServerStatusHandler(
+    IMcpServerRepository servers,
+    IUnitOfWork unitOfWork) : ICommandHandler<SetMcpServerStatusCommand, bool>
 {
-    public Task<bool> HandleAsync(Guid id, bool enabled, CancellationToken token) =>
-        unitOfWork.ExecuteAsync(async ct =>
+    public async ValueTask<bool> Handle(SetMcpServerStatusCommand command, CancellationToken cancellationToken) =>
+        await unitOfWork.ExecuteAsync(async ct =>
         {
-            var server = await servers.GetByIdAsync(id, ct);
+            var server = await servers.GetByIdAsync(command.ServerId, ct);
             if (server is null)
                 return false;
 
-            if (enabled)
+            if (command.Enabled)
                 server.Enable();
             else
                 server.Disable();
 
             return true;
-        }, true, _ => false, token);
+        }, true, _ => false, cancellationToken);
 }

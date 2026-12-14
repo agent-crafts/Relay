@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-14: Started the Mediator pilot in Relay Studio with MCP server status changes and filtered catalog reads. Commands retain the existing unit of work.
+
 - 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for credential updates and compatibility with existing registration tickets.
 
 - 2026-12-09: MCP architecture and transport checkpoints 4/5 and 6/6; started production domain model. No practical mastery or live execution verified.

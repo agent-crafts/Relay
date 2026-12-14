@@ -1,10 +1,14 @@
+using Mediator;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Queries;
 
-public sealed class ListMcpServersByStatusHandler(IMcpServerRepository servers)
+public sealed class ListMcpServersByStatusHandler(
+    IMcpServerRepository servers) : IQueryHandler<ListMcpServersByStatusQuery, IReadOnlyList<McpServer>>
 {
-    public Task<IReadOnlyList<McpServer>> HandleAsync(bool? enabled, CancellationToken token) =>
-        servers.ListByStatusAsync(enabled, token);
+    public async ValueTask<IReadOnlyList<McpServer>> Handle(
+        ListMcpServersByStatusQuery query,
+        CancellationToken cancellationToken) =>
+        await servers.ListByStatusAsync(query.Enabled, cancellationToken);
 }

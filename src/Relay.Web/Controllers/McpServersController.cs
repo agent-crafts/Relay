@@ -1,3 +1,4 @@
+using Mediator;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Relay.Application.Tools.Mcp.Commands;
@@ -11,7 +12,7 @@ namespace Relay.Web.Controllers;
 [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
 [Route("studio/mcp-servers")]
 public sealed class McpServersController(
-    ListMcpServersByStatusHandler listMcpServersByStatus,
+    ISender sender,
     GetMcpServerHandler getMcpServer,
     ListMcpServerToolsHandler listMcpServerTools,
     DiscoverMcpToolsHandler discoverMcpTools,
@@ -19,7 +20,6 @@ public sealed class McpServersController(
     AddMcpServerToolsHandler addMcpServerTools,
     RemoveMcpServerToolHandler removeMcpServerTool,
     ImportMcpServerHandler importMcpServer,
-    SetMcpServerStatusHandler setMcpServerStatus,
     SaveMcpBearerTokenHandler saveMcpBearerToken,
     RemoveMcpCredentialHandler removeMcpCredential,
     ConfigureMcpAnonymousHandler configureMcpAnonymous,
@@ -37,7 +37,7 @@ public sealed class McpServersController(
 
         ViewData["EnabledFilter"] = enabled;
 
-        return View(await listMcpServersByStatus.HandleAsync(enabled, token));
+        return View(await sender.Send(new ListMcpServersByStatusQuery(enabled), token));
     }
 
     [HttpGet("connect")]
@@ -213,7 +213,7 @@ public sealed class McpServersController(
         if (!string.Equals(server.Name, confirmationName, StringComparison.Ordinal))
             return BadRequest();
 
-        var updated = await setMcpServerStatus.HandleAsync(id, enabled, token);
+        var updated = await sender.Send(new SetMcpServerStatusCommand(id, enabled), token);
 
         return updated ? RedirectToAction(nameof(Profile), new { id }) : BadRequest();
     }
