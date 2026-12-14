@@ -15,6 +15,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     GetMcpServerHandler getMcpServer,
     ListMcpServerToolsHandler listMcpServerTools,
     DiscoverMcpToolsHandler discoverMcpTools,
+    DiscoverMcpServerToolsHandler discoverMcpServerTools,
     AddMcpServerToolsHandler addMcpServerTools,
     RemoveMcpServerToolHandler removeMcpServerTool,
     ImportMcpServerHandler importMcpServer,
@@ -107,7 +108,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         ViewData["RemoteTools"] = catalog.Select(row => row.RemoteTool).ToArray();
         ViewData["ToolDetails"] = catalog.Select(row => row.Detail).ToArray();
         ViewData["ShowDiscovery"] = true;
-        try { ViewData["DiscoveredTools"] = await discoverMcpTools.HandleAsync(server, token); }
+        try { ViewData["DiscoveredTools"] = await discoverMcpServerTools.HandleAsync(server, token); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP tool discovery failed: {ErrorType}", ex.GetType().Name);
@@ -196,7 +197,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         if (server is null) return NotFound();
         try
         {
-            var discovered = await discoverMcpTools.HandleAsync(server, token);
+            var discovered = await discoverMcpServerTools.HandleAsync(server, token);
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
             TempData["McpNoticeSuccess"] = true;
         }

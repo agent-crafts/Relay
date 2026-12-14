@@ -6,7 +6,7 @@ using Relay.Domain.Repositories;
 namespace Relay.Application.Tools.Mcp.Commands;
 
 public sealed class AddMcpServerToolsHandler(
-    DiscoverMcpToolsHandler discovery,
+    DiscoverMcpServerToolsHandler discovery,
     IMcpServerRepository servers,
     IMcpToolRepository remoteTools,
     IToolRepository tools,

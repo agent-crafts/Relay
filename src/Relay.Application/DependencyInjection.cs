@@ -43,6 +43,7 @@ public static class DependencyInjection
             .AddScoped<ListMcpServerToolsHandler>()
             .AddScoped<ListMcpServerToolDetailsHandler>()
             .AddScoped<DiscoverMcpToolsHandler>()
+            .AddScoped<DiscoverMcpServerToolsHandler>()
             .AddScoped<AddMcpServerToolsHandler>()
             .AddScoped<RemoveMcpServerToolHandler>()
             .AddScoped<ImportMcpServerHandler>()
