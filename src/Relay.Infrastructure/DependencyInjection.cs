@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.DataProtection;
-using Relay.Application.Tools.Mcp;
+using Relay.Application.Security;
+using Relay.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +15,7 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDataProtection();
-        services.AddScoped<IMcpCredentialStore, ProtectedMcpCredentialStore>();
+        services.AddScoped<ISecretProtector, DataProtectionSecretProtector>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         services.AddScoped<IUserRepository, UserRepository>();
