@@ -3,7 +3,7 @@ using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 
-namespace Relay.Application.Tools.Mcp.Commands;
+namespace Relay.Application.Tools.Mcp.Helpers;
 
 internal static class McpToolImport
 {

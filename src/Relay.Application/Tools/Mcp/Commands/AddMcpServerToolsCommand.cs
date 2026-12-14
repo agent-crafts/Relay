@@ -1,3 +1,4 @@
+using Relay.Application.Tools.Mcp.Helpers;
 using Mediator;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;

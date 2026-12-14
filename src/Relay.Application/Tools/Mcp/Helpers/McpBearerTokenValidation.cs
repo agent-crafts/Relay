@@ -1,4 +1,4 @@
-namespace Relay.Application.Tools.Mcp;
+namespace Relay.Application.Tools.Mcp.Helpers;
 
 internal static class McpBearerTokenValidation
 {
