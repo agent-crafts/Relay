@@ -33,23 +33,17 @@ internal sealed class ProtectedMcpCredentialStore(RelayDbContext db, IDataProtec
         var record = await db.Set<McpCredentialRecord>().SingleOrDefaultAsync(x => x.ServerId == serverId, cancellationToken);
         if (record is null)
         {
-            record = new McpCredentialRecord { ServerId = serverId };
+            record = McpCredentialRecord.Create(serverId);
             db.Add(record);
         }
-        record.Endpoint = endpoint.AbsoluteUri;
-        record.ProtectedToken = Protector(serverId, record.Endpoint).Protect(bearerToken);
-        record.ExpiresAtUtc = expiresAtUtc.ToUniversalTime();
-        record.Revoked = false;
-        await db.SaveChangesAsync(cancellationToken);
+        record.Rotate(endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
     }
 
     public async Task RevokeAsync(Guid serverId, CancellationToken cancellationToken)
     {
         var record = await db.Set<McpCredentialRecord>().SingleOrDefaultAsync(x => x.ServerId == serverId, cancellationToken);
         if (record is null) return;
-        record.Revoked = true;
-        record.ProtectedToken = "";
-        await db.SaveChangesAsync(cancellationToken);
+        record.Revoke();
     }
 
     public async Task<string> ResolveAsync(Guid serverId, Uri endpoint, CancellationToken cancellationToken)
