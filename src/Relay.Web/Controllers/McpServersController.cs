@@ -18,6 +18,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     ImportMcpServerHandler importMcpServer,
     SetMcpServerStatusHandler setMcpServerStatus,
     ConfigureMcpAuthenticationHandler configureAuthentication,
+    RegisterMcpServerHandler registerMcpServer,
     ILogger<McpServersController> logger) : Controller
 {
     [HttpGet]
@@ -30,6 +31,26 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
 
     [HttpGet("connect")]
     public IActionResult Connect() => RedirectToAction(nameof(Index));
+
+    [HttpPost("register"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(string name, string endpoint, McpAuthenticationType authenticationType,
+        string? bearerToken, DateTimeOffset? expiresAtUtc, CancellationToken token)
+    {
+        ViewData["Name"] = name;
+        ViewData["Endpoint"] = endpoint;
+        ViewData["AuthenticationType"] = authenticationType;
+        try
+        {
+            if (ModelState.IsValid && await registerMcpServer.HandleAsync(name, endpoint, authenticationType, bearerToken, expiresAtUtc, token) is Guid id)
+                return Ok(new { redirect = Url.Action(nameof(Profile), new { id, tab = "tools" }) });
+        }
+        catch (Exception ex) when (!token.IsCancellationRequested)
+        {
+            logger.LogWarning("MCP registration failed: {ErrorType}", ex.GetType().Name);
+        }
+        ViewData["Error"] = "Unable to register server. Check the endpoint, authentication settings and duplicate servers.";
+        return PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml");
+    }
 
     [HttpPost("discover"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false)
