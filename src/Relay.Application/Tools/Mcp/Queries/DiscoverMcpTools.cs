@@ -16,11 +16,9 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery, IMcpCre
         var uri = new Uri(endpoint, UriKind.Absolute);
         if (authenticationType == McpAuthenticationType.None && string.IsNullOrEmpty(bearerToken) && expiresAtUtc is null)
             return discovery.DiscoverAsync(uri, token);
-        if (authenticationType != McpAuthenticationType.BearerToken || string.IsNullOrWhiteSpace(bearerToken) ||
-            bearerToken.Length > 8192 || bearerToken.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '.' or '_' or '~' or '+' or '/' or '=')) ||
-            expiresAtUtc <= DateTimeOffset.UtcNow)
+        if (authenticationType != McpAuthenticationType.BearerToken || !McpBearerTokenValidation.IsValid(bearerToken, expiresAtUtc))
             throw new ArgumentException("Invalid authentication settings.");
-        return discovery.DiscoverAuthenticatedAsync(new McpConnectionDefinition(uri, "registration"), new RegistrationCredential(bearerToken), token);
+        return discovery.DiscoverAuthenticatedAsync(new McpConnectionDefinition(uri, "registration"), new RegistrationCredential(bearerToken!), token);
     }
 
     public Task<IReadOnlyList<McpToolDescriptor>> HandleAsync(McpServer server, CancellationToken token)
