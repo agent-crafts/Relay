@@ -12,8 +12,8 @@ internal sealed class ProtectedMcpCredentialStore(RelayDbContext db, IDataProtec
 
     public async Task<McpCredentialMetadata?> GetMetadataAsync(Guid serverId, CancellationToken cancellationToken)
     {
-        return await db.Set<McpCredentialRecord>().AsNoTracking().Where(x => x.ServerId == serverId)
-            .Select(x => new McpCredentialMetadata(x.ServerId, x.ExpiresAtUtc, x.Revoked))
+        return await db.Set<McpCredential>().AsNoTracking().Where(x => x.McpServerId == serverId)
+            .Select(x => new McpCredentialMetadata(x.McpServerId, x.ExpiresAtUtc, x.Revoked))
             .SingleOrDefaultAsync(cancellationToken);
     }
 
@@ -30,25 +30,25 @@ internal sealed class ProtectedMcpCredentialStore(RelayDbContext db, IDataProtec
         if (server is null || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
             throw new UnauthorizedAccessException("Credential destination is not authorized.");
 
-        var record = await db.Set<McpCredentialRecord>().SingleOrDefaultAsync(x => x.ServerId == serverId, cancellationToken);
+        var record = await db.Set<McpCredential>().SingleOrDefaultAsync(x => x.McpServerId == serverId, cancellationToken);
         if (record is null)
         {
-            record = McpCredentialRecord.Create(serverId);
+            record = McpCredential.Create(serverId, endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
             db.Add(record);
         }
-        record.Rotate(endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
+        else record.Rotate(endpoint.AbsoluteUri, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
     }
 
     public async Task RevokeAsync(Guid serverId, CancellationToken cancellationToken)
     {
-        var record = await db.Set<McpCredentialRecord>().SingleOrDefaultAsync(x => x.ServerId == serverId, cancellationToken);
+        var record = await db.Set<McpCredential>().SingleOrDefaultAsync(x => x.McpServerId == serverId, cancellationToken);
         if (record is null) return;
         record.Revoke();
     }
 
     public async Task<string> ResolveAsync(Guid serverId, Uri endpoint, CancellationToken cancellationToken)
     {
-        var record = await db.Set<McpCredentialRecord>().AsNoTracking().SingleOrDefaultAsync(x => x.ServerId == serverId, cancellationToken);
+        var record = await db.Set<McpCredential>().AsNoTracking().SingleOrDefaultAsync(x => x.McpServerId == serverId, cancellationToken);
         if (record is null || record.Revoked || record.ExpiresAtUtc <= DateTimeOffset.UtcNow ||
             record.Endpoint != endpoint.AbsoluteUri)
             throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized.");
