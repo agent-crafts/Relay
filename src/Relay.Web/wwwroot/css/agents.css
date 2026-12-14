@@ -783,5 +783,8 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
     font-family: inherit;
 }
 
-/* Credential form: avoid additional form inset in the authentication dialog. */
-#mcp-save-credential-dialog .studio-form { padding: 0; }
+/* Keep credential dialogs aligned with the shared compact modal layout. */
+#mcp-save-credential-dialog .studio-form { display: grid; gap: var(--modal-gap, 8px); }
+#mcp-save-credential-dialog .studio-dialog-heading h2 { font-size: 18px; }
+#mcp-save-credential-dialog .studio-form > p { margin: 0; }
+#mcp-save-credential-dialog .studio-footer { margin-block-start: 8px; padding-block-start: 12px; }
