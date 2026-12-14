@@ -6,7 +6,7 @@ using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Queries;
 
-public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
+public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery, IMcpCredentialProvider? credentialProvider = null)
 {
     public Task<IReadOnlyList<McpToolDescriptor>> HandleAsync(string endpoint, CancellationToken token) =>
         discovery.DiscoverAsync(new Uri(endpoint, UriKind.Absolute), token);
@@ -21,6 +21,19 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
             expiresAtUtc <= DateTimeOffset.UtcNow)
             throw new ArgumentException("Invalid authentication settings.");
         return discovery.DiscoverAuthenticatedAsync(new McpConnectionDefinition(uri, "registration"), new RegistrationCredential(bearerToken), token);
+    }
+
+    public Task<IReadOnlyList<McpToolDescriptor>> HandleAsync(McpServer server, CancellationToken token)
+    {
+        var endpoint = new Uri(server.Endpoint, UriKind.Absolute);
+        return server.AuthenticationType switch
+        {
+            McpAuthenticationType.None => discovery.DiscoverAsync(endpoint, token),
+            McpAuthenticationType.BearerToken when credentialProvider is not null &&
+                server.ProtectedToken is not null && !(server.ExpiresAtUtc <= DateTimeOffset.UtcNow) =>
+                discovery.DiscoverAuthenticatedAsync(new McpConnectionDefinition(endpoint, server.Id.ToString("D")), credentialProvider, token),
+            _ => throw new UnauthorizedAccessException("MCP credential is unavailable or expired.")
+        };
     }
 
     private sealed class RegistrationCredential(string token) : IMcpCredentialProvider
