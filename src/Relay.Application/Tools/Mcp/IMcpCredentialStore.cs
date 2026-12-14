@@ -3,7 +3,7 @@ namespace Relay.Application.Tools.Mcp;
 /// <summary>Metadata safe to display to authorized administrators.</summary>
 public sealed record McpCredentialMetadata(Guid ServerId, DateTimeOffset ExpiresAtUtc, bool Revoked);
 
-/// <summary>Persistence boundary for server-bound credentials. Implementations must protect secrets at rest.</summary>
+/// <summary>Persistence boundary for server-bound credentials. Implementations must protect secrets at rest. Mutations are staged until the application commits its unit of work.</summary>
 public interface IMcpCredentialStore
 {
     Task<McpCredentialMetadata?> GetMetadataAsync(Guid serverId, CancellationToken cancellationToken);
