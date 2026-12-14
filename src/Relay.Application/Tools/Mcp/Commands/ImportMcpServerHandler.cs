@@ -1,3 +1,4 @@
+using Mediator;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
@@ -13,22 +14,18 @@ public sealed class ImportMcpServerHandler(
     IMcpToolRepository remoteTools,
     IToolRepository tools,
     IUnitOfWork unitOfWork,
-    ISecretProtector? protector = null)
+    ISecretProtector? protector = null) : ICommandHandler<ImportMcpServerCommand, bool>
 {
-    public async Task<bool> HandleAsync(
-        string name,
-        string endpoint,
-        string[] selected,
-        CancellationToken token,
-        McpAuthenticationType authenticationType = McpAuthenticationType.None,
-        string? bearerToken = null,
-        DateTimeOffset? expiresAtUtc = null)
+    public async ValueTask<bool> Handle(ImportMcpServerCommand command, CancellationToken token)
     {
+        var (name, endpoint, selected, authenticationType, bearerToken, expiresAtUtc) = command;
+
         if (!McpToolImport.IsValidSelection(selected))
             return false;
 
         var server = McpServer.Create(name, new Uri(endpoint, UriKind.Absolute).AbsoluteUri);
-        var discovered = await discovery.HandleAsync(server.Endpoint, authenticationType, bearerToken, expiresAtUtc, token);
+        var discovered = await discovery.Handle(
+            new DiscoverMcpToolsQuery(server.Endpoint, authenticationType, bearerToken, expiresAtUtc), token);
 
         if (authenticationType == McpAuthenticationType.BearerToken)
         {

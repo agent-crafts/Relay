@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 using Relay.IntegrationTests.Repositories;
@@ -15,8 +16,10 @@ namespace Relay.IntegrationTests.Web;
 
 public sealed class McpServerMediatorTests
 {
+    private const string TestToken = "test-token";
+
     [PostgreSqlFact]
-    public async Task Owner_can_enable_a_server_and_find_it_in_the_enabled_list()
+    public async Task Owner_can_enable_a_server_and_test_it_with_saved_authentication()
     {
         var owner = User.CreateOwner("mcp-test-owner", "mcp-owner@example.org");
         var server = McpServer.Create($"MCP test {Guid.NewGuid():N}", "https://example.org/mcp");
@@ -30,6 +33,7 @@ public sealed class McpServerMediatorTests
             {
                 services.AddScoped<IUserRepository>(_ => new UserAccessTests.DirectoryStub(owner));
                 services.AddScoped<IProjectRepository, TestProjects>();
+                services.AddSingleton<IMcpToolDiscovery, TestDiscovery>();
             });
         });
 
@@ -64,6 +68,26 @@ public sealed class McpServerMediatorTests
             Assert.Equal(profile, response.Headers.Location?.OriginalString);
             Assert.Contains(server.Name, await client.GetStringAsync($"{catalog}?enabled=true"));
             Assert.DoesNotContain(server.Name, await client.GetStringAsync($"{catalog}?enabled=false"));
+
+            using var authenticationForm = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = antiforgeryToken,
+                ["authenticationType"] = "BearerToken",
+                ["bearerToken"] = TestToken
+            });
+            using var authenticationResponse = await client.PostAsync($"{profile}/authentication", authenticationForm);
+
+            Assert.Equal(HttpStatusCode.Redirect, authenticationResponse.StatusCode);
+            Assert.Contains("Authentication updated.", await client.GetStringAsync(authenticationResponse.Headers.Location));
+
+            using var testForm = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = antiforgeryToken
+            });
+            using var testResponse = await client.PostAsync($"{profile}/test", testForm);
+
+            Assert.Equal(HttpStatusCode.Redirect, testResponse.StatusCode);
+            Assert.Contains("1 tools discovered.", await client.GetStringAsync(profile));
         }
         finally
         {
@@ -75,6 +99,22 @@ public sealed class McpServerMediatorTests
                 servers.Remove(saved);
                 await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
             }
+        }
+    }
+
+    private sealed class TestDiscovery : IMcpToolDiscovery
+    {
+        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException("The connection requires a bearer token.");
+
+        public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
+            McpConnectionDefinition connection,
+            IMcpCredentialProvider credentialProvider,
+            CancellationToken cancellationToken = default)
+        {
+            Assert.Equal(TestToken, await credentialProvider.GetBearerTokenAsync(connection, cancellationToken));
+
+            return [new McpToolDescriptor("test_tool", "Test tool", "{}")];
         }
     }
 

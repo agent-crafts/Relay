@@ -1,3 +1,4 @@
+using Mediator;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;
 using Relay.Domain.Repositories;
@@ -5,11 +6,12 @@ using Relay.Domain.Repositories;
 namespace Relay.Application.Tools.Mcp.Commands;
 
 public sealed class RemoveMcpCredentialHandler(IMcpServerRepository servers, IUnitOfWork unitOfWork)
+    : ICommandHandler<RemoveMcpCredentialCommand, McpAuthenticationResult>
 {
-    public Task<McpAuthenticationResult> HandleAsync(Guid id, CancellationToken token) =>
-        unitOfWork.ExecuteAsync(async ct =>
+    public async ValueTask<McpAuthenticationResult> Handle(RemoveMcpCredentialCommand command, CancellationToken token) =>
+        await unitOfWork.ExecuteAsync(async ct =>
         {
-            var server = await servers.GetByIdAsync(id, ct);
+            var server = await servers.GetByIdAsync(command.ServerId, ct);
             if (server is null)
                 return McpAuthenticationResult.ServerNotFound;
 

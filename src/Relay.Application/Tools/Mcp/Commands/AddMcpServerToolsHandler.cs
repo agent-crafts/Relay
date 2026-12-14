@@ -1,3 +1,4 @@
+using Mediator;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
 using Relay.Domain.Extensions;
@@ -10,25 +11,25 @@ public sealed class AddMcpServerToolsHandler(
     IMcpServerRepository servers,
     IMcpToolRepository remoteTools,
     IToolRepository tools,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : ICommandHandler<AddMcpServerToolsCommand, bool>
 {
-    public async Task<bool> HandleAsync(Guid id, string[] selected, CancellationToken token)
+    public async ValueTask<bool> Handle(AddMcpServerToolsCommand command, CancellationToken token)
     {
-        if (!McpToolImport.IsValidSelection(selected))
+        if (!McpToolImport.IsValidSelection(command.Selected))
             return false;
 
-        var server = await servers.GetByIdAsync(id, token);
+        var server = await servers.GetByIdAsync(command.ServerId, token);
         if (server is null)
             return false;
 
-        var discovered = await discovery.HandleAsync(server, token);
+        var discovered = await discovery.Handle(new DiscoverMcpServerToolsQuery(server), token);
 
         return await unitOfWork.ExecuteAsync(async ct =>
         {
-            var existing = await remoteTools.ListByServerIdAsync(id, ct);
+            var existing = await remoteTools.ListByServerIdAsync(command.ServerId, ct);
             var entries = new List<(Tool Tool, McpTool Remote, McpTool? Previous)>();
 
-            foreach (var name in selected)
+            foreach (var name in command.Selected)
             {
                 var descriptor = discovered.SingleOrDefault(candidate => candidate.Name == name);
                 if (descriptor is null || !McpToolImport.IsValidName(name))

@@ -1,3 +1,4 @@
+using Mediator;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;
@@ -10,14 +11,11 @@ public sealed class SaveMcpBearerTokenHandler(
     IMcpServerRepository servers,
     ISecretProtector protector,
     IUnitOfWork unitOfWork,
-    DiscoverMcpToolsHandler discovery)
+    DiscoverMcpToolsHandler discovery) : ICommandHandler<SaveMcpBearerTokenCommand, McpAuthenticationResult>
 {
-    public async Task<McpAuthenticationResult> HandleAsync(
-        Guid id,
-        string? bearerToken,
-        DateTimeOffset? expiresAtUtc,
-        CancellationToken token)
+    public async ValueTask<McpAuthenticationResult> Handle(SaveMcpBearerTokenCommand command, CancellationToken token)
     {
+        var (id, bearerToken, expiresAtUtc) = command;
         var serverEndpoint = await servers.GetEndpointAsync(id, token);
         if (serverEndpoint is null)
             return McpAuthenticationResult.ServerNotFound;
@@ -31,8 +29,8 @@ public sealed class SaveMcpBearerTokenHandler(
 
         try
         {
-            await discovery.HandleAsync(serverEndpoint, McpAuthenticationType.BearerToken,
-                bearerToken, expiresAtUtc, token);
+            await discovery.Handle(
+                new DiscoverMcpToolsQuery(serverEndpoint, McpAuthenticationType.BearerToken, bearerToken, expiresAtUtc), token);
         }
         catch (Exception) when (!token.IsCancellationRequested)
         {

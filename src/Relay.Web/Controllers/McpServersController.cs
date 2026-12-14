@@ -13,16 +13,6 @@ namespace Relay.Web.Controllers;
 [Route("studio/mcp-servers")]
 public sealed class McpServersController(
     ISender sender,
-    GetMcpServerHandler getMcpServer,
-    ListMcpServerToolsHandler listMcpServerTools,
-    DiscoverMcpToolsHandler discoverMcpTools,
-    DiscoverMcpServerToolsHandler discoverMcpServerTools,
-    AddMcpServerToolsHandler addMcpServerTools,
-    RemoveMcpServerToolHandler removeMcpServerTool,
-    ImportMcpServerHandler importMcpServer,
-    SaveMcpBearerTokenHandler saveMcpBearerToken,
-    RemoveMcpCredentialHandler removeMcpCredential,
-    ConfigureMcpAnonymousHandler configureMcpAnonymous,
     McpRegistrationTicketProtector registrationTickets,
     ILogger<McpServersController> logger) : Controller
 {
@@ -66,7 +56,8 @@ public sealed class McpServersController(
         try
         {
             var expiresAtUtc = ToExpirationUtc(expirationDate);
-            var discovered = await discoverMcpTools.HandleAsync(endpoint, authenticationType, bearerToken, expiresAtUtc, token);
+            var discovered = await sender.Send(
+                new DiscoverMcpToolsQuery(endpoint, authenticationType, bearerToken, expiresAtUtc), token);
             var pending = new PendingMcpConnection(name, endpoint, authenticationType, bearerToken, expiresAtUtc);
 
             ViewData["PendingConnection"] = registrationTickets.Protect(User, pending);
@@ -104,8 +95,8 @@ public sealed class McpServersController(
             if (pending is null || pending.Name != name || pending.Endpoint != endpoint)
                 return BadRequest();
 
-            var imported = await importMcpServer.HandleAsync(name, endpoint, selected ?? [], token,
-                pending.AuthenticationType, pending.BearerToken, pending.ExpiresAtUtc);
+            var imported = await sender.Send(new ImportMcpServerCommand(name, endpoint, selected ?? [],
+                pending.AuthenticationType, pending.BearerToken, pending.ExpiresAtUtc), token);
 
             if (imported)
             {
@@ -134,7 +125,7 @@ public sealed class McpServersController(
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Profile(Guid id, CancellationToken token)
     {
-        var server = await getMcpServer.HandleAsync(id, token);
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
         if (server is null)
             return NotFound();
 
@@ -146,7 +137,7 @@ public sealed class McpServersController(
     [HttpPost("{id:guid}/discover-tools"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DiscoverTools(Guid id, CancellationToken token)
     {
-        var server = await getMcpServer.HandleAsync(id, token);
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
         if (server is null)
             return NotFound();
 
@@ -155,7 +146,7 @@ public sealed class McpServersController(
 
         try
         {
-            ViewData["DiscoveredTools"] = await discoverMcpServerTools.HandleAsync(server, token);
+            ViewData["DiscoveredTools"] = await sender.Send(new DiscoverMcpServerToolsQuery(server), token);
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
@@ -176,7 +167,7 @@ public sealed class McpServersController(
 
         try
         {
-            var imported = await addMcpServerTools.HandleAsync(id, selected ?? [], token);
+            var imported = await sender.Send(new AddMcpServerToolsCommand(id, selected ?? []), token);
             SetToolNotice(imported, imported ? "Tools imported." : failureMessage);
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
@@ -194,7 +185,7 @@ public sealed class McpServersController(
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var deleted = await removeMcpServerTool.HandleAsync(id, toolId, confirmationName, token);
+        var deleted = await sender.Send(new RemoveMcpServerToolCommand(id, toolId, confirmationName), token);
         SetToolNotice(deleted, deleted ? "Tool deleted." : "Unable to delete tool. Check the exact name and try again.");
 
         return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
@@ -206,7 +197,7 @@ public sealed class McpServersController(
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var server = await getMcpServer.HandleAsync(id, token);
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
         if (server is null)
             return NotFound();
 
@@ -234,9 +225,10 @@ public sealed class McpServersController(
         {
             var result = (authenticationType, removeCredential) switch
             {
-                (McpAuthenticationType.BearerToken, true) => await removeMcpCredential.HandleAsync(id, token),
-                (McpAuthenticationType.BearerToken, false) => await saveMcpBearerToken.HandleAsync(id, bearerToken, ToExpirationUtc(expirationDate), token),
-                (McpAuthenticationType.None, false) => await configureMcpAnonymous.HandleAsync(id, token),
+                (McpAuthenticationType.BearerToken, true) => await sender.Send(new RemoveMcpCredentialCommand(id), token),
+                (McpAuthenticationType.BearerToken, false) => await sender.Send(
+                    new SaveMcpBearerTokenCommand(id, bearerToken, ToExpirationUtc(expirationDate)), token),
+                (McpAuthenticationType.None, false) => await sender.Send(new ConfigureMcpAnonymousCommand(id), token),
                 _ => McpAuthenticationResult.InvalidSettings
             };
 
@@ -265,13 +257,13 @@ public sealed class McpServersController(
     [HttpPost("{id:guid}/test"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Test(Guid id, CancellationToken token)
     {
-        var server = await getMcpServer.HandleAsync(id, token);
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
         if (server is null)
             return NotFound();
 
         try
         {
-            var discovered = await discoverMcpServerTools.HandleAsync(server, token);
+            var discovered = await sender.Send(new DiscoverMcpServerToolsQuery(server), token);
 
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
             TempData["McpNoticeSuccess"] = true;
@@ -290,7 +282,7 @@ public sealed class McpServersController(
 
     private async Task PopulateToolCatalogAsync(Guid id, CancellationToken token)
     {
-        var catalog = await listMcpServerTools.HandleAsync(id, token);
+        var catalog = await sender.Send(new ListMcpServerToolsQuery(id), token);
 
         ViewData["RemoteTools"] = catalog.Select(row => row.RemoteTool).ToArray();
         ViewData["ToolDetails"] = catalog.Select(row => row.Detail).ToArray();

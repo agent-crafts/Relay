@@ -1,3 +1,4 @@
+using Mediator;
 using Relay.Domain.Extensions;
 using Relay.Domain.Repositories;
 
@@ -6,17 +7,17 @@ namespace Relay.Application.Tools.Mcp.Commands;
 public sealed class RemoveMcpServerToolHandler(
     IMcpToolRepository remoteTools,
     IToolRepository tools,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork) : ICommandHandler<RemoveMcpServerToolCommand, bool>
 {
-    public Task<bool> HandleAsync(Guid id, Guid toolId, string confirmationName, CancellationToken token) =>
-        unitOfWork.ExecuteAsync(async ct =>
+    public async ValueTask<bool> Handle(RemoveMcpServerToolCommand command, CancellationToken token) =>
+        await unitOfWork.ExecuteAsync(async ct =>
         {
-            var remote = await remoteTools.GetByToolIdAsync(toolId, ct);
-            if (remote is null || remote.McpServerId != id)
+            var remote = await remoteTools.GetByToolIdAsync(command.ToolId, ct);
+            if (remote is null || remote.McpServerId != command.ServerId)
                 return false;
 
-            var tool = await tools.GetByIdAsync(toolId, ct);
-            if (tool is null || !string.Equals(tool.DisplayName, confirmationName, StringComparison.Ordinal))
+            var tool = await tools.GetByIdAsync(command.ToolId, ct);
+            if (tool is null || !string.Equals(tool.DisplayName, command.ConfirmationName, StringComparison.Ordinal))
                 return false;
 
             tool.SoftDelete();

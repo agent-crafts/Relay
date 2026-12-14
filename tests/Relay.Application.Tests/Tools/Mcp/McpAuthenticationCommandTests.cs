@@ -22,7 +22,7 @@ public sealed class McpAuthenticationCommandTests
         var discovery = new DiscoverMcpToolsHandler(new TestDiscovery(store, connectionFails));
         var command = new SaveMcpBearerTokenHandler(store, new TestProtector(), store, discovery);
 
-        var result = await command.HandleAsync(server.Id, "test-token", null, CancellationToken.None);
+        var result = await command.Handle(new SaveMcpBearerTokenCommand(server.Id, "test-token", null), CancellationToken.None);
 
         Assert.Equal(expected, result);
         Assert.Equal(expectedSaves, store.Transactions);
@@ -38,7 +38,7 @@ public sealed class McpAuthenticationCommandTests
         var store = new TestStore(server);
         var command = new RemoveMcpCredentialHandler(store, store);
 
-        var result = await command.HandleAsync(server.Id, CancellationToken.None);
+        var result = await command.Handle(new RemoveMcpCredentialCommand(server.Id), CancellationToken.None);
 
         Assert.Equal(McpAuthenticationResult.InvalidSettings, result);
         Assert.Equal(1, store.Transactions);

@@ -13,7 +13,7 @@ public sealed class DiscoverMcpServerToolsTests
         var discovery = new RecordingDiscovery();
         var query = new DiscoverMcpServerToolsHandler(discovery);
 
-        await query.HandleAsync(server, CancellationToken.None);
+        await query.Handle(new DiscoverMcpServerToolsQuery(server), CancellationToken.None);
 
         Assert.Equal(new Uri(server.Endpoint), discovery.AnonymousEndpoint);
         Assert.Null(discovery.AuthenticatedConnection);
@@ -28,7 +28,7 @@ public sealed class DiscoverMcpServerToolsTests
         var credentials = new TestCredentialProvider();
         var query = new DiscoverMcpServerToolsHandler(discovery, credentials);
 
-        await query.HandleAsync(server, CancellationToken.None);
+        await query.Handle(new DiscoverMcpServerToolsQuery(server), CancellationToken.None);
 
         Assert.Null(discovery.AnonymousEndpoint);
         Assert.Equal(new McpConnectionDefinition(new Uri(server.Endpoint), server.Id.ToString("D")),
@@ -45,7 +45,7 @@ public sealed class DiscoverMcpServerToolsTests
         var discovery = new RecordingDiscovery();
         var query = new DiscoverMcpServerToolsHandler(discovery, new TestCredentialProvider());
 
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => query.HandleAsync(server, CancellationToken.None));
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(async () => await query.Handle(new DiscoverMcpServerToolsQuery(server), CancellationToken.None));
 
         Assert.Null(discovery.AnonymousEndpoint);
         Assert.Null(discovery.AuthenticatedConnection);

@@ -1,10 +1,12 @@
+using Mediator;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools.Mcp.Queries;
 
 public sealed class ListMcpServerToolsHandler(IMcpToolRepository remoteTools)
+    : IQueryHandler<ListMcpServerToolsQuery, IReadOnlyList<(McpTool RemoteTool, Tool Detail)>>
 {
-    public Task<IReadOnlyList<(McpTool RemoteTool, Tool Detail)>> HandleAsync(Guid id, CancellationToken token) =>
-        remoteTools.ListCatalogByServerIdAsync(id, token);
+    public async ValueTask<IReadOnlyList<(McpTool RemoteTool, Tool Detail)>> Handle(ListMcpServerToolsQuery query, CancellationToken token) =>
+        await remoteTools.ListCatalogByServerIdAsync(query.ServerId, token);
 }
