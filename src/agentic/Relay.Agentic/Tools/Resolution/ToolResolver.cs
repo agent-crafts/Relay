@@ -82,6 +82,9 @@ internal static class ToolResolver
         ArgumentNullException.ThrowIfNull(definition.Endpoint, "mcp.Endpoint");
         ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
 
+        if (definition.CredentialReference is not null && definition.AuthorizeArguments is null)
+            throw new UnauthorizedAccessException("Authenticated MCP requires resource authorization.");
+
         if (definition.Authorize is null)
             throw new UnauthorizedAccessException("MCP tool authorization is required.");
     }
@@ -162,7 +165,7 @@ internal static class ToolResolver
         if (definition.Authorize is not { } authorize)
             return function;
 
-        return new AuthorizedFunction(function, authorize);
+        return new AuthorizedFunction(function, authorize, (definition as McpToolDefinition)?.AuthorizeArguments);
     }
 
     private sealed class NamedFunction(AIFunction inner, string name, string description)
