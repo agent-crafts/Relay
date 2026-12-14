@@ -1,19 +1,19 @@
 using Microsoft.AspNetCore.DataProtection;
 using Relay.Domain.Repositories;
 using Relay.Application.Tools.Mcp;
-using Relay.Domain.Entities;
+using Relay.Domain.Enums;
 
 namespace Relay.Infrastructure.Persistence;
 
-internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository credentials, IMcpServerRepository servers, IDataProtectionProvider protection) : IMcpCredentialStore
+internal sealed class ProtectedMcpCredentialStore(IMcpServerRepository servers, IDataProtectionProvider protection) : IMcpCredentialStore
 {
     private IDataProtector Protector(Guid id, string endpoint) =>
         protection.CreateProtector("Relay.McpCredentials.v1", id.ToString("D"), endpoint);
 
     public async Task<McpCredentialMetadata?> GetMetadataAsync(Guid serverId, CancellationToken cancellationToken)
     {
-        var record = await credentials.FindByServerIdAsync(serverId, cancellationToken);
-        return record is null ? null : new McpCredentialMetadata(record.McpServerId, record.ExpiresAtUtc);
+        var server = await servers.GetByIdAsync(serverId, cancellationToken);
+        return server?.ProtectedToken is null ? null : new McpCredentialMetadata(server.Id, server.ExpiresAtUtc);
     }
 
     public async Task SaveAsync(Guid serverId, Uri endpoint, string bearerToken, DateTimeOffset? expiresAtUtc, CancellationToken cancellationToken)
@@ -29,20 +29,13 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
         if (server is null || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
             throw new UnauthorizedAccessException("Credential destination is not authorized.");
 
-        var record = await credentials.GetByServerIdAsync(serverId, cancellationToken);
-        if (record is null)
-        {
-            record = McpCredential.Create(serverId, Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
-            credentials.Add(record);
-        }
-        else record.Rotate(Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
+        server.ConfigureBearerAuthentication(Protector(serverId, endpoint.AbsoluteUri).Protect(bearerToken), expiresAtUtc);
     }
 
     public async Task RemoveAsync(Guid serverId, CancellationToken cancellationToken)
     {
-        var record = await credentials.GetByServerIdAsync(serverId, cancellationToken);
-        if (record is null) return;
-        credentials.Remove(record);
+        var server = await servers.GetByIdAsync(serverId, cancellationToken);
+        server?.RemoveCredential();
     }
 
     public async Task<string> ResolveAsync(Guid serverId, Uri endpoint, CancellationToken cancellationToken)
@@ -50,10 +43,9 @@ internal sealed class ProtectedMcpCredentialStore(IMcpCredentialRepository crede
         var server = await servers.GetByIdAsync(serverId, cancellationToken);
         if (server is null || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
             throw new UnauthorizedAccessException("Credential destination is not authorized.");
-        var record = await credentials.FindByServerIdAsync(serverId, cancellationToken);
-        if (record is null || record.ExpiresAtUtc <= DateTimeOffset.UtcNow)
+        if (server.AuthenticationType != McpAuthenticationType.BearerToken || server.ProtectedToken is null || server.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized.");
-        try { return Protector(serverId, endpoint.AbsoluteUri).Unprotect(record.ProtectedToken); }
+        try { return Protector(serverId, endpoint.AbsoluteUri).Unprotect(server.ProtectedToken); }
         catch (System.Security.Cryptography.CryptographicException)
         { throw new UnauthorizedAccessException("MCP credential is unavailable or unauthorized."); }
     }
