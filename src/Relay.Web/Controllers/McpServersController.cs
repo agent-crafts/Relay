@@ -4,6 +4,8 @@ using Relay.Application.Tools.Mcp.Commands;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Web.Authentication;
 using Relay.Domain.Enums;
+using Microsoft.AspNetCore.DataProtection;
+using System.Text.Json;
 
 namespace Relay.Web.Controllers;
 
@@ -18,7 +20,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     ImportMcpServerHandler importMcpServer,
     SetMcpServerStatusHandler setMcpServerStatus,
     ConfigureMcpAuthenticationHandler configureAuthentication,
-    RegisterMcpServerHandler registerMcpServer,
+    IDataProtectionProvider dataProtection,
     ILogger<McpServersController> logger) : Controller
 {
     [HttpGet]
@@ -32,34 +34,23 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     [HttpGet("connect")]
     public IActionResult Connect() => RedirectToAction(nameof(Index));
 
-    [HttpPost("register"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Register(string name, string endpoint, McpAuthenticationType authenticationType,
-        string? bearerToken, DateTimeOffset? expiresAtUtc, CancellationToken token)
-    {
-        ViewData["Name"] = name;
-        ViewData["Endpoint"] = endpoint;
-        ViewData["AuthenticationType"] = authenticationType;
-        try
-        {
-            if (ModelState.IsValid && await registerMcpServer.HandleAsync(name, endpoint, authenticationType, bearerToken, expiresAtUtc, token) is Guid id)
-                return Ok(new { redirect = Url.Action(nameof(Profile), new { id, tab = "tools" }) });
-        }
-        catch (Exception ex) when (!token.IsCancellationRequested)
-        {
-            logger.LogWarning("MCP registration failed: {ErrorType}", ex.GetType().Name);
-        }
-        ViewData["Error"] = "Unable to register server. Check the endpoint, authentication settings and duplicate servers.";
-        return PartialView("~/Views/Tools/Forms/_McpToolForm.cshtml");
-    }
+    private ITimeLimitedDataProtector WizardProtector => dataProtection.CreateProtector("Relay.McpRegistration.v1", User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? throw new UnauthorizedAccessException()).ToTimeLimitedDataProtector();
+    private sealed record PendingConnection(string Name, string Endpoint, McpAuthenticationType AuthenticationType, string? BearerToken, DateTimeOffset? ExpiresAtUtc);
 
     [HttpPost("discover"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false)
+    public async Task<IActionResult> Discover(string name, string endpoint, CancellationToken token, bool dialog = false, McpAuthenticationType authenticationType = McpAuthenticationType.None, string? bearerToken = null, DateTimeOffset? expiresAtUtc = null)
     {
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || name.Length > 100 || string.IsNullOrWhiteSpace(endpoint) || endpoint.Length > 2048)
             return BadRequest();
-        try { var discovered = await discoverMcpTools.HandleAsync(endpoint, token); return PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered); }
+        ViewData["AuthenticationType"] = authenticationType;
+        try
+        {
+            var discovered = await discoverMcpTools.HandleAsync(endpoint, authenticationType, bearerToken, expiresAtUtc, token);
+            ViewData["PendingConnection"] = WizardProtector.Protect(JsonSerializer.Serialize(new PendingConnection(name, endpoint, authenticationType, bearerToken, expiresAtUtc)), TimeSpan.FromMinutes(10));
+            return PartialView("~/Views/Tools/Forms/_McpDiscoveryForm.cshtml", discovered);
+        }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
@@ -69,12 +60,15 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     }
 
     [HttpPost("import"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token, bool dialog = false, bool fromServers = false)
+    public async Task<IActionResult> Import(string name, string endpoint, string[] selected, CancellationToken token, bool dialog = false, bool fromServers = false, string? pendingConnection = null)
     {
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(endpoint)) return BadRequest();
         try
         {
-            if (await importMcpServer.HandleAsync(name, endpoint, selected ?? [], token))
+            if (string.IsNullOrEmpty(pendingConnection)) return BadRequest();
+            var pending = JsonSerializer.Deserialize<PendingConnection>(WizardProtector.Unprotect(pendingConnection));
+            if (pending is null || pending.Name != name || pending.Endpoint != endpoint) return BadRequest();
+            if (await importMcpServer.HandleAsync(name, endpoint, selected ?? [], token, pending.AuthenticationType, pending.BearerToken, pending.ExpiresAtUtc))
                 return dialog ? Ok(new { redirect = fromServers ? Url.Action(nameof(Index)) : Url.Action("Index", "Tools", new { type = "Mcp" }) }) : RedirectToAction(nameof(Index));
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
