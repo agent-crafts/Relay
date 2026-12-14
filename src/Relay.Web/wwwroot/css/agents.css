@@ -782,3 +782,6 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .studio-profile :is(code, pre, .mono, .tag):not(:where(.tool-schema-json, .tool-schema-json *, .playground-markdown, .playground-markdown *)) {
     font-family: inherit;
 }
+
+/* Credential form: avoid additional form inset in the authentication dialog. */
+#mcp-save-credential-dialog .studio-form { padding: 0; }
