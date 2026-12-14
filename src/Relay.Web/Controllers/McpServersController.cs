@@ -19,7 +19,9 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
     RemoveMcpServerToolHandler removeMcpServerTool,
     ImportMcpServerHandler importMcpServer,
     SetMcpServerStatusHandler setMcpServerStatus,
-    ConfigureMcpAuthenticationHandler configureAuthentication,
+    SaveMcpBearerTokenHandler saveMcpBearerToken,
+    RemoveMcpCredentialHandler removeMcpCredential,
+    ConfigureMcpAnonymousHandler configureMcpAnonymous,
     IDataProtectionProvider dataProtection,
     ILogger<McpServersController> logger) : Controller
 {
@@ -163,9 +165,9 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         {
             var result = (authenticationType, removeCredential) switch
             {
-                (McpAuthenticationType.BearerToken, true) => await configureAuthentication.RemoveCredentialAsync(id, token),
-                (McpAuthenticationType.BearerToken, false) => await configureAuthentication.SaveBearerTokenAsync(id, bearerToken, ToExpirationUtc(expirationDate), token),
-                (McpAuthenticationType.None, false) => await configureAuthentication.ConfigureAnonymousAsync(id, token),
+                (McpAuthenticationType.BearerToken, true) => await removeMcpCredential.HandleAsync(id, token),
+                (McpAuthenticationType.BearerToken, false) => await saveMcpBearerToken.HandleAsync(id, bearerToken, ToExpirationUtc(expirationDate), token),
+                (McpAuthenticationType.None, false) => await configureMcpAnonymous.HandleAsync(id, token),
                 _ => McpAuthenticationResult.InvalidSettings
             };
             if (result == McpAuthenticationResult.ServerNotFound) return NotFound();
