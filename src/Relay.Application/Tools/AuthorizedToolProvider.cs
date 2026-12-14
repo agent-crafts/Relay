@@ -1,5 +1,4 @@
 using Relay.Agentic.Abstractions.Tools;
-using Microsoft.Extensions.Configuration;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
@@ -9,8 +8,7 @@ namespace Relay.Application.Tools;
 /// <summary>Resolves application-authorized tools and supplies invocation-time authorization callbacks.</summary>
 public sealed class AuthorizedToolProvider(
     IToolRepository catalog,
-    IEnumerable<IToolDefinitionProvider> nativeTools,
-    IConfiguration? configuration = null)
+    IEnumerable<IToolDefinitionProvider> nativeTools)
 {
     /// <summary>Returns the tools available to the specified agent and user.</summary>
     public async Task<IReadOnlyList<AgentToolDefinition>> ResolveAsync(
@@ -27,23 +25,12 @@ public sealed class AuthorizedToolProvider(
         foreach (var entry in allowed)
         {
             var definition = ResolveDefinition(entry, native);
-            if (definition is McpToolDefinition mcp)
-            {
-                var reference = GetCredentialReference(entry, agentId, userId);
-                if (reference is not null)
-                {
-                    // Authenticated execution remains denied until an explicit generic policy is configured.
-                    // Never downgrade a credential-bound tool to anonymous execution.
-                    continue;
-                }
-            }
             if (definition is null)
                 continue;
 
-            var expectedReference = (definition as McpToolDefinition)?.CredentialReference;
             result.Add(definition with
             {
-                Authorize = ct => AuthorizeAsync(entry, agentId, userId, expectedReference, gate, ct)
+                Authorize = ct => AuthorizeAsync(entry, agentId, userId, gate, ct)
             });
         }
 
@@ -57,30 +44,27 @@ public sealed class AuthorizedToolProvider(
         return entry.Type switch
         {
             ToolType.Native => native.GetValueOrDefault(entry.Name),
-            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>
+            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
+                entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.None =>
                 new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
+            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
+                entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.BearerToken =>
+                new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName)
+                { CredentialReference = entry.ServerId.Value.ToString("D") },
             _ => null
         };
     }
-
-    private string? GetCredentialReference(AuthorizedTool entry, Guid agentId, Guid userId) =>
-        configuration?[$"McpCredentialGrants:{agentId:D}:{userId:D}:{entry.Id:D}"];
 
     private async Task<bool> AuthorizeAsync(
         AuthorizedTool entry,
         Guid agentId,
         Guid userId,
-        string? expectedReference,
         SemaphoreSlim gate,
         CancellationToken token)
     {
         await gate.WaitAsync(token);
         try
         {
-            if (entry.Type == ToolType.Mcp && !string.Equals(expectedReference,
-                GetCredentialReference(entry, agentId, userId), StringComparison.Ordinal))
-                return false;
-
             return await catalog.IsAuthorizedAsync(entry, agentId, userId, token);
         }
         finally
