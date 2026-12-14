@@ -28,4 +28,7 @@ public sealed record McpConnectionDefinition
     public string? CredentialReference { get; }
 
     public bool RequiresAuthentication => CredentialReference is not null;
+
+    /// <summary>Canonical identity for run-local client and discovery caches.</summary>
+    public (string Endpoint, string? CredentialReference) CacheKey => (Endpoint.AbsoluteUri, CredentialReference);
 }
