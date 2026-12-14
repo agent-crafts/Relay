@@ -4,17 +4,19 @@ using Relay.Domain.Entities;
 
 namespace Relay.Infrastructure.Persistence.Configurations;
 
-internal sealed class McpCredentialConfiguration : IEntityTypeConfiguration<McpCredentialRecord>
+internal sealed class McpCredentialConfiguration : BaseEntityConfiguration<McpCredential>
 {
-    public void Configure(EntityTypeBuilder<McpCredentialRecord> builder)
+    public override void Configure(EntityTypeBuilder<McpCredential> builder)
     {
+        base.Configure(builder);
         builder.ToTable("mcp_credentials");
-        builder.HasKey(x => x.ServerId).HasName("pk_mcp_credentials");
-        builder.Property(x => x.ServerId).HasColumnName("mcp_server_id");
+        builder.HasKey(x => x.Id).HasName("pk_mcp_credentials");
+        builder.HasIndex(x => x.McpServerId).IsUnique().HasDatabaseName("ux_mcp_credentials_server_id");
+        builder.Property(x => x.McpServerId).HasColumnName("mcp_server_id");
         builder.Property(x => x.Endpoint).HasColumnName("endpoint").HasMaxLength(McpServer.EndpointLimit).IsRequired();
         builder.Property(x => x.ProtectedToken).HasColumnName("protected_token").IsRequired();
         builder.Property(x => x.ExpiresAtUtc).HasColumnName("expires_at_utc").IsRequired();
         builder.Property(x => x.Revoked).HasColumnName("revoked").IsRequired();
-        builder.HasOne<McpServer>().WithOne().HasForeignKey<McpCredentialRecord>(x => x.ServerId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<McpServer>().WithOne().HasForeignKey<McpCredential>(x => x.McpServerId).OnDelete(DeleteBehavior.Cascade);
     }
 }
