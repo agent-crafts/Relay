@@ -5,5 +5,6 @@ public enum McpAuthenticationResult
     Success,
     ServerNotFound,
     InvalidSettings,
-    ConnectionFailed
+    ConnectionFailed,
+    PersistenceConflict
 }

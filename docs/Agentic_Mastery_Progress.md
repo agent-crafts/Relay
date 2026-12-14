@@ -110,7 +110,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
 | 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Transport and lifecycle checkpoint 6/6; Streamable HTTP factory authored; public HTTPS outbound policy authored (DNS-pinned sockets, redirects/proxies disabled); security tests and practical verification pending |
 | 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
-| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle; #31 MCP repository and EF mapping authored, migration and demo seed authored; verification pending |
+| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle; #31 MCP persistence; M3 MCP catalog and credential commands now share a unit-of-work transaction pattern. Live MCP verification pending. |
 | 3.8 | Tool Discovery & Selection | Semantic matching, dynamic sets, relevance filtering | U | U | U | — |
 | 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
@@ -264,6 +264,8 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected module row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
 ## 8. Change log
+
+- 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for successful and failed credential updates.
 
 - 2026-12-09: MCP architecture and transport checkpoints 4/5 and 6/6; started production domain model. No practical mastery or live execution verified.
 

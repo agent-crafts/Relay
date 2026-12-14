@@ -176,6 +176,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
             {
                 McpAuthenticationResult.Success => "Authentication updated.",
                 McpAuthenticationResult.ConnectionFailed => "Connection with the new credential failed. Existing authentication was not changed.",
+                McpAuthenticationResult.PersistenceConflict => "Authentication could not be saved. Try again.",
                 _ => "Invalid authentication settings."
             };
         }
