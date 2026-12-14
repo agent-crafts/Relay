@@ -58,7 +58,6 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
         modelBuilder.ApplyConfiguration(new AgentConfiguration());
         modelBuilder.ApplyConfiguration(new ToolConfiguration());
         modelBuilder.ApplyConfiguration(new McpServerConfiguration());
-        modelBuilder.ApplyConfiguration(new McpCredentialConfiguration());
         modelBuilder.ApplyConfiguration(new McpToolConfiguration());
         modelBuilder.ApplyConfiguration(new AgentToolConfiguration());
         modelBuilder.ApplyConfiguration(new ToolPermissionConfiguration());
