@@ -115,7 +115,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
 | 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
-| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | B | U | Stored MCP credential lookups now use a fresh projected query; PostgreSQL regression covers rotation and removal during a run. CI pending. |
+| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | V | U | Stored MCP credential lookups use a fresh projected query; PostgreSQL regression verified credential rotation and removal during a run (Relay CI 597, 2026-12-14). Mastery remains unassessed. |
 | 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | Proposed per-run OpenTelemetry inspector; deferred by owner |
 | 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
 
@@ -269,7 +269,7 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for credential updates and compatibility with existing registration tickets.
 
-- 2026-12-14: Changed stored MCP credential retrieval to read current database state on each request; added rotation/removal regression coverage. CI pending.
+- 2026-12-14: Fixed stored MCP credential freshness and verified the rotation/removal PostgreSQL regression in Relay CI 597 (151 tests passed, 0 skipped). Mastery remains unassessed.
 
 - 2026-12-09: MCP architecture and transport checkpoints 4/5 and 6/6; started production domain model. No practical mastery or live execution verified.
 
