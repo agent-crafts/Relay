@@ -105,7 +105,7 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         ViewData["RemoteTools"] = catalog.Select(row => row.RemoteTool).ToArray();
         ViewData["ToolDetails"] = catalog.Select(row => row.Detail).ToArray();
         ViewData["ShowDiscovery"] = true;
-        try { ViewData["DiscoveredTools"] = await discoverMcpTools.HandleAsync(server.Endpoint, token); }
+        try { ViewData["DiscoveredTools"] = await discoverMcpTools.HandleAsync(server, token); }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP tool discovery failed: {ErrorType}", ex.GetType().Name);
@@ -181,14 +181,16 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         if (server is null) return NotFound();
         try
         {
-            var discovered = await discoverMcpTools.HandleAsync(server.Endpoint, token);
+            var discovered = await discoverMcpTools.HandleAsync(server, token);
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
             TempData["McpNoticeSuccess"] = true;
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP connection test failed: {ErrorType}", ex.GetType().Name);
-            TempData["McpNotice"] = "Check the server endpoint and connectivity, then try again.";
+            TempData["McpNotice"] = ex is UnauthorizedAccessException
+                ? "The stored credential is unavailable, expired or unauthorized. Check Authentication in Configuration."
+                : "Check the server endpoint, authentication settings and connectivity, then try again.";
             TempData["McpNoticeSuccess"] = false;
         }
         return RedirectToAction(nameof(Profile), new { id });
