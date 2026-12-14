@@ -48,7 +48,6 @@ public static class DependencyInjection
             .AddScoped<ImportMcpServerHandler>()
             .AddScoped<SetMcpServerStatusHandler>()
             .AddScoped<ConfigureMcpAuthenticationHandler>()
-            .AddScoped<RegisterMcpServerHandler>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
             .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()
