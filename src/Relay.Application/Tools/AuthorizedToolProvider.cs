@@ -1,4 +1,5 @@
 using Relay.Agentic.Abstractions.Tools;
+using Microsoft.Extensions.Configuration;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
@@ -8,7 +9,8 @@ namespace Relay.Application.Tools;
 /// <summary>Resolves application-authorized tools and supplies invocation-time authorization callbacks.</summary>
 public sealed class AuthorizedToolProvider(
     IToolRepository catalog,
-    IEnumerable<IToolDefinitionProvider> nativeTools)
+    IEnumerable<IToolDefinitionProvider> nativeTools,
+    IConfiguration? configuration = null)
 {
     /// <summary>Returns the tools available to the specified agent and user.</summary>
     public async Task<IReadOnlyList<AgentToolDefinition>> ResolveAsync(
@@ -25,6 +27,11 @@ public sealed class AuthorizedToolProvider(
         foreach (var entry in allowed)
         {
             var definition = ResolveDefinition(entry, native);
+            if (definition is McpToolDefinition mcp)
+            {
+                var reference = GetCredentialReference(entry, agentId, userId);
+                definition = mcp with { CredentialReference = reference };
+            }
             if (definition is null)
                 continue;
 
@@ -49,6 +56,9 @@ public sealed class AuthorizedToolProvider(
             _ => null
         };
     }
+
+    private string? GetCredentialReference(AuthorizedTool entry, Guid agentId, Guid userId) =>
+        configuration?[$"McpCredentialGrants:{agentId:D}:{userId:D}:{entry.Id:D}"];
 
     private async Task<bool> AuthorizeAsync(
         AuthorizedTool entry,
