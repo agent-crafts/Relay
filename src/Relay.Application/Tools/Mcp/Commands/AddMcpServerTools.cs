@@ -14,7 +14,7 @@ public sealed class AddMcpServerToolsHandler(DiscoverMcpToolsHandler discovery, 
         if (selected.Length is 0 or > 100 || selected.Distinct(StringComparer.Ordinal).Count() != selected.Length) return false;
         var server = await servers.GetByIdAsync(id, token);
         if (server is null) return false;
-        var discovered = await discovery.HandleAsync(server.Endpoint, token);
+        var discovered = await discovery.HandleAsync(server, token);
         return await work.ExecuteAsync(async ct =>
         {
             var existing = await remoteTools.ListByServerIdAsync(id, ct);
