@@ -82,9 +82,6 @@ internal static class ToolResolver
         ArgumentNullException.ThrowIfNull(definition.Endpoint, "mcp.Endpoint");
         ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
 
-        if (definition.CredentialReference is not null && definition.AuthorizeArguments is null)
-            throw new UnauthorizedAccessException("Authenticated MCP requires resource authorization.");
-
         if (definition.Authorize is null)
             throw new UnauthorizedAccessException("MCP tool authorization is required.");
     }
