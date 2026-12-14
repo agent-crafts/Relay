@@ -14,10 +14,11 @@
             <option value="BearerToken" selected="@(ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.BearerToken)">Bearer token</option>
         </select>
     </div>
-    <fieldset data-mcp-auth-fields>
-        <div class="studio-field"><label for="add-mcp-token">Bearer token</label><input id="add-mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" /></div>
-        <div class="studio-field"><label for="add-mcp-expiry">Expiration (optional, UTC)</label><input id="add-mcp-expiry" name="expiresAtUtc" placeholder="YYYY-MM-DDTHH:mm:ssZ" /></div>
-    </fieldset>
+    @{ var bearer = ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.BearerToken; }
+    <div class="studio-field" data-mcp-auth-fields hidden="@(!bearer)">
+        <div class="studio-field"><label for="add-mcp-token">Bearer token</label><input id="add-mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" disabled="@(!bearer)" required="@bearer" /></div>
+        <div class="studio-field"><label for="add-mcp-expiry">Expiration (optional, UTC)</label><input id="add-mcp-expiry" name="expiresAtUtc" placeholder="YYYY-MM-DDTHH:mm:ssZ" disabled="@(!bearer)" /></div>
+    </div>
     <p class="studio-profile-description">Use a public HTTPS endpoint. Save the server before discovering tools.</p>
     <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Save &amp; Continue</button></div>
 </form>
