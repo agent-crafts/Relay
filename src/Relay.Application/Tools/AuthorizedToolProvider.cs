@@ -35,9 +35,10 @@ public sealed class AuthorizedToolProvider(
             if (definition is null)
                 continue;
 
+            var expectedReference = (definition as McpToolDefinition)?.CredentialReference;
             result.Add(definition with
             {
-                Authorize = ct => AuthorizeAsync(entry, agentId, userId, gate, ct)
+                Authorize = ct => AuthorizeAsync(entry, agentId, userId, expectedReference, gate, ct)
             });
         }
 
@@ -64,12 +65,17 @@ public sealed class AuthorizedToolProvider(
         AuthorizedTool entry,
         Guid agentId,
         Guid userId,
+        string? expectedReference,
         SemaphoreSlim gate,
         CancellationToken token)
     {
         await gate.WaitAsync(token);
         try
         {
+            if (entry.Type == ToolType.Mcp && !string.Equals(expectedReference,
+                GetCredentialReference(entry, agentId, userId), StringComparison.Ordinal))
+                return false;
+
             return await catalog.IsAuthorizedAsync(entry, agentId, userId, token);
         }
         finally
