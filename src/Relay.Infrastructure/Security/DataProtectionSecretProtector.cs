@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.DataProtection;
-using Relay.Application.Security;
+using Relay.Domain.Services;
 
 namespace Relay.Infrastructure.Security;
 
