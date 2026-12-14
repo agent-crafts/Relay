@@ -379,6 +379,9 @@ namespace Relay.Infrastructure.Migrations
                     b.Property<string>("Name").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)").HasColumnName("name");
                     b.Property<string>("Endpoint").IsRequired().HasMaxLength(2048).HasColumnType("character varying(2048)").HasColumnName("endpoint");
                     b.Property<bool>("IsEnabled").HasColumnType("boolean").HasColumnName("is_enabled");
+                    b.Property<int>("AuthenticationType").HasColumnType("integer").HasColumnName("authentication_type");
+                    b.Property<string>("ProtectedToken").HasColumnType("text").HasColumnName("protected_token");
+                    b.Property<DateTimeOffset?>("ExpiresAtUtc").HasColumnType("timestamp with time zone").HasColumnName("expires_at_utc");
                     b.HasKey("Id").HasName("pk_mcp_servers");
                     b.ToTable("mcp_servers");
                 });
