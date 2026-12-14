@@ -2,6 +2,7 @@ using Relay.Agentic.Abstractions.Tools;
 using Microsoft.Extensions.Configuration;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Enums;
+using Relay.Application.Tools.Mcp;
 using Relay.Domain.Repositories;
 
 namespace Relay.Application.Tools;
@@ -30,7 +31,19 @@ public sealed class AuthorizedToolProvider(
             if (definition is McpToolDefinition mcp)
             {
                 var reference = GetCredentialReference(entry, agentId, userId);
-                definition = mcp with { CredentialReference = reference };
+                if (reference is not null)
+                {
+                    if (mcp.Endpoint.AbsoluteUri != "https://api.githubcopilot.com/mcp/" ||
+                        mcp.RemoteName is not ("issue_read" or "get_file_contents"))
+                        continue;
+
+                    definition = mcp with
+                    {
+                        CredentialReference = reference,
+                        AuthorizeArguments = args => GitHubReadPolicy.Allows(mcp.RemoteName,
+                            configuration?[$"McpRepositoryGrants:{agentId:D}:{userId:D}:{entry.Id:D}"], args)
+                    };
+                }
             }
             if (definition is null)
                 continue;
