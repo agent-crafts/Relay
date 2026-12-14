@@ -58,6 +58,14 @@ public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IAp
         modelBuilder.ApplyConfiguration(new AgentConfiguration());
         modelBuilder.ApplyConfiguration(new ToolConfiguration());
         modelBuilder.ApplyConfiguration(new McpServerConfiguration());
+        modelBuilder.Entity<McpCredentialRecord>(entity =>
+        {
+            entity.ToTable("McpCredentials");
+            entity.HasKey(x => x.ServerId);
+            entity.Property(x => x.Endpoint).HasMaxLength(2048).IsRequired();
+            entity.Property(x => x.ProtectedToken).IsRequired();
+            entity.HasOne<McpServer>().WithOne().HasForeignKey<McpCredentialRecord>(x => x.ServerId).OnDelete(DeleteBehavior.Cascade);
+        });
         modelBuilder.ApplyConfiguration(new McpToolConfiguration());
         modelBuilder.ApplyConfiguration(new AgentToolConfiguration());
         modelBuilder.ApplyConfiguration(new ToolPermissionConfiguration());
