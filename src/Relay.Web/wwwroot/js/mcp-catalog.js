@@ -38,6 +38,8 @@
         button.addEventListener('click', () => dialog?.showModal());
         dialog?.querySelector('[data-mcp-dialog-close]')?.addEventListener('click', () => dialog.close());
     });
+    const credentialDialog = document.querySelector('#mcp-save-credential-dialog');
+    credentialDialog?.addEventListener('close', () => credentialDialog.querySelector('form')?.reset());
     const manageDialog = document.querySelector('#mcp-manage-dialog');
     document.querySelector('[data-mcp-manage-open]')?.addEventListener('click', () => manageDialog?.showModal());
     manageDialog?.querySelector('[data-mcp-manage-close]')?.addEventListener('click', () => manageDialog.close());
