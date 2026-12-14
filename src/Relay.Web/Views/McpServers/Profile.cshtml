@@ -224,7 +224,7 @@
                             </div>
                             <div class="studio-field">
                                 <label for="mcp-expiration">Expiration (optional, UTC)</label>
-                                <input id="mcp-expiration" name="expiresAtUtc" type="text" placeholder="YYYY-MM-DDTHH:mm:ssZ" />
+                                <input id="mcp-expiration" name="expirationDate" type="date" min="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
                             </div>
                             <div class="studio-footer">
                                 <button type="button" class="btn" data-mcp-dialog-close>Cancel</button>
