@@ -13,7 +13,6 @@ internal sealed class McpCredentialConfiguration : BaseEntityConfiguration<McpCr
         builder.HasKey(x => x.Id).HasName("pk_mcp_credentials");
         builder.HasIndex(x => x.McpServerId).IsUnique().HasDatabaseName("ux_mcp_credentials_server_id");
         builder.Property(x => x.McpServerId).HasColumnName("mcp_server_id");
-        builder.Property(x => x.Endpoint).HasColumnName("endpoint").HasMaxLength(McpServer.EndpointLimit).IsRequired();
         builder.Property(x => x.ProtectedToken).HasColumnName("protected_token").IsRequired();
         builder.Property(x => x.ExpiresAtUtc).HasColumnName("expires_at_utc").IsRequired();
         builder.Property(x => x.Revoked).HasColumnName("revoked").IsRequired();
