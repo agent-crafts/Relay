@@ -9,10 +9,32 @@ internal sealed class McpToolDiscovery(McpClientFactory clientFactory) : IMcpToo
         Uri endpoint,
         CancellationToken cancellationToken = default)
     {
+        return await DiscoverCoreAsync(new McpConnectionDefinition(endpoint), null, cancellationToken);
+    }
+
+    public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
+        McpConnectionDefinition connection,
+        IMcpCredentialProvider credentialProvider,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(connection);
+        ArgumentNullException.ThrowIfNull(credentialProvider);
+        if (!connection.RequiresAuthentication)
+            throw new ArgumentException("An authenticated MCP connection is required.", nameof(connection));
+
+        return DiscoverCoreAsync(connection, credentialProvider, cancellationToken);
+    }
+
+    private async Task<IReadOnlyList<McpToolDescriptor>> DiscoverCoreAsync(
+        McpConnectionDefinition connection,
+        IMcpCredentialProvider? credentialProvider,
+        CancellationToken cancellationToken)
+    {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(60));
 
-        await using var client = await clientFactory.CreateAsync(endpoint, timeout.Token);
+        await using var scope = new McpClientScope(clientFactory, credentialProvider);
+        var client = await scope.GetOrCreateAsync(connection, timeout.Token);
         var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
 
         return tools.Select(tool => new McpToolDescriptor(

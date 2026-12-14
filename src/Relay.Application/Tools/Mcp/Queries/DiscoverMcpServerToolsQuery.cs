@@ -1,0 +1,33 @@
+using Mediator;
+using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Domain.Entities;
+using Relay.Domain.Enums;
+
+namespace Relay.Application.Tools.Mcp.Queries;
+
+public sealed record DiscoverMcpServerToolsQuery(McpServer Server) : IQuery<IReadOnlyList<McpToolDescriptor>>;
+
+public sealed class DiscoverMcpServerToolsHandler(
+    IMcpToolDiscovery discovery,
+    IMcpCredentialProvider? credentialProvider = null)
+    : IQueryHandler<DiscoverMcpServerToolsQuery, IReadOnlyList<McpToolDescriptor>>
+{
+    public async ValueTask<IReadOnlyList<McpToolDescriptor>> Handle(DiscoverMcpServerToolsQuery query, CancellationToken token)
+    {
+        var server = query.Server;
+        var endpoint = new Uri(server.Endpoint, UriKind.Absolute);
+
+        if (server.AuthenticationType == McpAuthenticationType.None)
+            return await discovery.DiscoverAsync(endpoint, token);
+
+        if (server.AuthenticationType != McpAuthenticationType.BearerToken ||
+            credentialProvider is null ||
+            server.ProtectedToken is null ||
+            server.ExpiresAtUtc <= DateTimeOffset.UtcNow)
+            throw new UnauthorizedAccessException("MCP credential is unavailable or expired.");
+
+        var connection = new McpConnectionDefinition(endpoint, server.Id.ToString("D"));
+
+        return await discovery.DiscoverAuthenticatedAsync(connection, credentialProvider, token);
+    }
+}

@@ -3,7 +3,7 @@ using Relay.Domain.Enums;
 
 namespace Relay.Domain.Repositories;
 
-public sealed record AuthorizedTool(Guid Id, string Name, string Description, ToolType Type, string? Endpoint = null, string? RemoteName = null);
+public sealed record AuthorizedTool(Guid Id, string Name, string Description, ToolType Type, string? Endpoint = null, string? RemoteName = null, Guid? ServerId = null, McpAuthenticationType AuthenticationType = McpAuthenticationType.None);
 
 public interface IToolRepository : IGenericRepository<Tool>
 {

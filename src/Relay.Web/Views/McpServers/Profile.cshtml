@@ -189,14 +189,69 @@
     }
     else
     {
-        <section class="panel studio-profile-panel">
-            <h2>Connection configuration</h2>
-            <dl class="studio-metadata">
-                <div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div>
-                <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
-                <div><dt>Authentication</dt><dd>None</dd></div>
-            </dl>
-        </section>
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="connection-heading">
+                <h2 id="connection-heading">Connection configuration</h2>
+                <dl class="studio-metadata">
+                    <div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div>
+                    <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
+                </dl>
+            </section>
+            @if (Model.AuthenticationType == Relay.Domain.Enums.McpAuthenticationType.BearerToken)
+            {
+                <section class="panel studio-profile-panel" aria-labelledby="authentication-heading">
+                    <h2 id="authentication-heading">Authentication</h2>
+                    <dl class="studio-metadata">
+                        <div><dt>Type</dt><dd>Bearer token</dd></div>
+                        <div><dt>Credential</dt><dd>@(Model.ProtectedToken is null ? "Not configured" : Model.ExpiresAtUtc <= DateTimeOffset.UtcNow ? "Expired" : "Configured")</dd></div>
+                        <div><dt>Expiration (UTC)</dt><dd>@(Model.ExpiresAtUtc?.ToString("u") ?? "Not specified")</dd></div>
+                    </dl>
+                    <div class="studio-footer">
+                        @if (Model.ProtectedToken is not null)
+                        {
+                            <button class="btn studio-danger" type="button" data-mcp-dialog-open aria-controls="mcp-remove-credential-dialog" aria-haspopup="dialog">Remove credential</button>
+                        }
+                        <button class="btn primary" type="button" data-mcp-dialog-open aria-controls="mcp-save-credential-dialog" aria-haspopup="dialog">Save bearer token</button>
+                    </div>
+                    <dialog id="mcp-save-credential-dialog" class="studio-profile-dialog" aria-labelledby="mcp-save-credential-title" aria-describedby="mcp-save-credential-description">
+                        <form class="studio-form" asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                            <input type="hidden" name="authenticationType" value="BearerToken" />
+                            <div class="studio-dialog-heading"><h2 id="mcp-save-credential-title">Save bearer token</h2></div>
+                            <p id="mcp-save-credential-description">@(Model.ProtectedToken is null ? $"Add a credential for {Model.Name}." : $"Replace the existing credential for {Model.Name}.")</p>
+                            <div class="studio-field">
+                                <label for="mcp-token">New bearer token</label>
+                                <input id="mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" placeholder="Enter bearer token" required autofocus />
+                            </div>
+                            <div class="studio-field">
+                                <label for="mcp-expiration">Expiration (optional, UTC)</label>
+                                <input id="mcp-expiration" name="expirationDate" type="date" min="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
+                            </div>
+                            <div class="studio-footer">
+                                <button type="button" class="btn" data-mcp-dialog-close>Cancel</button>
+                                <button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" /> Save bearer token</button>
+                            </div>
+                        </form>
+                    </dialog>
+                    @if (Model.ProtectedToken is not null)
+                    {
+                        <dialog id="mcp-remove-credential-dialog" class="studio-profile-dialog" aria-labelledby="mcp-remove-credential-title">
+                            <form class="studio-form" asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                                <input type="hidden" name="authenticationType" value="BearerToken" />
+                                <input type="hidden" name="removeCredential" value="true" />
+                                <div class="studio-dialog-heading"><h2 id="mcp-remove-credential-title">Remove credential?</h2></div>
+                                <div class="studio-delete-message">
+                                    <p>Remove the stored credential for @Model.Name. Authenticated connections will require a new token. This does not revoke the token at its provider.</p>
+                                </div>
+                                <div class="studio-footer">
+                                    <button type="button" class="btn" data-mcp-dialog-close autofocus>Cancel</button>
+                                    <button class="btn studio-danger" type="submit"><partial name="_SaveButtonIndicator" /> Confirm removal</button>
+                                </div>
+                            </form>
+                        </dialog>
+                    }
+                </section>
+            }
+        </div>
     }
 </section>
 @section Scripts { <script defer src="~/js/tool-schema.js" asp-append-version="true"></script> <script defer src="~/js/delete-name-confirmation.js" asp-append-version="true"></script> <script defer src="~/js/mcp-catalog.js" asp-append-version="true"></script> }

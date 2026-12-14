@@ -7,7 +7,7 @@
 - Theory completed: 3 of 21 days (14.3%); Day 4 in progress.
 - Completed daily assessments: 3 of 21; cumulative 41/42 (97.6%).
 - Day 4 checkpoint: 5/6 (83.3%); excluded from cumulative daily scores.
-- Current focus: Day 4, Part 6 — External systems integration.
+- Current focus: Day 4, Part 9 — Atlas repository intelligence; Parts 6–8 conceptual study completed.
 - Practical mastery is tracked independently from theory and quiz completion. A day is not fully mastered merely because its theory is complete.
 - Study cadence: 90–120 minutes per study day; mastery takes priority over calendar deadlines.
 
@@ -88,11 +88,13 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] Part 5 — MCP architecture, primitives, lifecycle and transports
 - [ ] Part 5 assessment
 - [ ] Verify native function lab build and execution
-- [ ] Part 6 — External systems integration
-- [ ] Part 7 — Tool security and authorization
-- [ ] Part 8 — Reliability and error recovery
+- [x] Part 6 — External systems integration
+- [x] Part 7 — Tool security and authorization
+- [x] Part 8 — Reliability and error recovery
 - [ ] Part 9 — Atlas reads real GitHub issue and repository context
 - [ ] Part 10 — Integrated verification and mastery assessment
+- [ ] Part 11 — Relay architecture (initial inspection complete; final synthesis after integration verification)
+- Session conceptual checkpoints: Part 6 4/4, Part 7 5/5, Part 8 8/8 (17/17; not a completed daily assessment). Advanced reliability solution was explained, not independently demonstrated. Part 5 assessment and practical verification remain pending. M3 enterprise integration in draft PR #34 on `feature/m3-enterprise-tool-integration`. Connection definition, bearer credential provider contract and endpoint-bound per-request authentication handler authored; authenticated factory transport and credential-aware run-scoped client cache authored; tool definitions, credential-isolated resolver discovery cache and runtime scoped provider resolution wired; standalone authenticated discovery wired through the shared client scope; host-configuration credential provider and explicit user/agent/tool grant selection and recheck authored; initial connection and bearer transport regression tests authored; CI on 4f768af reported 141 passing tests, zero skipped, including seven PostgreSQL repository tests. Learning Hub stale architecture anchor fixed in 6a39b5d. Authenticated argument authorization and conservative GitHub repository read policy plus seven policy tests authored; new revision verification, actual GitHub tool contract verification, authenticated application discovery, reliability policies, remaining tests and live verification pending. Owner requires complete authenticated MCP management through the existing UI (credential creation, rotation, revocation, authenticated discovery/import, Try Now, permissions and Playground). Server-bound credential store contract authored; encrypted persistence, UI wiring and verification pending.
 - [ ] Synchronize PR #15 with main and verify CI before authorized merge
 - [ ] [Lab](day04-tool-calling-and-environment/Lab.md)
 - [ ] [Daily Assessment](day04-tool-calling-and-environment/assessment.md)

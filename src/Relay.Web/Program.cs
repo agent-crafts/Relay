@@ -1,5 +1,7 @@
+using Mediator;
 using Relay.Agentic;
 using Relay.Application;
+using Relay.Application.Tools.Mcp.Queries;
 using Relay.Infrastructure;
 using Relay.Domain.Services;
 using Relay.Web.Authentication;
@@ -7,8 +9,14 @@ using Relay.Web.Authentication;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+builder.Services.AddMediator(options =>
+{
+    options.ServiceLifetime = ServiceLifetime.Scoped;
+    options.Assemblies = [typeof(ListMcpServersByStatusQuery)];
+});
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IApplicationContext, HttpApplicationContext>();
+builder.Services.AddScoped<McpRegistrationTicketProtector>();
 builder.Services.AddAgenticAI(options =>
 {
     options.UseOpenAI(

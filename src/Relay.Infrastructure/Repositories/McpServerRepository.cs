@@ -7,6 +7,23 @@ namespace Relay.Infrastructure.Repositories;
 
 internal sealed class McpServerRepository(RelayDbContext context) : GenericRepository<McpServer>(context), IMcpServerRepository
 {
+    public Task<McpServerCredential?> GetCredentialAsync(Guid id, CancellationToken token) =>
+        context.Set<McpServer>()
+            .AsNoTracking()
+            .Where(server => server.Id == id)
+            .Select(server => new McpServerCredential(
+                server.Endpoint,
+                server.AuthenticationType,
+                server.ProtectedToken,
+                server.ExpiresAtUtc))
+            .SingleOrDefaultAsync(token);
+
+    public Task<string?> GetEndpointAsync(Guid id, CancellationToken token) =>
+        context.Set<McpServer>()
+            .Where(server => server.Id == id)
+            .Select(server => server.Endpoint)
+            .SingleOrDefaultAsync(token);
+
     public async Task<IReadOnlyList<McpServer>> ListByStatusAsync(bool? enabled, CancellationToken token)
     {
         var query = context.Set<McpServer>().AsNoTracking();

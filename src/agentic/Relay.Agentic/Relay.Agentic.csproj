@@ -12,4 +12,7 @@
     <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
     <ProjectReference Include="../Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Relay.Agentic.Tests" />
+  </ItemGroup>
 </Project>

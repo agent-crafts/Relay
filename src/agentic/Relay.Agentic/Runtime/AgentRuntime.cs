@@ -1,4 +1,5 @@
 using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Abstractions.Tools.Mcp;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -31,11 +32,12 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
 
         try
         {
-            await using var scope = new McpClientScope(mcpClientFactory);
+            await using var middlewareScope = scopeFactory.CreateAsyncScope();
+            var credentialProvider = middlewareScope.ServiceProvider.GetService<IMcpCredentialProvider>();
+            await using var scope = new McpClientScope(mcpClientFactory, credentialProvider);
             var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
 
             stage = "ModelSetup";
-            await using var middlewareScope = scopeFactory.CreateAsyncScope();
             var builder = CreateAgent(request, tools).AsBuilder();
             foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
                 builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name, AbortRun, deadline.Token).InvokeAsync);

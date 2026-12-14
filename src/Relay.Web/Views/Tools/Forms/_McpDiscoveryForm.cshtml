@@ -18,6 +18,7 @@ else
 {
     <form class="studio-form" asp-controller="McpServers" asp-action="Import" method="post" data-add-tool-submit>
         <input type="hidden" name="dialog" value="true" />
+        <input type="hidden" name="pendingConnection" value="@ViewData["PendingConnection"]" />
         <input type="hidden" name="name" value="@ViewData["Name"]" />
         <input type="hidden" name="endpoint" value="@ViewData["Endpoint"]" />
         <div class="tool-discovery-header">

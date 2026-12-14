@@ -9,4 +9,14 @@ public sealed record McpToolDefinition(
     string Name,
     string Description,
     Uri Endpoint,
-    string RemoteName) : AgentToolDefinition(Name, Description);
+    string RemoteName) : AgentToolDefinition(Name, Description)
+{
+    /// <summary>Trusted host-provided secret reference; never a model argument.</summary>
+    public string? CredentialReference { get; init; }
+
+    /// <summary>Host policy evaluated against actual invocation arguments.</summary>
+    public Func<IReadOnlyDictionary<string, object?>, bool>? AuthorizeArguments { get; init; }
+
+    /// <summary>Creates the connection identity used for session isolation.</summary>
+    public McpConnectionDefinition GetConnection() => new(Endpoint, CredentialReference);
+}

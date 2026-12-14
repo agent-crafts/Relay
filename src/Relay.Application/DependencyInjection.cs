@@ -1,4 +1,6 @@
 using Relay.Application.Tools;
+using Relay.Application.Tools.Mcp;
+using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Domain.Services;
@@ -31,19 +33,12 @@ public static class DependencyInjection
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
             .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
             .AddScoped<AuthorizedToolProvider>()
+            .AddScoped<IMcpCredentialProvider, StoredMcpCredentialProvider>()
             .AddScoped<NativeToolDefinitions>()
             .AddScoped<DiscoverNativeToolsHandler>()
             .AddScoped<RegisterNativeToolsHandler>()
             .AddScoped<ListMcpServersHandler>()
-            .AddScoped<ListMcpServersByStatusHandler>()
-            .AddScoped<GetMcpServerHandler>()
-            .AddScoped<ListMcpServerToolsHandler>()
             .AddScoped<ListMcpServerToolDetailsHandler>()
-            .AddScoped<DiscoverMcpToolsHandler>()
-            .AddScoped<AddMcpServerToolsHandler>()
-            .AddScoped<RemoveMcpServerToolHandler>()
-            .AddScoped<ImportMcpServerHandler>()
-            .AddScoped<SetMcpServerStatusHandler>()
             .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
             .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
             .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()

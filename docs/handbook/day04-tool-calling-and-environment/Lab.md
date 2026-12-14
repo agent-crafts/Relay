@@ -526,3 +526,7 @@ var issue = await githubClient.GetIssueAsync(
     issueNumber,
     cancellationToken);
 ```
+
+## Lab 04 — Authenticated enterprise integration (planned)
+
+Single M3 feature branch and draft PR. Incremental scope: authenticated MCP connectivity and credential isolation; repository-level authorization; GitHub issue and file reads; operation-aware reliability and structured errors; end-to-end Atlas verification. Preserve anonymous MCP compatibility and existing network protections. Verify actual GitHub contracts before implementing. Test denied repositories and writes, credential isolation, cancellation, transient failures and bounded retries. Record actual evidence before marking any exercise complete. No production implementation or live execution has been verified in this increment.

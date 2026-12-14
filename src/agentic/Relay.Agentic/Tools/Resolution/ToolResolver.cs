@@ -20,7 +20,7 @@ internal static class ToolResolver
             return [];
 
         var names = ValidateDefinitions(definitions);
-        var discovered = new Dictionary<string, IList<McpClientTool>>(StringComparer.Ordinal);
+        var discovered = new Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>>();
         var tools = new List<AITool>(definitions.Count);
 
         foreach (var definition in definitions)
@@ -90,7 +90,7 @@ internal static class ToolResolver
         AgentToolDefinition definition,
         McpClientScope scope,
         HashSet<string> names,
-        Dictionary<string, IList<McpClientTool>> discovered,
+        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
         if (definition is ToolDefinition native)
@@ -104,7 +104,7 @@ internal static class ToolResolver
         McpToolDefinition definition,
         McpClientScope scope,
         HashSet<string> names,
-        Dictionary<string, IList<McpClientTool>> discovered,
+        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
         // Authorize before connecting to the remote server.
@@ -114,7 +114,7 @@ internal static class ToolResolver
         cancellationToken.ThrowIfCancellationRequested();
 
         var remoteTools = await DiscoverMcpToolsAsync(
-            definition.Endpoint, scope, discovered, cancellationToken);
+            definition.GetConnection(), scope, discovered, cancellationToken);
 
         var remote = remoteTools.SingleOrDefault(t => t.Name == definition.RemoteName)
             ?? throw new InvalidOperationException("Configured MCP tool was not found.");
@@ -124,17 +124,18 @@ internal static class ToolResolver
     }
 
     private static async Task<IList<McpClientTool>> DiscoverMcpToolsAsync(
-        Uri endpoint,
+        McpConnectionDefinition connection,
         McpClientScope scope,
-        Dictionary<string, IList<McpClientTool>> discovered,
+        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
-        var client = await scope.GetOrCreateAsync(endpoint, cancellationToken);
+        var client = await scope.GetOrCreateAsync(connection, cancellationToken);
+        var key = connection.CacheKey;
 
-        if (!discovered.TryGetValue(endpoint.AbsoluteUri, out var remoteTools))
+        if (!discovered.TryGetValue(key, out var remoteTools))
         {
             remoteTools = (await client.ListToolsAsync(cancellationToken: cancellationToken)).ToList();
-            discovered.Add(endpoint.AbsoluteUri, remoteTools);
+            discovered.Add(key, remoteTools);
         }
 
         return remoteTools;
@@ -161,7 +162,7 @@ internal static class ToolResolver
         if (definition.Authorize is not { } authorize)
             return function;
 
-        return new AuthorizedFunction(function, authorize);
+        return new AuthorizedFunction(function, authorize, (definition as McpToolDefinition)?.AuthorizeArguments);
     }
 
     private sealed class NamedFunction(AIFunction inner, string name, string description)

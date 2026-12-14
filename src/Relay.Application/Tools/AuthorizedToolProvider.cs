@@ -44,8 +44,13 @@ public sealed class AuthorizedToolProvider(
         return entry.Type switch
         {
             ToolType.Native => native.GetValueOrDefault(entry.Name),
-            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null =>
+            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
+                entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.None =>
                 new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
+            ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
+                entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.BearerToken =>
+                new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName)
+                { CredentialReference = entry.ServerId.Value.ToString("D") },
             _ => null
         };
     }

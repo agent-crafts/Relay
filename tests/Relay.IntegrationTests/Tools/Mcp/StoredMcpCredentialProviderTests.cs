@@ -1,0 +1,101 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Application;
+using Relay.Domain.Entities;
+using Relay.Domain.Repositories;
+using Relay.Domain.Services;
+using Relay.Infrastructure;
+using Relay.Infrastructure.Persistence;
+using Relay.IntegrationTests.Repositories;
+
+namespace Relay.IntegrationTests.Tools.Mcp;
+
+public sealed class StoredMcpCredentialProviderTests
+{
+    [PostgreSqlFact]
+    public async Task Reads_rotated_and_removed_credentials_from_fresh_database_state()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+        }).Build();
+        await using var provider = new ServiceCollection()
+            .AddApplication()
+            .AddInfrastructure(configuration)
+            .BuildServiceProvider();
+
+        var endpoint = $"https://mcp-{Guid.NewGuid():N}.example.org/mcp";
+        var server = McpServer.Create("Credential refresh test", endpoint);
+        var credentialReference = server.Id.ToString("D");
+        var connection = new McpConnectionDefinition(new Uri(endpoint), credentialReference);
+        var initialToken = "initial-token";
+        var rotatedToken = "rotated-token";
+
+        await using (var setup = provider.CreateAsyncScope())
+        {
+            var protector = setup.ServiceProvider.GetRequiredService<ISecretProtector>();
+            server.ConfigureBearerAuthentication(
+                protector.Protect(initialToken, $"mcp:{server.Id:D}:{endpoint}"), null);
+            var servers = setup.ServiceProvider.GetRequiredService<IMcpServerRepository>();
+            servers.Add(server);
+            await setup.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+        }
+
+        try
+        {
+            await using var agentRun = provider.CreateAsyncScope();
+            var credentials = agentRun.ServiceProvider.GetRequiredService<IMcpCredentialProvider>();
+            var agentServers = agentRun.ServiceProvider.GetRequiredService<IMcpServerRepository>();
+
+            Assert.NotNull(await agentServers.GetByIdAsync(server.Id));
+            Assert.Equal(initialToken, await credentials.GetBearerTokenAsync(connection));
+
+            await UpdateCredential(rotatedToken);
+
+            Assert.Equal(rotatedToken, await credentials.GetBearerTokenAsync(connection));
+
+            await RemoveCredential();
+
+            await Assert.ThrowsAsync<UnauthorizedAccessException>(
+                () => credentials.GetBearerTokenAsync(connection));
+        }
+        finally
+        {
+            await using var cleanup = provider.CreateAsyncScope();
+            var servers = cleanup.ServiceProvider.GetRequiredService<IMcpServerRepository>();
+            var saved = await servers.GetByIdAsync(server.Id);
+            if (saved is not null)
+            {
+                servers.Remove(saved);
+                await cleanup.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+            }
+        }
+
+        async Task UpdateCredential(string token)
+        {
+            await using var scope = provider.CreateAsyncScope();
+            var services = scope.ServiceProvider;
+            var servers = services.GetRequiredService<IMcpServerRepository>();
+            var saved = await servers.GetByIdAsync(server.Id);
+            Assert.NotNull(saved);
+            var protector = services.GetRequiredService<ISecretProtector>();
+            saved.ConfigureBearerAuthentication(
+                protector.Protect(token, $"mcp:{server.Id:D}:{endpoint}"), null);
+            servers.Update(saved);
+            await services.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+        }
+
+        async Task RemoveCredential()
+        {
+            await using var scope = provider.CreateAsyncScope();
+            var services = scope.ServiceProvider;
+            var servers = services.GetRequiredService<IMcpServerRepository>();
+            var saved = await servers.GetByIdAsync(server.Id);
+            Assert.NotNull(saved);
+            saved.RemoveCredential();
+            servers.Update(saved);
+            await services.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+        }
+    }
+}

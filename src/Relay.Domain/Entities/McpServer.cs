@@ -1,3 +1,5 @@
+using Relay.Domain.Enums;
+
 namespace Relay.Domain.Entities;
 
 public sealed class McpServer : Base
@@ -19,6 +21,34 @@ public sealed class McpServer : Base
     public string Name { get; private set; }
     public string Endpoint { get; private set; }
     public bool IsEnabled { get; private set; }
+
+    public McpAuthenticationType AuthenticationType { get; private set; }
+    public string? ProtectedToken { get; private set; }
+    public DateTimeOffset? ExpiresAtUtc { get; private set; }
+
+    public void ConfigureBearerAuthentication(string protectedToken, DateTimeOffset? expiresAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(protectedToken);
+        if (expiresAtUtc <= DateTimeOffset.UtcNow)
+            throw new ArgumentException("Credential has expired.", nameof(expiresAtUtc));
+        AuthenticationType = McpAuthenticationType.BearerToken;
+        ProtectedToken = protectedToken;
+        ExpiresAtUtc = expiresAtUtc?.ToUniversalTime();
+        MarkUpdated();
+    }
+
+    public void RemoveCredential()
+    {
+        ProtectedToken = null;
+        ExpiresAtUtc = null;
+        MarkUpdated();
+    }
+
+    public void ConfigureAnonymousAuthentication()
+    {
+        AuthenticationType = McpAuthenticationType.None;
+        RemoveCredential();
+    }
 
     public static McpServer Create(string name, string endpoint) => new(name, endpoint);
 

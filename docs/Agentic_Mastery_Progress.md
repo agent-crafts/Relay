@@ -35,15 +35,15 @@ The seven domains expand the maturity levels into actionable modules. L0 and L1 
 | View | Modules |
 |---|---:|
 | All | 97 |
-| Started | 23 |
+| Started | 24 |
 | Remaining mastery | 97 |
-| Not yet assessed or started | 74 |
+| Not yet assessed or started | 73 |
 
 | Domain | Focus | Level | All | Started | Remaining |
 |---|---|---|---:|---:|---:|
 | 01 | Context Engineering Mastery | L3 | 12 | 1 | 12 |
 | 02 | Agent Harness Engineering | L3 | 13 | 3 | 13 |
-| 03 | Advanced Tool Engineering | L2 | 14 | 7 | 14 |
+| 03 | Advanced Tool Engineering | L2 | 14 | 8 | 14 |
 | 04 | Multi-Agent Engineering | L4 | 13 | 3 | 13 |
 | 05 | Durable Agent Execution | L5 | 13 | 2 | 13 |
 | 06 | Agent Evaluation, Observability & Governance | L5 | 16 | 3 | 16 |
@@ -110,12 +110,12 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.4 | MCP Protocol | JSON-RPC, initialization, tools, resources, prompts | U | U | U | — |
 | 3.5 | MCP Transports | Stdio, Streamable HTTP, SSE compatibility | S | U | U | Transport and lifecycle checkpoint 6/6; Streamable HTTP factory authored; public HTTPS outbound policy authored (DNS-pinned sockets, redirects/proxies disabled); security tests and practical verification pending |
 | 3.6 | Advanced MCP | Sampling, elicitation, notifications, tasks, version compatibility | U | U | U | — |
-| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle; #31 MCP repository and EF mapping authored, migration and demo seed authored; verification pending |
+| 3.7 | Tool Registry | Catalog, metadata, lifecycle, versioning | U | B | U | #28 catalog and lifecycle; #31 MCP persistence; M3 MCP catalog and credential writes share one transaction pattern, and discovery queries handle supplied and stored credentials independently. Live MCP verification pending. |
 | 3.8 | Tool Discovery & Selection | Semantic matching, dynamic sets, relevance filtering | U | U | U | — |
 | 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
 | 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
-| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | U | U | — |
+| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | V | U | Stored MCP credential lookups use a fresh projected query; PostgreSQL regression verified credential rotation and removal during a run (Relay CI 597, 2026-12-14). Mastery remains unassessed. |
 | 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | Proposed per-run OpenTelemetry inspector; deferred by owner |
 | 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
 
@@ -264,6 +264,12 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected module row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
 ## 8. Change log
+
+- 2026-12-14: Routed Relay Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.
+
+- 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for credential updates and compatibility with existing registration tickets.
+
+- 2026-12-14: Fixed stored MCP credential freshness and verified the rotation/removal PostgreSQL regression in Relay CI 597 (151 tests passed, 0 skipped). Mastery remains unassessed.
 
 - 2026-12-09: MCP architecture and transport checkpoints 4/5 and 6/6; started production domain model. No practical mastery or live execution verified.
 
