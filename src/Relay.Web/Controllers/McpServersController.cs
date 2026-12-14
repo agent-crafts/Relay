@@ -161,9 +161,21 @@ public sealed class McpServersController(ListMcpServersByStatusHandler listMcpSe
         if (!ModelState.IsValid) return BadRequest();
         try
         {
-            var saved = await configureAuthentication.HandleAsync(id, authenticationType, bearerToken, ToExpirationUtc(expirationDate), removeCredential, token);
-            TempData["McpToolsNoticeError"] = !saved;
-            TempData["McpToolsNotice"] = saved ? "Authentication updated." : "Invalid authentication settings.";
+            var result = (authenticationType, removeCredential) switch
+            {
+                (McpAuthenticationType.BearerToken, true) => await configureAuthentication.RemoveCredentialAsync(id, token),
+                (McpAuthenticationType.BearerToken, false) => await configureAuthentication.SaveBearerTokenAsync(id, bearerToken, ToExpirationUtc(expirationDate), token),
+                (McpAuthenticationType.None, false) => await configureAuthentication.ConfigureAnonymousAsync(id, token),
+                _ => McpAuthenticationResult.InvalidSettings
+            };
+            if (result == McpAuthenticationResult.ServerNotFound) return NotFound();
+            TempData["McpToolsNoticeError"] = result != McpAuthenticationResult.Success;
+            TempData["McpToolsNotice"] = result switch
+            {
+                McpAuthenticationResult.Success => "Authentication updated.",
+                McpAuthenticationResult.ConnectionFailed => "Connection with the new credential failed. Existing authentication was not changed.",
+                _ => "Invalid authentication settings."
+            };
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
