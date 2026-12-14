@@ -189,40 +189,46 @@
     }
     else
     {
-        <section class="panel studio-profile-panel">
-            <h2>Connection configuration</h2>
-            <dl class="studio-metadata">
-                <div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div>
-                <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
-                <div><dt>Authentication</dt><dd>@Model.AuthenticationType</dd></div>
-                <div><dt>Credential</dt><dd>@(Model.ProtectedToken is null ? "Not configured" : "Configured")</dd></div>
-                <div><dt>Expiration (UTC)</dt><dd>@(Model.ExpiresAtUtc?.ToString("u") ?? "Not specified")</dd></div>
-            </dl>
-            <form class="studio-form" asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
-                <input type="hidden" name="authenticationType" value="BearerToken" />
-                <div class="studio-field">
-                    <label for="mcp-token">Bearer token</label>
-                    <input id="mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" required />
-                </div>
-                <div class="studio-field">
-                    <label for="mcp-expiration">Expiration (optional, UTC)</label>
-                    <input id="mcp-expiration" name="expiresAtUtc" type="text" placeholder="YYYY-MM-DDTHH:mm:ssZ" />
-                </div>
-                <button class="btn primary" type="submit">Save bearer token</button>
-            </form>
+        <div class="studio-profile-stack">
+            <section class="panel studio-profile-panel" aria-labelledby="connection-heading">
+                <h2 id="connection-heading">Connection configuration</h2>
+                <dl class="studio-metadata">
+                    <div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div>
+                    <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
+                </dl>
+            </section>
             @if (Model.AuthenticationType == Relay.Domain.Enums.McpAuthenticationType.BearerToken)
             {
-                <form asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
-                    <input type="hidden" name="authenticationType" value="BearerToken" />
-                    <input type="hidden" name="removeCredential" value="true" />
-                    <button class="btn" type="submit">Remove credential</button>
-                </form>
-                <form asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
-                    <input type="hidden" name="authenticationType" value="None" />
-                    <button class="btn" type="submit">Switch to anonymous authentication</button>
-                </form>
+                <section class="panel studio-profile-panel" aria-labelledby="authentication-heading">
+                    <h2 id="authentication-heading">Authentication</h2>
+                    <dl class="studio-metadata">
+                        <div><dt>Type</dt><dd>Bearer token</dd></div>
+                        <div><dt>Credential</dt><dd>@(Model.ProtectedToken is null ? "Not configured" : Model.ExpiresAtUtc <= DateTimeOffset.UtcNow ? "Expired" : "Configured")</dd></div>
+                        <div><dt>Expiration (UTC)</dt><dd>@(Model.ExpiresAtUtc?.ToString("u") ?? "Not specified")</dd></div>
+                    </dl>
+                    <form class="studio-form" asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                        <input type="hidden" name="authenticationType" value="BearerToken" />
+                        <div class="studio-field">
+                            <label for="mcp-token">New bearer token</label>
+                            <input id="mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" required />
+                        </div>
+                        <div class="studio-field">
+                            <label for="mcp-expiration">Expiration (optional, UTC)</label>
+                            <input id="mcp-expiration" name="expiresAtUtc" type="text" placeholder="YYYY-MM-DDTHH:mm:ssZ" />
+                        </div>
+                        <button class="btn primary" type="submit">Save bearer token</button>
+                    </form>
+                    @if (Model.ProtectedToken is not null)
+                    {
+                        <form asp-action="Authentication" asp-route-id="@Model.Id" method="post" data-mcp-submit>
+                            <input type="hidden" name="authenticationType" value="BearerToken" />
+                            <input type="hidden" name="removeCredential" value="true" />
+                            <button class="btn" type="submit">Remove credential</button>
+                        </form>
+                    }
+                </section>
             }
-        </section>
+        </div>
     }
 </section>
 @section Scripts { <script defer src="~/js/tool-schema.js" asp-append-version="true"></script> <script defer src="~/js/delete-name-confirmation.js" asp-append-version="true"></script> <script defer src="~/js/mcp-catalog.js" asp-append-version="true"></script> }
