@@ -12,7 +12,21 @@
     const fallback = dialog.querySelector('[data-add-tool-fallback]');
     const mcp = dialog.querySelector('[data-add-tool-panel="Mcp"]');
     const connection = mcp.innerHTML;
+    const syncAuthentication = () => {
+        const type = mcp.querySelector('[data-mcp-auth-type]');
+        const fields = mcp.querySelector('[data-mcp-auth-fields]');
+        if (!type || !fields) return;
+        const bearer = type.value === 'BearerToken';
+        fields.hidden = !bearer;
+        fields.style.display = bearer ? '' : 'none';
+        fields.querySelectorAll('input').forEach(input => {
+            input.disabled = !bearer;
+            if (!bearer) input.value = '';
+        });
+        fields.querySelector('[name="bearerToken"]').required = bearer;
+    };
     const syncFooter = () => {
+        syncAuthentication();
         const panel = [...dialog.querySelectorAll('[data-add-tool-panel]')].find(p => !p.hidden);
         fallback.hidden = !!panel?.querySelector('.studio-footer');
         fallback.style.display = fallback.hidden ? 'none' : '';
@@ -56,6 +70,7 @@
     }));
     dialog.addEventListener('change', event => {
         const input = event.target;
+        if (input.matches('[data-mcp-auth-type]')) { syncAuthentication(); return; }
         if (!input.matches('input[data-discovery-all], input[name="selected"]')) return;
         const form = input.closest('form');
         const all = form?.querySelector('[data-discovery-all]');
@@ -82,7 +97,7 @@
         }
     });
     dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-    dialog.addEventListener('close', () => trigger.focus());
+    dialog.addEventListener('close', () => { mcp.querySelectorAll('input[type="password"]').forEach(input => { input.value = ''; }); trigger.focus(); });
     dialog.addEventListener('submit', async event => {
         const form = event.target;
         if (!form.matches('[data-add-tool-submit]')) return;
