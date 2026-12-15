@@ -334,3 +334,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Added opt-in AgenticOptions.EnableLogging (default false) for AgentRunner lifecycle logs; disabled runs use NullLogger. Updated consumer guide. Verification pending.
 
 - 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining Relay.Agentic namespace and existing configuration behavior. Verification pending.
+
+- 2026-12-15: Separated runtime options, OpenAI configuration and middleware registration; introduced fluent AgenticBuilder and retained callback registration overload. Added configuration tests and migrated web registration. CI pending; mastery unchanged.

@@ -50,6 +50,32 @@ public sealed class DependencyInjectionTests
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAgentRunner>());
     }
 
+    [Fact]
+    public void FluentConfiguration_RegistersRuntimeOptions()
+    {
+        var services = new ServiceCollection();
+        services.AddAgenticAI()
+            .UseOpenAI(null)
+            .ConfigureRuntime(options =>
+            {
+                options.RunTimeout = TimeSpan.FromMinutes(5);
+                options.EnableLogging = true;
+            });
+
+        using var provider = services.BuildServiceProvider();
+        var options = provider.GetRequiredService<AgentRuntimeOptions>();
+        Assert.Equal(TimeSpan.FromMinutes(5), options.RunTimeout);
+        Assert.True(options.EnableLogging);
+    }
+
+    [Fact]
+    public void RuntimeOptions_RejectInvalidTimeout()
+    {
+        var options = new AgentRuntimeOptions();
+        Assert.Throws<ArgumentOutOfRangeException>(() => options.RunTimeout = TimeSpan.Zero);
+        Assert.False(options.EnableLogging);
+    }
+
     private sealed class StubRuntime : IAgentRunner
     {
         public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
