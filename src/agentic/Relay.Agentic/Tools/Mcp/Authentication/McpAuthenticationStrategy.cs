@@ -6,14 +6,14 @@ namespace Relay.Agentic.Tools.Mcp.Authentication;
 internal interface IMcpAuthenticationStrategy
 {
     bool Supports(McpCredential credential);
-    void Apply(HttpRequestMessage request, McpCredential credential);
+    string Apply(HttpRequestMessage request, McpCredential credential);
 }
 
 internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy
 {
     public bool Supports(McpCredential credential) => credential is BearerCredential;
 
-    public void Apply(HttpRequestMessage request, McpCredential credential)
+    public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not BearerCredential bearer ||
             string.IsNullOrWhiteSpace(bearer.Token) ||
@@ -21,6 +21,7 @@ internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy
             throw new UnauthorizedAccessException("MCP bearer credential is unavailable or invalid.");
 
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer.Token);
+        return "Authorization";
     }
 }
 
