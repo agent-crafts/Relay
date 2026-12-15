@@ -14,16 +14,17 @@
     const connection = mcp.innerHTML;
     const syncAuthentication = () => {
         const type = mcp.querySelector('[data-mcp-auth-type]');
-        const fields = mcp.querySelector('[data-mcp-auth-fields]');
-        if (!type || !fields) return;
-        const bearer = type.value === 'BearerToken';
-        fields.hidden = !bearer;
-        fields.style.display = bearer ? '' : 'none';
-        fields.querySelectorAll('input').forEach(input => {
-            input.disabled = !bearer;
-            if (!bearer) input.value = '';
+        if (!type) return;
+        mcp.querySelectorAll('[data-mcp-auth-fields]').forEach(fields => {
+            const active = fields.dataset.mcpAuthFields === type.value ||
+                (fields.dataset.mcpAuthFields === 'Authenticated' && type.value !== 'None');
+            fields.hidden = !active;
+            fields.style.display = active ? '' : 'none';
+            fields.querySelectorAll('input').forEach(input => {
+                input.disabled = !active;
+                if (!active) input.value = '';
+            });
         });
-        fields.querySelector('[name="bearerToken"]').required = bearer;
     };
     const syncFooter = () => {
         syncAuthentication();
