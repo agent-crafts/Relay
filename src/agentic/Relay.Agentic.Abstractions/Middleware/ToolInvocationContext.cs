@@ -1,12 +1,10 @@
-namespace Relay.Agentic.Abstractions.Tools;
+namespace Relay.Agentic.Abstractions.Middleware;
 
-/// <summary>Provides invocation metadata and cooperative run cancellation to middleware.</summary>
-/// <param name="AgentName">Name of the executing agent.</param>
+/// <summary>Provides tool invocation metadata and a callback to abort the enclosing agent run.</summary>
 /// <param name="ToolName">Model-facing name of the invoked tool.</param>
-/// <param name="Arguments">Read-only argument dictionary containing untrusted model input; values are not necessarily immutable.</param>
-/// <param name="AbortRun">Callback accepting a nonblank reason to request cancellation of the entire run. Use only during the invocation.</param>
+/// <param name="Arguments">Read-only dictionary of untrusted tool arguments; values are not necessarily immutable.</param>
+/// <param name="AbortRun">Requests cancellation of the enclosing agent run with a nonblank reason. Use only during the invocation.</param>
 public sealed record ToolInvocationContext(
-    string AgentName,
     string ToolName,
     IReadOnlyDictionary<string, object?> Arguments,
     Action<string> AbortRun);

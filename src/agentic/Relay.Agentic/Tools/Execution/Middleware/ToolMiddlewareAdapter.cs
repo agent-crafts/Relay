@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Middleware;
 using System.Collections.ObjectModel;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -5,7 +6,7 @@ using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic.Tools.Execution.Middleware;
 
-internal sealed class ToolMiddlewareAdapter(IToolMiddleware middleware, string agentName, Action<string> abortRun, CancellationToken runToken)
+internal sealed class ToolMiddlewareAdapter(IToolMiddleware middleware, Action<string> abortRun, CancellationToken runToken)
 {
     public async ValueTask<object?> InvokeAsync(
         AIAgent agent,
@@ -17,7 +18,6 @@ internal sealed class ToolMiddlewareAdapter(IToolMiddleware middleware, string a
         cancellationToken = invocationDeadline.Token;
         cancellationToken.ThrowIfCancellationRequested();
         var invocation = new ToolInvocationContext(
-            agentName,
             context.Function.Name,
             new ReadOnlyDictionary<string, object?>(
                 context.Arguments.ToDictionary(pair => pair.Key, pair => pair.Value)), abortRun);

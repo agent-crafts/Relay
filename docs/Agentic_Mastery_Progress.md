@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Aligned middleware namespaces with their folder, removed unused agent name from invocation context, and refined XML documentation in PR #37. Verification pending; knowledge and mastery unchanged.
+
 - 2026-12-15: Generalized schema generation to IToolSchemaProvider<TDefinition> with a function-specific implementation in PR #37. MCP schema support deferred; verification pending. Knowledge and mastery unchanged.
 
 - 2026-12-15: Simplified Tools contract names to FunctionDefinition, IFunctionProvider and IFunctionSchemaProvider in PR #37; ToolDefinition retained. Verification pending.

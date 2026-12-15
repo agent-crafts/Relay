@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Tools;
 
@@ -48,7 +49,7 @@ public sealed class ExecutionBudgetTests
         Assert.NotSame(middleware, other);
         var calls = 0;
         string? reason = null;
-        var context = new ToolInvocationContext("agent", "tool", new Dictionary<string, object?>(), value => reason = value);
+        var context = new ToolInvocationContext("tool", new Dictionary<string, object?>(), value => reason = value);
         ValueTask<object?> Next(CancellationToken token)
         {
             calls++;

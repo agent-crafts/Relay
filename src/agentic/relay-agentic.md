@@ -57,3 +57,5 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 `ToolDefinition` is the common base; `FunctionDefinition` describes a delegate-backed function. `IFunctionProvider` supplies its definition and `IToolSchemaProvider<FunctionDefinition>` exposes its input schema.
 
 Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.
+
+Middleware contracts reside in `Relay.Agentic.Abstractions.Middleware`. The invocation context contains the tool name, arguments and run-abort callback; it does not carry the agent name.

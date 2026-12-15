@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,7 +57,7 @@ internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClien
             stage = "ModelSetup";
             var builder = CreateAgent(request, tools).AsBuilder();
             foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
-                builder.Use(new ToolMiddlewareAdapter(middleware, request.Agent.Name, AbortRun, deadline.Token).InvokeAsync);
+                builder.Use(new ToolMiddlewareAdapter(middleware, AbortRun, deadline.Token).InvokeAsync);
             var agent = builder.Build();
             var messages = BuildMessages(request);
 

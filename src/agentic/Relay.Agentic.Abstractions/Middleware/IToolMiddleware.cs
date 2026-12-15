@@ -1,15 +1,15 @@
-namespace Relay.Agentic.Abstractions.Tools;
+namespace Relay.Agentic.Abstractions.Middleware;
 
-/// <summary>Wraps a tool invocation with cross-cutting behavior.</summary>
+/// <summary>Intercepts tool invocations to apply cross-cutting behavior.</summary>
 public interface IToolMiddleware
 {
-    /// <summary>Processes an invocation before or after the next middleware, or short-circuits it.</summary>
-    /// <param name="context">Invocation metadata and a callback to abort the run.</param>
-    /// <param name="next">Continuation; call at most once and await it before returning.</param>
+    /// <summary>Processes a tool invocation, optionally invoking the remainder of the pipeline.</summary>
+    /// <param name="context">The current tool invocation context.</param>
+    /// <param name="next">The continuation; invoke at most once and await before returning.</param>
     /// <param name="cancellationToken">Cancellation token for the invocation.</param>
     /// <returns>The tool result or a short-circuit result.</returns>
     ValueTask<object?> InvokeAsync(
         ToolInvocationContext context,
         Func<CancellationToken, ValueTask<object?>> next,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 }

@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
