@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Creates callable AI functions from application function definitions.</summary>
 internal sealed class FunctionFactory : IToolFactory

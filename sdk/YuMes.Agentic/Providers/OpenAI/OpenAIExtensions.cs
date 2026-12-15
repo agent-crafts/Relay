@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Providers;
-using Relay.Agentic.Providers.OpenAI;
+using YuMes.Agentic.Providers;
+using YuMes.Agentic.Providers.OpenAI;
 
-namespace Relay.Agentic;
+namespace YuMes.Agentic;
 
 /// <summary>Provides extensions for configuring OpenAI as an agent model provider.</summary>
 public static class OpenAIExtensions

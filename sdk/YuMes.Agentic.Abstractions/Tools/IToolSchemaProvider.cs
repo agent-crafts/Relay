@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools;
+namespace YuMes.Agentic.Abstractions.Tools;
 
 /// <summary>Generates tool input schemas without invoking tool handlers.</summary>
 /// <typeparam name="TDefinition">The supported tool definition type.</typeparam>

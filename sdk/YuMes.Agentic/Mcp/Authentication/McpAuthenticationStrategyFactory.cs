@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>Creates the authentication strategy for a credential type.</summary>
 internal sealed class McpAuthenticationStrategyFactory(IServiceProvider serviceProvider)

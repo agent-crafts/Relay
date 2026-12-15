@@ -1,14 +1,14 @@
-using Relay.Agentic.Mcp.Authentication;
-using Relay.Agentic.Mcp.Authentication.Strategies;
-using Relay.Agentic.Mcp.Clients;
-using Relay.Agentic.Mcp.Tools;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication.Strategies;
+using YuMes.Agentic.Mcp.Clients;
+using YuMes.Agentic.Mcp.Tools;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Tools;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Tools;
 
-namespace Relay.Agentic.Mcp;
+namespace YuMes.Agentic.Mcp;
 
 /// <summary>Registers the services required for MCP integration.</summary>
 internal static class McpExtensions

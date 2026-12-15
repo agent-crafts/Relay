@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Mcp;
+namespace YuMes.Agentic.Abstractions.Mcp;
 
 /// <summary>Defines trusted connection options for a remote MCP server.</summary>
 /// <remarks>Supplied by the host, never by model arguments. Credential references must not contain secrets.</remarks>

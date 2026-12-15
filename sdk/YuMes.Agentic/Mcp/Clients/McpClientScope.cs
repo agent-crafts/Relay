@@ -1,8 +1,8 @@
 using ModelContextProtocol.Client;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Clients;
+namespace YuMes.Agentic.Mcp.Clients;
 
 /// <summary>
 /// Owns and reuses MCP clients within a single agent run or tool discovery operation.

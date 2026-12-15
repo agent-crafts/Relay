@@ -4,13 +4,13 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Providers;
-using Relay.Agentic.Middleware;
-using Relay.Agentic.Tools;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Providers;
+using YuMes.Agentic.Middleware;
+using YuMes.Agentic.Tools;
 
-namespace Relay.Agentic.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Executes agent requests through Microsoft Agent Framework.</summary>
 internal sealed class AgentRunner(

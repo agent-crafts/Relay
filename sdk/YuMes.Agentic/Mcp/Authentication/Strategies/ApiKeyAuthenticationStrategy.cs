@@ -1,7 +1,7 @@
-using Relay.Agentic.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Authentication.Strategies;
+namespace YuMes.Agentic.Mcp.Authentication.Strategies;
 
 /// <summary>Applies API key authentication to outgoing MCP requests.</summary>
 internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy

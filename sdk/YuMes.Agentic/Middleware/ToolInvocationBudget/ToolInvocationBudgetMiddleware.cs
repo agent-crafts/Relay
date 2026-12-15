@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Abstractions.Middleware;
 
-namespace Relay.Agentic.Middleware.ToolInvocationBudget;
+namespace YuMes.Agentic.Middleware.ToolInvocationBudget;
 
 /// <summary>Enforces a shared invocation limit across all tools in an agent run.</summary>
 internal sealed class ToolInvocationBudgetMiddleware(

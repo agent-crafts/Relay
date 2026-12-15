@@ -1,11 +1,11 @@
-using Relay.Agentic.Mcp.Clients;
+using YuMes.Agentic.Mcp.Clients;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Tools;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 
-namespace Relay.Agentic.Mcp.Tools;
+namespace YuMes.Agentic.Mcp.Tools;
 
 /// <summary>Creates authorized MCP functions and caches remote tools within an agent run.</summary>
 internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory

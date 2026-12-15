@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Coordinates tool validation and creation using registered factories.</summary>
 internal sealed class ToolFactory(IEnumerable<IToolFactory> factories)

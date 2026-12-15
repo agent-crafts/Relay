@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp;
 
-namespace Relay.Agentic.Mcp.Clients;
+namespace YuMes.Agentic.Mcp.Clients;
 
 /// <summary>Identifies a connection by its endpoint and credential reference.</summary>
 internal readonly record struct McpConnectionIdentity(

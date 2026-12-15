@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
 using OpenAI;
 
-namespace Relay.Agentic.Providers.OpenAI;
+namespace YuMes.Agentic.Providers.OpenAI;
 
 /// <summary>Creates OpenAI chat clients backed by the Responses API.</summary>
 internal sealed class OpenAIChatClientFactory(string? apiKey, string? defaultModel) : IChatClientFactory

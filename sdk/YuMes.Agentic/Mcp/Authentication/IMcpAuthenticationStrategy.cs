@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>Applies authentication credentials to an outgoing MCP request.</summary>
 internal interface IMcpAuthenticationStrategy

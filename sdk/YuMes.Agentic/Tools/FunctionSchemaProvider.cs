@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Generates JSON input schemas for application function definitions.</summary>
 internal sealed class FunctionSchemaProvider

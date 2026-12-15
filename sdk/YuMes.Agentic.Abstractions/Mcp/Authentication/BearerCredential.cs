@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
 
 /// <summary>Represents a bearer token used to authenticate an MCP request.</summary>
 /// <param name="token">The secret bearer token.</param>

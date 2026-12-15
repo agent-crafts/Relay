@@ -1,8 +1,8 @@
-using Relay.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using System.Net.Http.Headers;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Authentication.Strategies;
+namespace YuMes.Agentic.Mcp.Authentication.Strategies;
 
 /// <summary>Applies Bearer token authentication to outgoing MCP requests.</summary>
 internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy

@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Middleware.ToolInvocationBudget;
+namespace YuMes.Agentic.Middleware.ToolInvocationBudget;
 
 /// <summary>Configures the maximum number of tool invocation attempts allowed per agent run.</summary>
 public sealed class ToolInvocationBudgetOptions

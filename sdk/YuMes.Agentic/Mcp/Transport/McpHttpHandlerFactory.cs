@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Relay.Agentic.Mcp.Transport;
+namespace YuMes.Agentic.Mcp.Transport;
 
 /// <summary>Creates HTTP handlers restricted to public HTTPS connections.</summary>
 internal static class McpHttpHandlerFactory

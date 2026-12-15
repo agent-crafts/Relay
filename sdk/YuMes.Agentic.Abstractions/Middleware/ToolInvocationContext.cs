@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Core;
 
-namespace Relay.Agentic.Abstractions.Middleware;
+namespace YuMes.Agentic.Abstractions.Middleware;
 
 /// <summary>Provides tool invocation metadata and a callback to abort the enclosing agent run.</summary>
 /// <param name="Request">Request for the enclosing agent run.</param>

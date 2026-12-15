@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Abstractions.Mcp;
+namespace YuMes.Agentic.Abstractions.Mcp;
 
 /// <summary>Discovers tools exposed by remote MCP servers.</summary>
 public interface IMcpToolDiscovery

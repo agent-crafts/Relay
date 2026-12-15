@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Relay.Agentic;
+namespace YuMes.Agentic;
 
 /// <summary>Configures agent execution timeout and lifecycle logging.</summary>
 public sealed class AgentOptions

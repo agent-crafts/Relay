@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Creates tools of a supported definition type within an agent run.</summary>
 internal interface IToolFactory

@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
 
 /// <summary>Resolves credentials for trusted MCP connections.</summary>
 public interface IMcpCredentialProvider

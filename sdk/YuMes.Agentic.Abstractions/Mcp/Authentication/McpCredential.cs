@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
 
 /// <summary>Base type for transient MCP authentication credentials. Never serialize or log credential values.</summary>
 public abstract class McpCredential

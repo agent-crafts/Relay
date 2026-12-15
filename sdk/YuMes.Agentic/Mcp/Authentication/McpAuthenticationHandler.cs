@@ -1,7 +1,7 @@
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>
 /// Resolves credentials per request and prevents forwarding them to another endpoint.

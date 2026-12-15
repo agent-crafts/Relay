@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Abstractions.Middleware;
 
-namespace Relay.Agentic;
+namespace YuMes.Agentic;
 
 /// <summary>Registers custom tool middleware.</summary>
 public static class MiddlewareExtensions

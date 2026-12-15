@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Abstractions.Core;
 
 /// <summary>Describes a single agent execution.</summary>
 public sealed record AgentRunRequest

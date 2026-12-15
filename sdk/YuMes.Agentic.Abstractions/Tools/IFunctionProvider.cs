@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools;
+namespace YuMes.Agentic.Abstractions.Tools;
 
 /// <summary>Provides an application function tool definition.</summary>
 public interface IFunctionProvider

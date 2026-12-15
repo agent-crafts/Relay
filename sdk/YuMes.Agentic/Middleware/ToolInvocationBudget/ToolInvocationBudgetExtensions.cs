@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Middleware.ToolInvocationBudget;
+using YuMes.Agentic.Middleware.ToolInvocationBudget;
 
-namespace Relay.Agentic;
+namespace YuMes.Agentic;
 
 /// <summary>Provides configuration extensions for the per-run tool invocation budget.</summary>
 public static class ToolInvocationBudgetExtensions

@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools;
+namespace YuMes.Agentic.Abstractions.Tools;
 
 /// <summary>Defines an application function that an agent can invoke.</summary>
 /// <param name="Name">Model-facing tool identifier.</param>

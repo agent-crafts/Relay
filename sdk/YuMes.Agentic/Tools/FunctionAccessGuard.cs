@@ -1,6 +1,6 @@
 using Microsoft.Extensions.AI;
 
-namespace Relay.Agentic.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Enforces function and argument authorization before invocation.</summary>
 internal sealed class FunctionAccessGuard(

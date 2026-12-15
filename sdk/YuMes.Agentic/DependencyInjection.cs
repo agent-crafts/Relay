@@ -1,15 +1,15 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Core;
-using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Middleware.ToolInvocationBudget;
-using Relay.Agentic.Providers;
-using Relay.Agentic.Mcp;
-using Relay.Agentic.Tools;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Core;
+using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Middleware.ToolInvocationBudget;
+using YuMes.Agentic.Providers;
+using YuMes.Agentic.Mcp;
+using YuMes.Agentic.Tools;
 
-namespace Relay.Agentic;
+namespace YuMes.Agentic;
 
 /// <summary>Dependency injection extensions for the Relay agentic runtime.</summary>
 public static class DependencyInjection

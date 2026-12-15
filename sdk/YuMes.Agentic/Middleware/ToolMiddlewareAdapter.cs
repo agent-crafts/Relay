@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Abstractions.Core;
 
-namespace Relay.Agentic.Middleware;
+namespace YuMes.Agentic.Middleware;
 
 /// <summary>Adapts Relay tool middleware to the Microsoft Agent Framework function invocation pipeline.</summary>
 internal sealed class ToolMiddlewareAdapter(

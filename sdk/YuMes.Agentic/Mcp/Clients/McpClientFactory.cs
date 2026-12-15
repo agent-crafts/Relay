@@ -1,10 +1,10 @@
-using Relay.Agentic.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using ModelContextProtocol.Client;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Mcp.Transport;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp.Transport;
 
-namespace Relay.Agentic.Mcp.Clients;
+namespace YuMes.Agentic.Mcp.Clients;
 
 /// <summary>Creates anonymous and authenticated MCP clients with public HTTPS outbound access only.</summary>
 internal sealed class McpClientFactory(McpAuthenticationStrategyFactory strategyFactory) : IDisposable
