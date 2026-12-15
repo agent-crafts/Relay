@@ -22,7 +22,7 @@ public sealed class DiscoverMcpServerToolsHandler(
 
         if (server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) ||
             credentialProvider is null ||
-            server.ProtectedToken is null ||
+            server.ProtectedCredential is null ||
             server.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             throw new UnauthorizedAccessException("MCP credential is unavailable or expired.");
 
