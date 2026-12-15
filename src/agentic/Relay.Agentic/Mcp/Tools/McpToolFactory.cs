@@ -14,7 +14,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
 
     public bool CanCreate(ToolDefinition definition) => definition is McpToolDefinition;
 
-    void IToolFactory.Validate(ToolDefinition definition, HashSet<string> names) =>
+    public void Validate(ToolDefinition definition, HashSet<string> names) =>
         ValidateDefinition((McpToolDefinition)definition);
 
     public async Task<AIFunction> CreateAsync(

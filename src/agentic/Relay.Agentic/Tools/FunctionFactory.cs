@@ -8,7 +8,7 @@ internal sealed class FunctionFactory : IToolFactory
 {
     public bool CanCreate(ToolDefinition definition) => definition is FunctionDefinition;
 
-    void IToolFactory.Validate(ToolDefinition definition, HashSet<string> names)
+    public void Validate(ToolDefinition definition, HashSet<string> names)
     {
         var function = (FunctionDefinition)definition;
         if (!names.Add(function.Name))
