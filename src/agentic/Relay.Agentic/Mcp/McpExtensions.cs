@@ -6,10 +6,10 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Mcp;
 
-/// <summary>Registers MCP infrastructure and the run-scoped tool factory.</summary>
-internal static class McpServiceCollectionExtensions
+/// <summary>Registers the services required for MCP integration.</summary>
+internal static class McpExtensions
 {
-    internal static void AddMcpTools(this IServiceCollection services)
+    internal static void AddMcp(this IServiceCollection services)
     {
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<McpClientScope>();

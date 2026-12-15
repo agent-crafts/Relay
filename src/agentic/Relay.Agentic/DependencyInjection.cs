@@ -25,7 +25,7 @@ public static class DependencyInjection
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolMiddleware, ToolInvocationBudgetMiddleware>());
         services.TryAddScoped<ToolFactory>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolFactory, FunctionFactory>());
-        services.AddMcpTools();
+        services.AddMcp();
         services.TryAddScoped<IToolSchemaProvider<FunctionDefinition>, FunctionSchemaProvider>();
         services.TryAddScoped<IAgentRunner, AgentRunner>();
 

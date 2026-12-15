@@ -386,3 +386,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Simplified middleware request propagation using existing ToolInvocationContext and adapter; removed AgentRunContext and its DI registration. Budget middleware resolves request override or configured default without shared mutable state. Updated budget tests. CI pending.
 
 - 2026-12-15: Fixed CI #689 CS7036 in the budget override test by passing its request into ToolInvocationContext. Reverification pending.
+
+- 2026-12-15: Relay CI #690 and Learning Hub #386 passed on 08a66d5. Started MCP implementation review; renamed registration extension to McpExtensions.AddMcp without changing service lifetimes. New CI pending.
