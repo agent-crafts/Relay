@@ -1,5 +1,6 @@
 using Relay.Application.Tools.Mcp.Helpers;
 using Mediator;
+using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
@@ -17,6 +18,8 @@ public sealed record ImportMcpServerCommand(
     string? BearerToken,
     DateTimeOffset? ExpiresAtUtc) : ICommand<bool>
 {
+    public McpCredential? Credential { get; init; }
+
     public override string ToString() => nameof(ImportMcpServerCommand);
 }
 
@@ -37,15 +40,19 @@ public sealed class ImportMcpServerHandler(
 
         var server = McpServer.Create(name, new Uri(endpoint, UriKind.Absolute).AbsoluteUri);
         var discovered = await discovery.Handle(
-            new DiscoverMcpToolsQuery(server.Endpoint, authenticationType, bearerToken, expiresAtUtc), token);
+            new DiscoverMcpToolsQuery(server.Endpoint, authenticationType, bearerToken, expiresAtUtc) { Credential = command.Credential }, token);
 
-        if (authenticationType == McpAuthenticationType.BearerToken)
+        if (authenticationType != McpAuthenticationType.None)
         {
             if (protector is null)
                 return false;
 
-            var protectedToken = protector.Protect(bearerToken!, $"mcp:{server.Id:D}:{server.Endpoint}");
-            server.ConfigureBearerAuthentication(protectedToken, expiresAtUtc);
+            var credential = command.Credential ?? (bearerToken is null ? null : new BearerCredential(bearerToken));
+            if (!McpCredentialValidation.IsValid(authenticationType, credential, expiresAtUtc))
+                return false;
+
+            var protectedCredential = McpCredentialProtection.Protect(protector, server.Id, server.Endpoint, authenticationType, credential!);
+            server.ConfigureAuthentication(authenticationType, protectedCredential, expiresAtUtc);
         }
 
         var entries = new List<(Tool Tool, McpTool Remote)>();

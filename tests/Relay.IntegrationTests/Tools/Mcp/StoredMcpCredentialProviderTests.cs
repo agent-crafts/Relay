@@ -51,9 +51,16 @@ public sealed class StoredMcpCredentialProviderTests
             Assert.NotNull(await agentServers.GetByIdAsync(server.Id));
             Assert.Equal(initialToken, await credentials.GetBearerTokenAsync(connection));
 
+            var parallelTokens = await Task.WhenAll(Enumerable.Range(0, 16)
+                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+            Assert.All(parallelTokens, value => Assert.Equal(initialToken, value));
+
             await UpdateCredential(rotatedToken);
 
             Assert.Equal(rotatedToken, await credentials.GetBearerTokenAsync(connection));
+            var rotatedTokens = await Task.WhenAll(Enumerable.Range(0, 16)
+                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+            Assert.All(rotatedTokens, value => Assert.Equal(rotatedToken, value));
 
             await RemoveCredential();
 

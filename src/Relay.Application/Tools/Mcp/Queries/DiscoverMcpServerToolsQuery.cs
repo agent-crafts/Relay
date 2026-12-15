@@ -20,9 +20,9 @@ public sealed class DiscoverMcpServerToolsHandler(
         if (server.AuthenticationType == McpAuthenticationType.None)
             return await discovery.DiscoverAsync(endpoint, token);
 
-        if (server.AuthenticationType != McpAuthenticationType.BearerToken ||
+        if (server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) ||
             credentialProvider is null ||
-            server.ProtectedToken is null ||
+            server.ProtectedCredential is null ||
             server.ExpiresAtUtc <= DateTimeOffset.UtcNow)
             throw new UnauthorizedAccessException("MCP credential is unavailable or expired.");
 

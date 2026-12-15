@@ -26,8 +26,8 @@ public static class DependencyInjection
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<ITeamDirectoryRepository, TeamDirectoryRepository>();
-        return services.AddDbContext<RelayDbContext>(options => options.UseNpgsql(
+        return services.AddDbContextFactory<RelayDbContext>(options => options.UseNpgsql(
             configuration.GetConnectionString("Relay") ?? throw new InvalidOperationException(
-                "Set ConnectionStrings__Relay before using the PostgreSQL database.")));
+                "Set ConnectionStrings__Relay before using the PostgreSQL database.")), ServiceLifetime.Scoped);
     }
 }

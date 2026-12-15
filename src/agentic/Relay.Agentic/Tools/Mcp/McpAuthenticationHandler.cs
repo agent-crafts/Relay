@@ -1,4 +1,4 @@
-using System.Net.Http.Headers;
+using Relay.Agentic.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
@@ -7,7 +7,7 @@ namespace Relay.Agentic.Tools.Mcp;
 /// Resolves credentials per request and prevents forwarding them to another endpoint.
 /// The host must supply an execution-scoped credential provider.
 /// </summary>
-internal sealed class McpBearerAuthenticationHandler(
+internal sealed class McpAuthenticationHandler(
     McpConnectionDefinition connection,
     IMcpCredentialProvider credentialProvider,
     HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
@@ -24,21 +24,17 @@ internal sealed class McpBearerAuthenticationHandler(
             request.Headers.Authorization is not null)
             throw new UnauthorizedAccessException("MCP credential destination is not authorized.");
 
-        var token = await credentialProvider.GetBearerTokenAsync(connection, cancellationToken);
+        var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-
-        if (string.IsNullOrWhiteSpace(token) ||
-            token.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '.' or '_' or '~' or '+' or '/' or '=')))
-            throw new UnauthorizedAccessException("MCP bearer credential is unavailable or invalid.");
-
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var strategy = McpAuthenticationStrategyResolver.Resolve(credential);
+        var header = strategy.Apply(request, credential);
         try
         {
             return await base.SendAsync(request, cancellationToken);
         }
         finally
         {
-            request.Headers.Authorization = null;
+            request.Headers.Remove(header);
         }
     }
 }

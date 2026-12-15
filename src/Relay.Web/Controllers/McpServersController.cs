@@ -41,7 +41,9 @@ public sealed class McpServersController(
         bool dialog = false,
         McpAuthenticationType authenticationType = McpAuthenticationType.None,
         string? bearerToken = null,
-        DateOnly? expirationDate = null)
+        DateOnly? expirationDate = null,
+        string? username = null, string? password = null,
+        string? apiKeyHeader = null, string? apiKey = null)
     {
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
@@ -56,9 +58,11 @@ public sealed class McpServersController(
         try
         {
             var expiresAtUtc = ToExpirationUtc(expirationDate);
+            var pending = new PendingMcpConnection(name, endpoint, authenticationType, bearerToken, expiresAtUtc)
+            { Username = username, Password = password, ApiKeyHeader = apiKeyHeader, ApiKey = apiKey };
             var discovered = await sender.Send(
-                new DiscoverMcpToolsQuery(endpoint, authenticationType, bearerToken, expiresAtUtc), token);
-            var pending = new PendingMcpConnection(name, endpoint, authenticationType, bearerToken, expiresAtUtc);
+                new DiscoverMcpToolsQuery(endpoint, authenticationType, bearerToken, expiresAtUtc)
+                { Credential = pending.CreateCredential() }, token);
 
             ViewData["PendingConnection"] = registrationTickets.Protect(User, pending);
 
@@ -96,7 +100,7 @@ public sealed class McpServersController(
                 return BadRequest();
 
             var imported = await sender.Send(new ImportMcpServerCommand(name, endpoint, selected ?? [],
-                pending.AuthenticationType, pending.BearerToken, pending.ExpiresAtUtc), token);
+                pending.AuthenticationType, pending.BearerToken, pending.ExpiresAtUtc) { Credential = pending.CreateCredential() }, token);
 
             if (imported)
             {
@@ -216,18 +220,23 @@ public sealed class McpServersController(
         string? bearerToken,
         DateOnly? expirationDate,
         bool removeCredential,
-        CancellationToken token)
+        CancellationToken token,
+        string? username = null, string? password = null,
+        string? apiKeyHeader = null, string? apiKey = null)
     {
         if (!ModelState.IsValid)
             return BadRequest();
 
         try
         {
+            var pending = new PendingMcpConnection("", "", authenticationType, bearerToken, ToExpirationUtc(expirationDate))
+            { Username = username, Password = password, ApiKeyHeader = apiKeyHeader, ApiKey = apiKey };
+            var credential = pending.CreateCredential();
             var result = (authenticationType, removeCredential) switch
             {
-                (McpAuthenticationType.BearerToken, true) => await sender.Send(new RemoveMcpCredentialCommand(id), token),
-                (McpAuthenticationType.BearerToken, false) => await sender.Send(
-                    new SaveMcpBearerTokenCommand(id, bearerToken, ToExpirationUtc(expirationDate)), token),
+                (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey, true) => await sender.Send(new RemoveMcpCredentialCommand(id), token),
+                (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey, false) when credential is not null => await sender.Send(
+                    new SaveMcpCredentialCommand(id, authenticationType, credential, pending.ExpiresAtUtc), token),
                 (McpAuthenticationType.None, false) => await sender.Send(new ConfigureMcpAnonymousCommand(id), token),
                 _ => McpAuthenticationResult.InvalidSettings
             };

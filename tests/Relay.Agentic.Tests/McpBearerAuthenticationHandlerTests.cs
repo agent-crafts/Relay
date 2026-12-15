@@ -47,7 +47,7 @@ public sealed class McpBearerAuthenticationHandlerTests
     }
 
     private static HttpClient CreateClient(Provider provider, Sink sink) =>
-        new(new McpBearerAuthenticationHandler(new McpConnectionDefinition(Endpoint, "atlas"), provider, sink));
+        new(new McpAuthenticationHandler(new McpConnectionDefinition(Endpoint, "atlas"), provider, sink));
 
     private sealed class Provider(string token) : IMcpCredentialProvider
     {

@@ -28,7 +28,7 @@ public sealed class McpAuthenticationCommandTests
         Assert.Equal(expectedSaves, store.Transactions);
         Assert.Equal(expectedSaves, store.Saves);
         Assert.Equal(connectionFails ? McpAuthenticationType.None : McpAuthenticationType.BearerToken, server.AuthenticationType);
-        Assert.Equal(connectionFails ? null : TestProtector.ProtectedToken, server.ProtectedToken);
+        Assert.Equal(connectionFails ? null : TestProtector.ProtectedCredential, server.ProtectedCredential);
     }
 
     [Fact]
@@ -66,9 +66,9 @@ public sealed class McpAuthenticationCommandTests
 
     private sealed class TestProtector : ISecretProtector
     {
-        public const string ProtectedToken = "protected-test-token";
+        public const string ProtectedCredential = "protected-test-token";
 
-        public string Protect(string secret, string purpose) => ProtectedToken;
+        public string Protect(string secret, string purpose) => ProtectedCredential;
 
         public string Unprotect(string protectedSecret, string purpose) => throw new NotSupportedException();
     }

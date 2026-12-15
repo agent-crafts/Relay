@@ -1,3 +1,5 @@
+using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+
 namespace Relay.Agentic.Abstractions.Tools.Mcp;
 
 /// <summary>
@@ -7,6 +9,12 @@ namespace Relay.Agentic.Abstractions.Tools.Mcp;
 /// </summary>
 public interface IMcpCredentialProvider
 {
+    /// <summary>Resolves transient credentials for the exact trusted connection.</summary>
+    async Task<McpCredential> GetCredentialAsync(
+        McpConnectionDefinition connection,
+        CancellationToken cancellationToken = default) =>
+        new BearerCredential(await GetBearerTokenAsync(connection, cancellationToken));
+
     /// <summary>
     /// Resolves a bearer token for an authenticated connection. Implementations
     /// must fail closed when the credential is missing, expired or unauthorized.

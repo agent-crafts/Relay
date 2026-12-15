@@ -57,7 +57,7 @@ internal sealed class McpClientFactory : IDisposable
             throw new UnauthorizedAccessException("Non-public MCP addresses are prohibited.");
 
         cancellationToken.ThrowIfCancellationRequested();
-        var http = new HttpClient(new McpBearerAuthenticationHandler(
+        var http = new HttpClient(new McpAuthenticationHandler(
             connection, credentialProvider, CreatePublicHandler()));
         try
         {

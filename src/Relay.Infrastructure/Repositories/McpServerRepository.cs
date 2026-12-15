@@ -5,18 +5,21 @@ using Relay.Infrastructure.Persistence;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class McpServerRepository(RelayDbContext context) : GenericRepository<McpServer>(context), IMcpServerRepository
+internal sealed class McpServerRepository(RelayDbContext context, IDbContextFactory<RelayDbContext> factory) : GenericRepository<McpServer>(context), IMcpServerRepository
 {
-    public Task<McpServerCredential?> GetCredentialAsync(Guid id, CancellationToken token) =>
-        context.Set<McpServer>()
+    public async Task<McpServerCredential?> GetCredentialAsync(Guid id, CancellationToken token)
+    {
+        await using var readContext = await factory.CreateDbContextAsync(token);
+        return await readContext.Set<McpServer>()
             .AsNoTracking()
             .Where(server => server.Id == id)
             .Select(server => new McpServerCredential(
                 server.Endpoint,
                 server.AuthenticationType,
-                server.ProtectedToken,
+                server.ProtectedCredential,
                 server.ExpiresAtUtc))
             .SingleOrDefaultAsync(token);
+    }
 
     public Task<string?> GetEndpointAsync(Guid id, CancellationToken token) =>
         context.Set<McpServer>()
