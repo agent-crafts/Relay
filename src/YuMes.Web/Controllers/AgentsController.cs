@@ -189,9 +189,9 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
         {
             Instructions = version.Instructions, Model = version.HasConfiguredModel ? version.Model : "", Temperature = version.Temperature
         };
-        Response.Headers.Vary = "X-Relay-Agent-Dialog";
+        Response.Headers.Vary = "X-YuMes-Agent-Dialog";
         Response.Headers.CacheControl = "no-store";
-        if (Request.Headers["X-Relay-Agent-Dialog"] == "1") return PartialView("_DraftForm", form);
+        if (Request.Headers["X-YuMes-Agent-Dialog"] == "1") return PartialView("_DraftForm", form);
         return View(form);
     }
 
@@ -266,18 +266,18 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
             if (version is null) return NotFound();
             if (!version.CanActivate) return Failure(AgentSaveResult.InvalidTransition);
         }
-        Response.Headers.Vary = "X-Relay-Agent-Dialog";
+        Response.Headers.Vary = "X-YuMes-Agent-Dialog";
         Response.Headers.CacheControl = "no-store";
         var model = new AgentConfirmationViewModel(agent, action, mismatch, version);
         if (mismatch) Response.StatusCode = StatusCodes.Status400BadRequest;
-        return Request.Headers["X-Relay-Agent-Dialog"] == "1" ? PartialView("_AgentConfirmation", model) : View("ConfirmAction", model);
+        return Request.Headers["X-YuMes-Agent-Dialog"] == "1" ? PartialView("_AgentConfirmation", model) : View("ConfirmAction", model);
     }
 
     private async Task<IActionResult> ShowProfileAsync(AgentForm form, CancellationToken token, AgentDetails? agent = null)
     {
-        Response.Headers.Vary = "X-Relay-Agent-Dialog";
+        Response.Headers.Vary = "X-YuMes-Agent-Dialog";
         Response.Headers.CacheControl = "no-store";
-        if (Request.Headers["X-Relay-Agent-Dialog"] == "1") return PartialView("_ProfileForm", form);
+        if (Request.Headers["X-YuMes-Agent-Dialog"] == "1") return PartialView("_ProfileForm", form);
         ViewData["OpenAgentForm"] = form;
         return agent is null ? View("Index", await listAgents.HandleAsync(token)) : View("Profile", agent);
     }

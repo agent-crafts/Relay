@@ -37,7 +37,7 @@ public sealed class TeamDirectoryController(ListTeamDirectoryHandler directory, 
                 Description = member.Description, AdditionalInstructions = await directory.GetAdditionalInstructionsAsync(memberId, token) };
         }
         var page = new TeamMemberEditPage(id, form, result, await agents.HandleAsync(token));
-        return Request.Headers["X-Relay-Member-Dialog"] == "1" ? PartialView("_MemberForm", page) : View(page);
+        return Request.Headers["X-YuMes-Member-Dialog"] == "1" ? PartialView("_MemberForm", page) : View(page);
     }
 
     [HttpGet]

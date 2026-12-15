@@ -1,5 +1,5 @@
 {
-  "name": "relay-web-styles",
+  "name": "yumes-web-styles",
   "private": true,
   "scripts": {
     "css:build": "tailwindcss -i ./Styles/tailwind.css -o ./wwwroot/css/utilities.css --minify",

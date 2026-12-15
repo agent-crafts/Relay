@@ -47,7 +47,7 @@
             const current = new AbortController();
             request = current;
             try {
-                const response = await fetch(link.href, { headers: { 'X-Relay-Agent-Dialog': '1' }, signal: current.signal });
+                const response = await fetch(link.href, { headers: { 'X-YuMes-Agent-Dialog': '1' }, signal: current.signal });
                 if (!response.ok || response.redirected) throw new Error('Profile form unavailable');
                 const html = await response.text();
                 if (current.signal.aborted) return;

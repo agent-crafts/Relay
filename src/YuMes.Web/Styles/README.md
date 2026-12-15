@@ -1,4 +1,4 @@
-# Tailwind in Relay.Web
+# Tailwind in YuMes.Web
 
 The shared Razor layout uses local Tailwind utilities for sidebar navigation. The rest of the interface still uses `site.css`. Preflight is intentionally omitted to avoid resetting existing styles.
 

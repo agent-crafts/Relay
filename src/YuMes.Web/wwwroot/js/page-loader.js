@@ -4,10 +4,10 @@
     let recovery;
     const hide = () => {
         clearTimeout(recovery);
-        root.classList.remove('relay-loading');
+        root.classList.remove('yumes-loading');
     };
     const show = () => {
-        root.classList.add('relay-loading');
+        root.classList.add('yumes-loading');
         clearTimeout(recovery);
         // Recover if navigation is canceled or the server returns a download.
         recovery = setTimeout(hide, 30000);

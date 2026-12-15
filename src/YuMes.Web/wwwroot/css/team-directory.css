@@ -132,7 +132,7 @@
 
 .td-member-card { position: relative; }
 .td-member-card .td-node { padding-inline-end: 28px; }
-.td-member-card > .relay-status { position: absolute; top: 5px; right: 5px; }
+.td-member-card > .yumes-status { position: absolute; top: 5px; right: 5px; }
 
 .td-department-meta { display: inline-flex; align-items: center; justify-content: center; align-self: center; gap: 6px; flex: none; line-height: 1; }
 .td-department-chevron { display: block; flex: none; width: 12px; height: 12px; align-self: center; transform-box: view-box; transform-origin: 50% 50%; transition: transform 160ms ease; }

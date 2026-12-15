@@ -19,6 +19,6 @@ public sealed class McpRegistrationTicketProtector(IDataProtectionProvider dataP
         var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value
             ?? throw new UnauthorizedAccessException();
 
-        return dataProtection.CreateProtector("Relay.McpRegistration.v1", userId).ToTimeLimitedDataProtector();
+        return dataProtection.CreateProtector("YuMes.McpRegistration.v1", userId).ToTimeLimitedDataProtector();
     }
 }

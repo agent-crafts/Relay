@@ -92,7 +92,7 @@ async function renderBlock(code) {
             .replace(/\[([^\[\]\n"]*\([^\[\]\n"]*\)[^\[\]\n"]*)\]/g, '["$1"]');
         const { default: mermaid } = await load('mermaid@11.12.2/dist/mermaid.esm.min.mjs');
         mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', maxTextSize: 20000, maxEdges: 100, flowchart: { htmlLabels: false }, suppressErrorRendering: true });
-        const { svg } = await mermaid.render('relay-diagram-' + (++sequence), diagram);
+        const { svg } = await mermaid.render('yumes-diagram-' + (++sequence), diagram);
         // SVG is displayed as an image, not injected as active DOM.
         const img = element('img');
         img.alt = 'Agent-generated diagram';
@@ -138,12 +138,12 @@ async function renderBlock(code) {
     }
     if (pre.isConnected) pre.replaceWith(panel);
 }
-window.RelayRichContent = {
+window.YuMesRichContent = {
     async render(root) {
         for (const code of root.querySelectorAll('pre > code')) {
             try { await renderBlock(code); }
             catch (error) {
-                console.warn('Relay rich content rendering failed:', error);
+                console.warn('YuMes rich content rendering failed:', error);
                 const note = element('p', 'Preview unavailable. Original source is shown.');
                 note.className = 'playground-rich-note';
                 if (code.parentElement?.isConnected) code.parentElement.after(note);

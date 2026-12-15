@@ -14,14 +14,14 @@ public static class YuMesAuthentication
     public const string OwnerPolicy = "WorkspaceOwner";
     public const string ProjectManagementPolicy = "ProjectManagementAccess";
     public const string TeamDirectoryPolicy = "TeamDirectoryAccess";
-    public const string PictureClaim = "relay:google-picture";
+    public const string PictureClaim = "yumes:google-picture";
 
     public static IServiceCollection AddYuMesAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         var auth = services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {
             options.LoginPath = "/account/login";
-            options.Cookie.Name = "Relay.Session";
+            options.Cookie.Name = "YuMes.Session";
             options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
             options.Events.OnRedirectToAccessDenied = context =>

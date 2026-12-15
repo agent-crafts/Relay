@@ -21,8 +21,8 @@
     <ul class="office-status-overview" aria-label="Operational status counts">
         @foreach (var status in statuses)
         {
-            <li class="panel office-status-card relay-status--@status.ToString().ToLowerInvariant()">
-                <span class="office-status-label"><span class="relay-status-dot" aria-hidden="true"></span>@status</span>
+            <li class="panel office-status-card yumes-status--@status.ToString().ToLowerInvariant()">
+                <span class="office-status-label"><span class="yumes-status-dot" aria-hidden="true"></span>@status</span>
                 <strong>@counts[status].Count()</strong>
             </li>
         }
@@ -119,7 +119,7 @@
                             <small>@person.AgentName</small>
                             <span class="office-summary-department">@(department?.Name ?? "Unassigned department")</span>
                         </div>
-                        <span class="office-summary-status relay-status--@person.Status.ToString().ToLowerInvariant()"><span class="relay-status-dot" aria-hidden="true"></span>@person.Status</span>
+                        <span class="office-summary-status yumes-status--@person.Status.ToString().ToLowerInvariant()"><span class="yumes-status-dot" aria-hidden="true"></span>@person.Status</span>
                     </header>
                     <div class="office-summary-body">
                     <dl class="office-summary-metrics" aria-label="Activity count placeholders; tracking not connected">

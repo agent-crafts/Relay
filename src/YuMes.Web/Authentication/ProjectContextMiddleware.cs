@@ -6,9 +6,9 @@ namespace YuMes.Web.Authentication;
 
 public sealed class ProjectContextMiddleware(RequestDelegate next)
 {
-    public const string SelectedKey = "Relay.SelectedProject";
-    public const string ProjectsKey = "Relay.AccessibleProjects";
-    internal static string CookieName(Guid userId) => $"relay-project-{userId:N}";
+    public const string SelectedKey = "YuMes.SelectedProject";
+    public const string ProjectsKey = "YuMes.AccessibleProjects";
+    internal static string CookieName(Guid userId) => $"yumes-project-{userId:N}";
 
     public async Task InvokeAsync(HttpContext context, IApplicationContext application,
         ListProjectsHandler all, ListAssignedProjectsHandler assigned)

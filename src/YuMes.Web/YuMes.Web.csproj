@@ -4,7 +4,7 @@
     <RootNamespace>YuMes.Web</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <UserSecretsId>Relay-Web-LocalDevelopment</UserSecretsId>
+    <UserSecretsId>YuMes-Web-LocalDevelopment</UserSecretsId>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
