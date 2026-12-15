@@ -32,25 +32,67 @@ It provides a clean, unified API for agent execution, structured responses, tool
 
 ## Installation
 
-Requires the .NET 10 SDK. The public provider configuration currently supports OpenAI.
+### Prerequisites
 
-Install the single SDK package once preview.3 is available on NuGet.org:
+- .NET 10 SDK
+- OpenAI API key
+- OpenAI model identifier
 
-```sh
+### Install from NuGet
+
+Once version `0.1.0-preview.3` is published, install YuMes.Agentic:
+
+```bash
 dotnet add package YuMes.Agentic --version 0.1.0-preview.3
 ```
 
-For a standalone console application, also install the DI container:
+For standalone console applications, also install:
 
-```sh
+```bash
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
-The SDK package includes both runtime and contract assemblies. No separate YuMes.Agentic.Abstractions package is required.
+YuMes.Agentic includes both the runtime and its public contracts in a single NuGet package.
 
-## Quick start
+For local package installation, see the [Getting Started guide](https://github.com/agent-crafts/YuMes/blob/main/sdk/getting-started.md).
 
-Set OPENAI_API_KEY and OPENAI_MODEL in your environment using your local secret configuration. In a .NET 10 console application:
+## Quick Start
+
+Build and execute your first AI agent in four steps.
+
+### 1. Create a console application
+
+```bash
+dotnet new console -n AgentDemo --framework net10.0
+cd AgentDemo
+
+dotnet add package YuMes.Agentic --version 0.1.0-preview.3
+dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+```
+
+### 2. Configure OpenAI
+
+Set your API key and model using environment variables.
+
+**PowerShell**
+
+```powershell
+$env:OPENAI_API_KEY = "<your-api-key>"
+$env:OPENAI_MODEL = "<your-model>"
+```
+
+**Bash**
+
+```bash
+export OPENAI_API_KEY="<your-api-key>"
+export OPENAI_MODEL="<your-model>"
+```
+
+Never commit API keys to source control.
+
+### 3. Create and execute an agent
+
+Replace the contents of `Program.cs`:
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -59,26 +101,48 @@ using YuMes.Agentic.Abstractions.Core;
 
 var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
     ?? throw new InvalidOperationException("OPENAI_API_KEY is required.");
+
 var model = Environment.GetEnvironmentVariable("OPENAI_MODEL")
     ?? throw new InvalidOperationException("OPENAI_MODEL is required.");
 
+// Configure the SDK
 var services = new ServiceCollection();
-services.AddAgenticAI(options => options.UseOpenAI(apiKey, model));
 
+services.AddAgenticAI()
+    .UseOpenAI(apiKey, model);
+
+// Resolve the agent runner
 await using var provider = services.BuildServiceProvider();
 await using var scope = provider.CreateAsyncScope();
 
-var runner = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
+var runner = scope.ServiceProvider
+    .GetRequiredService<IAgentRunner>();
+
+// Define the agent
+var agent = new AgentDefinition(
+    "Assistant",
+    "You are a helpful AI assistant."
+);
+
+// Execute the agent
 var response = await runner.RunAsync(new AgentRunRequest
 {
-    Agent = new AgentDefinition("Assistant", "Explain technical concepts clearly."),
-    Input = "What is CQRS?"
+    Agent = agent,
+    Input = "Explain CQRS in simple terms."
 });
 
 Console.WriteLine(response.Output);
 ```
 
-Run with `dotnet run`. A live run requires valid credentials, a supported model and network access; provider charges may apply.
+### 4. Run the application
+
+```bash
+dotnet run
+```
+
+The agent processes your input using the configured OpenAI model and returns a text response.
+
+A live execution requires valid credentials, model access, and network connectivity. Provider charges may apply.
 
 ## Documentation
 
