@@ -26,7 +26,7 @@ internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy
 
 internal static class McpAuthenticationStrategyResolver
 {
-    private static readonly IMcpAuthenticationStrategy[] Strategies = [new BearerAuthenticationStrategy(), new BasicAuthenticationStrategy()];
+    private static readonly IMcpAuthenticationStrategy[] Strategies = [new BearerAuthenticationStrategy(), new BasicAuthenticationStrategy(), new ApiKeyAuthenticationStrategy()];
 
     public static IMcpAuthenticationStrategy Resolve(McpCredential credential) =>
         Strategies.SingleOrDefault(strategy => strategy.Supports(credential))
