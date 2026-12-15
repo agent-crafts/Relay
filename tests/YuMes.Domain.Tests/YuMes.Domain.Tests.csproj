@@ -21,6 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/Relay.Domain/YuMes.Domain.csproj" />
+    <ProjectReference Include="../../src/YuMes.Domain/YuMes.Domain.csproj" />
   </ItemGroup>
 </Project>

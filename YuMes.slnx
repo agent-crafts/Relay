@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Relay.Domain/YuMes.Domain.csproj" />
-    <Project Path="src/Relay.Application/YuMes.Application.csproj" />
-    <Project Path="src/Relay.Infrastructure/YuMes.Infrastructure.csproj" />
-    <Project Path="src/Relay.Web/YuMes.Web.csproj" />
+    <Project Path="src/YuMes.Domain/YuMes.Domain.csproj" />
+    <Project Path="src/YuMes.Application/YuMes.Application.csproj" />
+    <Project Path="src/YuMes.Infrastructure/YuMes.Infrastructure.csproj" />
+    <Project Path="src/YuMes.Web/YuMes.Web.csproj" />
   </Folder>
   <Folder Name="/Agentic/">
     <Project Path="Agentic/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
@@ -13,9 +13,9 @@
     <Project Path="samples/YuMes.Agentic.Console/YuMes.Agentic.Console.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Relay.Domain.Tests/YuMes.Domain.Tests.csproj" />
-    <Project Path="tests/Relay.Application.Tests/YuMes.Application.Tests.csproj" />
-    <Project Path="tests/Relay.IntegrationTests/YuMes.IntegrationTests.csproj" />
-    <Project Path="tests/Relay.Agentic.Tests/YuMes.Agentic.Tests.csproj" />
+    <Project Path="tests/YuMes.Domain.Tests/YuMes.Domain.Tests.csproj" />
+    <Project Path="tests/YuMes.Application.Tests/YuMes.Application.Tests.csproj" />
+    <Project Path="tests/YuMes.IntegrationTests/YuMes.IntegrationTests.csproj" />
+    <Project Path="tests/YuMes.Agentic.Tests/YuMes.Agentic.Tests.csproj" />
   </Folder>
 </Solution>

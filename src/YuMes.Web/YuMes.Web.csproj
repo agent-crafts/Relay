@@ -33,7 +33,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../Agentic/YuMes.Agentic/YuMes.Agentic.csproj" />
-    <ProjectReference Include="../Relay.Application/YuMes.Application.csproj" />
-    <ProjectReference Include="../Relay.Infrastructure/YuMes.Infrastructure.csproj" />
+    <ProjectReference Include="../YuMes.Application/YuMes.Application.csproj" />
+    <ProjectReference Include="../YuMes.Infrastructure/YuMes.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

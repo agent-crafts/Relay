@@ -59,8 +59,8 @@ jobs:
         run: |
           test -n "$RELAY_TEST_POSTGRES"
           test "$ConnectionStrings__Relay" = "$RELAY_TEST_POSTGRES"
-          dotnet ef migrations script --idempotent --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --output "$RUNNER_TEMP/relay-ci-migrations.sql"
-          dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
+          dotnet ef migrations script --idempotent --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --output "$RUNNER_TEMP/relay-ci-migrations.sql"
+          dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$RELAY_TEST_POSTGRES"
 
       - name: Run all tests
         run: dotnet test YuMes.slnx --no-build --logger trx
@@ -72,7 +72,7 @@ jobs:
           from pathlib import Path
           import xml.etree.ElementTree as ET
 
-          reports = list(Path("tests/Relay.IntegrationTests/TestResults").glob("*.trx"))
+          reports = list(Path("tests/YuMes.IntegrationTests/TestResults").glob("*.trx"))
           if not reports:
               raise SystemExit("Missing integration test results")
           results = [result for report in reports
