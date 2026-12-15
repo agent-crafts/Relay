@@ -243,7 +243,7 @@
           "id": "concept20",
           "title": "MCP roles",
           "definition": "Host, client and server have distinct integration responsibilities.",
-          "example": "Relay hosts a client for a remote server.",
+          "example": "YuMes hosts a client for a remote server.",
           "source": {
             "file": "README.md",
             "anchor": "host-client-and-server"
@@ -298,7 +298,7 @@
           "id": "concept25",
           "title": "MCP transports",
           "definition": "Transport carries protocol messages between client and server.",
-          "example": "Relay supports public HTTPS Streamable HTTP.",
+          "example": "YuMes supports public HTTPS Streamable HTTP.",
           "source": {
             "file": "README.md",
             "anchor": "mcp-transports"
@@ -318,12 +318,12 @@
         },
         {
           "id": "concept27",
-          "title": "Relay architecture",
+          "title": "YuMes architecture",
           "definition": "Application authorization and business logic remain separate from framework integration.",
           "example": "Resolve authorized definitions before MAF execution.",
           "source": {
             "file": "README.md",
-            "anchor": "part-11--relay-architecture"
+            "anchor": "part-11--yumes-architecture"
           },
           "status": "theory"
         }
@@ -458,11 +458,11 @@
       "alt": "MCP execution"
     },
     {
-      "file": "images/day4-mcp-relay.svg",
+      "file": "images/day4-mcp-yumes.svg",
       "concepts": [
         "concept27"
       ],
-      "alt": "Relay architecture"
+      "alt": "YuMes architecture"
     },
     {
       "file": "images/native-function-anatomy.svg",

@@ -1,8 +1,8 @@
-# Relay
+# YuMes
 
 **A human-supervised agentic engineering platform built with C# and .NET.**
 
-Relay aims to turn engineering goals into verifiable outcomes through a team of specialized AI agents. Rather than relying on an external assistant to manually coordinate engineering tasks, Relay is designed to enable its own agents to reason, collaborate, interact with engineering tools, and execute bounded workflows under human supervision.
+YuMes aims to turn engineering goals into verifiable outcomes through a team of specialized AI agents. Rather than relying on an external assistant to manually coordinate engineering tasks, YuMes is designed to enable its own agents to reason, collaborate, interact with engineering tools, and execute bounded workflows under human supervision.
 
 ## Vision
 
@@ -16,22 +16,22 @@ Agent Studio configures agents and their versions. Office and Team Directory rep
 
 ## Target Architecture
 
-Relay uses .NET 10, ASP.NET Core MVC, PostgreSQL, Microsoft Agent Framework, and Microsoft.Extensions.AI. Its reusable agent runtime separates application-facing contracts from framework and provider implementation details.
+YuMes uses .NET 10, ASP.NET Core MVC, PostgreSQL, Microsoft Agent Framework, and Microsoft.Extensions.AI. Its reusable agent runtime separates application-facing contracts from framework and provider implementation details.
 
 The following diagram describes the **target architecture**, not a claim that all capabilities already exist.
 
-![Relay target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/relay-target-architecture.svg)
+![YuMes target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/yumes-target-architecture.svg)
 
 
 ### Component interaction chart
 
 ```mermaid
 flowchart TD
-    H[Human: goals and approvals] --> O[Relay Orchestrator]
+    H[Human: goals and approvals] --> O[YuMes Orchestrator]
     O --> A[Atlas: Architect]
     O --> F[Forge: Developer]
     O --> S[Sentinel: Reviewer]
-    A --> R[Relay.Agentic Runtime]
+    A --> R[YuMes.Agentic Runtime]
     F --> R
     S --> R
     R --> T[Tool Integration / MCP]
@@ -66,7 +66,7 @@ The current Playground supports real model execution and temporary conversation 
 
 ## First tool-enabled engineering use case
 
-[Issue #11 — Establish continuous integration for Relay](https://github.com/agent-crafts/Relay/issues/11) is a real engineering requirement used to guide incremental capability development.
+[Issue #11 — Establish continuous integration for YuMes](https://github.com/agent-crafts/YuMes/issues/11) is a real engineering requirement used to guide incremental capability development.
 
 The first target is to enable Atlas to retrieve the issue through an authorized read-only GitHub tool, analyze its actual requirements, and produce a grounded architecture proposal. The agent runtime should expose the appropriate tool, accept model-generated arguments, validate and execute the call, and return the result to the model for further reasoning.
 
@@ -74,7 +74,7 @@ Later milestones will enable approved implementation, independent review, determ
 
 ## Learning and engineering
 
-Relay also serves as a practical project for GH-600 (Developing in Agentic AI Systems). Concepts are translated into reusable engineering capabilities rather than relying on repeated manual agent handoffs.
+YuMes also serves as a practical project for GH-600 (Developing in Agentic AI Systems). Concepts are translated into reusable engineering capabilities rather than relying on repeated manual agent handoffs.
 
 See the [Agentic AI Engineering Handbook](docs/handbook/README.md) for detailed study material, the [21-day progress tracker](docs/handbook/outline.md), and [repository engineering instructions](AGENTS.md) for contribution and validation requirements.
 
@@ -83,9 +83,9 @@ See the [Agentic AI Engineering Handbook](docs/handbook/README.md) for detailed 
 Use the .NET 10 SDK from the repository root:
 
 ```sh
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 ```
 
 See [PostgreSQL configuration](docs/postgresql.md) for database setup and migrations. Keep credentials outside source control.

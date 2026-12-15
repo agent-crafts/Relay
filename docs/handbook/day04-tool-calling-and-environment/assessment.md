@@ -6,7 +6,7 @@ Original GH-600-style practice questions. These are not official exam items. Cho
 
 ## Question 1 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 Atlas discovers a repository write tool while assigned a read-only investigation. What should the engineering team do?
 
@@ -17,7 +17,7 @@ Atlas discovers a repository write tool while assigned a read-only investigation
 
 ## Question 2 — Multiple select
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 Which two controls should the team implement? **Select two.**
 
@@ -28,7 +28,7 @@ Which two controls should the team implement? **Select two.**
 
 ## Question 3 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A C# function is registered but never called. Which approach best satisfies the requirement?
 
@@ -39,7 +39,7 @@ A C# function is registered but never called. Which approach best satisfies the 
 
 ## Question 4 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A tool receives an argument of the wrong type. Which approach best satisfies the requirement?
 
@@ -50,7 +50,7 @@ A tool receives an argument of the wrong type. Which approach best satisfies the
 
 ## Question 5 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A valid request violates a business rule. Which approach best satisfies the requirement?
 
@@ -61,7 +61,7 @@ A valid request violates a business rule. Which approach best satisfies the requ
 
 ## Question 6 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 An invocation-time authorization check cannot reach its policy service. Which approach best satisfies the requirement?
 
@@ -72,7 +72,7 @@ An invocation-time authorization check cannot reach its policy service. Which ap
 
 ## Question 7 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A team needs reusable remote capabilities across hosts. Which approach best satisfies the requirement?
 
@@ -83,7 +83,7 @@ A team needs reusable remote capabilities across hosts. Which approach best sati
 
 ## Question 8 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A client receives a JSON-RPC response ID. Which approach best satisfies the requirement?
 
@@ -94,7 +94,7 @@ A client receives a JSON-RPC response ID. Which approach best satisfies the requ
 
 ## Question 9 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A tool call needs trusted tenant identity. Which approach best satisfies the requirement?
 
@@ -105,7 +105,7 @@ A tool call needs trusted tenant identity. Which approach best satisfies the req
 
 ## Question 10 — Single choice
 
-Relay is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
+YuMes is integrating native C# functions and remote MCP capabilities. Tool execution must remain auditable, tenant-isolated and subject to runtime authorization.
 
 A tool returns a successful transport response containing a business error. Which approach best satisfies the requirement?
 

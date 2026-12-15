@@ -144,7 +144,7 @@ The runtime receives requests, prepares model context, manages model interaction
 
 **Example:** A model proposes reading a repository file. The runtime must check the caller's permissions and repository scope before invoking the tool.
 
-**Key takeaway:** The model proposes; the runtime enforces. Relay currently implements single-turn execution; tool dispatch and advanced policy enforcement are future capabilities.
+**Key takeaway:** The model proposes; the runtime enforces. YuMes currently implements single-turn execution; tool dispatch and advanced policy enforcement are future capabilities.
 
 ### Context, memory and state
 

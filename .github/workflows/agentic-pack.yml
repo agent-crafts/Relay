@@ -2,7 +2,7 @@ name: Agentic packages
 on:
   pull_request:
     paths:
-      - 'src/Agentic/**'
+      - 'sdk/**'
       - '.github/workflows/agentic-pack.yml'
   workflow_call:
   workflow_dispatch:
@@ -18,28 +18,28 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Pack SDK
         run: |
-          dotnet pack src/Agentic/Relay.Agentic -c Release -o "$RUNNER_TEMP/packages"
+          dotnet pack sdk/YuMes.Agentic -c Release -o "$RUNNER_TEMP/packages"
       - name: Inspect packages
         run: |
           python3 - <<'PY'
           import os, pathlib, zipfile, xml.etree.ElementTree as ET
           root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "packages"
           assert len(list(root.glob("*.nupkg"))) == 1
-          for name in ("Relay.Agentic",):
-              package = root / f"{name}.0.1.0-preview.2.nupkg"
+          for name in ("YuMes.Agentic",):
+              package = root / f"{name}.0.1.0-preview.3.nupkg"
               with zipfile.ZipFile(package) as z:
                   assert z.testzip() is None
                   assert {"README.md", "LICENSE", "icon.png", f"lib/net10.0/{name}.dll"} <= set(z.namelist())
                   assert z.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n")
                   metadata = ET.fromstring(z.read(f"{name}.nuspec"))
                   assert metadata.find(".//{*}id").text == name
-                  assert metadata.find(".//{*}version").text == "0.1.0-preview.2"
+                  assert metadata.find(".//{*}version").text == "0.1.0-preview.3"
                   assert metadata.find(".//{*}authors").text == "Eslam Elsayed Heikal"
                   assert metadata.find(".//{*}license").text == "MIT"
-                  assert "lib/net10.0/Relay.Agentic.Abstractions.dll" in z.namelist()
+                  assert "lib/net10.0/YuMes.Agentic.Abstractions.dll" in z.namelist()
                   assert not any(p.endswith(".cs") for p in z.namelist())
-                  assert not any(d.get("id") == "Relay.Agentic.Abstractions" for d in metadata.findall(".//{*}dependency"))
-              assert (root / f"{name}.0.1.0-preview.2.snupkg").is_file()
+                  assert not any(d.get("id") == "YuMes.Agentic.Abstractions" for d in metadata.findall(".//{*}dependency"))
+              assert (root / f"{name}.0.1.0-preview.3.snupkg").is_file()
           PY
       - name: Validate clean consumer
         run: |
@@ -54,8 +54,8 @@ jobs:
             </packageSources>
             <packageSourceMapping>
               <packageSource key="agentic-local">
-                <package pattern="Relay.Agentic" />
-                <package pattern="Relay.Agentic.Abstractions" />
+                <package pattern="YuMes.Agentic" />
+                <package pattern="YuMes.Agentic.Abstractions" />
               </packageSource>
               <packageSource key="nuget.org">
                 <package pattern="*" />
@@ -65,13 +65,13 @@ jobs:
           XML
           sed -i "s|LOCAL_PACKAGES|$RUNNER_TEMP/packages|" NuGet.Config
           export NUGET_PACKAGES="$RUNNER_TEMP/consumer-packages"
-          dotnet add package Relay.Agentic --version 0.1.0-preview.2
+          dotnet add package YuMes.Agentic --version 0.1.0-preview.3
           dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
           cat > Program.cs <<'CS'
           using Microsoft.Extensions.DependencyInjection;
-          using Relay.Agentic;
-          using Relay.Agentic.Abstractions.Core;
-          using Relay.Agentic.Abstractions.Mcp;
+          using YuMes.Agentic;
+          using YuMes.Agentic.Abstractions.Core;
+          using YuMes.Agentic.Abstractions.Mcp;
 
           var services = new ServiceCollection();
           services.AddAgenticAI(options => options.UseOpenAI("smoke-test-key", "smoke-test-model"));

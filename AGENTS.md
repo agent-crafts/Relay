@@ -2,17 +2,17 @@
 
 ## Product and scope
 
-Relay is an AI engineering workspace intended to organize specialized agents into a human-supervised engineering team. Preserve the distinction between configuring agents (Agent Studio) and operating the team (Office and Team Directory).
+YuMes is an AI engineering workspace intended to organize specialized agents into a human-supervised engineering team. Preserve the distinction between configuring agents (Agent Studio) and operating the team (Office and Team Directory).
 
 The files in `static/` are product and interaction prototypes, not production services or approved specifications. Their sample identities, assignments, chat replies, and browser-local state are demo data. Do not present simulated execution as real execution. Confirm business rules with the owner before implementing behavior that is not established by the application or an approved requirement, including department membership, duty status, orchestration, tool permissions, and approval policies.
 
 ## Repository and architecture
 
-- Use .NET 10 and the root solution `Relay.slnx`.
-- `src/Relay.Domain`: entities, enums, domain invariants, repository contracts and shared query models. Keep independent of persistence and web frameworks.
-- `src/Relay.Application`: feature-oriented commands and queries, application use cases and dependency registration. Depend on Domain, not Web or Infrastructure.
-- `src/Relay.Infrastructure`: EF Core, Npgsql/PostgreSQL, repository implementations, persistence configurations and migrations.
-- `src/Relay.Web`: ASP.NET Core MVC, Razor views, view models, authentication, authorization, composition root and browser assets. Keep controllers focused on HTTP concerns and delegate business operations to application use cases.
+- Use .NET 10 and the root solution `YuMes.slnx`.
+- `src/YuMes.Domain`: entities, enums, domain invariants, repository contracts and shared query models. Keep independent of persistence and web frameworks.
+- `src/YuMes.Application`: feature-oriented commands and queries, application use cases and dependency registration. Depend on Domain, not Web or Infrastructure.
+- `src/YuMes.Infrastructure`: EF Core, Npgsql/PostgreSQL, repository implementations, persistence configurations and migrations.
+- `src/YuMes.Web`: ASP.NET Core MVC, Razor views, view models, authentication, authorization, composition root and browser assets. Keep controllers focused on HTTP concerns and delegate business operations to application use cases.
 - `tests/`: existing xUnit domain, application and integration test projects.
 
 Follow existing feature conventions, dependency injection, nullable reference types and async patterns. Keep changes focused; reuse existing abstractions and UI components before introducing new ones. Do not add frameworks, speculative modules or broad refactors without an agreed need.
@@ -27,13 +27,13 @@ Follow existing feature conventions, dependency injection, nullable reference ty
 
 ## UI
 
-For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within Relay's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
+For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within YuMes's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
 
-Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to Relay product UI.
+Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to YuMes product UI.
 
 Use the existing Razor layout, navigation, view models, CSS and JavaScript conventions. Maintain mobile-first responsive behavior, keyboard accessibility, clear labels and visible focus. Reuse the existing visual language rather than redesigning unrelated pages. Keep prototype assets separate from production assets; use server-backed data for implemented functionality.
 
-Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted. Follow [the styles guide](src/Relay.Web/Styles/README.md). When changing Tailwind inputs or scanned utility classes, run `npm ci` and `npm run css:build` in `src/Relay.Web` and include the updated generated utilities CSS when changed. Do not require Node.js for normal .NET builds or publishing.
+Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted. Follow [the styles guide](src/YuMes.Web/Styles/README.md). When changing Tailwind inputs or scanned utility classes, run `npm ci` and `npm run css:build` in `src/YuMes.Web` and include the updated generated utilities CSS when changed. Do not require Node.js for normal .NET builds or publishing.
 
 ## Configuration and persistence
 
@@ -49,9 +49,9 @@ Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted
 From the repository root, use the .NET 10 SDK:
 
 ```sh
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 ```
 
 For code changes, run the build and relevant existing tests; use the full solution test command when practical. Add focused regression tests for changed business rules, authorization, persistence or workflows. Verify affected UI behavior at mobile and desktop widths when applicable. Do not introduce arbitrary coverage targets or unrelated test suites.
@@ -78,7 +78,7 @@ Write repository documentation, code-facing content and PRs in English. Distingu
 
 ## Native tools
 
-Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
+Implement new application native tool providers using `INativeToolDefinition` from `YuMes.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
 
 Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application native tool implementations in `Tools/Native`, grouped by business capability (for example, `AgentManagement`). Authorize tools through persisted direct agent assignments in `agent_tools`, shared across tool categories. Agent roles do not grant tool access. Reuse existing application use cases; do not duplicate business logic in tool adapters.
 

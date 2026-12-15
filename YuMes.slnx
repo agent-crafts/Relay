@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YuMes.Domain/YuMes.Domain.csproj" />
+    <Project Path="src/YuMes.Application/YuMes.Application.csproj" />
+    <Project Path="src/YuMes.Infrastructure/YuMes.Infrastructure.csproj" />
+    <Project Path="src/YuMes.Web/YuMes.Web.csproj" />
+  </Folder>
+  <Folder Name="/sdk/">
+    <Project Path="sdk/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
+    <Project Path="sdk/YuMes.Agentic/YuMes.Agentic.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/YuMes.Agentic.Console/YuMes.Agentic.Console.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YuMes.Domain.Tests/YuMes.Domain.Tests.csproj" />
+    <Project Path="tests/YuMes.Application.Tests/YuMes.Application.Tests.csproj" />
+    <Project Path="tests/YuMes.IntegrationTests/YuMes.IntegrationTests.csproj" />
+    <Project Path="tests/YuMes.Agentic.Tests/YuMes.Agentic.Tests.csproj" />
+  </Folder>
+</Solution>

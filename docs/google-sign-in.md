@@ -1,15 +1,15 @@
 # Local Google sign-in
 
-1. Configure `ConnectionStrings__Relay` and apply `InitialUsers` as described in `postgresql.md`.
+1. Configure `ConnectionStrings__YuMes` and apply `InitialUsers` as described in `postgresql.md`.
 2. Create a Google OAuth **Web application** client. Register the exact HTTPS callback for your host. For the checked-in launch profile this is `https://localhost:54020/signin-google`.
-3. Set `Authentication__Google__ClientId` and `Authentication__Google__ClientSecret` in the server environment, or set `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` via .NET user secrets for Relay.Web in development. Never commit the secret.
-4. Run the `Relay.Web` HTTPS launch profile. Opening the workspace while signed out takes you directly to the login page. Without Google configuration, the login page explains that sign-in is unavailable.
+3. Set `Authentication__Google__ClientId` and `Authentication__Google__ClientSecret` in the server environment, or set `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret` via .NET user secrets for YuMes.Web in development. Never commit the secret.
+4. Run the `YuMes.Web` HTTPS launch profile. Opening the workspace while signed out takes you directly to the login page. Without Google configuration, the login page explains that sign-in is unavailable.
 
-`Relay.Web` declares Google settings in `appsettings.Development.json` and `appsettings.Production.json`, with empty client secrets. OpenAI settings are also environment-specific. Supply secrets through user secrets in development or deployment environment variables in production. From the solution root, override them locally with the values from your Google OAuth client:
+`YuMes.Web` declares Google settings in `appsettings.Development.json` and `appsettings.Production.json`, with empty client secrets. OpenAI settings are also environment-specific. Supply secrets through user secrets in development or deployment environment variables in production. From the solution root, override them locally with the values from your Google OAuth client:
 
 ```powershell
-dotnet user-secrets set "Authentication:Google:ClientId" "<your-client-id>" --project src/Relay.Web
-dotnet user-secrets set "Authentication:Google:ClientSecret" "<your-client-secret>" --project src/Relay.Web
+dotnet user-secrets set "Authentication:Google:ClientId" "<your-client-id>" --project src/YuMes.Web
+dotnet user-secrets set "Authentication:Google:ClientSecret" "<your-client-secret>" --project src/YuMes.Web
 ```
 
 Restart the app after changing either value: the Google scheme is registered at startup only when both settings are present.
