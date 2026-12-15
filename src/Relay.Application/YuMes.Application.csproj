@@ -30,7 +30,7 @@
     <PackageReference Include="Mediator.Abstractions" Version="3.0.2" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
-    <ProjectReference Include="../Agentic/Relay.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
+    <ProjectReference Include="../Agentic/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
     <ProjectReference Include="../Relay.Domain/YuMes.Domain.csproj" />
   </ItemGroup>
 </Project>

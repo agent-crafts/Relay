@@ -32,7 +32,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.12" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../Agentic/Relay.Agentic/YuMes.Agentic.csproj" />
+    <ProjectReference Include="../Agentic/YuMes.Agentic/YuMes.Agentic.csproj" />
     <ProjectReference Include="../Relay.Application/YuMes.Application.csproj" />
     <ProjectReference Include="../Relay.Infrastructure/YuMes.Infrastructure.csproj" />
   </ItemGroup>

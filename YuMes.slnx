@@ -6,8 +6,8 @@
     <Project Path="src/Relay.Web/YuMes.Web.csproj" />
   </Folder>
   <Folder Name="/src/Agentic/">
-    <Project Path="src/Agentic/Relay.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
-    <Project Path="src/Agentic/Relay.Agentic/YuMes.Agentic.csproj" />
+    <Project Path="src/Agentic/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
+    <Project Path="src/Agentic/YuMes.Agentic/YuMes.Agentic.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/YuMes.Agentic.Console/YuMes.Agentic.Console.csproj" />
