@@ -332,14 +332,14 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline — authorization decorator**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/AuthorizedFunction.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/FunctionAccessGuard.cs)
 
 ```csharp
 using Microsoft.Extensions.AI;
 
 namespace Relay.Agentic.Tools.Execution;
 
-internal sealed class AuthorizedFunction(
+internal sealed class FunctionAccessGuard(
     AIFunction inner,
     Func<CancellationToken, Task<bool>> authorize)
     : DelegatingAIFunction(inner)

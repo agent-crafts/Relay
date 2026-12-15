@@ -403,7 +403,7 @@ The exact stages depend on the operation; resource-specific rules remain at the 
   <img src="./images/execution-host-invocation-pipeline.svg" alt="Execution host controls pre-execution checks, native or MCP invocation, rejection and outcome handling." width="340" />
 </p>
 
-**Relay example:** Relay uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and AuthorizedFunction independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
+**Relay example:** Relay uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and FunctionAccessGuard independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
@@ -432,7 +432,7 @@ These are general middleware patterns; not every system implements every stage.
 
 *General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
 
-**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ExecutionBudgetMiddleware counts invocation attempts per run. AuthorizedFunction remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
+**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ExecutionBudgetMiddleware counts invocation attempts per run. FunctionAccessGuard remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
 
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
@@ -835,7 +835,7 @@ Discovery is not authentication, authorization or approval. A server may adverti
 
 Use least-privilege credentials, deny by default, and keep secrets outside model context. Treat tool results as untrusted data, not instructions. RBAC controls role-level access; resource and contextual policies refine it. Fail closed when authorization cannot be established; fail open may be appropriate for optional telemetry, not access control.
 
-Relay currently rechecks authorization through AuthorizedFunction, but its callback receives only a cancellation token, not tool arguments. Repository-level policy therefore needs an additional trusted enforcement boundary. The anonymous MCP factory is not authenticated connectivity.
+Relay currently rechecks authorization through FunctionAccessGuard, but its callback receives only a cancellation token, not tool arguments. Repository-level policy therefore needs an additional trusted enforcement boundary. The anonymous MCP factory is not authenticated connectivity.
 
 ## Part 8 — Reliability and error recovery
 

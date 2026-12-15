@@ -360,3 +360,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Renamed ToolFactory to FunctionFactory, aligned its namespace with Tools and updated resolver/schema consumers. No behavior changes. CI pending.
 
 - 2026-12-15: Simplified FunctionSchemaProvider formatting and documentation, aligned its namespace with Tools and updated DI imports. Preserved schema generation and scoped registration. CI pending.
+
+- 2026-12-15: Renamed AuthorizedFunction to FunctionAccessGuard, aligned its namespace with Tools and separated function and argument authorization checks for readability. Preserved authorization order, cancellation and denial behavior. CI pending; guardrails remain future scope.

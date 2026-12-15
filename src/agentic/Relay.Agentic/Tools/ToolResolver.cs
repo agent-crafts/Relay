@@ -2,7 +2,6 @@ using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Tools.Execution;
 using Relay.Agentic.Tools.Mcp;
 
 using Relay.Agentic.Tools;
@@ -164,7 +163,7 @@ internal static class ToolResolver
         if (definition.Authorize is not { } authorize)
             return function;
 
-        return new AuthorizedFunction(function, authorize, (definition as McpToolDefinition)?.AuthorizeArguments);
+        return new FunctionAccessGuard(function, authorize, (definition as McpToolDefinition)?.AuthorizeArguments);
     }
 
     private sealed class NamedFunction(AIFunction inner, string name, string description)
