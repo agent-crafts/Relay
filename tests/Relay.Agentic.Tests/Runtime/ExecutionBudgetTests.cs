@@ -105,7 +105,7 @@ public sealed class ExecutionBudgetTests
             MaxToolInvocations = 1
         };
         var middleware = Assert.Single(first.ServiceProvider.GetServices<IToolMiddleware>());
-        var context = new ToolInvocationContext("tool", new Dictionary<string, object?>(), _ => { });
+        var context = new ToolInvocationContext(request, "tool", new Dictionary<string, object?>(), _ => { });
         ValueTask<object?> Next(CancellationToken token) => ValueTask.FromResult<object?>(42);
 
         await middleware.InvokeAsync(context, Next, default);

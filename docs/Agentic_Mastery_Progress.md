@@ -384,3 +384,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Removed budget-specific pipeline resolution. A scoped AgentRunContext carries the request; the budget middleware resolves its own limit and passes through when neither request nor global options specify one. Generic middleware collection restored. Built-in budget middleware is registered once by default, with enforcement opt-in. CI pending.
 
 - 2026-12-15: Simplified middleware request propagation using existing ToolInvocationContext and adapter; removed AgentRunContext and its DI registration. Budget middleware resolves request override or configured default without shared mutable state. Updated budget tests. CI pending.
+
+- 2026-12-15: Fixed CI #689 CS7036 in the budget override test by passing its request into ToolInvocationContext. Reverification pending.
