@@ -2,7 +2,7 @@
 
 ## Product and scope
 
-Relay is an AI engineering workspace intended to organize specialized agents into a human-supervised engineering team. Preserve the distinction between configuring agents (Agent Studio) and operating the team (Office and Team Directory).
+YuMes is an AI engineering workspace intended to organize specialized agents into a human-supervised engineering team. Preserve the distinction between configuring agents (Agent Studio) and operating the team (Office and Team Directory).
 
 The files in `static/` are product and interaction prototypes, not production services or approved specifications. Their sample identities, assignments, chat replies, and browser-local state are demo data. Do not present simulated execution as real execution. Confirm business rules with the owner before implementing behavior that is not established by the application or an approved requirement, including department membership, duty status, orchestration, tool permissions, and approval policies.
 
@@ -27,9 +27,9 @@ Follow existing feature conventions, dependency injection, nullable reference ty
 
 ## UI
 
-For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within Relay's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
+For every UI or UX change, read and apply the repository-local [`ui-ux-pro-max` skill](.agents/skills/ui-ux-pro-max/SKILL.md) before designing or implementing the change, within YuMes's existing design system. This skill is stored in the repository and can be read directly through GitHub when local skill discovery is unavailable. If the file cannot be accessed, report the blocker before proceeding.
 
-Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to Relay product UI.
+Owner-approved exception: the independent learning-hub/ application may proceed without ui-ux-pro-max. This exception does not apply to YuMes product UI.
 
 Use the existing Razor layout, navigation, view models, CSS and JavaScript conventions. Maintain mobile-first responsive behavior, keyboard accessibility, clear labels and visible focus. Reuse the existing visual language rather than redesigning unrelated pages. Keep prototype assets separate from production assets; use server-backed data for implemented functionality.
 
@@ -78,7 +78,7 @@ Write repository documentation, code-facing content and PRs in English. Distingu
 
 ## Native tools
 
-Implement new application native tool providers using `INativeToolDefinition` from `Relay.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
+Implement new application native tool providers using `INativeToolDefinition` from `YuMes.Agentic.Abstractions.Tools`. Return the native tool metadata and handler through `GetDefinition()`. This contract does not grant tool access; authorization remains explicit.
 
 Use singular native tool provider names ending in `Tool`; each provider returns one definition. Keep application native tool implementations in `Tools/Native`, grouped by business capability (for example, `AgentManagement`). Authorize tools through persisted direct agent assignments in `agent_tools`, shared across tool categories. Agent roles do not grant tool access. Reuse existing application use cases; do not duplicate business logic in tool adapters.
 

@@ -1,11 +1,11 @@
-# Relay.Agentic — Single-agent runtime
+# YuMes.Agentic — Single-agent runtime
 
-Relay.Application references only Relay.Agentic.Abstractions for agent execution. The contracts project has no package or project dependencies. Relay.Agentic implements the runtime internally using Microsoft Agent Framework.
+YuMes.Application references only YuMes.Agentic.Abstractions for agent execution. The contracts project has no package or project dependencies. YuMes.Agentic implements the runtime internally using Microsoft Agent Framework.
 
 ## Application usage
 
 ```csharp
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Core;
 
 public sealed class TranslateHandler(IAgentRunner runtime)
 {
@@ -20,12 +20,12 @@ The result is text-only. Instructions must come from trusted configuration. Each
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic;
+using YuMes.Agentic;
 
 services.AddAgenticAI(options => options.UseOpenAI(apiKey, defaultModel));
 ```
 
-The host supplies credentials and an optional default model through the composition API. Relay.Agentic owns the internal factory and OpenAI client creation. Both Web and Console use the same registration method. Credentials and model availability are checked when execution needs a client; no AI framework types are exposed through the application contracts.
+The host supplies credentials and an optional default model through the composition API. YuMes.Agentic owns the internal factory and OpenAI client creation. Both Web and Console use the same registration method. Credentials and model availability are checked when execution needs a client; no AI framework types are exposed through the application contracts.
 
 ## Validation
 
@@ -33,7 +33,7 @@ Run dotnet restore YuMes.slnx, dotnet build YuMes.slnx --no-restore, and dotnet 
 
 ## Runnable sample
 
-See [Relay.Agentic.Console](../samples/YuMes.Agentic.Console/README.md) for a OpenAI API smoke test. Provider configuration stays in the sample composition root.
+See [YuMes.Agentic.Console](../samples/YuMes.Agentic.Console/README.md) for a OpenAI API smoke test. Provider configuration stays in the sample composition root.
 
 ## Agent profile playground
 

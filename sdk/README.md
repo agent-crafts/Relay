@@ -21,7 +21,7 @@ A reusable .NET 10 agent execution library built on Microsoft Agent Framework (M
 Requires .NET 10 and an OpenAI API key and model identifier. Once the YuMes package is published, install only `YuMes.Agentic` as follows:
 
 ```sh
-dotnet add package YuMes.Agentic --version 0.1.0-preview.2
+dotnet add package YuMes.Agentic --version 0.1.0-preview.3
 ```
 
 See the [getting started guide](getting-started.md) for local packaging.

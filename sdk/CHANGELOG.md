@@ -2,7 +2,7 @@
 
 All notable changes to the YuMes.Agentic SDK are documented here. 
 
-## [0.1.0-preview.2] — Unreleased
+## [0.1.0-preview.3] — Unreleased
 
 - Distribute both SDK assemblies in one YuMes.Agentic package; no separate abstractions package dependency.
 - Validate runtime exported types and clean consumer DI registration in packaging CI.

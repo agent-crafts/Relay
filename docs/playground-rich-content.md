@@ -21,4 +21,4 @@ Click a rendered Mermaid diagram to open the enlarged preview. Verify Minimize, 
 
 ## Instruction ownership
 
-`Relay.Application.Agents.Playground.PlaygroundInstructions` composes the active agent version's instructions with the Playground's shared presentation instructions at execution time. Agent definitions remain unchanged. Other consumers can define their own presentation instructions; `Relay.Agentic` and its abstractions remain independent of presentation formats. The browser renderer remains responsible for validation and display.
+`YuMes.Application.Agents.Playground.PlaygroundInstructions` composes the active agent version's instructions with the Playground's shared presentation instructions at execution time. Agent definitions remain unchanged. Other consumers can define their own presentation instructions; `YuMes.Agentic` and its abstractions remain independent of presentation formats. The browser renderer remains responsible for validation and display.

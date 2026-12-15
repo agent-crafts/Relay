@@ -10,7 +10,7 @@
 Install the single SDK package after preview.2 is published:
 
 ```sh
-dotnet add package YuMes.Agentic --version 0.1.0-preview.2
+dotnet add package YuMes.Agentic --version 0.1.0-preview.3
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 

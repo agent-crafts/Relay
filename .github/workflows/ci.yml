@@ -1,4 +1,4 @@
-name: Relay CI
+name: YuMes CI
 
 on:
   pull_request:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: relay-ci-${{ github.event.pull_request.number }}
+  group: yumes-ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -86,7 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: relay-test-results
+          name: yumes-test-results
           path: tests/**/TestResults/*.trx
           if-no-files-found: warn
           retention-days: 14
