@@ -1,10 +1,12 @@
+using Relay.Agentic.Mcp.Authentication;
+using Relay.Agentic.Mcp.Authentication.Strategies;
+using Relay.Agentic.Mcp.Clients;
+using Relay.Agentic.Mcp.Transport;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Mcp;
-using Relay.Agentic.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
 using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tests;
 

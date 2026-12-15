@@ -1,8 +1,9 @@
+using Relay.Agentic.Mcp.Authentication;
 using System.Net.Http.Headers;
 using System.Text;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Tools.Mcp.Authentication;
+namespace Relay.Agentic.Mcp.Authentication.Strategies;
 
 /// <summary>Applies Basic authentication to outgoing MCP requests.</summary>
 internal sealed class BasicAuthenticationStrategy : IMcpAuthenticationStrategy

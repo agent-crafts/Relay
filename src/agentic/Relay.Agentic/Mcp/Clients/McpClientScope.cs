@@ -2,7 +2,7 @@ using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Tools.Mcp;
+namespace Relay.Agentic.Mcp.Clients;
 
 /// <summary>
 /// Owns and reuses MCP clients within a single agent run or tool discovery operation.
