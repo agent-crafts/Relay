@@ -8,7 +8,7 @@ An agent is not just a model with a prompt. Its architecture determines what it 
 
 ## Business Story
 
-Imagine Relay running an architect agent for several application features. Each feature should not need to know which AI provider is behind the runtime. A timeout or invalid plan should not turn into an uncontrolled operation.
+Imagine YuMes running an architect agent for several application features. Each feature should not need to know which AI provider is behind the runtime. A timeout or invalid plan should not turn into an uncontrolled operation.
 
 ## Purpose of the Day
 
@@ -48,7 +48,7 @@ Explore the execution controller, state, orchestration, contracts and independen
     - [Why the boundary matters](#why-the-boundary-matters)
   - [Reliability and recovery](#reliability-and-recovery)
 - [Practical lab](#practical-lab)
-- [Relay engineering workflow](#relay-engineering-workflow)
+- [YuMes engineering workflow](#relay-engineering-workflow)
 
 ## Day 2 — Designing agentic AI architectures
 
@@ -163,7 +163,7 @@ public sealed record AgentPlan(string Goal, string BaseCommit,
 
 ![Plan validation](images/plan-validation.svg)
 
-These are teaching examples, not contracts in Relay.Agentic. Task-specific plans belong in the consuming application.
+These are teaching examples, not contracts in YuMes.Agentic. Task-specific plans belong in the consuming application.
 
 #### Schema validation
 
@@ -204,10 +204,10 @@ A tool exposes a name, description, input schema, implementation and result. The
 
 ### Dependency injection and model abstraction
 
-DI supplies dependencies externally. Model abstraction isolates provider-specific implementations behind interfaces. Microsoft.Extensions.AI provides IChatClient, but Relay.Application deliberately consumes only Relay.Agentic.Abstractions. The host configures IChatClient; the internal runtime adapts it to Microsoft Agent Framework. Provider abstraction reduces coupling, not differences in model capabilities.
+DI supplies dependencies externally. Model abstraction isolates provider-specific implementations behind interfaces. Microsoft.Extensions.AI provides IChatClient, but YuMes.Application deliberately consumes only YuMes.Agentic.Abstractions. The host configures IChatClient; the internal runtime adapts it to Microsoft Agent Framework. Provider abstraction reduces coupling, not differences in model capabilities.
 
 ```csharp
-// Framework-level teaching example; not a Relay.Application dependency.
+// Framework-level teaching example; not a YuMes.Application dependency.
 using Microsoft.Extensions.AI;
 public sealed class RequirementAnalyzer(IChatClient client)
 {
@@ -224,7 +224,7 @@ public sealed class RequirementAnalyzer(IChatClient client)
 
 Dependency injection separates object construction from application behavior. The composition root selects a provider; application code consumes its own contracts.
 
-**Example:** Relay switched from GitHub Models to OpenAI by changing the console composition root. The application-facing runtime contracts did not change. A fake runtime can also be substituted for tests.
+**Example:** YuMes switched from GitHub Models to OpenAI by changing the console composition root. The application-facing runtime contracts did not change. A fake runtime can also be substituted for tests.
 
 ### Reliability and recovery
 
@@ -248,11 +248,11 @@ static string OperationKey(Guid runId, string stepId, string tool)
 See [Lab.md](Lab.md) for implementation, commands and evidence.
 
 
-## Relay engineering workflow
+## YuMes engineering workflow
 
-**System of record:** The authoritative source of trusted information and operational decisions. GitHub stores issues, ADRs, PRs and CI evidence; ChatGPT assists analysis and review; GitHub coding agents may assist implementation. Development-time agents are distinct from Relay runtime agents.
+**System of record:** The authoritative source of trusted information and operational decisions. GitHub stores issues, ADRs, PRs and CI evidence; ChatGPT assists analysis and review; GitHub coding agents may assist implementation. Development-time agents are distinct from YuMes runtime agents.
 
-![Relay engineering workflow](images/engineering-workflow.svg)
+![YuMes engineering workflow](images/engineering-workflow.svg)
 
 Issue template: objective, context, scope, exclusions, implementation steps, risks, acceptance criteria, required tests, evidence and approver.
 

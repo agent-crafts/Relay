@@ -8,7 +8,7 @@ The end of a course is an opportunity to measure readiness, not just count compl
 
 ## Business Story
 
-Imagine presenting Relay to an engineering team that asks what works, what was verified and what remains uncertain.
+Imagine presenting YuMes to an engineering team that asks what works, what was verified and what remains uncertain.
 
 ## Purpose of the Day
 

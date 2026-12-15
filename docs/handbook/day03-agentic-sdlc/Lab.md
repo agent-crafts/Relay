@@ -10,7 +10,7 @@ Understand how independent build and test evidence protects the main branch.
 
 ## Business story
 
-Actual project case: A developer opens a pull request. The code looks reasonable, but nobody knows whether it builds or works against PostgreSQL. Relay issue #11 addressed this problem by introducing automated CI.
+Actual project case: A developer opens a pull request. The code looks reasonable, but nobody knows whether it builds or works against PostgreSQL. YuMes issue #11 addressed this problem by introducing automated CI.
 
 ## Purpose of the day
 
@@ -38,9 +38,9 @@ Prevent unverified engineering changes from merging.
 
 ### Objective and actual execution
 
-[Issue #11](https://github.com/agent-crafts/Relay/issues/11) defined the requirements and acceptance criteria for automated validation of Relay. [PR #13](https://github.com/agent-crafts/Relay/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
+[Issue #11](https://github.com/agent-crafts/Relay/issues/11) defined the requirements and acceptance criteria for automated validation of YuMes. [PR #13](https://github.com/agent-crafts/Relay/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
 
-Atlas, Forge and Sentinel were configured as specialized architect, developer and reviewer agents. The actual repository changes were performed through ChatGPT's GitHub integration under human direction, not by autonomous Relay agents. This distinction matters: role configuration does not establish tool access or automated orchestration.
+Atlas, Forge and Sentinel were configured as specialized architect, developer and reviewer agents. The actual repository changes were performed through ChatGPT's GitHub integration under human direction, not by autonomous YuMes agents. This distinction matters: role configuration does not establish tool access or automated orchestration.
 
 ### Implementation and isolation
 
@@ -49,11 +49,11 @@ The implemented workflow is [ci.yml](../../../.github/workflows/ci.yml). It runs
 The following commands are excerpts from the implemented workflow:
 
 ```bash
-dotnet restore Relay.slnx
+dotnet restore YuMes.slnx
 dotnet tool restore --tool-manifest dotnet-tools.json
-dotnet build Relay.slnx --no-restore
-dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
-dotnet test Relay.slnx --no-build --logger trx
+dotnet build YuMes.slnx --no-restore
+dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$RELAY_TEST_POSTGRES"
+dotnet test YuMes.slnx --no-build --logger trx
 ```
 
 The workflow also generates an idempotent migration script before applying migrations, checks that both connection variables match, verifies at least seven repository tests passed, and uploads TRX reports even on failure. The service container is removed after execution. Database isolation is a job-level boundary; individual repository tests also use transactions and independent test data where applicable.

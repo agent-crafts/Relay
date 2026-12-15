@@ -41,10 +41,10 @@ Analyze a real GitHub issue and repository context without manual copying.
 
 ## Existing code and execution
 
-[NativeFunctionLab.cs](../../../samples/Relay.Agentic.Console/NativeFunctionLab.cs) and [Program.cs](../../../samples/Relay.Agentic.Console/Program.cs) were merged in [PR #15](https://github.com/agent-crafts/Relay/pull/15). [CI run #7](https://github.com/agent-crafts/Relay/actions/runs/47656706983) passed build and automated tests before merge; direct lab execution remains unverified.
+[NativeFunctionLab.cs](../../../samples/YuMes.Agentic.Console/NativeFunctionLab.cs) and [Program.cs](../../../samples/YuMes.Agentic.Console/Program.cs) were merged in [PR #15](https://github.com/agent-crafts/Relay/pull/15). [CI run #7](https://github.com/agent-crafts/Relay/actions/runs/47656706983) passed build and automated tests before merge; direct lab execution remains unverified.
 
 ```bash
-dotnet run --project samples/Relay.Agentic.Console -- --lab-01
+dotnet run --project samples/YuMes.Agentic.Console -- --lab-01
 ```
 
 Expected: function metadata and JSON schema, zero calls after creation, result 42, one call after invocation. Capture actual output before marking verified.
@@ -58,7 +58,7 @@ Expected: function metadata and JSON schema, zero calls after creation, result 4
 
 **Status:** Team-list capability implemented in PR #31; live verification pending. The incremental notes below are historical design milestones, not current runtime policy.
 
-An engineering manager asks Atlas to recommend a work plan using the actual agents configured in Relay. Native functions expose existing application capabilities; GitHub MCP integration will follow separately.
+An engineering manager asks Atlas to recommend a work plan using the actual agents configured in YuMes. Native functions expose existing application capabilities; GitHub MCP integration will follow separately.
 
 ### Incremental delivery
 
@@ -75,13 +75,13 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/Agentic/Relay.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../src/Agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../src/Agentic/Relay.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/Agentic/YuMes.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../src/Agentic/YuMes.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../src/Agentic/YuMes.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
-The internal ToolFactory converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
+The internal ToolFactory converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative YuMes compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolFactory](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs).
+Implementation: [ToolFactory](../../../src/Agentic/YuMes.Agentic/Tools/ToolFactory.cs).
 
 ### Step 03 — Runtime binding
 
@@ -151,7 +151,7 @@ The following examples are retained from the previous handbook for optional impl
 
 **Agent tools and their anatomy**
 
-[Open source](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+[Open source](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ```csharp
         var agents = await listAgents.HandleAsync(token);
@@ -172,7 +172,7 @@ The following examples are retained from the previous handbook for optional impl
   "name": "get_github_issue",
   "arguments": {
     "owner": "agent-crafts",
-    "repository": "Relay",
+    "repository": "YuMes",
     "issueNumber": 11
   }
 }
@@ -183,7 +183,7 @@ The following examples are retained from the previous handbook for optional impl
 ```json
 {
   "number": 11,
-  "title": "Establish continuous integration for Relay",
+  "title": "Establish continuous integration for YuMes",
   "state": "closed",
   "state_reason": "completed"
 }
@@ -191,7 +191,7 @@ The following examples are retained from the previous handbook for optional impl
 
 **Tool selection**
 
-[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+[Open source](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
             var definition = ResolveDefinition(entry, native);
@@ -202,7 +202,7 @@ The following examples are retained from the previous handbook for optional impl
 ```csharp
 public ToolDefinition GetDefinition() => new(
     Name: ToolName,
-    Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+    Description: "Lists configured YuMes agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
     Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
 ```
 
@@ -214,7 +214,7 @@ using Microsoft.Extensions.AI;
 
 internal sealed class EngineeringTools
 {
-    [Description("Gets the technology stack used by Relay.")]
+    [Description("Gets the technology stack used by YuMes.")]
     public string GetTechnologyStack()
     {
         return ".NET 10, ASP.NET Core, PostgreSQL";
@@ -332,12 +332,12 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline — authorization decorator**
 
-[Open source](../../../src/Agentic/Relay.Agentic/Tools/FunctionAccessGuard.cs)
+[Open source](../../../src/Agentic/YuMes.Agentic/Tools/FunctionAccessGuard.cs)
 
 ```csharp
 using Microsoft.Extensions.AI;
 
-namespace Relay.Agentic.Tools.Execution;
+namespace YuMes.Agentic.Tools.Execution;
 
 internal sealed class FunctionAccessGuard(
     AIFunction inner,
@@ -362,12 +362,12 @@ internal sealed class FunctionAccessGuard(
 
 **Short-circuiting — optional built-in budget**
 
-[Open source](../../../src/Agentic/Relay.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
+[Open source](../../../src/Agentic/YuMes.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
 
 ```csharp
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Middleware.ToolInvocationBudget;
+namespace YuMes.Agentic.Middleware.ToolInvocationBudget;
 
 internal sealed class ToolInvocationBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
 {
@@ -393,7 +393,7 @@ internal sealed class ToolInvocationBudgetMiddleware(int maxToolInvocations) : I
 }
 ```
 
-Consumer configuration (Relay Web):
+Consumer configuration (YuMes Web):
 
 ```csharp
 options.UseRunTimeout(TimeSpan.FromMinutes(2));
@@ -402,7 +402,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Tool execution context**
 
-[Open source](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+[Open source](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs)
 
 ```csharp
                 Authorize = ct => AuthorizeAsync(entry, agentId, userId, gate, ct)
@@ -410,7 +410,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Automatic versus manual function invocation**
 
-[Open source](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+[Open source](../../../src/Agentic/YuMes.Agentic/Core/AgentRunner.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -469,7 +469,7 @@ var result = await function.InvokeAsync(arguments);
     "name": "get_issue",
     "arguments": {
       "owner": "agent-crafts",
-      "repo": "Relay",
+      "repo": "YuMes",
       "issue_number": 11
     }
   }
@@ -496,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open source](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+[Open source](../../../src/Agentic/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

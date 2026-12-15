@@ -1,4 +1,4 @@
-# Day 19 — Integrated Relay Capstone
+# Day 19 — Integrated YuMes Capstone
 
 [Progress outline](../outline.md) · [Handbook index](../README.md) · [Lab](Lab.md)
 
@@ -12,7 +12,7 @@ Imagine demonstrating the journey from an approved issue to a reviewed change, w
 
 ## Purpose of the Day
 
-Bring the course concepts together in a bounded Relay scenario.
+Bring the course concepts together in a bounded YuMes scenario.
 
 ## Contents
 
@@ -20,6 +20,6 @@ Bring the course concepts together in a bounded Relay scenario.
 
 ## Planned scope
 
-Verify a bounded end-to-end Relay engineering workflow.
+Verify a bounded end-to-end YuMes engineering workflow.
 
 No theory, lab or assessment has been completed for this day.

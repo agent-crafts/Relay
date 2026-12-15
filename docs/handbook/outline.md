@@ -40,11 +40,11 @@
 | 16 | [Team Workflow Integration](day16-team-workflow-integration/README.md) · [Practice](day16-team-workflow-integration/Lab.md) | Not started | Not started |
 | 17 | [Guardrails And Security](day17-guardrails-and-security/README.md) · [Practice](day17-guardrails-and-security/Lab.md) | Not started | Not started |
 | 18 | [Human Oversight And Accountability](day18-human-oversight-and-accountability/README.md) · [Practice](day18-human-oversight-and-accountability/Lab.md) | Not started | Not started |
-| 19 | [Integrated Relay Capstone](day19-integrated-relay-capstone/README.md) · [Practice](day19-integrated-relay-capstone/Lab.md) | Not started | Not started |
+| 19 | [Integrated YuMes Capstone](day19-integrated-relay-capstone/README.md) · [Practice](day19-integrated-relay-capstone/Lab.md) | Not started | Not started |
 | 20 | [Exam Review And Practice](day20-exam-review-and-practice/README.md) · [Practice](day20-exam-review-and-practice/Lab.md) | Not started | Not started |
 | 21 | [Final Assessment And Retrospective](day21-final-assessment-and-retrospective/README.md) · [Practice](day21-final-assessment-and-retrospective/Lab.md) | Not started | Not started |
 
-Days 5–21 are a proposed learning sequence, not an official exam schedule or a commitment to new Relay architecture. Refine it against the official GH-600 study guide and verified business needs.
+Days 5–21 are a proposed learning sequence, not an official exam schedule or a commitment to new YuMes architecture. Refine it against the official GH-600 study guide and verified business needs.
 
 ## Detailed topic tracking
 
@@ -62,7 +62,7 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] Runtime controller, control/data planes and lifecycle
 - [x] FSM, orchestration, structured plans and tool contracts
 - [x] Dependency injection, recovery, retries and idempotency
-- [x] Relay runtime foundation and OpenAI sample (PRs #7–8)
+- [x] YuMes runtime foundation and OpenAI sample (PRs #7–8)
 - [x] Owner-confirmed live inference
 - [ ] Revisit structured plan validation error
 - [x] [Lab](day02-agentic-ai-architecture/Lab.md)
@@ -93,7 +93,7 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [x] Part 8 — Reliability and error recovery
 - [ ] Part 9 — Atlas reads real GitHub issue and repository context
 - [ ] Part 10 — Integrated verification and mastery assessment
-- [ ] Part 11 — Relay architecture (initial inspection complete; final synthesis after integration verification)
+- [ ] Part 11 — YuMes architecture (initial inspection complete; final synthesis after integration verification)
 - Session conceptual checkpoints: Part 6 4/4, Part 7 5/5, Part 8 8/8 (17/17; not a completed daily assessment). Advanced reliability solution was explained, not independently demonstrated. Part 5 assessment and practical verification remain pending. M3 enterprise integration in draft PR #34 on `feature/m3-enterprise-tool-integration`. Connection definition, bearer credential provider contract and endpoint-bound per-request authentication handler authored; authenticated factory transport and credential-aware run-scoped client cache authored; tool definitions, credential-isolated resolver discovery cache and runtime scoped provider resolution wired; standalone authenticated discovery wired through the shared client scope; host-configuration credential provider and explicit user/agent/tool grant selection and recheck authored; initial connection and bearer transport regression tests authored; CI on 4f768af reported 141 passing tests, zero skipped, including seven PostgreSQL repository tests. Learning Hub stale architecture anchor fixed in 6a39b5d. Authenticated argument authorization and conservative GitHub repository read policy plus seven policy tests authored; new revision verification, actual GitHub tool contract verification, authenticated application discovery, reliability policies, remaining tests and live verification pending. Owner requires complete authenticated MCP management through the existing UI (credential creation, rotation, revocation, authenticated discovery/import, Try Now, permissions and Playground). Server-bound credential store contract authored; encrypted persistence, UI wiring and verification pending.
 - [ ] Synchronize PR #15 with main and verify CI before authorized merge
 - [ ] [Lab](day04-tool-calling-and-environment/Lab.md)
@@ -185,7 +185,7 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [ ] [Lab](day21-final-assessment-and-retrospective/Lab.md)
 - [ ] [Daily Assessment](day21-final-assessment-and-retrospective/assessment.md)
 
-## Relay milestone tracking
+## YuMes milestone tracking
 
 | Milestone | Status |
 |---|---|
@@ -198,7 +198,7 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 | M7 — Observability | Planned |
 | M8 — Multi-agent orchestration | Planned |
 | M9 — Governance | Planned |
-| M10 — Relay integration | Planned |
+| M10 — YuMes integration | Planned |
 
 
 ## Exam objective alignment

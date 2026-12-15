@@ -8,7 +8,7 @@ Software delivery becomes agentic when agents can contribute to a goal across mu
 
 ## Business Story
 
-Relay issue #11 asked for automated CI. A convincing implementation was not enough: failed tests required investigation and correction before the owner could authorize a merge. This is a real project example of why evidence matters.
+YuMes issue #11 asked for automated CI. A convincing implementation was not enough: failed tests required investigation and correction before the owner could authorize a merge. This is a real project example of why evidence matters.
 
 ## Purpose of the Day
 
@@ -58,7 +58,7 @@ The traditional lifecycle includes requirements, design, implementation, testing
 | Recovery | Human or fixed automation | AI suggests fixes | Agent adapts to evidence |
 | Accountability | Human | Human | Human |
 
-For example, implementing conversation persistence in Relay requires understanding existing contracts, identifying storage requirements, designing changes, writing tests and reviewing the result. A tool-enabled agent could perform authorized steps, but the current Playground only produces proposals and responses.
+For example, implementing conversation persistence in YuMes requires understanding existing contracts, identifying storage requirements, designing changes, writing tests and reviewing the result. A tool-enabled agent could perform authorized steps, but the current Playground only produces proposals and responses.
 
 The distinction between delivery approaches becomes concrete when we turn a business goal into smaller, verifiable engineering tasks.
 
@@ -70,7 +70,7 @@ The distinction between delivery approaches becomes concrete when we turn a busi
 
 A fixed pipeline can restore, build and test a solution without an agent. An agent is useful when the next action depends on the result, such as investigating an unexpected compilation error. Keep deterministic operations deterministic and bound adaptive work with step, time and permission limits.
 
-For future tool calling in Relay, decomposition could identify architecture boundaries, framework integration, invocation tests and security checks. Each task should have a concrete output and acceptance criteria. Dependencies determine ordering; independent checks may run concurrently. This is a teaching example, not an approved implementation plan.
+For future tool calling in YuMes, decomposition could identify architecture boundaries, framework integration, invocation tests and security checks. Each task should have a concrete output and acceptance criteria. Dependencies determine ordering; independent checks may run concurrently. This is a teaching example, not an approved implementation plan.
 
 ### Repository context and instructions
 
@@ -87,7 +87,7 @@ For future tool calling in Relay, decomposition could identify architecture boun
 | Issues | Requirements and acceptance criteria |
 | Pull requests and Git history | Changes, reviews and evolution |
 
-Read relevant files before changing them. In Relay, Domain remains independent of persistence and web frameworks, Application does not depend on Web or Infrastructure, and AI framework implementation details remain inside Relay.Agentic. Repository guidance is not an authorization mechanism; permissions and automated checks must enforce important boundaries. Treat untrusted issue text, code comments and tool output as data, not privileged instructions.
+Read relevant files before changing them. In YuMes, Domain remains independent of persistence and web frameworks, Application does not depend on Web or Infrastructure, and AI framework implementation details remain inside YuMes.Agentic. Repository guidance is not an authorization mechanism; permissions and automated checks must enforce important boundaries. Treat untrusted issue text, code comments and tool output as data, not privileged instructions.
 
 ### Issue-driven development and acceptance criteria
 
@@ -122,13 +122,13 @@ A failed check returns the workflow to investigation rather than bypassing the g
 
 **Principle of least privilege (PoLP):** Granting an identity only the permissions required for its assigned responsibilities.
 
-A proposed engineering team might allow an architect to read code and propose designs, a developer to modify a feature branch and run tests, and a reviewer to inspect diffs and test evidence. None needs production deployment permission merely to perform those roles. These are proposed permissions, not implemented Relay policies.
+A proposed engineering team might allow an architect to read code and propose designs, a developer to modify a feature branch and run tests, and a reviewer to inspect diffs and test evidence. None needs production deployment permission merely to perform those roles. These are proposed permissions, not implemented YuMes policies.
 
 **Human-in-the-loop (HITL):** Human involvement or approval at designated execution checkpoints.
 
 **Human-on-the-loop (HOTL):** Human supervision of autonomous activities with the ability to intervene without approving every action.
 
-HITL fits sensitive actions such as protected merges; HOTL fits routine bounded work. Relay PR #9 was merged after explicit owner authorization. This illustrates a human approval checkpoint in our development workflow, not a claim that Relay implements a general approval engine.
+HITL fits sensitive actions such as protected merges; HOTL fits routine bounded work. YuMes PR #9 was merged after explicit owner authorization. This illustrates a human approval checkpoint in our development workflow, not a claim that YuMes implements a general approval engine.
 
 **Human accountability:** Humans and organizations remain responsible for decisions, actions and outcomes of AI-driven systems. Model-generated code does not transfer engineering responsibility to the model.
 
@@ -140,12 +140,12 @@ HITL fits sensitive actions such as protected merges; HOTL fits routine bounded 
 
 A model saying “all tests should pass” is not execution evidence. A successful test process provides evidence for the tests actually executed, not a guarantee of defect-free software. Record the command, exit status, relevant results and tested revision. Distinguish implemented, verified, merged and deployed.
 
-For Relay, the repository validation commands are:
+For YuMes, the repository validation commands are:
 
 ```bash
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 ```
 
 ### Quality gates and agentic CI/CD
@@ -171,9 +171,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore Relay.slnx
-      - run: dotnet build Relay.slnx --no-restore
-      - run: dotnet test Relay.slnx --no-build
+      - run: dotnet restore YuMes.slnx
+      - run: dotnet build YuMes.slnx --no-restore
+      - run: dotnet test YuMes.slnx --no-build
 ```
 
 This example is not installed or executed by this lesson. Configure required status checks separately to make the workflow a mandatory gate. Passing CI does not replace security review or authorization.
@@ -211,7 +211,7 @@ The following original teaching scenarios use realistic engineering constraints 
 
 **Recommended decision:** Keep the pull request unmerged, inspect failing test evidence, correct the issue and rerun CI for the latest revision.
 
-**Reasoning and verification:** Agent agreement is not independent verification. The real Relay CI lab required two corrective runs before 59 tests passed; this illustrates evidence-driven quality gates.
+**Reasoning and verification:** Agent agreement is not independent verification. The real YuMes CI lab required two corrective runs before 59 tests passed; this illustrates evidence-driven quality gates.
 
 ### Assigning engineering responsibilities
 

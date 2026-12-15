@@ -1,4 +1,4 @@
-# Day 02 — Practice: Run an architecture agent through Relay
+# Day 02 — Practice: Run an architecture agent through YuMes
 
 [Theory](README.md) · [Progress tracker](../outline.md)
 
@@ -10,7 +10,7 @@ Understand the runtime boundary and run an agent through a reusable application 
 
 ## Business story
 
-Illustrative business scenario: A team needs architecture advice repeatedly, but does not want every application feature to depend directly on an AI provider. Relay needs a reusable way to run an architect agent.
+Illustrative business scenario: A team needs architecture advice repeatedly, but does not want every application feature to depend directly on an AI provider. YuMes needs a reusable way to run an architect agent.
 
 ## Purpose of the day
 
@@ -72,21 +72,21 @@ Console.WriteLine(result);
 
 Expected: a plan covering correlation ID definition, middleware, logging, outbound propagation and tests. Actual output varies. No file-writing tools are exposed.
 
-### Current Relay implementation (M1–M2)
+### Current YuMes implementation (M1–M2)
 
-See [runtime architecture](../../agentic-foundation.md) and [console sample](../../../samples/Relay.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
+See [runtime architecture](../../agentic-foundation.md) and [console sample](../../../samples/YuMes.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
 
-![Relay runtime architecture](images/relay-runtime.svg)
+![YuMes runtime architecture](images/relay-runtime.svg)
 
 Application code uses only AgentDefinition, AgentRunRequest, AgentRunResponse and IAgentRunner. The sample composition root configures OpenAI and calls AddAgenticAI. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
 
 Set OPENAI_API_KEY and OPENAI_MODEL locally. Never commit secrets. API billing is separate from ChatGPT subscriptions.
 
 ```bash
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
-dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed notification system."
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
+dotnet run --project samples/YuMes.Agentic.Console -- "Design a distributed notification system."
 ```
 
 Live execution was confirmed by the project owner. Full unit-test results have not been independently verified.

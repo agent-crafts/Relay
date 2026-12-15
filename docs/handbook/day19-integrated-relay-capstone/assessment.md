@@ -6,9 +6,9 @@ Original GH-600-style practice questions, provisional until the lesson is comple
 
 ## Question 1 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-Relay must demonstrate an issue-to-reviewed-change workflow. Which action most directly addresses this specific condition?
+YuMes must demonstrate an issue-to-reviewed-change workflow. Which action most directly addresses this specific condition?
 
 - **A.** Document the architecture and its intended execution flow.
 - **B.** Choose bounded scope and verify each required outcome.
@@ -17,9 +17,9 @@ Relay must demonstrate an issue-to-reviewed-change workflow. Which action most d
 
 ## Question 2 — Multiple select
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
-Relay must demonstrate an issue-to-reviewed-change workflow.
+YuMes must demonstrate an issue-to-reviewed-change workflow.
 
 Which two controls directly address the preceding scenario? **Select two.**
 
@@ -30,7 +30,7 @@ Which two controls directly address the preceding scenario? **Select two.**
 
 ## Question 3 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 Capstone scope grows beyond approved goals. Which action most directly addresses this specific condition?
 
@@ -41,7 +41,7 @@ Capstone scope grows beyond approved goals. Which action most directly addresses
 
 ## Question 4 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A tool integration is not implemented. Which action most directly addresses this specific condition?
 
@@ -52,7 +52,7 @@ A tool integration is not implemented. Which action most directly addresses this
 
 ## Question 5 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A demo has no test evidence. Which action most directly addresses this specific condition?
 
@@ -63,7 +63,7 @@ A demo has no test evidence. Which action most directly addresses this specific 
 
 ## Question 6 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 An agent attempts an unauthorized write. Which action most directly addresses this specific condition?
 
@@ -74,7 +74,7 @@ An agent attempts an unauthorized write. Which action most directly addresses th
 
 ## Question 7 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A workflow stops halfway. Which action most directly addresses this specific condition?
 
@@ -85,7 +85,7 @@ A workflow stops halfway. Which action most directly addresses this specific con
 
 ## Question 8 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A test passes on an older revision. Which action most directly addresses this specific condition?
 
@@ -96,7 +96,7 @@ A test passes on an older revision. Which action most directly addresses this sp
 
 ## Question 9 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A reviewer finds a critical defect. Which action most directly addresses this specific condition?
 
@@ -107,7 +107,7 @@ A reviewer finds a critical defect. Which action most directly addresses this sp
 
 ## Question 10 — Single choice
 
-Relay is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
+YuMes is preparing a demonstration of a bounded issue-to-reviewed-change workflow. The team must distinguish actual evidence from planned capabilities.
 
 A final report lists capabilities. Which action most directly addresses this specific condition?
 
