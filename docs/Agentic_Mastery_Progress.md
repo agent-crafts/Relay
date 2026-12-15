@@ -422,3 +422,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Registered authentication strategies as keyed singletons, resolved them through the DI-backed factory, passed the factory through client and handler construction, and adapted direct handler tests. No new scopes; credential provider remains execution-specific. CI pending.
 
 - 2026-12-15: Extracted Bearer token and character validation helpers, preserving existing accepted characters and rejection behavior. CI pending.
+
+- 2026-12-15: Extracted Basic credential validation and encoding helpers, preserving existing validation and UTF-8 Base64 encoding. CI pending.
