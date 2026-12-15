@@ -6,7 +6,7 @@ Start with the [21-day outline and progress tracker](outline.md). YuMes is the p
 
 ## Interactive Learning Hub
 
-See the [Learning Hub specification and agent handoff](../../learning-hub/README.md) and [Day 01 knowledge map data](day01-agentic-ai-fundamentals/knowledge-map.json). The interactive website is planned; the pilot data is available for implementation.
+See the [Learning Hub specification and agent handoff](../README.md) and [Day 01 knowledge map data](day01-agentic-ai-fundamentals/knowledge-map.json). The interactive website is planned; the pilot data is available for implementation.
 
 ## Daily chapters
 
@@ -40,6 +40,6 @@ This handbook serves software engineers, architects, technical leads and GH-600 
 
 - [Glossary](glossary.md)
 - [References](references.md)
-- [YuMes runtime foundation](../agentic-foundation.md)
+- [YuMes runtime foundation](../../docs/agentic-foundation.md)
 
 Each day owns its Markdown chapters, diagrams and related learning assets. Keep practical implementation in the actual solution or samples and link to it. Record verified results in the day chapter and progress in the outline. Future chapters are placeholders, not completed lessons.

@@ -74,7 +74,7 @@ Expected: a plan covering correlation ID definition, middleware, logging, outbou
 
 ### Current YuMes implementation (M1–M2)
 
-See [runtime architecture](../../agentic-foundation.md) and [console sample](../../../samples/YuMes.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
+See [runtime architecture](../../../docs/agentic-foundation.md) and [console sample](../../../samples/YuMes.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
 
 ![YuMes runtime architecture](images/yumes-runtime.svg)
 
