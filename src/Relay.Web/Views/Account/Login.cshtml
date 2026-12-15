@@ -4,8 +4,8 @@
     ViewData["Title"] = "Sign in";
 }
 <main class="entry">
-    <section class="studio" aria-label="Relay engineering workspace">
-        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Relay home"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M2 22 9 6h5L7 22zm8 3L20 2h5L15 25zm10-4 6-14h4l-6 14z"/></svg> Relay <small>HQ</small></a>
+    <section class="studio" aria-label="YuMes engineering workspace">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="YuMes home"><img src="~/images/yumes-mark.svg" asp-append-version="true" width="30" height="30" alt="" /> YuMes <small>HQ</small></a>
         <div class="studio-copy"><span class="eyebrow">01 &nbsp;/&nbsp; Engineering HQ</span><h2>Your engineering<br />team, in one place.</h2><p>Plan the work, meet your agents, and keep a record of what ships.</p></div>
         <svg class="floorplan" viewBox="0 0 400 156" aria-hidden="true" focusable="false" fill="none">
             <g transform="translate(192 13) matrix(1 .42 -1 .42 0 0)" stroke="currentColor" stroke-width="1.7">
@@ -14,10 +14,10 @@
                 <path stroke="#c6eb96" stroke-dasharray="4 4" d="M25 110h52V38h75"/>
             </g>
         </svg>
-        <span class="plate">RELAY STUDIO &nbsp; / &nbsp; FLOOR PLAN 01</span>
+        <span class="plate">YUMES STUDIO &nbsp; / &nbsp; FLOOR PLAN 01</span>
     </section>
     <section id="sign-in" class="access" tabindex="-1" aria-labelledby="access-heading">
-        <div class="access-inner"><span class="eyebrow">Workspace access</span><h1 id="access-heading">Sign in to Relay</h1>
+        <div class="access-inner"><span class="eyebrow">Workspace access</span><h1 id="access-heading">Sign in to YuMes</h1>
             <p class="lead">Use your Google account to enter your engineering workspace.</p>
             @if (Model.Failed)
             {
