@@ -13,26 +13,26 @@ namespace Relay.Agentic;
 /// <summary>Dependency injection extensions for the Relay agentic runtime.</summary>
 public static class DependencyInjection
 {
-    /// <summary>Registers runtime services and returns the fluent configuration builder.</summary>
-    public static AgenticBuilder AddAgenticAI(this IServiceCollection services)
+    /// <summary>Registers runtime services and returns the configuration options.</summary>
+    public static AgentOptions AddAgenticAI(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        var existing = services.FirstOrDefault(s => s.ServiceType == typeof(AgentRuntimeOptions));
-        var options = existing?.ImplementationInstance as AgentRuntimeOptions ?? new AgentRuntimeOptions();
+        var existing = services.FirstOrDefault(s => s.ServiceType == typeof(AgentOptions));
+        var options = existing?.ImplementationInstance as AgentOptions ?? new AgentOptions(services);
         services.TryAddSingleton(options);
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
         services.TryAddScoped<IToolSchemaProvider<FunctionDefinition>, FunctionSchemaProvider>();
         services.TryAddScoped<IAgentRunner, AgentRunner>();
 
-        return new AgenticBuilder(services, options);
+        return options;
     }
 
     /// <summary>Registers and configures the runtime using a configuration callback.</summary>
     public static IServiceCollection AddAgenticAI(
         this IServiceCollection services,
-        Action<AgenticBuilder> configure)
+        Action<AgentOptions> configure)
     {
         ArgumentNullException.ThrowIfNull(configure);
         configure(services.AddAgenticAI());

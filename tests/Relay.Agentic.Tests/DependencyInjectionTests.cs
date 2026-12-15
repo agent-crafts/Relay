@@ -63,7 +63,7 @@ public sealed class DependencyInjectionTests
             });
 
         using var provider = services.BuildServiceProvider();
-        var options = provider.GetRequiredService<AgentRuntimeOptions>();
+        var options = provider.GetRequiredService<AgentOptions>();
         Assert.Equal(TimeSpan.FromMinutes(5), options.RunTimeout);
         Assert.True(options.EnableLogging);
     }
@@ -71,7 +71,7 @@ public sealed class DependencyInjectionTests
     [Fact]
     public void RuntimeOptions_RejectInvalidTimeout()
     {
-        var options = new AgentRuntimeOptions();
+        var options = new AgentOptions(new ServiceCollection());
         Assert.Throws<ArgumentOutOfRangeException>(() => options.RunTimeout = TimeSpan.Zero);
         Assert.False(options.EnableLogging);
     }

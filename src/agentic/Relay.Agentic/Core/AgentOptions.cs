@@ -1,8 +1,20 @@
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Relay.Agentic;
 
 /// <summary>Configures agent execution timeout and lifecycle logging.</summary>
-public sealed class AgentRuntimeOptions
+public sealed class AgentOptions
 {
+    /// <summary>Gets the service collection for feature registration extensions.</summary>
+    public IServiceCollection Services { get; }
+
+    /// <summary>Creates SDK configuration for the supplied service collection.</summary>
+    public AgentOptions(IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        Services = services;
+    }
+
     private TimeSpan _runTimeout = TimeSpan.FromMinutes(2);
 
     /// <summary>Gets or sets the cooperative execution deadline.</summary>

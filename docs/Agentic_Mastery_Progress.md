@@ -336,3 +336,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining Relay.Agentic namespace and existing configuration behavior. Verification pending.
 
 - 2026-12-15: Separated runtime options, OpenAI configuration and middleware registration; introduced fluent AgenticBuilder and retained callback registration overload. Added configuration tests and migrated web registration. CI pending; mastery unchanged.
+
+- 2026-12-15: Replaced AgenticBuilder with extensible AgentOptions and feature-owned extension methods for OpenAI, middleware, execution budget and runtime settings. Exposed service collection for external extensions. Verification pending; mastery unchanged.
