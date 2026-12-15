@@ -1,6 +1,17 @@
-# Relay.Agentic — Technical tutorial
+# Relay.Agentic — Technical guide
 
 Relay.Agentic is a .NET 10 agent runtime built on Microsoft Agent Framework (MAF) and Microsoft.Extensions.AI. The contracts are independent of the Relay application and framework implementation packages.
+
+## Design principles
+
+- Keep host applications independent of the underlying agent framework through public contracts.
+- Separate execution from host-owned identity, persistence and authorization.
+- Use MAF execution and Microsoft.Extensions.AI rather than reimplementing the agent loop.
+- Scope tool policies and remote resources to execution; keep startup configuration fixed.
+
+## Package architecture
+
+The SDK ships as one NuGet package containing Relay.Agentic.dll and Relay.Agentic.Abstractions.dll. The projects remain separate for dependency direction and contract isolation. Abstractions is not a separately required NuGet dependency. The runtime's concrete implementation types are internal; this is API encapsulation, not protection against decompilation.
 
 ## Architecture
 
@@ -44,6 +55,14 @@ Tools, middleware and MCP contracts are organized in dedicated folders. The runt
 
 See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
 
+## Execution lifecycle
+
+The host constructs a request and calls the scoped runner. The runner creates a separate async execution scope, validates the request, resolves tools, configures the model and adapts tool middleware to MAF. It supplies conversation messages to a fresh agent, maps the completed response to Relay contracts and disposes execution resources. Cancellation and deadlines are cooperative; they do not roll back external tool side effects.
+
+## Model provider architecture
+
+UseOpenAI registers the internal chat client factory. The host configures a default model and credentials; AgentDefinition can supply a model override. Provider-specific client construction stays behind the runtime boundary. The public configuration surface currently supports OpenAI, not arbitrary provider plugins.
+
 ## Structured output
 
 `RunAsync<T>` uses MAF's native generic execution and maps its Result to `AgentRunResponse<T>.Output`. Both overloads share validation, history, tool resolution, middleware, cancellation and cleanup. A compatible model is required; failures propagate without manual text fallback. Consumers remain responsible for business validation.
@@ -59,6 +78,10 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.
 
 Middleware contracts reside in `Relay.Agentic.Abstractions.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
+
+## Middleware and execution policy
+
+Tool middleware adapts host policies to the MAF tool invocation pipeline. A middleware can invoke the continuation at most once or short-circuit it. The invocation budget counts attempts rather than tokens; a positive per-run override replaces the configured default and can enable enforcement without global configuration. The default run deadline is two minutes. Lifecycle logging is opt-in and is not a full telemetry or evaluation system.
 
 ## Dependency injection and resource ownership
 
@@ -83,3 +106,23 @@ Static review identifies no direct singleton-to-scoped dependency in these regis
 ## MCP security boundaries
 
 MCP endpoints are restricted to public HTTPS on port 443, with address validation and redirects, proxies and cookies disabled. These controls do not establish trust in a remote server. The host must authorize tools, protect credentials, restrict arguments and decide which servers are trusted. Authentication strategy selection uses keyed DI based on credential type. Discovery uses a separate client; run-scoped clients are reused by endpoint and credential reference and disposed at run completion.
+
+## Host integration and extensibility
+
+Public extension points include delegate-backed functions, tool middleware and MCP credential providers. The host is responsible for authenticating users, resolving credentials securely, validating outputs and maintaining conversation state. Internal provider and tool factory strategies are implementation details, not supported consumer extension points.
+
+## Design trade-offs and current limitations
+
+| Decision | Benefit | Trade-off |
+| --- | --- | --- |
+| Single package, two assemblies | Simple installation and separate contracts | Packaging must explicitly include both assemblies |
+| Fresh agent per run | Explicit execution ownership | Host must supply history; no persistent MAF session |
+| Separate execution scope | Isolated policies and resource disposal | Caller-scoped state is not implicitly shared |
+| Completed response API | Simple text and typed output contracts | No public streaming event API |
+| Restricted MCP transport | Reduced outbound network exposure | Private and local endpoints are not supported |
+
+Context retrieval, durable workflows, evaluation and a reusable UI protocol are not provided by the current SDK API. These are potential future capabilities, not release commitments.
+
+## Verification boundaries
+
+Package CI checks archive contents, exported runtime types and a clean consumer DI smoke test. These checks do not certify every public signature, live model execution, concurrency safety or production readiness. See the [getting started guide](getting-started.md) for consumer integration.
