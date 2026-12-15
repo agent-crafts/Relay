@@ -1,13 +1,15 @@
-# Relay.Agentic — Technical tutorial
+# YuMes.Agentic — Technical tutorial
 
-Relay.Agentic is a .NET 10 agent runtime built on Microsoft Agent Framework (MAF) and Microsoft.Extensions.AI. The contracts are independent of the Relay application and framework implementation packages.
+> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
+
+YuMes.Agentic is a .NET 10 agent runtime built on Microsoft Agent Framework (MAF) and Microsoft.Extensions.AI. The contracts are independent of the YuMes application and framework implementation packages.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    Host[Consumer application] --> Contracts[Relay.Agentic.Abstractions]
-    Host --> Runtime[Relay.Agentic]
+    Host[Consumer application] --> Contracts[YuMes.Agentic.Abstractions]
+    Host --> Runtime[YuMes.Agentic]
     Runtime --> Contracts
     Runtime --> MAF[Microsoft Agent Framework]
     Runtime --> MEAI[Microsoft.Extensions.AI]
@@ -24,7 +26,7 @@ flowchart TD
 | AgentRunResponse | Text output |
 | AgentConversationTurn | Completed user and assistant message pair |
 
-All five contracts use the namespace `Relay.Agentic.Abstractions.Core`.
+All five contracts use the namespace `YuMes.Agentic.Abstractions.Core`.
 
 ```mermaid
 sequenceDiagram
@@ -38,9 +40,9 @@ sequenceDiagram
     Runtime-->>Host: AgentRunResponse
 ```
 
-The runtime creates a fresh agent per run. The host supplies conversation history; the non-generic response exposes text, while the generic response exposes typed output. The response name distinguishes Relay contracts from MAF's AgentResponse.
+The runtime creates a fresh agent per run. The host supplies conversation history; the non-generic response exposes text, while the generic response exposes typed output. The response name distinguishes YuMes contracts from MAF's AgentResponse.
 
-Tools, middleware and MCP contracts are organized in dedicated folders. The runtime uses MAF for agent execution and adapts Relay tool definitions and middleware to framework types.
+Tools, middleware and MCP contracts are organized in dedicated folders. The runtime uses MAF for agent execution and adapts YuMes tool definitions and middleware to framework types.
 
 See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
 
@@ -50,7 +52,7 @@ See [getting started](getting-started.md) for usage and [the foundation guide](.
 
 ## Abstractions folder layout
 
-The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Public configuration extensions remain in Relay.Agentic; internal MCP namespaces follow their folders.
+The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Public configuration extensions remain in YuMes.Agentic; internal MCP namespaces follow their folders.
 
 ## Tool contracts
 
@@ -58,7 +60,7 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 
 Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.
 
-Middleware contracts reside in `Relay.Agentic.Abstractions.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
+Middleware contracts reside in `YuMes.Agentic.Abstractions.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
 
 ## Dependency injection and resource ownership
 

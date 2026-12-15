@@ -1,10 +1,12 @@
-# Relay.Agentic
+# YuMes.Agentic
 
-A reusable .NET 10 agent execution library built on Microsoft Agent Framework (MAF), Microsoft.Extensions.AI and the MCP SDK. It is independent of the Relay application.
+> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
+
+A reusable .NET 10 agent execution library built on Microsoft Agent Framework (MAF), Microsoft.Extensions.AI and the MCP SDK. It is independent of the YuMes application.
 
 ## Package
 
-`Relay.Agentic` includes the runtime and framework-independent contracts in two assemblies. Concrete runtime types are internal.
+`YuMes.Agentic` includes the runtime and framework-independent contracts in two assemblies. Concrete runtime types are internal.
 
 ## Capabilities
 

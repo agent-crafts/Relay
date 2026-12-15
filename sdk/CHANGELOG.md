@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Relay.Agentic SDK packages are documented here. 
+All notable changes to the YuMes.Agentic SDK (formerly Relay.Agentic) are documented here. 
 
 ## [0.1.0-preview.2] — Unreleased
 

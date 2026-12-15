@@ -6,7 +6,7 @@ using YuMes.Agentic.Abstractions.Core;
 
 namespace YuMes.Agentic.Middleware;
 
-/// <summary>Adapts Relay tool middleware to the Microsoft Agent Framework function invocation pipeline.</summary>
+/// <summary>Adapts YuMes tool middleware to the Microsoft Agent Framework function invocation pipeline.</summary>
 internal sealed class ToolMiddlewareAdapter(
     IToolMiddleware middleware,
     AgentRunRequest request,

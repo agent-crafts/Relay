@@ -11,7 +11,7 @@ using YuMes.Agentic.Tools;
 
 namespace YuMes.Agentic;
 
-/// <summary>Dependency injection extensions for the Relay agentic runtime.</summary>
+/// <summary>Dependency injection extensions for the YuMes agentic runtime.</summary>
 public static class DependencyInjection
 {
     /// <summary>Registers runtime services and returns the configuration options.</summary>

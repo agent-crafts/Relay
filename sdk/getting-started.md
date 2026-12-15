@@ -1,4 +1,6 @@
-# Getting started with Relay.Agentic
+# Getting started with YuMes.Agentic
+
+> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
 
 ## Prerequisites
 
@@ -20,7 +22,7 @@ For local development, from a repository checkout:
 dotnet pack sdk/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
-Add the output directory as a NuGet source in the consumer and install Relay.Agentic version 0.1.0-local. Both assemblies are included in the single package.
+Add the output directory as a NuGet source in the consumer and install Relay.Agentic 0.1.0-local. Both assemblies are included in the single package.
 
 Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secret configuration. Never commit credentials.
 
@@ -28,8 +30,8 @@ Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secre
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic;
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic;
+using YuMes.Agentic.Abstractions.Core;
 
 var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
     ?? throw new InvalidOperationException("OPENAI_API_KEY is required.");
@@ -88,7 +90,7 @@ Set `MaxToolInvocations` on the request to override the configured budget for th
 Add these imports to the quick-start example:
 
 ```csharp
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 ```
 
 ```csharp
@@ -108,7 +110,7 @@ The delegate signature supplies the input schema. Tool invocation is model-direc
 ## MCP discovery and execution
 
 ```csharp
-using Relay.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp;
 ```
 
 Resolve IMcpToolDiscovery from the consumer scope. The following is an illustrative method for a trusted, configured public HTTPS MCP endpoint, not a live server example.
