@@ -12,7 +12,7 @@ Last reviewed: 2026-12-15 | Baseline v0.2
 - Next milestone: a context-aware, instrumented MAF agent run with authorized tools, explicit context budget and repeatable evaluation.
 - Assessment boundary: repository README, engineering instructions, learning tracker and recent commit metadata reviewed. Full source, runtime versions, builds and tests not independently verified. No mastery gate certified.
 
-- Engineering update (2026-12-15): YuMes rebranding in PR #42 spans SDK, application, infrastructure, web, tests, documentation, Learning Hub and handbook; CI, remaining asset audit and release verification pending. Knowledge position unchanged; mastery remains unassessed.
+- Engineering update (2026-12-15): YuMes rebranding in PR #42 spans SDK, application, infrastructure, web, tests, documentation, Learning Hub and handbook; All three PR workflows passed and PR #42 was squash merged; repository renamed to YuMes. Five raster branding assets and release verification remain pending. Knowledge position unchanged; mastery remains unassessed.
 
 ## 2. Progress legend and roadmap
 
