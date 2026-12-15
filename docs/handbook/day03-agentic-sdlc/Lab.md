@@ -52,7 +52,7 @@ The following commands are excerpts from the implemented workflow:
 dotnet restore YuMes.slnx
 dotnet tool restore --tool-manifest dotnet-tools.json
 dotnet build YuMes.slnx --no-restore
-dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$RELAY_TEST_POSTGRES"
+dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$YUMES_TEST_POSTGRES"
 dotnet test YuMes.slnx --no-build --logger trx
 ```
 
