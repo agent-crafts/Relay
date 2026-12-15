@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Separated MCP credential types into individual files and documented secret handling in PR #37. Public API and redaction behavior unchanged by design; verification pending.
+
 - 2026-12-15: Renamed ApiKeyHeaderPolicy and extracted named validation predicates in PR #37; security rules preserved by design, regression verification pending.
 
 - 2026-12-15: Aligned MCP contract namespaces with Mcp and Mcp.Authentication folders in PR #37; updated known runtime, application and test imports. Full reference scan and CI pending; knowledge and mastery unchanged.
