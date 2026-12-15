@@ -20,7 +20,7 @@
     <ProjectReference Include="../YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="YuMes.Agentic.Tests" />
+    <InternalsVisibleTo Include="Relay.Agentic.Tests" />
   </ItemGroup>
   <Target Name="IncludeAbstractionsAssembly" DependsOnTargets="ResolveReferences">
     <ItemGroup>
