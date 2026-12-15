@@ -121,7 +121,7 @@ internal sealed class AgentRunner(
             _logger.LogError(
                 "Agent run {RunId} failed at {ExecutionStage} with {ExceptionType} after {ElapsedMilliseconds} ms",
                 runId, stage, exception.GetType().Name, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
-            exception.Data["Relay.ExecutionStage"] = stage;
+            exception.Data["YuMes.ExecutionStage"] = stage;
             throw;
         }
     }
@@ -201,7 +201,7 @@ internal sealed class AgentRunner(
             abortReason ?? "Agent execution exceeded the configured deadline.",
             exception);
 
-        failure.Data["Relay.ExecutionStage"] = stage;
+        failure.Data["YuMes.ExecutionStage"] = stage;
         return failure;
     }
 }

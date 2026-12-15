@@ -1,7 +1,5 @@
 # YuMes.Agentic
 
-> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
-
 A reusable .NET 10 agent execution library built on Microsoft Agent Framework (MAF), Microsoft.Extensions.AI and the MCP SDK. It is independent of the YuMes application.
 
 ## Package
@@ -20,10 +18,10 @@ A reusable .NET 10 agent execution library built on Microsoft Agent Framework (M
 
 ## Installation and usage
 
-Requires .NET 10 and an OpenAI API key and model identifier. Starting with preview.2, install only `Relay.Agentic` after the version is published:
+Requires .NET 10 and an OpenAI API key and model identifier. Once the YuMes package is published, install only `YuMes.Agentic` as follows:
 
 ```sh
-dotnet add package Relay.Agentic --version 0.1.0-preview.2
+dotnet add package YuMes.Agentic --version 0.1.0-preview.2
 ```
 
 See the [getting started guide](getting-started.md) for local packaging.

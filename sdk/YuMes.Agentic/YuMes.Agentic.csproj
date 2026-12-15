@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>Relay.Agentic</AssemblyName>
-    <RootNamespace>Relay.Agentic</RootNamespace>
+    <AssemblyName>YuMes.Agentic</AssemblyName>
+    <RootNamespace>YuMes.Agentic</RootNamespace>
     <IsPackable>true</IsPackable>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeAbstractionsAssembly</TargetsForTfmSpecificBuildOutput>
-    <PackageId>Relay.Agentic</PackageId>
+    <PackageId>YuMes.Agentic</PackageId>
     <Description>Agent execution runtime built on Microsoft Agent Framework, Microsoft.Extensions.AI and the MCP SDK.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TargetFramework>net10.0</TargetFramework>
@@ -24,7 +24,7 @@
   </ItemGroup>
   <Target Name="IncludeAbstractionsAssembly" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'Relay.Agentic.Abstractions' And ('%(ReferenceCopyLocalPaths.Extension)' == '.dll' Or '%(ReferenceCopyLocalPaths.Extension)' == '.xml')" />
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'YuMes.Agentic.Abstractions' And ('%(ReferenceCopyLocalPaths.Extension)' == '.dll' Or '%(ReferenceCopyLocalPaths.Extension)' == '.xml')" />
     </ItemGroup>
   </Target>
 </Project>

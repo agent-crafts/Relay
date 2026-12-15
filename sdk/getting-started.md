@@ -1,7 +1,5 @@
 # Getting started with YuMes.Agentic
 
-> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
-
 ## Prerequisites
 
 - .NET 10 SDK
@@ -12,7 +10,7 @@
 Install the single SDK package after preview.2 is published:
 
 ```sh
-dotnet add package Relay.Agentic --version 0.1.0-preview.2
+dotnet add package YuMes.Agentic --version 0.1.0-preview.2
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
@@ -22,7 +20,7 @@ For local development, from a repository checkout:
 dotnet pack sdk/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
-Add the output directory as a NuGet source in the consumer and install Relay.Agentic 0.1.0-local. Both assemblies are included in the single package.
+Add the output directory as a NuGet source in the consumer and install YuMes.Agentic 0.1.0-local. Both assemblies are included in the single package.
 
 Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secret configuration. Never commit credentials.
 
