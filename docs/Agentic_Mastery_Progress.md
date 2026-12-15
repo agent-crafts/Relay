@@ -388,3 +388,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Fixed CI #689 CS7036 in the budget override test by passing its request into ToolInvocationContext. Reverification pending.
 
 - 2026-12-15: Relay CI #690 and Learning Hub #386 passed on 08a66d5. Started MCP implementation review; renamed registration extension to McpExtensions.AddMcp without changing service lifetimes. New CI pending.
+
+- 2026-12-15: Cleaned McpClientFactory naming, shared transport creation and literal address validation. Preserved outbound restrictions, ownership and timeouts; namespace migration deferred. CI pending.

@@ -9,9 +9,9 @@ namespace Relay.Agentic.Tools.Mcp;
 /// <summary>Creates anonymous and authenticated MCP clients with public HTTPS outbound access only.</summary>
 internal sealed class McpClientFactory : IDisposable
 {
-    private readonly HttpClient _http = new(CreatePublicHandler());
+    private readonly HttpClient _anonymousHttpClient = new(CreatePublicHttpHandler());
 
-    private static SocketsHttpHandler CreatePublicHandler() => new()
+    private static SocketsHttpHandler CreatePublicHttpHandler() => new()
     {
         AllowAutoRedirect = false,
         UseProxy = false,
@@ -19,7 +19,7 @@ internal sealed class McpClientFactory : IDisposable
         ConnectTimeout = TimeSpan.FromSeconds(15),
         PooledConnectionLifetime = TimeSpan.FromMinutes(2),
         MaxResponseHeadersLength = 64,
-        ConnectCallback = ConnectPublicAsync
+        ConnectCallback = ConnectToPublicAddressAsync
     };
 
     public async Task<McpClient> CreateAsync(Uri endpoint, CancellationToken cancellationToken = default)
@@ -31,16 +31,10 @@ internal sealed class McpClientFactory : IDisposable
             endpoint.IsLoopback)
             throw new ArgumentException("A public HTTPS MCP endpoint on port 443 is required.", nameof(endpoint));
 
-        if (IPAddress.TryParse(endpoint.IdnHost.Trim('[', ']'), out var literal) && !IsPublic(literal))
-            throw new UnauthorizedAccessException("Non-public MCP addresses are prohibited.");
+        ValidatePublicAddress(endpoint);
 
         cancellationToken.ThrowIfCancellationRequested();
-        var transport = new HttpClientTransport(new HttpClientTransportOptions
-        {
-            Endpoint = endpoint,
-            TransportMode = HttpTransportMode.StreamableHttp,
-            ConnectionTimeout = TimeSpan.FromSeconds(30)
-        }, _http, ownsHttpClient: false);
+        var transport = CreateTransport(endpoint, _anonymousHttpClient, ownsHttpClient: false);
         return await McpClient.CreateAsync(transport, cancellationToken: cancellationToken);
     }
 
@@ -54,20 +48,14 @@ internal sealed class McpClientFactory : IDisposable
         if (!connection.RequiresAuthentication)
             throw new ArgumentException("An authenticated MCP connection is required.", nameof(connection));
 
-        if (IPAddress.TryParse(connection.Endpoint.IdnHost.Trim('[', ']'), out var literal) && !IsPublic(literal))
-            throw new UnauthorizedAccessException("Non-public MCP addresses are prohibited.");
+        ValidatePublicAddress(connection.Endpoint);
 
         cancellationToken.ThrowIfCancellationRequested();
         var http = new HttpClient(new McpAuthenticationHandler(
-            connection, credentialProvider, CreatePublicHandler()));
+            connection, credentialProvider, CreatePublicHttpHandler()));
         try
         {
-            var transport = new HttpClientTransport(new HttpClientTransportOptions
-            {
-                Endpoint = connection.Endpoint,
-                TransportMode = HttpTransportMode.StreamableHttp,
-                ConnectionTimeout = TimeSpan.FromSeconds(30)
-            }, http, ownsHttpClient: true);
+            var transport = CreateTransport(connection.Endpoint, http, ownsHttpClient: true);
             return await McpClient.CreateAsync(transport, cancellationToken: cancellationToken);
         }
         catch
@@ -77,15 +65,30 @@ internal sealed class McpClientFactory : IDisposable
         }
     }
 
-    private static async ValueTask<Stream> ConnectPublicAsync(SocketsHttpConnectionContext context, CancellationToken token)
+    private static HttpClientTransport CreateTransport(Uri endpoint, HttpClient httpClient, bool ownsHttpClient) =>
+        new(new HttpClientTransportOptions
+        {
+            Endpoint = endpoint,
+            TransportMode = HttpTransportMode.StreamableHttp,
+            ConnectionTimeout = TimeSpan.FromSeconds(30)
+        }, httpClient, ownsHttpClient: ownsHttpClient);
+
+    private static void ValidatePublicAddress(Uri endpoint)
+    {
+        if (IPAddress.TryParse(endpoint.IdnHost.Trim('[', ']'), out var address) && !IsPublicAddress(address))
+            throw new UnauthorizedAccessException("Non-public MCP addresses are prohibited.");
+    }
+
+    // Resolve and connect to vetted IPs directly to prevent DNS rebinding.
+    private static async ValueTask<Stream> ConnectToPublicAddressAsync(SocketsHttpConnectionContext context, CancellationToken token)
     {
         if (context.DnsEndPoint.Port != 443 || context.InitialRequestMessage.RequestUri?.Scheme != Uri.UriSchemeHttps)
             throw new UnauthorizedAccessException("Only HTTPS outbound connections on port 443 are permitted.");
         var addresses = await Dns.GetHostAddressesAsync(context.DnsEndPoint.Host, token);
-        if (addresses.Length == 0 || addresses.Any(a => !IsPublic(a)))
+        if (addresses.Length == 0 || addresses.Any(a => !IsPublicAddress(a)))
             throw new UnauthorizedAccessException("MCP host must resolve exclusively to public addresses.");
 
-        SocketException? last = null;
+        SocketException? lastError = null;
         foreach (var address in addresses)
         {
             var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
@@ -94,15 +97,25 @@ internal sealed class McpClientFactory : IDisposable
                 await socket.ConnectAsync(new IPEndPoint(address, context.DnsEndPoint.Port), token);
                 return new NetworkStream(socket, ownsSocket: true);
             }
-            catch (SocketException ex) { socket.Dispose(); last = ex; }
-            catch { socket.Dispose(); throw; }
+            catch (SocketException ex)
+            {
+                socket.Dispose();
+                lastError = ex;
+            }
+            catch
+            {
+                socket.Dispose();
+                throw;
+            }
         }
-        throw new HttpRequestException("Could not connect to MCP host.", last);
+        throw new HttpRequestException("Could not connect to MCP host.", lastError);
     }
 
-    private static bool IsPublic(IPAddress address)
+    private static bool IsPublicAddress(IPAddress address)
     {
-        if (address.IsIPv4MappedToIPv6) address = address.MapToIPv4();
+        if (address.IsIPv4MappedToIPv6)
+            address = address.MapToIPv4();
+
         var b = address.GetAddressBytes();
         if (address.AddressFamily == AddressFamily.InterNetwork)
             return !(b[0] is 0 or 10 or 127 || b[0] >= 224 ||
@@ -120,5 +133,5 @@ internal sealed class McpClientFactory : IDisposable
             !(b[0] == 0x3f && b[1] == 0xff);
     }
 
-    public void Dispose() => _http.Dispose();
+    public void Dispose() => _anonymousHttpClient.Dispose();
 }
