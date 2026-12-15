@@ -17,7 +17,7 @@ public sealed class RemoveMcpCredentialHandler(IMcpServerRepository servers, IUn
             if (server is null)
                 return McpAuthenticationResult.ServerNotFound;
 
-            if (server.AuthenticationType != McpAuthenticationType.BearerToken)
+            if (server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey))
                 return McpAuthenticationResult.InvalidSettings;
 
             server.RemoveCredential();
