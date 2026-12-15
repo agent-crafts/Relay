@@ -27,12 +27,17 @@ public sealed class McpServer : Base
     public DateTimeOffset? ExpiresAtUtc { get; private set; }
 
     public void ConfigureBearerAuthentication(string protectedToken, DateTimeOffset? expiresAtUtc)
+    => ConfigureAuthentication(McpAuthenticationType.BearerToken, protectedToken, expiresAtUtc);
+
+    public void ConfigureAuthentication(McpAuthenticationType authenticationType, string protectedCredential, DateTimeOffset? expiresAtUtc)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(protectedToken);
+        if (authenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey))
+            throw new ArgumentOutOfRangeException(nameof(authenticationType));
+        ArgumentException.ThrowIfNullOrWhiteSpace(protectedCredential);
         if (expiresAtUtc <= DateTimeOffset.UtcNow)
             throw new ArgumentException("Credential has expired.", nameof(expiresAtUtc));
-        AuthenticationType = McpAuthenticationType.BearerToken;
-        ProtectedToken = protectedToken;
+        AuthenticationType = authenticationType;
+        ProtectedToken = protectedCredential;
         ExpiresAtUtc = expiresAtUtc?.ToUniversalTime();
         MarkUpdated();
     }
