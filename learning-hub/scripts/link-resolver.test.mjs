@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {resolveRepositoryLinks} from './link-resolver.mjs';
 test('projects repository links without modifying internal links, images or code',()=>{
- const root=mkdtempSync(join(tmpdir(),'relay-links-'));
+ const root=mkdtempSync(join(tmpdir(),'yumes-links-'));
  try{
  const source=join(root,'docs','handbook');mkdirSync(source,{recursive:true});
  const file=join(source,'README.md');

@@ -1,4 +1,4 @@
-/* Relay Learning Studio: scoped, theme-aware design system */
+/* YuMes Learning Studio: scoped, theme-aware design system */
 html:has(.studio) .navbar{display:none}
 .studio{--surface:#fff;--canvas:#f4f6fa;--line:#dce2eb;--ink:#182338;--muted:#627086;--accent:#345fce;--raised:#edf2fa;color:var(--ink);background:var(--canvas);font-family:Inter,system-ui,sans-serif}
 [data-theme=dark] .studio{--surface:#141a26;--canvas:#0b101a;--line:#283346;--ink:#e6edf8;--muted:#a0aec4;--accent:#9ab5ff;--raised:#1c273a}

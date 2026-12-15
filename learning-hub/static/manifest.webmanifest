@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Relay Learning Hub",
-  "short_name": "Relay Hub",
+  "name": "YuMes Learning Hub",
+  "short_name": "YuMes Hub",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
