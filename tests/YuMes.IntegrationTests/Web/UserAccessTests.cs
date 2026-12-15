@@ -50,7 +50,7 @@ public class UserAccessTests
             const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
             var options = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(scheme);
             var identity = new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()), new Claim(ClaimTypes.Role, account.Role.ToString()) }, scheme);
-            identity.AddClaim(new Claim(ClaimTypes.Name, "yumes tester"));
+            identity.AddClaim(new Claim(ClaimTypes.Name, "YuMes tester"));
             if (scenario == "Owner") identity.AddClaim(new Claim(YuMesAuthentication.PictureClaim, "https://lh3.googleusercontent.com/test-avatar"));
             var cookie = options.TicketDataFormat.Protect(new AuthenticationTicket(new ClaimsPrincipal(identity), scheme));
             client.DefaultRequestHeaders.Add("Cookie", $"{options.Cookie.Name}={cookie}");
@@ -96,7 +96,7 @@ public class UserAccessTests
         if (scenario == "User" && expected == HttpStatusCode.OK)
         {
             var html = await response.Content.ReadAsStringAsync();
-            Assert.Matches(@"class=""avatar user-avatar""[^>]*>\s*RT\s*</span>", html);
+            Assert.Matches(@"class=""avatar user-avatar""[^>]*>\s*YT\s*</span>", html);
             Assert.Contains("aria-controls=\"signout-dialog\"", html);
             var dialog = Assert.Single(System.Text.RegularExpressions.Regex.Matches(html, @"(?s)<dialog id=""signout-dialog"".*?</dialog>"));
             Assert.Contains("method=\"dialog\"", dialog.Value);
