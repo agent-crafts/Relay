@@ -15,7 +15,7 @@ internal sealed class StoredMcpCredentialProvider(
     private const string UnavailableCredential = "MCP credential is unavailable or unauthorized.";
 
     public async Task<McpCredential> GetCredentialAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         CancellationToken cancellationToken = default)
     {
         if (!Guid.TryParse(connection.CredentialReference, out var serverId))

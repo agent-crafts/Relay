@@ -22,7 +22,7 @@ public sealed class RegisterMcpServerHandler(
         CancellationToken token)
     {
         var server = McpServer.Create(name, endpoint);
-        var connection = new McpConnectionDefinition(new Uri(server.Endpoint));
+        var connection = new McpConnectionOptions(new Uri(server.Endpoint));
 
         return unitOfWork.ExecuteAsync<Guid?>(async ct =>
         {

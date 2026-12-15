@@ -26,21 +26,21 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
         var uri = new Uri(endpoint, UriKind.Absolute);
 
         if (authenticationType == McpAuthenticationType.None && string.IsNullOrEmpty(bearerToken) && expiresAtUtc is null && query.Credential is null)
-            return await discovery.DiscoverAsync(new McpConnectionDefinition(uri), cancellationToken: token);
+            return await discovery.DiscoverAsync(new McpConnectionOptions(uri), cancellationToken: token);
 
         var credential = query.Credential ?? (bearerToken is null ? null : new BearerCredential(bearerToken));
         if (!McpCredentialValidation.IsValid(authenticationType, credential, expiresAtUtc))
             throw new ArgumentException("Invalid authentication settings.");
 
-        var connection = new McpConnectionDefinition(uri, "registration");
+        var connection = new McpConnectionOptions(uri, "registration");
         var credentialProvider = new RegistrationCredential(connection, credential!);
 
         return await discovery.DiscoverAsync(connection, credentialProvider, token);
     }
 
-    private sealed class RegistrationCredential(McpConnectionDefinition expected, McpCredential credential) : IMcpCredentialProvider
+    private sealed class RegistrationCredential(McpConnectionOptions expected, McpCredential credential) : IMcpCredentialProvider
     {
-        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default)
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (connection != expected)
