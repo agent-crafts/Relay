@@ -5,6 +5,8 @@ using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Tools.Execution;
 using Relay.Agentic.Tools.Mcp;
 
+using Relay.Agentic.Tools;
+
 namespace Relay.Agentic.Tools.Resolution;
 
 internal static class ToolResolver
@@ -94,7 +96,7 @@ internal static class ToolResolver
         CancellationToken cancellationToken)
     {
         if (definition is FunctionDefinition functionTool)
-            return ToolFactory.Create(functionTool);
+            return FunctionFactory.Create(functionTool);
 
         return await ResolveMcpFunctionAsync(
             (McpToolDefinition)definition, scope, names, discovered, cancellationToken);
