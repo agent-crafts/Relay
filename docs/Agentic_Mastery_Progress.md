@@ -368,3 +368,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Restricted ToolValidator to common metadata of one ToolDefinition. Moved collection validation/name reservation to ToolResolver and subtype checks to FunctionFactory and McpToolResolver; retained full preflight before remote connections. CI pending.
 
 - 2026-12-15: Renamed ToolResolver to ToolFactory and its entry point to CreateAsync; updated AgentRunner and current documentation references. No intended behavior changes. CI pending.
+
+- 2026-12-15: Introduced internal IToolFactory strategies, moved MCP creation and argument authorization into McpToolFactory and MCP registration into its feature folder. ToolFactory and AgentRunner no longer reference MCP types. Run-scoped DI owns MCP client disposal; shared preflight and name reservation retained. CI pending.

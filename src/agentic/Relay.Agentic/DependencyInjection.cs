@@ -1,11 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Core;
 using Relay.Agentic.Providers;
-using Relay.Agentic.Tools.Mcp;
+using Relay.Agentic.Mcp;
 using Relay.Agentic.Tools;
 
 namespace Relay.Agentic;
@@ -21,8 +20,9 @@ public static class DependencyInjection
         var existing = services.FirstOrDefault(s => s.ServiceType == typeof(AgentOptions));
         var options = existing?.ImplementationInstance as AgentOptions ?? new AgentOptions(services);
         services.TryAddSingleton(options);
-        services.TryAddSingleton<McpClientFactory>();
-        services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
+        services.TryAddScoped<ToolFactory>();
+        services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolFactory, FunctionFactory>());
+        services.AddMcpTools();
         services.TryAddScoped<IToolSchemaProvider<FunctionDefinition>, FunctionSchemaProvider>();
         services.TryAddScoped<IAgentRunner, AgentRunner>();
 

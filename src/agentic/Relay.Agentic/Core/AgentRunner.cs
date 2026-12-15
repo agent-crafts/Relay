@@ -5,11 +5,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Providers;
 using Relay.Agentic.Tools.Execution.Middleware;
-using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Core;
@@ -17,7 +15,6 @@ namespace Relay.Agentic.Core;
 /// <summary>Executes agent requests through Microsoft Agent Framework.</summary>
 internal sealed class AgentRunner(
     IChatClientFactory chatClientFactory,
-    McpClientFactory mcpClientFactory,
     IServiceScopeFactory scopeFactory,
     AgentOptions options,
     ILogger<AgentRunner>? logger = null) : IAgentRunner
@@ -77,12 +74,9 @@ internal sealed class AgentRunner(
             {
                 // Isolate scoped dependencies, including stateful middleware, for each run.
                 await using var runScope = scopeFactory.CreateAsyncScope();
-                // Credentials are optional until an authenticated MCP connection is required.
-                var credentialProvider = runScope.ServiceProvider.GetService<IMcpCredentialProvider>();
-                // Reuse MCP clients by connection identity and dispose them before scoped services.
-                await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
-                // Validate and resolve Relay tool definitions into Microsoft AI tools without invoking them.
-                var tools = await ToolFactory.CreateAsync(request.Tools, mcpScope, deadline.Token);
+                // Resolve factories within the run scope, which owns their resources.
+                var toolFactory = runScope.ServiceProvider.GetRequiredService<ToolFactory>();
+                var tools = await toolFactory.CreateAsync(request.Tools, deadline.Token);
                 _logger.LogDebug("Agent run {RunId} resolved {ToolCount} tools", runId, tools.Count);
 
                 stage = "ModelSetup";
@@ -99,7 +93,7 @@ internal sealed class AgentRunner(
                 response = await execute(agent, messages, deadline.Token);
                 deadline.Token.ThrowIfCancellationRequested();
 
-                // Leaving this block disposes MCP clients and then the DI scope.
+                // Leaving this block disposes run-scoped resources, including remote clients.
                 stage = "ToolCleanup";
             }
             _logger.LogInformation("Agent run {RunId} completed in {ElapsedMilliseconds} ms", runId, Stopwatch.GetElapsedTime(started).TotalMilliseconds);

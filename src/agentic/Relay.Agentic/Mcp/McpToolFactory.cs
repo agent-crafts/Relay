@@ -1,15 +1,31 @@
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Mcp;
+using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Tools;
 using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Mcp;
 
 /// <summary>Resolves remote functions and caches discovery results for one resolution operation.</summary>
-internal sealed class McpToolResolver(McpClientScope scope)
+internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
 {
     private readonly Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> _discovered = new();
+
+    public bool CanCreate(ToolDefinition definition) => definition is McpToolDefinition;
+
+    void IToolFactory.Validate(ToolDefinition definition, HashSet<string> names) =>
+        Validate((McpToolDefinition)definition);
+
+    public async Task<AIFunction> CreateAsync(
+        ToolDefinition definition,
+        HashSet<string> names,
+        CancellationToken cancellationToken)
+    {
+        var mcp = (McpToolDefinition)definition;
+        var function = await ResolveAsync(mcp, names, cancellationToken);
+        return new FunctionAccessGuard(function, mcp.Authorize!, mcp.AuthorizeArguments);
+    }
 
     public static void Validate(McpToolDefinition definition)
     {
