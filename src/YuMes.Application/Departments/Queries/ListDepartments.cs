@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Departments.Queries;
+namespace YuMes.Application.Departments.Queries;
 
 public sealed class ListDepartmentsHandler(IDepartmentRepository departments)
 {

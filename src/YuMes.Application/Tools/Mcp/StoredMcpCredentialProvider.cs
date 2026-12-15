@@ -1,12 +1,12 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
 
-namespace Relay.Application.Tools.Mcp;
+namespace YuMes.Application.Tools.Mcp;
 
 internal sealed class StoredMcpCredentialProvider(
     IMcpServerRepository servers,

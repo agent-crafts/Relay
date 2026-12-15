@@ -1,10 +1,10 @@
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Native.Queries;
+namespace YuMes.Application.Tools.Native.Queries;
 
 public sealed class DiscoverNativeToolsHandler(NativeToolDefinitions definitions, IToolRepository tools)
 {

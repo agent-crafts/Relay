@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Queries;
+namespace YuMes.Application.Tools.Queries;
 
 public sealed class GetToolHandler(IToolRepository repository)
 {

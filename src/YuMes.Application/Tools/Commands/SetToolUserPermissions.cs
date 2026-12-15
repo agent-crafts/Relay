@@ -1,7 +1,7 @@
-using Relay.Domain.Enums;
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
-namespace Relay.Application.Tools.Commands;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
+namespace YuMes.Application.Tools.Commands;
 public sealed class SetToolUserPermissionsHandler(IToolRepository repository, IUnitOfWork work)
 {
     public Task<SetToolPermissionsResult> HandleAsync(Guid id, IReadOnlyCollection<UserRole> roles, CancellationToken token = default)

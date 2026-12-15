@@ -1,8 +1,8 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Agents.Commands;
+namespace YuMes.Application.Agents.Commands;
 
 public sealed record UpdateAgentCommand(Guid AgentId, string Name, AgentRole Role, string? Description);
 

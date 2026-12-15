@@ -1,8 +1,8 @@
-using Relay.Domain.Enums;
-using Relay.Domain.Queries;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Queries;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Users.Queries;
+namespace YuMes.Application.Users.Queries;
 
 public sealed record UserSummary(Guid Id, string DisplayName, string Email, UserRole Role, bool IsActive, string? PictureUrl);
 public sealed record UserPage(string Search, UserSort Sort, bool Descending, PagedResult<UserSummary> Results);

@@ -1,10 +1,10 @@
-using Relay.Application.Tools.Mcp.Helpers;
+using YuMes.Application.Tools.Mcp.Helpers;
 using Mediator;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Domain.Enums;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Domain.Enums;
 
-namespace Relay.Application.Tools.Mcp.Queries;
+namespace YuMes.Application.Tools.Mcp.Queries;
 
 public sealed record DiscoverMcpToolsQuery(
     string Endpoint,

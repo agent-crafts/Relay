@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Agents.Queries;
+namespace YuMes.Application.Agents.Queries;
 
 public sealed class ListAgentsHandler(IAgentRepository agents)
 {

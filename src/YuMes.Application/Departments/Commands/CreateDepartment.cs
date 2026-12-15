@@ -1,8 +1,8 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Departments.Commands;
+namespace YuMes.Application.Departments.Commands;
 
 public sealed record CreateDepartmentCommand(string Name, string? Description = null);
 

@@ -1,4 +1,4 @@
-namespace Relay.Application.Agents.Playground;
+namespace YuMes.Application.Agents.Playground;
 
 internal static class PlaygroundInstructions
 {

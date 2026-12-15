@@ -1,7 +1,7 @@
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Agents.Queries;
+namespace YuMes.Application.Agents.Queries;
 
 public sealed record AgentDetails(Guid Id, string Name, AgentRole Role, string? Description, AgentStatus Status,
     DateTimeOffset CreatedAtUtc, DateTimeOffset? UpdatedAtUtc, IReadOnlyList<AgentVersionDetails> Versions);

@@ -1,7 +1,7 @@
-using Relay.Domain.Enums;
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
-namespace Relay.Application.Tools.Commands;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
+namespace YuMes.Application.Tools.Commands;
 
 public enum SetToolPermissionsResult { Saved, NotFound, Invalid, Conflict }
 

@@ -1,8 +1,8 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Users.Commands;
+namespace YuMes.Application.Users.Commands;
 
 /// <summary>Construct from verified Google claims, never from client-submitted identity fields.</summary>
 public sealed record ResolveGoogleUserCommand(string GoogleSubject, string Email, string? DisplayName = null, string? PictureUrl = null);

@@ -1,7 +1,7 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Domain.Enums;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Domain.Enums;
 
-namespace Relay.Application.Tools.Mcp.Helpers;
+namespace YuMes.Application.Tools.Mcp.Helpers;
 
 internal static class McpCredentialValidation
 {

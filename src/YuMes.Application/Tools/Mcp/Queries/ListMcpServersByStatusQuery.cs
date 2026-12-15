@@ -1,8 +1,8 @@
 using Mediator;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Mcp.Queries;
+namespace YuMes.Application.Tools.Mcp.Queries;
 
 public sealed record ListMcpServersByStatusQuery(bool? Enabled) : IQuery<IReadOnlyList<McpServer>>;
 

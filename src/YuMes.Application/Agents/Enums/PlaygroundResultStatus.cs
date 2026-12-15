@@ -1,4 +1,4 @@
-namespace Relay.Application.Agents.Enums;
+namespace YuMes.Application.Agents.Enums;
 
 public enum PlaygroundResultStatus
 {

@@ -1,4 +1,4 @@
-namespace Relay.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.Tools.Mcp.Commands;
 
 public enum McpAuthenticationResult
 {

@@ -1,30 +1,30 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Application.Tools;
-using Relay.Application.Tools.Mcp;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Application.Tools.Native.AgentManagement;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Application.Tools;
+using YuMes.Application.Tools.Mcp;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Domain.Services;
-using Relay.Application.Services;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Application.Tools.Native;
-using Relay.Application.Tools.Native.Commands;
-using Relay.Application.Tools.Native.Queries;
-using Relay.Application.Tools.Mcp.Commands;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Application.Agents.Commands;
-using Relay.Application.Agents.Queries;
-using Relay.Application.TeamDirectory.Queries;
-using Relay.Application.TeamDirectory.Commands;
-using Relay.Application.Departments.Commands;
-using Relay.Application.Departments.Queries;
-using Relay.Application.Users.Commands;
-using Relay.Application.Users.Queries;
+using YuMes.Domain.Services;
+using YuMes.Application.Services;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Application.Tools.Native;
+using YuMes.Application.Tools.Native.Commands;
+using YuMes.Application.Tools.Native.Queries;
+using YuMes.Application.Tools.Mcp.Commands;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Application.Agents.Commands;
+using YuMes.Application.Agents.Queries;
+using YuMes.Application.TeamDirectory.Queries;
+using YuMes.Application.TeamDirectory.Commands;
+using YuMes.Application.Departments.Commands;
+using YuMes.Application.Departments.Queries;
+using YuMes.Application.Users.Commands;
+using YuMes.Application.Users.Queries;
 
-using Relay.Application.Projects.Commands;
-using Relay.Application.Projects.Queries;
+using YuMes.Application.Projects.Commands;
+using YuMes.Application.Projects.Queries;
 
-namespace Relay.Application;
+namespace YuMes.Application;
 
 public static class DependencyInjection
 {
@@ -40,12 +40,12 @@ public static class DependencyInjection
             .AddScoped<RegisterNativeToolsHandler>()
             .AddScoped<ListMcpServersHandler>()
             .AddScoped<ListMcpServerToolDetailsHandler>()
-            .AddScoped<Relay.Application.Tools.Queries.ListToolsHandler>()
-            .AddScoped<Relay.Application.Tools.Queries.GetToolHandler>()
-            .AddScoped<Relay.Application.Tools.Commands.SetToolPermissionsHandler>()
-            .AddScoped<Relay.Application.Tools.Commands.SetToolUserPermissionsHandler>()
-            .AddScoped<Relay.Application.Tools.Commands.ManageToolHandler>()
-            .AddScoped<Relay.Application.Tools.Commands.RenameToolHandler>()
+            .AddScoped<YuMes.Application.Tools.Queries.ListToolsHandler>()
+            .AddScoped<YuMes.Application.Tools.Queries.GetToolHandler>()
+            .AddScoped<YuMes.Application.Tools.Commands.SetToolPermissionsHandler>()
+            .AddScoped<YuMes.Application.Tools.Commands.SetToolUserPermissionsHandler>()
+            .AddScoped<YuMes.Application.Tools.Commands.ManageToolHandler>()
+            .AddScoped<YuMes.Application.Tools.Commands.RenameToolHandler>()
             .AddScoped<CreateAgentHandler>().AddScoped<UpdateAgentHandler>().AddScoped<DeleteAgentHandler>().AddScoped<SetAgentStatusHandler>()
             .AddScoped<AddAgentDraftHandler>().AddScoped<UpdateAgentDraftHandler>().AddScoped<ActivateAgentVersionHandler>()
             .AddScoped<ListTeamDirectoryHandler>()

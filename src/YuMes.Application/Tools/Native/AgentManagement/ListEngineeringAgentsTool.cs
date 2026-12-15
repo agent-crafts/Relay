@@ -1,7 +1,7 @@
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Application.Agents.Queries;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Application.Agents.Queries;
 
-namespace Relay.Application.Tools.Native.AgentManagement;
+namespace YuMes.Application.Tools.Native.AgentManagement;
 
 internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : IFunctionProvider
 {

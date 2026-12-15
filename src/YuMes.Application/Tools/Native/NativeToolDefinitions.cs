@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Application.Tools.Native;
+namespace YuMes.Application.Tools.Native;
 
 public sealed class NativeToolDefinitions(IEnumerable<IFunctionProvider> providers, IToolSchemaProvider<FunctionDefinition> schemas)
 {

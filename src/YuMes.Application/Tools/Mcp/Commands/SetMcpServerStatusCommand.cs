@@ -1,8 +1,8 @@
 using Mediator;
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.Tools.Mcp.Commands;
 
 public sealed record SetMcpServerStatusCommand(Guid ServerId, bool Enabled) : ICommand<bool>;
 

@@ -1,13 +1,13 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Commands;
+namespace YuMes.Application.Tools.Commands;
 
 public sealed class RenameToolHandler(IToolRepository repository, IUnitOfWork work)
 {
     public Task<ToolManagementResult> HandleAsync(Guid id, string? displayName, CancellationToken token = default)
     {
-        if (string.IsNullOrWhiteSpace(displayName) || displayName.Trim().Length > Relay.Domain.Entities.Tool.DisplayNameLimit)
+        if (string.IsNullOrWhiteSpace(displayName) || displayName.Trim().Length > YuMes.Domain.Entities.Tool.DisplayNameLimit)
             return Task.FromResult(ToolManagementResult.Invalid);
         return work.ExecuteAsync(async ct =>
         {

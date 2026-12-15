@@ -1,7 +1,7 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Departments.Commands;
+namespace YuMes.Application.Departments.Commands;
 
 public sealed record UpdateDepartmentCommand(Guid DepartmentId, string Name, string? Description = null);
 

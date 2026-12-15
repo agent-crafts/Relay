@@ -1,10 +1,10 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using Mediator;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
 
-namespace Relay.Application.Tools.Mcp.Queries;
+namespace YuMes.Application.Tools.Mcp.Queries;
 
 public sealed record DiscoverMcpServerToolsQuery(McpServer Server) : IQuery<IReadOnlyList<McpToolMetadata>>;
 

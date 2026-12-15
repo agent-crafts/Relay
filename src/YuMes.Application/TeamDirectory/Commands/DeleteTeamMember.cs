@@ -1,7 +1,7 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.TeamDirectory.Commands;
+namespace YuMes.Application.TeamDirectory.Commands;
 
 public sealed record DeleteTeamMemberCommand(Guid MemberId, string? ConfirmationName = null);
 

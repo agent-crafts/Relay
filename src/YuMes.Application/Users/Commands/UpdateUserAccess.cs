@@ -1,8 +1,8 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Users.Commands;
+namespace YuMes.Application.Users.Commands;
 
 public sealed record UpdateUserAccessCommand(Guid OwnerId, Guid UserId, UserRole Role, bool Active);
 

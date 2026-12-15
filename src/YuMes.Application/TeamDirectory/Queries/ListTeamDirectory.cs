@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.TeamDirectory.Queries;
+namespace YuMes.Application.TeamDirectory.Queries;
 
 public sealed class ListTeamDirectoryHandler(ITeamDirectoryRepository directory)
 {

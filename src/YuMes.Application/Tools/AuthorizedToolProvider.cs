@@ -1,9 +1,9 @@
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools;
+namespace YuMes.Application.Tools;
 
 /// <summary>Resolves application-authorized tools and supplies invocation-time authorization callbacks.</summary>
 public sealed class AuthorizedToolProvider(

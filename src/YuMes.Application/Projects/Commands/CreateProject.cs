@@ -1,8 +1,8 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Projects.Commands;
+namespace YuMes.Application.Projects.Commands;
 
 public sealed record CreateProjectCommand(string Name, string? Description, string? LogoUrl);
 

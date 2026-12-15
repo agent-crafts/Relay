@@ -1,8 +1,8 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.TeamDirectory.Commands;
+namespace YuMes.Application.TeamDirectory.Commands;
 
 public sealed record UpdateTeamMemberCommand(Guid MemberId, string Name, string Icon, 
     Guid AgentId, Guid DepartmentId, Guid? ReportsToId, string? Description, string? AdditionalInstructions);

@@ -1,3 +1,3 @@
-namespace Relay.Application.Tools.Commands;
+namespace YuMes.Application.Tools.Commands;
 
 public enum ToolManagementAction { Enable, Disable, Delete }

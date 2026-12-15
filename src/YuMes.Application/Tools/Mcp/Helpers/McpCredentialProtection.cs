@@ -1,9 +1,9 @@
 using System.Text.Json;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Domain.Enums;
-using Relay.Domain.Services;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Services;
 
-namespace Relay.Application.Tools.Mcp.Helpers;
+namespace YuMes.Application.Tools.Mcp.Helpers;
 
 internal static class McpCredentialProtection
 {

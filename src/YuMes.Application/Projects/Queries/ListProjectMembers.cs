@@ -1,7 +1,7 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Projects.Queries;
+namespace YuMes.Application.Projects.Queries;
 
 public sealed class ListProjectMembersHandler(IProjectRepository projects)
 {

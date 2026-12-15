@@ -1,8 +1,8 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Queries;
+namespace YuMes.Application.Tools.Queries;
 
 public sealed record ToolSummary(Guid Id, string Name, string DisplayName, string Description, ToolType Type, ToolStatus Status, IReadOnlyList<Guid> AssignedAgentIds, IReadOnlyList<UserRole> AllowedUserRoles, DateTimeOffset CreatedAtUtc = default, DateTimeOffset? UpdatedAtUtc = null, string? InputSchema = null)
 {

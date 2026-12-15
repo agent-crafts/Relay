@@ -1,14 +1,14 @@
-using Relay.Application.Tools.Mcp.Helpers;
+using YuMes.Application.Tools.Mcp.Helpers;
 using Mediator;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
 
-namespace Relay.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.Tools.Mcp.Commands;
 
 public sealed record ImportMcpServerCommand(
     string Name,

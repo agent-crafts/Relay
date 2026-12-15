@@ -1,7 +1,7 @@
-using Relay.Domain.Extensions;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Extensions;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tools.Commands;
+namespace YuMes.Application.Tools.Commands;
 
 public sealed class ManageToolHandler(IToolRepository repository, IUnitOfWork work)
 {
