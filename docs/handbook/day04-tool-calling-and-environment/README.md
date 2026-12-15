@@ -56,7 +56,7 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 - [Part 8 — Reliability and error recovery](#part-8--reliability-and-error-recovery)
 - [Part 9 — Atlas repository intelligence](#part-9--atlas-repository-intelligence-practical-integration)
 - [Part 10 — Integrated verification and mastery](#part-10--integrated-verification-and-mastery)
-- [Part 11 — Relay architecture](#part-11--relay-architecture)
+- [Part 11 — YuMes architecture](#part-11--yumes-architecture)
 - [Scenario-based architecture review](#scenario-based-architecture-review)
 - [Key takeaways](#key-takeaways)
 - [Further reading and practice](#further-reading-and-practice)
@@ -83,9 +83,9 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 | Tools | Provide executable capabilities and return results. |
 | Environment | Provides information and receives actions. |
 
-Native tools can also call external systems, and MCP servers can expose internal systems. The diagram illustrates Relay's current integration pattern rather than a universal restriction.
+Native tools can also call external systems, and MCP servers can expose internal systems. The diagram illustrates YuMes's current integration pattern rather than a universal restriction.
 
-**Relay example:** Atlas receives an engineer's request through Relay Studio. MAF manages the interaction with the model, while Relay controls access to native and public MCP tools. The native team-list tool retrieves internal application data; a permitted MCP tool communicates with a remote server. Results return through the runtime to the model.
+**YuMes example:** Atlas receives an engineer's request through YuMes Studio. MAF manages the interaction with the model, while YuMes controls access to native and public MCP tools. The native team-list tool retrieves internal application data; a permitted MCP tool communicates with a remote server. Results return through the runtime to the model.
 
 > [!IMPORTANT]
 > **Key principle:** The model reasons, the runtime controls, and tools connect the agentic system to its environment.
@@ -109,14 +109,14 @@ This diagram explains the structure of the system. The [Tool calling lifecycle](
   <img src="images/agent-environment-cycle.svg" alt="Agent environment interaction cycle" width="340" />
 </p>
 
-The agent requests an action through authorized tools, receives observations from the environment and uses that feedback to decide what to do next. The environment systems shown are illustrative, not a list of all current Relay integrations.
+The agent requests an action through authorized tools, receives observations from the environment and uses that feedback to decide what to do next. The environment systems shown are illustrative, not a list of all current YuMes integrations.
 
-**Relay example:** Atlas can retrieve configured engineering agents from Relay's application data through a native tool. It can also use permitted public MCP capabilities. These are real integration boundaries; merely instructing Atlas to inspect GitHub does not give it authenticated repository access.
+**YuMes example:** Atlas can retrieve configured engineering agents from YuMes's application data through a native tool. It can also use permitted public MCP capabilities. These are real integration boundaries; merely instructing Atlas to inspect GitHub does not give it authenticated repository access.
 
 > [!IMPORTANT]
 > **Key principle:** An environment is the world an agent interacts with; tools are the controlled interfaces into that world.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Tool anatomy
 
@@ -131,19 +131,19 @@ The agent requests an action through authorized tools, receives observations fro
 3. The model selects the tool and supplies arguments when needed.
 4. The runtime invokes the implementation and returns the actual result.
 
-| Element | Relay example |
+| Element | YuMes example |
 |---|---|
 | Name | list_engineering_agents |
 | Description | Lists configured agents |
 | Input | No business arguments |
 | Result | Agent IDs, names, roles, descriptions and configuration status |
 
-**Relay example:** Relay exposes list_engineering_agents as a native tool. Its implementation retrieves configured agents and returns their IDs, names, roles, descriptions and configuration status. The description explicitly excludes workload availability, so the model should not infer who is free to take a task.
+**YuMes example:** YuMes exposes list_engineering_agents as a native tool. Its implementation retrieves configured agents and returns their IDs, names, roles, descriptions and configuration status. The description explicitly excludes workload availability, so the model should not infer who is free to take a task.
 
 > [!IMPORTANT]
 > **Key principle:** A tool definition describes a capability; its implementation performs it.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ### Tool classification
 
@@ -162,12 +162,12 @@ The agent requests an action through authorized tools, receives observations fro
 
 Classify tools by their actual behavior, not just their names. Use the classification to decide access, approval and verification requirements.
 
-**Relay example:** Relay's team-list tool is read-only. An imported MCP tool may read or modify external state, so an owner must review its behavior before enabling it. Catalog administration is not itself an agent-exposed capability.
+**YuMes example:** YuMes's team-list tool is read-only. An imported MCP tool may read or modify external state, so an owner must review its behavior before enabling it. Catalog administration is not itself an agent-exposed capability.
 
 > [!IMPORTANT]
 > **Key principle:** Classify a tool by its effects and risk, not by its integration technology.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ImportMcpServerCommand.cs](../../../src/YuMes.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/YuMes.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs)
 
 ### Tool calling versus tool execution
 
@@ -186,12 +186,12 @@ Classify tools by their actual behavior, not just their names. Use the classific
   <img src="images/tool-calling-execution-boundary.svg" alt="Model tool request crosses a trust boundary into runtime checks; denied requests are rejected and allowed requests execute." width="340" />
 </p>
 
-**Relay example:** In Relay, MAF handles the function invocation mechanism. Relay supplies authorized native and MCP functions and applies execution limits and permission checks. A model request for list_engineering_agents is not itself a database query; the native implementation performs that query.
+**YuMes example:** In YuMes, MAF handles the function invocation mechanism. YuMes supplies authorized native and MCP functions and applies execution limits and permission checks. A model request for list_engineering_agents is not itself a database query; the native implementation performs that query.
 
 > [!IMPORTANT]
 > **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
 
-**Source reference:** [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ### Tool calling lifecycle
 
@@ -230,12 +230,12 @@ sequenceDiagram
 
 The diagram shows the successful path. The model can answer without calling any tool. Denied calls must not reach the tool, and the runtime stops execution when its limits are exhausted.
 
-**Relay example:** An engineer asks Atlas to list configured engineering agents. The model selects `list_engineering_agents` from the authorized tools. Relay checks permission and execution limits, and the native tool retrieves the configured agents. MAF manages the interaction loop, returning the tool result to the model so it can generate an evidence-based team summary. This is an illustrative trace, not a recorded execution.
+**YuMes example:** An engineer asks Atlas to list configured engineering agents. The model selects `list_engineering_agents` from the authorized tools. YuMes checks permission and execution limits, and the native tool retrieves the configured agents. MAF manages the interaction loop, returning the tool result to the model so it can generate an evidence-based team summary. This is an illustrative trace, not a recorded execution.
 
 > [!IMPORTANT]
 > **Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 
 ### Tool discovery
@@ -268,12 +268,12 @@ flowchart TD
  P --> L[Model receives allowed definitions]
 ```
 
-**Relay example:** Relay discovers native capabilities from its application providers. When an owner connects a public MCP server, Relay requests the available tool definitions and allows selected tools to be imported into its catalog. Imported tools start disabled and require explicit access configuration. Semantic ranking is not currently implemented.
+**YuMes example:** YuMes discovers native capabilities from its application providers. When an owner connects a public MCP server, YuMes requests the available tool definitions and allows selected tools to be imported into its catalog. Imported tools start disabled and require explicit access configuration. Semantic ranking is not currently implemented.
 
 > [!IMPORTANT]
 > **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
 
-**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ImportMcpServerCommand.cs](../../../src/YuMes.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/YuMes.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool selection
 
@@ -298,12 +298,12 @@ flowchart LR
  M --> V[Runtime recheck]
 ```
 
-**Relay example:** Relay resolves tools based on the selected agent, authenticated user, role permissions and tool status. MAF exposes the resulting definitions to the model. The model can select the team-list tool when asked about configured agents, but cannot grant itself access to another tool.
+**YuMes example:** YuMes resolves tools based on the selected agent, authenticated user, role permissions and tool status. MAF exposes the resulting definitions to the model. The model can select the team-list tool when asked about configured agents, but cannot grant itself access to another tool.
 
 > [!IMPORTANT]
 > **Key principle:** Relevance guides selection; authorization remains an independent runtime responsibility.
 
-**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ## Part 2 — Tool contracts and structured arguments
 
@@ -324,12 +324,12 @@ For a hypothetical issue-reading tool, the contract might require a repository n
 | Result semantics | What does the returned data mean? |
 | Execution policy | Under what conditions may it run? |
 
-**Relay example:** Relay generates schemas for native functions and obtains MCP schemas from remote servers. The catalog stores a schema snapshot that can be inspected in the Tool Profile Schema tab. A remote definition may change after import, so the stored schema and live schema can differ.
+**YuMes example:** YuMes generates schemas for native functions and obtains MCP schemas from remote servers. The catalog stores a schema snapshot that can be inspected in the Tool Profile Schema tab. A remote definition may change after import, so the stored schema and live schema can differ.
 
 > [!IMPORTANT]
 > **Key principle:** A schema describes input structure; it does not establish business validity, permission or successful execution.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Structured arguments and validation
 
@@ -351,14 +351,14 @@ These checks are distinct; their exact ordering depends on the operation. Author
   <img src="./images/structured-arguments-validation.svg" alt="Illustrative user request becomes structured tool arguments, then undergoes structural, authorization and semantic checks before execution or rejection." width="340" />
 </p>
 
-*Illustrative example: the model transforms a user request into structured arguments; trusted software validates them before execution. `get_issue` is not an implemented Relay native tool.*
+*Illustrative example: the model transforms a user request into structured arguments; trusted software validates them before execution. `get_issue` is not an implemented YuMes native tool.*
 
-**Relay example:** Relay's native team-list tool has no business arguments. Remote MCP tools provide their own input schemas. Relay independently checks tool access before invocation. The diagram represents a general validation model rather than a claim that Relay implements every possible business validation stage.
+**YuMes example:** YuMes's native team-list tool has no business arguments. Remote MCP tools provide their own input schemas. YuMes independently checks tool access before invocation. The diagram represents a general validation model rather than a claim that YuMes implements every possible business validation stage.
 
 > [!IMPORTANT]
 > **Key principle:** Correctly shaped arguments are not necessarily valid or authorized arguments.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs) · [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool results and structured output
 
@@ -375,12 +375,12 @@ These checks are distinct; their exact ordering depends on the operation. Author
 
 Invalid arguments may be corrected; denied access must not be bypassed. A timed-out write may already have succeeded, so reconcile external state before retrying.
 
-**Relay example:** Relay's native team-list tool returns typed engineering team records. The model can summarize those records, but must not invent workload availability. Relay does not impose a universal result envelope on every native and MCP tool.
+**YuMes example:** YuMes's native team-list tool returns typed engineering team records. The model can summarize those records, but must not invent workload availability. YuMes does not impose a universal result envelope on every native and MCP tool.
 
 > [!IMPORTANT]
 > **Key principle:** Tool results report what happened; structured output describes how the model communicates its answer.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs)
 
 ## Part 3 — Tool execution and middleware
 
@@ -403,12 +403,12 @@ The exact stages depend on the operation; resource-specific rules remain at the 
   <img src="./images/execution-host-invocation-pipeline.svg" alt="Execution host controls pre-execution checks, native or MCP invocation, rejection and outcome handling." width="340" />
 </p>
 
-**Relay example:** Relay uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and FunctionAccessGuard independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
+**YuMes example:** YuMes uses MAF function middleware through ToolMiddlewareAdapter for configurable execution controls, and FunctionAccessGuard independently rechecks permission before invoking a protected function. MAF manages the surrounding model interaction.
 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
 
-**Source reference:** [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 ### Middleware and cross-cutting concerns
 
@@ -432,12 +432,12 @@ These are general middleware patterns; not every system implements every stage.
 
 *General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
 
-**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ToolInvocationBudgetMiddleware counts invocation attempts per run. FunctionAccessGuard remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
+**YuMes example:** YuMes exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ToolInvocationBudgetMiddleware counts invocation attempts per run. FunctionAccessGuard remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
 
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.
 
-**Source reference:** [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ### Short-circuiting and execution limits
 
@@ -454,12 +454,12 @@ These are general middleware patterns; not every system implements every stage.
 
 Cancellation is cooperative: it does not prove that remote work has stopped or that an external write was undone.
 
-**Relay example:** Relay Web configures a two-minute run deadline and opts into a ten-attempt tool invocation budget using UseExecutionBudget. The eleventh attempt requests cooperative run cancellation. The budget counts attempts, not tokens or seconds; other consumers can omit or replace it. Authorization denial also prevents forwarding to the underlying function.
+**YuMes example:** YuMes Web configures a two-minute run deadline and opts into a ten-attempt tool invocation budget using UseExecutionBudget. The eleventh attempt requests cooperative run cancellation. The budget counts attempts, not tokens or seconds; other consumers can omit or replace it. Authorization denial also prevents forwarding to the underlying function.
 
 > [!IMPORTANT]
 > **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
 
-**Source reference:** [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ### Tool execution context
 
@@ -481,12 +481,12 @@ The runtime obtains identity from trusted application state and uses it to evalu
   <img src="./images/tool-execution-context.svg" alt="Model-generated business arguments and trusted host-controlled execution context converge at the execution host." width="340" />
 </p>
 
-**Relay example:** Relay uses the authenticated user and selected persisted agent to resolve authorized tools. Its authorization callback rechecks access before invocation, including applicable role, assignment and tool/server status.
+**YuMes example:** YuMes uses the authenticated user and selected persisted agent to resolve authorized tools. Its authorization callback rechecks access before invocation, including applicable role, assignment and tool/server status.
 
 > [!IMPORTANT]
 > **Key principle:** The model supplies business inputs; the host supplies trusted identity and authority.
 
-**Source reference:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ### Automatic versus manual invocation
 
@@ -504,17 +504,17 @@ The runtime obtains identity from trusted application state and uses it to evalu
 Both approaches require application-specific authorization, safe execution boundaries and resource limits. Automatic invocation is not automatic permission.
 
 <p align="center">
-  <img src="./images/automatic-invocation-responsibilities.svg" alt="MAF manages automatic invocation while Relay controls authorization, deadline and budget for native and MCP functions." width="340" />
+  <img src="./images/automatic-invocation-responsibilities.svg" alt="MAF manages automatic invocation while YuMes controls authorization, deadline and budget for native and MCP functions." width="340" />
 </p>
 
-*Relay automatic invocation: logical responsibility boundaries, not separate deployment units.*
+*YuMes automatic invocation: logical responsibility boundaries, not separate deployment units.*
 
-**Relay example:** Relay uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. Relay supplies the permitted functions and its configurable middleware and authorization decorator rather than rebuilding the model invocation loop.
+**YuMes example:** YuMes uses Microsoft Agent Framework to manage agent execution and Microsoft.Extensions.AI to represent invocable functions. YuMes supplies the permitted functions and its configurable middleware and authorization decorator rather than rebuilding the model invocation loop.
 
 > [!IMPORTANT]
 > **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
 
-**Source reference:** [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ## Part 4 — Native functions
 
@@ -539,12 +539,12 @@ Creating the function does not execute it. Direct invocation tests the function 
 
 *Logical function anatomy: the framework mediates model interaction; the model cannot directly invoke the application handler.*
 
-**Relay example:** ListEngineeringAgentsTool exposes an existing application query as a native capability. Relay adapts it for framework execution while keeping business logic in its owning application layer. The Lab contains the detailed C# and direct invocation examples.
+**YuMes example:** ListEngineeringAgentsTool exposes an existing application query as a native capability. YuMes adapts it for framework execution while keeping business logic in its owning application layer. The Lab contains the detailed C# and direct invocation examples.
 
 > [!IMPORTANT]
 > **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 ## Part 5 — Model Context Protocol (MCP)
 
@@ -570,12 +570,12 @@ flowchart LR
  S --> E[External system]
 ```
 
-**Relay example:** Relay integrates public MCP tools alongside native functions. It can discover and import compatible public capabilities without building a dedicated AI-facing adapter for each server. Authenticated GitHub and Jira integrations remain future possibilities.
+**YuMes example:** YuMes integrates public MCP tools alongside native functions. It can discover and import compatible public capabilities without building a dedicated AI-facing adapter for each server. Authenticated GitHub and Jira integrations remain future possibilities.
 
 > [!IMPORTANT]
 > **Key principle:** MCP standardizes capability communication; it does not replace agent orchestration or application security.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### Host client and server
 
@@ -595,7 +595,7 @@ The model belongs to the host's reasoning workflow; it is not the MCP client.
 
 ```mermaid
 flowchart LR
- subgraph H[Relay host]
+ subgraph H[YuMes host]
  M[Model] <--> R[Agent runtime]
  R <--> C[MCP client]
  end
@@ -603,12 +603,12 @@ flowchart LR
  S <--> E[External system]
 ```
 
-**Relay example:** Relay is the host, its MCP SDK client handles communication, and a connected public MCP server provides remote capabilities. Relay manages one client per endpoint per agent run and disposes clients when execution ends.
+**YuMes example:** YuMes is the host, its MCP SDK client handles communication, and a connected public MCP server provides remote capabilities. YuMes manages one client per endpoint per agent run and disposes clients when execution ends.
 
 > [!IMPORTANT]
 > **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
 
-**Source reference:** [McpClientScope.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientScope.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [McpClientScope.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientScope.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 ### Data layer and transport layer
 
@@ -625,12 +625,12 @@ flowchart LR
 
 A notification does not expect a JSON-RPC response. A request identifier correlates messages; it does not guarantee safe retries or prevent duplicate business effects.
 
-**Relay example:** Relay uses the MCP SDK for message handling and Streamable HTTP communication rather than implementing JSON-RPC or transport mechanics itself.
+**YuMes example:** YuMes uses the MCP SDK for message handling and Streamable HTTP communication rather than implementing JSON-RPC or transport mechanics itself.
 
 > [!IMPORTANT]
 > **Key principle:** The data layer defines what is communicated; the transport defines how it is delivered.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### MCP primitives
 
@@ -648,12 +648,12 @@ A notification does not expect a JSON-RPC response. A request identifier correla
 
 Tools are often model-driven, resources application-driven and prompts user-driven, but these are typical patterns rather than mandatory restrictions. A prompt template does not itself run a model.
 
-**Relay example:** Relay currently discovers and executes MCP tools only. Resource retrieval and prompt integration are not implemented in the current catalog or runtime.
+**YuMes example:** YuMes currently discovers and executes MCP tools only. Resource retrieval and prompt integration are not implemented in the current catalog or runtime.
 
 > [!IMPORTANT]
 > **Key principle:** Tools perform operations, resources supply context, and prompts prepare interactions.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Lifecycle and capability negotiation
 
@@ -679,12 +679,12 @@ flowchart LR
  I --> X[Release]
 ```
 
-**Relay example:** Relay delegates protocol lifecycle handling to the MCP SDK. Discovery uses a temporary client, while runtime clients are scoped to the agent run. A supported capability still requires availability and application permission.
+**YuMes example:** YuMes delegates protocol lifecycle handling to the MCP SDK. Discovery uses a temporary client, while runtime clients are scoped to the agent run. A supported capability still requires availability and application permission.
 
 > [!IMPORTANT]
 > **Key principle:** Protocol compatibility, capability availability, permission and approval are separate concerns.
 
-**Source reference:** [McpClientFactory.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs) · [McpClientScope.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientScope.cs)
+**Source reference:** [McpClientFactory.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientFactory.cs) · [McpClientScope.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientScope.cs)
 
 ### MCP discovery and authorization
 
@@ -710,12 +710,12 @@ flowchart TD
  D --> E[Recheck before execution]
 ```
 
-**Relay example:** Relay lets owners discover and import selected public MCP tools. Imports start disabled. Runtime exposure depends on agent assignment, user role, tool status and server status, with authorization checked again before invocation. Automatic schema synchronization is not implemented.
+**YuMes example:** YuMes lets owners discover and import selected public MCP tools. Imports start disabled. Runtime exposure depends on agent assignment, user role, tool status and server status, with authorization checked again before invocation. Automatic schema synchronization is not implemented.
 
 > [!IMPORTANT]
 > **Key principle:** Discover broadly when appropriate, expose narrowly, and authorize every invocation.
 
-**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source reference:** [ImportMcpServerCommand.cs](../../../src/YuMes.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/YuMes.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 ### End-to-end MCP execution
 
@@ -735,7 +735,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
  participant M as Model
- participant H as Relay runtime
+ participant H as YuMes runtime
  participant C as MCP client
  participant S as MCP server
  M->>H: Tool request with arguments
@@ -747,12 +747,12 @@ sequenceDiagram
  H-->>M: Return result
 ```
 
-**Relay example:** Relay resolves permitted MCP definitions using live discovery and exposes them through MAF. Its runtime checks access before invoking the remote function. The sequence illustrates the successful integration path, not a recorded live execution.
+**YuMes example:** YuMes resolves permitted MCP definitions using live discovery and exposes them through MAF. Its runtime checks access before invoking the remote function. The sequence illustrates the successful integration path, not a recorded live execution.
 
 > [!IMPORTANT]
 > **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
 
-**Source reference:** [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 ### MCP transports
 
@@ -770,12 +770,12 @@ sequenceDiagram
 
 Local processes need process isolation and lifecycle management. HTTP services need network and application security. Consult the supported protocol revision and SDK.
 
-**Relay example:** Relay supports anonymous Streamable HTTP over public HTTPS with outbound network restrictions. STDIO, private networks and authenticated MCP remain outside the current scope.
+**YuMes example:** YuMes supports anonymous Streamable HTTP over public HTTPS with outbound network restrictions. STDIO, private networks and authenticated MCP remain outside the current scope.
 
 > [!IMPORTANT]
 > **Key principle:** Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
 
-**Source reference:** [McpClientFactory.cs](../../../src/Agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
+**Source reference:** [McpClientFactory.cs](../../../sdk/YuMes.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### Native functions MCP and REST
 
@@ -793,12 +793,12 @@ Local processes need process isolation and lifecycle management. HTTP services n
 
 These approaches can coexist. A native function or MCP server can call a REST API internally.
 
-**Relay example:** Relay uses native functions for internal engineering information and MCP for public remote capabilities. Authenticated GitHub access remains a future integration decision rather than a completed feature.
+**YuMes example:** YuMes uses native functions for internal engineering information and MCP for public remote capabilities. Authenticated GitHub access remains a future integration decision rather than a completed feature.
 
 > [!IMPORTANT]
 > **Key principle:** Choose the simplest boundary that meets the business need; MCP is not mandatory for every tool.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/Agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/YuMes.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ## Part 6 — External systems integration
 
@@ -821,7 +821,7 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 
 Native REST offers direct control over contracts and provider-specific behavior; remote MCP reduces repeated adapter work but adds a protocol and trust boundary. Local MCP additionally requires process or hosting lifecycle management. Neither MCP discovery nor a tool schema grants permission. Keep credentials, resource authorization and execution policies in trusted software.
 
-**Key principle:** The model requests, the runtime controls, and the integration executes. See Part 11 for the concrete Relay architecture.
+**Key principle:** The model requests, the runtime controls, and the integration executes. See Part 11 for the concrete YuMes architecture.
 
 ## Part 7 — Tool security and authorization
 
@@ -835,7 +835,7 @@ Discovery is not authentication, authorization or approval. A server may adverti
 
 Use least-privilege credentials, deny by default, and keep secrets outside model context. Treat tool results as untrusted data, not instructions. RBAC controls role-level access; resource and contextual policies refine it. Fail closed when authorization cannot be established; fail open may be appropriate for optional telemetry, not access control.
 
-Relay currently rechecks authorization through FunctionAccessGuard, but its callback receives only a cancellation token, not tool arguments. Repository-level policy therefore needs an additional trusted enforcement boundary. The anonymous MCP factory is not authenticated connectivity.
+YuMes currently rechecks authorization through FunctionAccessGuard, but its callback receives only a cancellation token, not tool arguments. Repository-level policy therefore needs an additional trusted enforcement boundary. The anonymous MCP factory is not authenticated connectivity.
 
 ## Part 8 — Reliability and error recovery
 
@@ -854,13 +854,13 @@ Idempotency prevents repeated intended effects; reconciliation determines actual
 
 Keep retries deterministic and avoid nested retry amplification (three attempts at each of three layers can produce 27 external requests). Return structured errors with category, retryability, attempts and outcome certainty. The agent may replan or escalate within the remaining budget; it must not bypass policy.
 
-Relay already propagates a run deadline. ToolMiddlewareAdapter permits next only once, so a conventional retry middleware cannot simply call next repeatedly. Evaluate operation-aware retries at the integration boundary; do not blindly retry MCP POST requests. Retry and circuit-breaker behavior remain unverified.
+YuMes already propagates a run deadline. ToolMiddlewareAdapter permits next only once, so a conventional retry middleware cannot simply call next repeatedly. Evaluate operation-aware retries at the integration boundary; do not blindly retry MCP POST requests. Retry and circuit-breaker behavior remain unverified.
 
 ## Part 9 — Atlas repository intelligence (practical integration)
 
-Target: Atlas reads issue #11 and relevant files from agent-crafts/Relay, then produces an evidence-grounded architecture proposal. Compare native REST with remote MCP; remote MCP is the proposed direction, subject to actual authentication and tool contract verification.
+Target: Atlas reads issue #11 and relevant files from agent-crafts/YuMes, then produces an evidence-grounded architecture proposal. Compare native REST with remote MCP; remote MCP is the proposed direction, subject to actual authentication and tool contract verification.
 
-Reuse MAF for the agent loop, MEAI for function abstractions, MCP SDK for protocol communication and Relay for application policy. Extend the existing anonymous connectivity with isolated credentials, enforce repository and operation authorization, then add bounded recovery and verify through Playground. Never expose credentials to the model or weaken existing outbound network protections. Credential-aware client reuse must not mix identities.
+Reuse MAF for the agent loop, MEAI for function abstractions, MCP SDK for protocol communication and YuMes for application policy. Extend the existing anonymous connectivity with isolated credentials, enforce repository and operation authorization, then add bounded recovery and verify through Playground. Never expose credentials to the model or weaken existing outbound network protections. Credential-aware client reuse must not mix identities.
 
 All remaining Day 4/M3 work belongs to one feature branch and draft PR, with incremental reviewable commits. See [Lab](Lab.md) for exercises. No authenticated execution is claimed.
 
@@ -868,23 +868,23 @@ All remaining Day 4/M3 work belongs to one feature branch and draft PR, with inc
 
 Verify authorized reads, denied writes and unauthorized repositories, missing issues, unavailable dependencies, cancellation, bounded retries and untrusted tool content. Capture commit, environment, prompt, actual tool trace, result and pass/fail. Complete the daily assessment and an independent architectural exercise; conceptual quiz success is not practical mastery. Build, tests, live execution and owner review are required before merge.
 
-## Part 11 — Relay architecture
+## Part 11 — YuMes architecture
 
-**Concept:** Relay separates the responsibilities of business capabilities, application policies and AI framework integration. The application decides which operations are available and permitted. The Agentic runtime manages interaction with the model and adapts native and MCP capabilities into functions that MAF can invoke.
+**Concept:** YuMes separates the responsibilities of business capabilities, application policies and AI framework integration. The application decides which operations are available and permitted. The Agentic runtime manages interaction with the model and adapts native and MCP capabilities into functions that MAF can invoke.
 
-**Why:** Business rules should not depend on the details of a particular model provider or protocol SDK. Separating these boundaries allows Relay to add capabilities and evolve integrations without duplicating authorization logic or coupling every business service to the AI framework.
+**Why:** Business rules should not depend on the details of a particular model provider or protocol SDK. Separating these boundaries allows YuMes to add capabilities and evolve integrations without duplicating authorization logic or coupling every business service to the AI framework.
 
 **How it works:**
 
-1. Relay Studio receives the user's request and selected agent.
+1. YuMes Studio receives the user's request and selected agent.
 2. The application resolves capabilities permitted for that user and agent.
 3. The Agentic runtime adapts native and MCP definitions and exposes them to the model through MAF.
-4. When the model requests a tool, Relay applies execution controls and invokes the appropriate implementation.
+4. When the model requests a tool, YuMes applies execution controls and invokes the appropriate implementation.
 5. The result returns through the runtime to the model, which continues reasoning or generates its final answer.
 
 ```mermaid
 flowchart TD
- U[Relay Studio] --> A[Application and permissions]
+ U[YuMes Studio] --> A[Application and permissions]
  A --> R[Agentic runtime / MAF]
  R --> N[Native functions]
  R --> M[MCP client]
@@ -892,14 +892,14 @@ flowchart TD
  M --> E[External servers]
 ```
 
-The diagram represents logical responsibilities rather than a complete project dependency graph. Microsoft Agent Framework manages the agent interaction loop; Microsoft.Extensions.AI provides function abstractions; the MCP SDK handles remote protocol communication. Relay owns business capabilities and application authorization.
+The diagram represents logical responsibilities rather than a complete project dependency graph. Microsoft Agent Framework manages the agent interaction loop; Microsoft.Extensions.AI provides function abstractions; the MCP SDK handles remote protocol communication. YuMes owns business capabilities and application authorization.
 
-**Relay example:** Atlas can use the native team-list tool and permitted public MCP tools through the same agent runtime. Reading GitHub issue #11 through authenticated access remains a future business capability. The Lab provides implementation examples and verification exercises.
+**YuMes example:** Atlas can use the native team-list tool and permitted public MCP tools through the same agent runtime. Reading GitHub issue #11 through authenticated access remains a future business capability. The Lab provides implementation examples and verification exercises.
 
 > [!IMPORTANT]
 > **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
-**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRunner.cs](../../../src/Agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../src/Agentic/Relay.Agentic/Tools/ToolFactory.cs)
+**Source references:** [AuthorizedToolProvider.cs](../../../src/YuMes.Application/Tools/AuthorizedToolProvider.cs) · [AgentRunner.cs](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs) · [ToolFactory.cs](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs)
 
 **Current and target boundaries:** The existing runtime supports native and anonymous public MCP tools. Authenticated connectivity, resource-level authorization and operation-aware recovery are proposed M3 extensions, not verified capabilities. See Parts 7–10 and the Lab for constraints and verification criteria.
 
@@ -908,7 +908,7 @@ The diagram represents logical responsibilities rather than a complete project d
 | Scenario | Decision |
 |---|---|
 | A server advertises read and delete tools, but Atlas is read-only | Expose permitted reads and recheck each invocation |
-| Relay needs a local calculation and reusable external access | Prefer native for local logic; evaluate MCP or REST for external access |
+| YuMes needs a local calculation and reusable external access | Prefer native for local logic; evaluate MCP or REST for external access |
 | Authorization is unavailable | Fail closed; do not execute the operation |
 
 ## Key takeaways

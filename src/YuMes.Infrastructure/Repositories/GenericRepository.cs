@@ -1,0 +1,30 @@
+using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
+
+namespace YuMes.Infrastructure.Repositories;
+
+internal class GenericRepository<TEntity>(YuMesDbContext context) : IGenericRepository<TEntity>
+    where TEntity : Base
+{
+    private readonly DbSet<TEntity> entities = context.Set<TEntity>();
+
+    public virtual Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+        entities.FindAsync([id], cancellationToken).AsTask();
+
+    public Task<TEntity?> SingleOrDefaultAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken = default) =>
+        entities.SingleOrDefaultAsync(predicate, cancellationToken);
+
+    public async Task<IReadOnlyList<TEntity>> ListAsync(int skip = 0, int take = 50, CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(skip);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(take);
+        return await entities.AsNoTracking().OrderBy(e => e.Id).Skip(skip).Take(take).ToListAsync(cancellationToken);
+    }
+
+    public void Add(TEntity entity) => entities.Add(entity);
+    public void Update(TEntity entity) => entities.Update(entity);
+    public void Remove(TEntity entity) => entities.Remove(entity);
+}

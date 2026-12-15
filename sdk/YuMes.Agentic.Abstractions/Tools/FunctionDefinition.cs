@@ -1,0 +1,8 @@
+namespace YuMes.Agentic.Abstractions.Tools;
+
+/// <summary>Defines an application function that an agent can invoke.</summary>
+/// <param name="Name">Model-facing tool identifier.</param>
+/// <param name="Description">Description of the tool's purpose.</param>
+/// <param name="Handler">Delegate implementing the tool; its signature supplies the input schema.</param>
+public sealed record FunctionDefinition(string Name, string Description, Delegate Handler)
+    : ToolDefinition(Name, Description);

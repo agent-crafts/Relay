@@ -1,0 +1,67 @@
+@model IReadOnlyList<YuMes.Application.Tools.Queries.ToolSummary>
+@{
+    ViewData["Title"] = "Tools";
+    var type = (YuMes.Domain.Enums.ToolType)ViewData["ToolType"]!;
+    var servers = (IReadOnlyList<YuMes.Domain.Entities.McpServer>)ViewData["McpServers"]!;
+    var selected = ViewData["SelectedServer"] as YuMes.Domain.Entities.McpServer;
+}
+<section class="agent-studio" aria-labelledby="tools-heading">
+    @await Html.PartialAsync("_ToolCatalogHeader", "Tools")
+    <partial name="_AddToolDialog" />
+    @if (TempData["ToolNotice"] is string notice)
+    {
+        <partial name="_Toast" model="(notice, false)" />
+    }
+    <section class="studio-roster" aria-labelledby="tool-roster-heading">
+            <div class="studio-group-heading">
+                <h2 id="tool-roster-heading">Workspace Tools</h2>
+                <form class="studio-roster-controls" asp-action="Index" method="get" data-tool-filter-form>
+                    <span role="status">@Model.Count registered</span>
+                    <select name="type" class="studio-role-filter" aria-label="Filter tools by type" data-tool-type-filter>
+                        @foreach (var option in Enum.GetValues<YuMes.Domain.Enums.ToolType>())
+                        {
+                            <option value="@option" selected="@(type == option)">@(option == YuMes.Domain.Enums.ToolType.Mcp ? "MCP" : "Native")</option>
+                        }
+                    </select>
+                    @if (type == YuMes.Domain.Enums.ToolType.Mcp && servers.Count > 0)
+                    {
+                        <select name="serverId" class="studio-role-filter" aria-label="Filter MCP tools by server" data-tool-server-filter>
+                            @foreach (var server in servers)
+                            {
+                                <option value="@server.Id" selected="@(selected?.Id == server.Id)">@server.Name</option>
+                            }
+                        </select>
+                    }
+                    <noscript><button class="btn" type="submit">Apply</button></noscript>
+                </form>
+            </div>
+            <ul id="tool-card-grid" class="studio-card-grid" role="list">
+                @foreach (var tool in Model)
+                {
+                    <li class="panel studio-agent-card">
+                        <div class="studio-person">
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tools")</span>
+                            <div>
+                                <h3><a asp-action="Profile" asp-route-id="@tool.Id">@tool.DisplayName</a></h3>
+                                <p class="studio-card-role">@(tool.Type == YuMes.Domain.Enums.ToolType.Mcp ? "MCP" : "Native") Tool@(selected is null ? "" : $" · {selected.Name}")</p>
+                            </div>
+                        </div>
+                        <span class="studio-pill" data-status="@tool.Status">@tool.Status</span>
+                        <div class="studio-card-footer">
+                            <span class="studio-model-badge" title="Assigned agents">Agents: @tool.AssignedAgentIds.Count</span>
+                            <div class="studio-card-actions"><a class="btn studio-icon-button" asp-action="Profile" asp-route-id="@tool.Id" aria-label="View tool" title="View tool">@await Html.PartialAsync("_SidebarIcon", "eye")</a></div>
+                        </div>
+                    </li>
+                }
+            </ul>
+            @if (Model.Count == 0)
+            {
+                <div class="panel studio-empty"><p>@(type == YuMes.Domain.Enums.ToolType.Mcp && selected is null ? "No MCP servers registered." : "No tools registered for this selection.")</p></div>
+            }
+        </section>
+</section>
+
+@section Scripts { <script defer src="~/js/tool-schema.js" asp-append-version="true"></script>
+    <script defer src="~/js/add-tool.js" asp-append-version="true"></script>
+    <script defer src="~/js/tool-catalog.js" asp-append-version="true"></script>
+}

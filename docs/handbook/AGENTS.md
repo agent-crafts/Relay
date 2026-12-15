@@ -4,7 +4,7 @@ These instructions apply to all files under docs/handbook and supplement the rep
 
 ## Audience and purpose
 
-Write an English professional reference for engineers, architects, technical leads and GH-600 certification candidates. Teach how to design, implement, verify and govern agentic systems using C#, .NET, Microsoft Agent Framework and Microsoft.Extensions.AI. Relay is the recurring practical business case, not the only applicable architecture.
+Write an English professional reference for engineers, architects, technical leads and GH-600 certification candidates. Teach how to design, implement, verify and govern agentic systems using C#, .NET, Microsoft Agent Framework and Microsoft.Extensions.AI. YuMes is the recurring practical business case, not the only applicable architecture.
 
 ## Chapter structure
 

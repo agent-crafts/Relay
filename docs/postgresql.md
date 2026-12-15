@@ -1,18 +1,18 @@
-# Relay PostgreSQL migrations
+# YuMes PostgreSQL migrations
 
-Run these PowerShell commands from the solution root. In Development, Relay.Web uses the password-free `ConnectionStrings:Relay` entry in `appsettings.Development.json`. Supply the password through a PostgreSQL password file, or override the full connection string with .NET user secrets. In other environments configure `ConnectionStrings__Relay` through deployment configuration. The MVC homepage does not require a database; database operations do. The app never migrates a database automatically.
+Run these PowerShell commands from the solution root. In Development, YuMes.Web uses the password-free `ConnectionStrings:YuMes` entry in `appsettings.Development.json`. Supply the password through a PostgreSQL password file, or override the full connection string with .NET user secrets. In other environments configure `ConnectionStrings__YuMes` through deployment configuration. The MVC homepage does not require a database; database operations do. The app never migrates a database automatically.
 
 ```powershell
 dotnet tool restore
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
-# The local login role must exist and have migration privileges on the relay database.
-# An existing ConnectionStrings__Relay environment variable overrides appsettings and user secrets.
+# The local login role must exist and have migration privileges on the yumes database.
+# An existing ConnectionStrings__YuMes environment variable overrides appsettings and user secrets.
 
 # Review SQL without changing the database.
-dotnet ef migrations script --idempotent --project src/Relay.Infrastructure --startup-project src/Relay.Web
+dotnet ef migrations script --idempotent --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
 
 # Only after verifying the target database and credentials:
-dotnet ef database update --project src/Relay.Infrastructure --startup-project src/Relay.Web
+dotnet ef database update --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
 ```
 
 `InitialUsers` creates `users` with an application-generated UUID, a case-sensitive unique Google subject, profile fields, role, duty-independent account activation, and UTC timestamps. Email is not the identity key. This migration does not seed users, configure Google login, or create PostgreSQL credentials.
@@ -33,3 +33,4 @@ This baseline is for fresh databases. If a database already applied the previous
 `AddDepartmentDescription` adds a nullable `departments.description` column limited to 1000 characters. Existing departments retain their names and have no description until edited. Downgrading removes stored department descriptions.
 
 `RemoveTeamMemberJobTitle` drops `team_members.job_title`. The directory displays the linked agent name instead. Downgrading restores the column with empty values; previously stored titles cannot be recovered without a backup.
+

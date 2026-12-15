@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>YuMes.Agentic.Abstractions</AssemblyName>
+    <RootNamespace>YuMes.Agentic.Abstractions</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <PackageId>YuMes.Agentic.Abstractions</PackageId>
+    <Description>Framework-independent contracts for agent execution, tools, middleware and MCP integration.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

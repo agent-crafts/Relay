@@ -1,15 +1,15 @@
 ---
 name: ui-ux-pro-max
-description: Apply Relay web UI/UX guidance when designing, implementing or reviewing ASP.NET Core MVC, Razor, CSS, JavaScript and Tailwind interfaces, including accessibility, responsive layouts and virtual office previews.
+description: Apply YuMes web UI/UX guidance when designing, implementing or reviewing ASP.NET Core MVC, Razor, CSS, JavaScript and Tailwind interfaces, including accessibility, responsive layouts and virtual office previews.
 ---
 
-# UI UX Pro Max — Relay web profile
+# UI UX Pro Max — YuMes web profile
 
-This repository-local profile adapts the owner-supplied Gapalytics guidance to Relay. It is a standalone guidance document, not a bundled or pinned upstream search engine. Discovery in the actual execution environment must be verified; agents with repository access may read this file directly.
+This repository-local profile adapts the owner-supplied Gapalytics guidance to YuMes. It is a standalone guidance document, not a bundled or pinned upstream search engine. Discovery in the actual execution environment must be verified; agents with repository access may read this file directly.
 
 ## Start with the approved system
 
-Read root AGENTS.md, the owning work item or approved scope, the affected Razor views and src/Relay.Web/Styles/README.md. Reuse Views/Shared, the shared layout, site.css, agents.css, team-directory.css, operational-status.css and existing browser scripts where relevant. Preserve Relay's light workspace, dark green navigation, existing typography, spacing, icons, status indicators and semantic CSS variables. Existing approved patterns take precedence over generic advice.
+Read root AGENTS.md, the owning work item or approved scope, the affected Razor views and src/YuMes.Web/Styles/README.md. Reuse Views/Shared, the shared layout, site.css, agents.css, team-directory.css, operational-status.css and existing browser scripts where relevant. Preserve YuMes's light workspace, dark green navigation, existing typography, spacing, icons, status indicators and semantic CSS variables. Existing approved patterns take precedence over generic advice.
 
 Keep MVC controllers thin, preserve authorization and antiforgery, and do not change API contracts or persistence for presentation work. Use synthetic data only for explicitly approved previews, label it clearly, and never imply simulated execution is real. Do not introduce frameworks, paid dependencies or a replacement theme.
 
@@ -25,7 +25,7 @@ Keep MVC controllers thin, preserve authorization and antiforgery, and do not ch
 
 ## Optional local search guidance
 
-The supplied profile references scripts/search.py, datasets, SOURCE.md and references/quick-reference.md. These assets are not currently bundled in Relay. Do not claim upstream search was executed or fabricate its results. If the owner installs those assets, resolve paths relative to this SKILL.md and verify provenance and supported arguments before running Python 3 locally. Prefer UX and html-tailwind guidance relevant to Razor; ignore React, Next.js and shadcn-specific advice. Never include private data or credentials in queries. Report missing assets or empty results honestly.
+The supplied profile references scripts/search.py, datasets, SOURCE.md and references/quick-reference.md. These assets are not currently bundled in YuMes. Do not claim upstream search was executed or fabricate its results. If the owner installs those assets, resolve paths relative to this SKILL.md and verify provenance and supported arguments before running Python 3 locally. Prefer UX and html-tailwind guidance relevant to Razor; ignore React, Next.js and shadcn-specific advice. Never include private data or credentials in queries. Report missing assets or empty results honestly.
 
 ## Verify implementation
 

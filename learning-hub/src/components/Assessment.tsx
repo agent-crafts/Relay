@@ -11,7 +11,7 @@ const correct=(q:Question,a:Answers)=>{const selected=a[q.id]??[];return selecte
 const grade=(p:number)=>p>=90?'Excellent':p>=80?'Very Good':p>=70?'Good':p>=60?'Needs Improvement':'Review Required';
 function readAttempts(key:string):Attempt[]{try{const data:unknown=JSON.parse(localStorage.getItem(key)??'[]');return Array.isArray(data)?data.filter((a):a is Attempt=>a&&typeof a.date==='string'&&Number.isInteger(a.score)&&Number.isInteger(a.total)&&a.total>0&&a.score>=0&&a.score<=a.total):[]}catch{return []}}
 function ExamForm({exam,slug}:{exam:Exam;slug:string}){
- const key='relay.assessment.v1.'+slug;
+ const key='yumes.assessment.v1.'+slug;
  const [answers,setAnswers]=useState<Answers>({});
  const [submitted,setSubmitted]=useState(false);
  const [attempts,setAttempts]=useState(()=>readAttempts(key));

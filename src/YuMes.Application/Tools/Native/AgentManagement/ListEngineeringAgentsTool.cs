@@ -1,0 +1,28 @@
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Application.Agents.Queries;
+
+namespace YuMes.Application.Tools.Native.AgentManagement;
+
+internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : IFunctionProvider
+{
+    public const string ToolName = "list_engineering_agents";
+
+    public FunctionDefinition GetDefinition() => new FunctionDefinition(
+        Name: ToolName,
+        Description: "Lists configured YuMes agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+        Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
+
+    private async Task<IReadOnlyList<EngineeringTeamMember>> ListEngineeringAgentsAsync(CancellationToken token)
+    {
+        var agents = await listAgents.HandleAsync(token);
+
+        return agents.Select(agent => new EngineeringTeamMember(
+            agent.Id,
+            agent.Name,
+            agent.Role.ToString(),
+            agent.Description,
+            agent.Status.ToString())).ToArray();
+    }
+}
+
+internal sealed record EngineeringTeamMember(Guid Id, string Name, string Role, string? Description, string Status);
