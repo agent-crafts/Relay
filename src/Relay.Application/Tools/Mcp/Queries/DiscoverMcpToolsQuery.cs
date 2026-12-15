@@ -10,7 +10,7 @@ public sealed record DiscoverMcpToolsQuery(
     string Endpoint,
     McpAuthenticationType AuthenticationType,
     string? BearerToken,
-    DateTimeOffset? ExpiresAtUtc) : IQuery<IReadOnlyList<McpToolDescriptor>>
+    DateTimeOffset? ExpiresAtUtc) : IQuery<IReadOnlyList<McpToolMetadata>>
 {
     public McpCredential? Credential { get; init; }
 
@@ -18,9 +18,9 @@ public sealed record DiscoverMcpToolsQuery(
 }
 
 public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
-    : IQueryHandler<DiscoverMcpToolsQuery, IReadOnlyList<McpToolDescriptor>>
+    : IQueryHandler<DiscoverMcpToolsQuery, IReadOnlyList<McpToolMetadata>>
 {
-    public async ValueTask<IReadOnlyList<McpToolDescriptor>> Handle(DiscoverMcpToolsQuery query, CancellationToken token)
+    public async ValueTask<IReadOnlyList<McpToolMetadata>> Handle(DiscoverMcpToolsQuery query, CancellationToken token)
     {
         var (endpoint, authenticationType, bearerToken, expiresAtUtc) = query;
         var uri = new Uri(endpoint, UriKind.Absolute);

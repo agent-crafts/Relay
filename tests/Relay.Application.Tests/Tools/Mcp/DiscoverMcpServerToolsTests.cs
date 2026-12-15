@@ -58,7 +58,7 @@ public sealed class DiscoverMcpServerToolsTests
         public McpConnectionDefinition? AuthenticatedConnection { get; private set; }
         public IMcpCredentialProvider? CredentialProvider { get; private set; }
 
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
+        public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
             McpConnectionDefinition connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
@@ -70,7 +70,7 @@ public sealed class DiscoverMcpServerToolsTests
             }
             else
                 AnonymousEndpoint = connection.Endpoint;
-            return Task.FromResult<IReadOnlyList<McpToolDescriptor>>([]);
+            return Task.FromResult<IReadOnlyList<McpToolMetadata>>([]);
         }
     }
 

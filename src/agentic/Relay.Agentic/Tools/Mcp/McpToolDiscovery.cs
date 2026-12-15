@@ -6,7 +6,7 @@ namespace Relay.Agentic.Tools.Mcp;
 /// <summary>Discovers metadata from trusted MCP endpoints without retaining a live client.</summary>
 internal sealed class McpToolDiscovery(McpClientFactory clientFactory, IMcpCredentialProvider? defaultCredentialProvider = null) : IMcpToolDiscovery
 {
-    public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
+    public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
         McpConnectionDefinition connection,
         IMcpCredentialProvider? credentialProvider = null,
         CancellationToken cancellationToken = default)
@@ -22,7 +22,7 @@ internal sealed class McpToolDiscovery(McpClientFactory clientFactory, IMcpCrede
         var client = await scope.GetOrCreateAsync(connection, timeout.Token);
         var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
 
-        return tools.Select(tool => new McpToolDescriptor(
+        return tools.Select(tool => new McpToolMetadata(
             tool.Name,
             tool.Description,
             tool.JsonSchema.GetRawText())).ToArray();

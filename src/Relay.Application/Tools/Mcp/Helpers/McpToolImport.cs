@@ -16,7 +16,7 @@ internal static class McpToolImport
         name.Length <= Tool.NameLimit &&
         name.All(character => char.IsAsciiLetterOrDigit(character) || character is '_' or '-');
 
-    public static (Tool Tool, McpTool Remote) CreateEntry(McpServer server, McpToolDescriptor descriptor)
+    public static (Tool Tool, McpTool Remote) CreateEntry(McpServer server, McpToolMetadata descriptor)
     {
         var name = descriptor.Name;
         var displayName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(name.Replace('_', ' '));

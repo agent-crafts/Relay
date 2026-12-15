@@ -316,3 +316,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Unified MCP discovery in PR #37 with optional execution-scoped credential override for temporary registration secrets and scoped DI fallback. Verification pending.
 
 - 2026-12-15: Composed McpToolDefinition with McpConnectionDefinition in PR #37; migrated known consumers and retained runtime authorization checks. Verification pending.
+
+- 2026-12-15: Renamed McpToolDescriptor to McpToolMetadata and migrated known discovery consumers in PR #37. Verification pending.

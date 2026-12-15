@@ -48,7 +48,7 @@ public sealed class McpAuthenticationCommandTests
 
     private sealed class TestDiscovery(TestStore store, bool connectionFails) : IMcpToolDiscovery
     {
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
+        public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
             McpConnectionDefinition connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
@@ -60,7 +60,7 @@ public sealed class McpAuthenticationCommandTests
             if (connectionFails)
                 throw new HttpRequestException("Test connection failure.");
 
-            return Task.FromResult<IReadOnlyList<McpToolDescriptor>>([]);
+            return Task.FromResult<IReadOnlyList<McpToolMetadata>>([]);
         }
     }
 

@@ -6,14 +6,14 @@ using Relay.Domain.Enums;
 
 namespace Relay.Application.Tools.Mcp.Queries;
 
-public sealed record DiscoverMcpServerToolsQuery(McpServer Server) : IQuery<IReadOnlyList<McpToolDescriptor>>;
+public sealed record DiscoverMcpServerToolsQuery(McpServer Server) : IQuery<IReadOnlyList<McpToolMetadata>>;
 
 public sealed class DiscoverMcpServerToolsHandler(
     IMcpToolDiscovery discovery,
     IMcpCredentialProvider? credentialProvider = null)
-    : IQueryHandler<DiscoverMcpServerToolsQuery, IReadOnlyList<McpToolDescriptor>>
+    : IQueryHandler<DiscoverMcpServerToolsQuery, IReadOnlyList<McpToolMetadata>>
 {
-    public async ValueTask<IReadOnlyList<McpToolDescriptor>> Handle(DiscoverMcpServerToolsQuery query, CancellationToken token)
+    public async ValueTask<IReadOnlyList<McpToolMetadata>> Handle(DiscoverMcpServerToolsQuery query, CancellationToken token)
     {
         var server = query.Server;
         var endpoint = new Uri(server.Endpoint, UriKind.Absolute);

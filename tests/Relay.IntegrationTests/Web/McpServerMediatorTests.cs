@@ -105,7 +105,7 @@ public sealed class McpServerMediatorTests
 
     private sealed class TestDiscovery : IMcpToolDiscovery
     {
-        public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
+        public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
             McpConnectionDefinition connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
@@ -114,7 +114,7 @@ public sealed class McpServerMediatorTests
             Assert.NotNull(credentialProvider);
             Assert.Equal(TestToken, Assert.IsType<BearerCredential>(await credentialProvider.GetCredentialAsync(connection, cancellationToken)).Token);
 
-            return [new McpToolDescriptor("test_tool", "Test tool", "{}")];
+            return [new McpToolMetadata("test_tool", "Test tool", "{}")];
         }
     }
 
