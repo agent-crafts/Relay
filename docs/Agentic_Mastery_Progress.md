@@ -394,3 +394,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Organized MCP implementation into Clients, Tools and existing Authentication folders. Physical moves only; namespaces and behavior unchanged. Transport extraction deferred to its own review. CI pending.
 
 - 2026-12-15: Extracted public HTTPS handler creation and network address validation into Transport/McpHttpHandlerFactory. Preserved client ownership, transport configuration and outbound security policy. No new DI registrations. CI pending.
+
+- 2026-12-15: Clarified McpClientScope cache lookup, client creation and disposal naming. Preserved sequential resolution, connection identity and aggregate disposal errors. CI pending.

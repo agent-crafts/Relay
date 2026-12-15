@@ -4,10 +4,13 @@ using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
 
-/// <summary>Owns MCP clients for one agent run using trusted connection identities.
-/// Resolve sequentially before running the agent; dispose after execution completes.
+/// <summary>
+/// Reuses MCP clients by connection identity within a single execution or discovery scope.
+/// Clients must be resolved sequentially and are disposed when the scope ends.
 /// </summary>
-internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredentialProvider? credentialProvider = null) : IAsyncDisposable
+internal sealed class McpClientScope(
+    McpClientFactory clientFactory,
+    IMcpCredentialProvider? credentialProvider = null) : IAsyncDisposable
 {
     private readonly Dictionary<(string Endpoint, string? CredentialReference), McpClient> _clients = new();
     private bool _disposed;
@@ -25,18 +28,26 @@ internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredent
         ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var key = McpConnectionIdentity.GetKey(connection);
-        if (_clients.TryGetValue(key, out var existing))
-            return existing;
+        var connectionKey = McpConnectionIdentity.GetKey(connection);
+        if (_clients.TryGetValue(connectionKey, out var existingClient))
+            return existingClient;
 
-        var client = connection.RequiresAuthentication
-            ? await clientFactory.CreateAuthenticatedAsync(connection,
-                credentialProvider ?? throw new UnauthorizedAccessException("MCP credential provider is required."),
-                cancellationToken)
-            : await clientFactory.CreateAsync(connection.Endpoint, cancellationToken);
-
-        _clients.Add(key, client);
+        var client = await CreateClientAsync(connection, cancellationToken);
+        _clients.Add(connectionKey, client);
         return client;
+    }
+
+    private Task<McpClient> CreateClientAsync(
+        McpConnectionOptions connection,
+        CancellationToken cancellationToken)
+    {
+        if (!connection.RequiresAuthentication)
+            return clientFactory.CreateAsync(connection.Endpoint, cancellationToken);
+
+        var provider = credentialProvider
+            ?? throw new UnauthorizedAccessException("MCP credential provider is required.");
+
+        return clientFactory.CreateAuthenticatedAsync(connection, provider, cancellationToken);
     }
 
     public async ValueTask DisposeAsync()
@@ -45,7 +56,7 @@ internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredent
             return;
 
         _disposed = true;
-        var failures = new List<Exception>();
+        var disposalErrors = new List<Exception>();
 
         foreach (var client in _clients.Values)
         {
@@ -55,13 +66,13 @@ internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredent
             }
             catch (Exception exception)
             {
-                failures.Add(exception);
+                disposalErrors.Add(exception);
             }
         }
 
         _clients.Clear();
 
-        if (failures.Count > 0)
-            throw new AggregateException("Failed to dispose MCP clients.", failures);
+        if (disposalErrors.Count > 0)
+            throw new AggregateException("Failed to dispose MCP clients.", disposalErrors);
     }
 }
