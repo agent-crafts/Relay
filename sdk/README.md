@@ -19,12 +19,16 @@ It provides a clean, unified API for agent execution, structured responses, tool
 
 ## Features
 
-- Text and typed structured responses.
-- Host-managed conversation history.
-- Delegate-backed function tools and input schema generation.
-- MCP tool discovery and authorized execution with Bearer, Basic or API key authentication.
-- Scoped tool middleware, invocation budgets and cooperative cancellation.
-- Opt-in agent lifecycle logging.
+- **Agent Execution** — Execute AI agents powered by Microsoft Agent Framework, with OpenAI integration.
+- **Structured Outputs** — Generate text responses and strongly typed results.
+- **Conversation Context** — Maintain multi-turn conversations through host-managed message history.
+- **Function Calling** — Expose .NET delegates as agent tools with automatic input schema generation.
+- **MCP Integration** — Discover and execute remote tools through the Model Context Protocol.
+- **Tool Authorization & Authentication** — Control tool access with authorization policies and Bearer, Basic, and API key authentication for MCP servers.
+- **Extensible Middleware** — Customize tool execution through scoped middleware.
+- **Execution Control** — Configure execution timeouts, tool invocation budgets, and cooperative cancellation.
+- **Observability** — Enable agent lifecycle logging for execution monitoring and diagnostics.
+- **Dependency Injection** — Integrate with .NET applications through standard dependency injection and fluent configuration.
 
 ## Installation
 
