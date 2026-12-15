@@ -44,7 +44,26 @@ jobs:
         run: |
           dotnet new console -f net10.0 -o "$RUNNER_TEMP/consumer"
           cd "$RUNNER_TEMP/consumer"
-          dotnet nuget add source "$RUNNER_TEMP/packages" --name agentic-local
+          cat > NuGet.Config <<'XML'
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="agentic-local" value="LOCAL_PACKAGES" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+            <packageSourceMapping>
+              <packageSource key="agentic-local">
+                <package pattern="Relay.Agentic" />
+                <package pattern="Relay.Agentic.Abstractions" />
+              </packageSource>
+              <packageSource key="nuget.org">
+                <package pattern="*" />
+              </packageSource>
+            </packageSourceMapping>
+          </configuration>
+          XML
+          sed -i "s|LOCAL_PACKAGES|$RUNNER_TEMP/packages|" NuGet.Config
+          export NUGET_PACKAGES="$RUNNER_TEMP/consumer-packages"
           dotnet add package Relay.Agentic --version 0.1.0-preview.1
           dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
           cat > Program.cs <<'CS'
