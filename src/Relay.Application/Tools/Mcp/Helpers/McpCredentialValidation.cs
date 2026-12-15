@@ -6,7 +6,7 @@ namespace Relay.Application.Tools.Mcp.Helpers;
 internal static class McpCredentialValidation
 {
     public static bool IsValid(McpAuthenticationType type, McpCredential? credential, DateTimeOffset? expiresAtUtc) =>
-        !(expiresAtUtc <= DateTimeOffset.UtcNow) && (type, credential) switch
+        !(expiresAtUtc <= DateTimeOffset.UtcNow) && ((type, credential) switch
         {
             (McpAuthenticationType.BearerToken, BearerCredential bearer) =>
                 McpBearerTokenValidation.IsValid(bearer.Token, expiresAtUtc),
@@ -20,5 +20,5 @@ internal static class McpCredentialValidation
                 !string.IsNullOrWhiteSpace(key.Key) && key.Key.Length <= 8192 &&
                 key.Key.All(c => c >= 32 && c <= 126),
             _ => false
-        };
+        });
 }
