@@ -124,13 +124,13 @@ internal static class ToolResolver
     }
 
     private static async Task<IList<McpClientTool>> DiscoverMcpToolsAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         McpClientScope scope,
         Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
         var client = await scope.GetOrCreateAsync(connection, cancellationToken);
-        var key = connection.CacheKey;
+        var key = McpConnectionIdentity.GetKey(connection);
 
         if (!discovered.TryGetValue(key, out var remoteTools))
         {

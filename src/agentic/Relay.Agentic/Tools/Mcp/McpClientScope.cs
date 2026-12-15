@@ -15,17 +15,17 @@ internal sealed class McpClientScope(McpClientFactory clientFactory, IMcpCredent
     public Task<McpClient> GetOrCreateAsync(
         Uri endpoint,
         CancellationToken cancellationToken = default) =>
-        GetOrCreateAsync(new McpConnectionDefinition(endpoint), cancellationToken);
+        GetOrCreateAsync(new McpConnectionOptions(endpoint), cancellationToken);
 
     public async Task<McpClient> GetOrCreateAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         CancellationToken cancellationToken = default)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var key = connection.CacheKey;
+        var key = McpConnectionIdentity.GetKey(connection);
         if (_clients.TryGetValue(key, out var existing))
             return existing;
 

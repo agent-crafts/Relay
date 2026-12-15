@@ -10,6 +10,6 @@ public interface IMcpCredentialProvider
     /// connections or expose secrets to models, tool arguments, or logs.
     /// </remarks>
     Task<McpCredential> GetCredentialAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         CancellationToken cancellationToken = default);
 }

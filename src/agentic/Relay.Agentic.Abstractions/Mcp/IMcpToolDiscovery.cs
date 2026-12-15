@@ -10,7 +10,7 @@ public interface IMcpToolDiscovery
     /// <param name="credentialProvider">Optional execution-scoped override for authenticated discovery.</param>
     /// <param name="cancellationToken">Cancellation token for discovery.</param>
     Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         IMcpCredentialProvider? credentialProvider = null,
         CancellationToken cancellationToken = default);
 }

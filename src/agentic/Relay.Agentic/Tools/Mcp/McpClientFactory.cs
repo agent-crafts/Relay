@@ -45,7 +45,7 @@ internal sealed class McpClientFactory : IDisposable
     }
 
     public async Task<McpClient> CreateAuthenticatedAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         IMcpCredentialProvider credentialProvider,
         CancellationToken cancellationToken = default)
     {

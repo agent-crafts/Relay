@@ -9,7 +9,7 @@ namespace Relay.Agentic.Tools.Mcp;
 /// The host must supply an execution-scoped credential provider.
 /// </summary>
 internal sealed class McpAuthenticationHandler(
-    McpConnectionDefinition connection,
+    McpConnectionOptions connection,
     IMcpCredentialProvider credentialProvider,
     HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
 {

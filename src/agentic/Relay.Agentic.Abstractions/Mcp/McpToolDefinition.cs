@@ -10,7 +10,7 @@ namespace Relay.Agentic.Abstractions.Mcp;
 public sealed record McpToolDefinition(
     string Name,
     string Description,
-    McpConnectionDefinition Connection,
+    McpConnectionOptions Connection,
     string RemoteName) : ToolDefinition(Name, Description)
 {
     /// <summary>Defines authorization rules for tool invocation arguments.</summary>

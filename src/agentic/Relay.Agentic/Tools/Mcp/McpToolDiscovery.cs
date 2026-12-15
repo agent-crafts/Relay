@@ -7,7 +7,7 @@ namespace Relay.Agentic.Tools.Mcp;
 internal sealed class McpToolDiscovery(McpClientFactory clientFactory, IMcpCredentialProvider? defaultCredentialProvider = null) : IMcpToolDiscovery
 {
     public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         IMcpCredentialProvider? credentialProvider = null,
         CancellationToken cancellationToken = default)
     {
