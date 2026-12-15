@@ -90,7 +90,8 @@ internal static class McpHttpHandlerFactory
             (firstOctet == 172 && secondOctet is >= 16 and <= 31))
             return false;
 
-        // Private, protocol assignment and legacy relay ranges.
+        // Private networks, IETF protocol assignments,
+        // and deprecated 6to4 anycast addresses.
         if (firstOctet == 192 &&
             (secondOctet == 168 || secondOctet == 0 ||
                 (secondOctet == 88 && thirdOctet == 99)))
