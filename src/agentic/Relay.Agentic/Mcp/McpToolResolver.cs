@@ -34,8 +34,6 @@ internal sealed class McpToolResolver(McpClientScope scope)
 
     private async Task<IList<McpClientTool>> DiscoverMcpToolsAsync(
         McpConnectionOptions connection,
-        McpClientScope scope,
-        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
         var client = await scope.GetOrCreateAsync(connection, cancellationToken);
