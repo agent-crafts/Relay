@@ -22,7 +22,6 @@ public static class DependencyInjection
         var existing = services.FirstOrDefault(s => s.ServiceType == typeof(AgentOptions));
         var options = existing?.ImplementationInstance as AgentOptions ?? new AgentOptions(services);
         services.TryAddSingleton(options);
-        services.TryAddScoped<AgentRunContext>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolMiddleware, ToolInvocationBudgetMiddleware>());
         services.TryAddScoped<ToolFactory>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolFactory, FunctionFactory>());

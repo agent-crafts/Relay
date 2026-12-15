@@ -1,4 +1,3 @@
-using Relay.Agentic.Core;
 using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Middleware.ToolInvocationBudget;
 using Relay.Agentic.Abstractions.Middleware;
@@ -52,7 +51,7 @@ public sealed class ExecutionBudgetTests
         Assert.NotSame(middleware, other);
         var calls = 0;
         string? reason = null;
-        var context = new ToolInvocationContext("tool", new Dictionary<string, object?>(), value => reason = value);
+        var context = new ToolInvocationContext(new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Test budget"), Input = "Test" }, "tool", new Dictionary<string, object?>(), value => reason = value);
         ValueTask<object?> Next(CancellationToken token)
         {
             calls++;
@@ -99,7 +98,7 @@ public sealed class ExecutionBudgetTests
         using var first = provider.CreateScope();
         using var second = provider.CreateScope();
 
-        first.ServiceProvider.GetRequiredService<AgentRunContext>().Request = new AgentRunRequest
+        var request = new AgentRunRequest
         {
             Agent = new AgentDefinition("Atlas", "Test budget"),
             Input = "Test",
@@ -113,20 +112,21 @@ public sealed class ExecutionBudgetTests
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => middleware.InvokeAsync(context, Next, default).AsTask());
 
+        var defaultContext = context with { Request = request with { MaxToolInvocations = null } };
         var defaults = second.ServiceProvider.GetServices<IToolMiddleware>().ToArray();
         if (configure)
         {
             var other = Assert.Single(defaults);
             for (var i = 0; i < 3; i++)
-                await other.InvokeAsync(context, Next, default);
+                await other.InvokeAsync(defaultContext, Next, default);
             await Assert.ThrowsAsync<InvalidOperationException>(
-                () => other.InvokeAsync(context, Next, default).AsTask());
+                () => other.InvokeAsync(defaultContext, Next, default).AsTask());
         }
         else
         {
             var other = Assert.Single(defaults);
             for (var i = 0; i < 12; i++)
-                await other.InvokeAsync(context, Next, default);
+                await other.InvokeAsync(defaultContext, Next, default);
         }
     }
 

@@ -74,7 +74,6 @@ internal sealed class AgentRunner(
             {
                 // Isolate scoped dependencies, including stateful middleware, for each run.
                 await using var runScope = scopeFactory.CreateAsyncScope();
-                runScope.ServiceProvider.GetRequiredService<AgentRunContext>().Request = request;
                 // Resolve factories within the run scope, which owns their resources.
                 var toolFactory = runScope.ServiceProvider.GetRequiredService<ToolFactory>();
                 var tools = await toolFactory.CreateAsync(request.Tools, deadline.Token);
@@ -158,7 +157,7 @@ internal sealed class AgentRunner(
         // Adapt framework-independent middleware to the MAF function invocation pipeline.
         foreach (var middleware in services.GetServices<IToolMiddleware>())
         {
-            var adapter = new ToolMiddlewareAdapter(middleware, abortRun, cancellationToken);
+            var adapter = new ToolMiddlewareAdapter(middleware, request, abortRun, cancellationToken);
             builder.Use(adapter.InvokeAsync);
         }
 

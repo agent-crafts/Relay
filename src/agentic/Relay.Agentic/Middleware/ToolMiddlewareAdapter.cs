@@ -2,12 +2,14 @@ using System.Collections.ObjectModel;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Relay.Agentic.Abstractions.Middleware;
+using Relay.Agentic.Abstractions.Core;
 
 namespace Relay.Agentic.Middleware;
 
 /// <summary>Adapts Relay tool middleware to the Microsoft Agent Framework function invocation pipeline.</summary>
 internal sealed class ToolMiddlewareAdapter(
     IToolMiddleware middleware,
+    AgentRunRequest request,
     Action<string> abortRun,
     CancellationToken runToken)
 {
@@ -43,6 +45,6 @@ internal sealed class ToolMiddlewareAdapter(
         var arguments = new ReadOnlyDictionary<string, object?>(
             context.Arguments.ToDictionary(pair => pair.Key, pair => pair.Value));
 
-        return new ToolInvocationContext(context.Function.Name, arguments, abortRun);
+        return new ToolInvocationContext(request, context.Function.Name, arguments, abortRun);
     }
 }
