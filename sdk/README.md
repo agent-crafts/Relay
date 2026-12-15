@@ -1,4 +1,17 @@
-# YuMes.Agentic
+<p align="center">
+  <img src="https://raw.githubusercontent.com/agent-crafts/YuMes/main/learning-hub/static/img/favicon.svg" alt="YuMes logo" width="96" />
+</p>
+
+<h1 align="center">YuMes.Agentic</h1>
+
+<p align="center"><strong>Build intelligent agents. Keep your architecture clean.</strong></p>
+
+<p align="center">
+  <a href="https://www.nuget.org/packages/YuMes.Agentic"><img src="https://img.shields.io/nuget/vpre/YuMes.Agentic?label=NuGet" alt="NuGet version" /></a>
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4" alt=".NET 10" />
+  <a href="https://github.com/agent-crafts/YuMes/blob/main/sdk/LICENSE"><img src="https://img.shields.io/badge/license-MIT-256E4B" alt="MIT license" /></a>
+  <a href="https://github.com/agent-crafts/YuMes/actions/workflows/agentic-pack.yml"><img src="https://github.com/agent-crafts/YuMes/actions/workflows/agentic-pack.yml/badge.svg" alt="Agentic packages CI" /></a>
+</p>
 
 **YuMes.Agentic** is a lightweight, extensible .NET 10 SDK for building and executing AI agents, powered by Microsoft Agent Framework (MAF), Microsoft.Extensions.AI, and the Model Context Protocol (MCP).
 
