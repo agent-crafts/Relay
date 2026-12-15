@@ -1,7 +1,5 @@
 # YuMes.Agentic — Technical tutorial
 
-> Rebranding in progress: the source namespaces use `YuMes.Agentic`. Published preview.2 uses the legacy `Relay.Agentic` package and namespaces; use matching source or package examples until the new package is released.
-
 YuMes.Agentic is a .NET 10 agent runtime built on Microsoft Agent Framework (MAF) and Microsoft.Extensions.AI. The contracts are independent of the YuMes application and framework implementation packages.
 
 ## Architecture

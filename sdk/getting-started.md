@@ -51,7 +51,7 @@ Console.WriteLine(response.Output);
 
 The runtime is scoped. Keep the scope alive until execution completes. The host can supply prior user/assistant turns through the request's History property.
 
-See the [console sample](../../samples/YuMes.Agentic.Console/) for additional examples and the [technical tutorial](relay-agentic.md) for architecture. The examples below cover function tools, MCP and middleware.
+See the [console sample](../samples/YuMes.Agentic.Console/) for additional examples and the [technical tutorial](yumes-agentic.md) for architecture. The examples below cover function tools, MCP and middleware.
 
 ## Structured output
 

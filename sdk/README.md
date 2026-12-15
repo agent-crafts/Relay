@@ -29,7 +29,7 @@ See the [getting started guide](getting-started.md) for local packaging.
 Start with AddAgenticAI and UseOpenAI, resolve IAgentRunner from a service scope, and call RunAsync with an AgentRunRequest.
 
 - [Getting started: installation, configuration and examples](getting-started.md)
-- [Technical tutorial: architecture, contracts and lifetimes](relay-agentic.md)
+- [Technical tutorial: architecture, contracts and lifetimes](yumes-agentic.md)
 
 ## Scope
 

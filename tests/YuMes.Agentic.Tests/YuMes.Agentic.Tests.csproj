@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>Relay.Agentic.Tests</AssemblyName>
-    <RootNamespace>Relay.Agentic.Tests</RootNamespace>
+    <AssemblyName>YuMes.Agentic.Tests</AssemblyName>
+    <RootNamespace>YuMes.Agentic.Tests</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
