@@ -1,0 +1,32 @@
+name: Agentic packages
+on:
+  pull_request:
+    paths:
+      - 'src/Agentic/**'
+      - '.github/workflows/agentic-pack.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pack SDK
+        run: |
+          dotnet pack src/Agentic/Relay.Agentic.Abstractions -c Release -o "$RUNNER_TEMP/packages"
+          dotnet pack src/Agentic/Relay.Agentic -c Release -o "$RUNNER_TEMP/packages"
+      - name: Validate clean consumer
+        run: |
+          dotnet new console -f net10.0 -o "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          dotnet nuget add source "$RUNNER_TEMP/packages" --name agentic-local
+          dotnet add package Relay.Agentic --version 0.1.0-preview.1
+          dotnet build -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agentic-packages
+          path: ${{ runner.temp }}/packages/*
