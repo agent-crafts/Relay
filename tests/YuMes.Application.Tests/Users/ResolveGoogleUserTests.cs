@@ -1,11 +1,11 @@
 using System.Linq.Expressions;
-using Relay.Application.Users.Commands;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Queries;
-using Relay.Domain.Repositories;
+using YuMes.Application.Users.Commands;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Queries;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tests.Users;
+namespace YuMes.Application.Tests.Users;
 
 public class ResolveGoogleUserTests
 {

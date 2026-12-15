@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.IntegrationTests.Repositories;
+namespace YuMes.IntegrationTests.Repositories;
 
 public sealed class PostgreSqlFactAttribute : FactAttribute
 {

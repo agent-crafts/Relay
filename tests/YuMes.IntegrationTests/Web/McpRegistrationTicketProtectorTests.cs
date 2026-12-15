@@ -2,10 +2,10 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
-using Relay.Domain.Enums;
-using Relay.Web.Authentication;
+using YuMes.Domain.Enums;
+using YuMes.Web.Authentication;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 public sealed class McpRegistrationTicketProtectorTests
 {
@@ -25,7 +25,7 @@ public sealed class McpRegistrationTicketProtectorTests
             pending.ExpiresAtUtc
         });
 
-        var ticket = dataProtection.CreateProtector("Relay.McpRegistration.v1", "owner")
+        var ticket = dataProtection.CreateProtector("YuMes.McpRegistration.v1", "owner")
             .ToTimeLimitedDataProtector()
             .Protect(originalPayload, TimeSpan.FromMinutes(10));
 

@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 internal sealed class TestTeamDirectory : ITeamDirectoryRepository
 {

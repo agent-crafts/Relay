@@ -1,14 +1,14 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Application.Tools.Mcp.Commands;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Application.Tools.Mcp.Commands;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
 
-namespace Relay.Application.Tests.Tools.Mcp;
+namespace YuMes.Application.Tests.Tools.Mcp;
 
 public sealed class McpAuthenticationCommandTests
 {

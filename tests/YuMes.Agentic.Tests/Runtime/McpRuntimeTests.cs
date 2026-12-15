@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Mcp;
 
-namespace Relay.Agentic.Tests.Runtime;
+namespace YuMes.Agentic.Tests.Runtime;
 
 public sealed class McpRuntimeTests
 {

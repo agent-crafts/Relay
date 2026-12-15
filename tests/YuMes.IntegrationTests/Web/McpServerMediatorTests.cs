@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -8,12 +8,12 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.IntegrationTests.Repositories;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.IntegrationTests.Repositories;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 public sealed class McpServerMediatorTests
 {
@@ -24,12 +24,12 @@ public sealed class McpServerMediatorTests
     {
         var owner = User.CreateOwner("mcp-test-owner", "mcp-owner@example.org");
         var server = McpServer.Create($"MCP test {Guid.NewGuid():N}", "https://example.org/mcp");
-        var connectionString = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES");
+        var connectionString = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES");
 
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(
-                new Dictionary<string, string?> { ["ConnectionStrings:Relay"] = connectionString }));
+                new Dictionary<string, string?> { ["ConnectionStrings:YuMes"] = connectionString }));
             builder.ConfigureServices(services =>
             {
                 services.AddScoped<IUserRepository>(_ => new UserAccessTests.DirectoryStub(owner));

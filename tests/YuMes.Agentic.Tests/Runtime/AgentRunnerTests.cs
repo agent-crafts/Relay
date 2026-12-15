@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Core;
 
-namespace Relay.Agentic.Tests.Runtime;
+namespace YuMes.Agentic.Tests.Runtime;
 
 public sealed class AgentRunnerTests
 {
@@ -8,7 +8,7 @@ public sealed class AgentRunnerTests
     public void Contracts_DoNotReferenceAiFrameworkOrImplementation()
     {
         Assert.DoesNotContain(typeof(IAgentRunner).Assembly.GetReferencedAssemblies(), r =>
-            r.Name == "Relay.Agentic" || r.Name!.StartsWith("Microsoft.Agents.", StringComparison.Ordinal) ||
+            r.Name == "YuMes.Agentic" || r.Name!.StartsWith("Microsoft.Agents.", StringComparison.Ordinal) ||
             r.Name.StartsWith("Microsoft.Extensions.AI", StringComparison.Ordinal));
     }
 
@@ -21,7 +21,7 @@ public sealed class AgentRunnerTests
         Assert.Contains(typeof(OpenAIExtensions), exported);
         Assert.Contains(typeof(MiddlewareExtensions), exported);
         Assert.Contains(typeof(ToolInvocationBudgetExtensions), exported);
-        Assert.Contains(typeof(Relay.Agentic.Middleware.ToolInvocationBudget.ToolInvocationBudgetOptions), exported);
+        Assert.Contains(typeof(YuMes.Agentic.Middleware.ToolInvocationBudget.ToolInvocationBudgetOptions), exported);
         Assert.Contains(typeof(DependencyInjection), exported);
         Assert.Contains(typeof(AgentOptions), exported);
     }

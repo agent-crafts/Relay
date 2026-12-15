@@ -1,14 +1,14 @@
-using Relay.Agentic.Mcp.Authentication;
-using Relay.Agentic.Mcp.Authentication.Strategies;
-using Relay.Agentic.Mcp.Clients;
-using Relay.Agentic.Mcp.Transport;
+using YuMes.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication.Strategies;
+using YuMes.Agentic.Mcp.Clients;
+using YuMes.Agentic.Mcp.Transport;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Mcp;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
-using Relay.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp;
 
-namespace Relay.Agentic.Tests;
+namespace YuMes.Agentic.Tests;
 
 public sealed class McpBearerAuthenticationHandlerTests : IDisposable
 {

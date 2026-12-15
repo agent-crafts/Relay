@@ -1,16 +1,16 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Application;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
-using Relay.Infrastructure;
-using Relay.Infrastructure.Persistence;
-using Relay.IntegrationTests.Repositories;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Application;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
+using YuMes.Infrastructure;
+using YuMes.Infrastructure.Persistence;
+using YuMes.IntegrationTests.Repositories;
 
-namespace Relay.IntegrationTests.Tools.Mcp;
+namespace YuMes.IntegrationTests.Tools.Mcp;
 
 public sealed class StoredMcpCredentialProviderTests
 {

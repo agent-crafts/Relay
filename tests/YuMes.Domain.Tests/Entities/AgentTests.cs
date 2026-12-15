@@ -1,7 +1,7 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
 
-namespace Relay.Domain.Tests.Entities;
+namespace YuMes.Domain.Tests.Entities;
 
 public class AgentTests
 {

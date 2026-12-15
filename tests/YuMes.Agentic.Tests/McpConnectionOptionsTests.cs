@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Abstractions.Mcp;
 
-namespace Relay.Agentic.Tests;
+namespace YuMes.Agentic.Tests;
 
 public sealed class McpConnectionOptionsTests
 {

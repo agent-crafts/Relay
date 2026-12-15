@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AssemblyName>Relay.Domain.Tests</AssemblyName>
-    <RootNamespace>Relay.Domain.Tests</RootNamespace>
+    <AssemblyName>YuMes.Domain.Tests</AssemblyName>
+    <RootNamespace>YuMes.Domain.Tests</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Core;
 
-namespace Relay.Agentic.Tests;
+namespace YuMes.Agentic.Tests;
 
 public sealed class DependencyInjectionTests
 {

@@ -1,9 +1,9 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Domain.Entities;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Domain.Entities;
 
-namespace Relay.Application.Tests.Tools.Mcp;
+namespace YuMes.Application.Tests.Tools.Mcp;
 
 public sealed class DiscoverMcpServerToolsTests
 {

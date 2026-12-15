@@ -1,9 +1,9 @@
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Providers;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Providers;
 
-namespace Relay.Agentic.Tests.Runtime;
+namespace YuMes.Agentic.Tests.Runtime;
 
 public sealed class StructuredOutputTests
 {
@@ -48,7 +48,7 @@ public sealed class StructuredOutputTests
 
         var error = await Record.ExceptionAsync(() => runtime.RunAsync<Decision>(Request()));
         Assert.NotNull(error);
-        Assert.Equal("AgentExecution", error.Data["Relay.ExecutionStage"]);
+        Assert.Equal("AgentExecution", error.Data["YuMes.ExecutionStage"]);
     }
 
     [Fact]

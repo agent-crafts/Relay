@@ -6,11 +6,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 public class AgentManagementTests
 {
@@ -74,7 +74,7 @@ public class AgentManagementTests
         var form = await client.GetStringAsync(create);
         Assert.Contains($"action=\"{create}\"", form);
         using var modalRequest = new HttpRequestMessage(HttpMethod.Get, create);
-        modalRequest.Headers.Add("X-Relay-Agent-Dialog", "1");
+        modalRequest.Headers.Add("X-YuMes-Agent-Dialog", "1");
         using var modalResponse = await client.SendAsync(modalRequest);
         modalResponse.EnsureSuccessStatusCode();
         var modal = await modalResponse.Content.ReadAsStringAsync();
@@ -189,7 +189,7 @@ public class AgentManagementTests
             var path = $"{profile}/{action}";
             Assert.Contains($"href=\"{path}\"", manage);
             using var dialogRequest = new HttpRequestMessage(HttpMethod.Get, path);
-            dialogRequest.Headers.Add("X-Relay-Agent-Dialog", "1");
+            dialogRequest.Headers.Add("X-YuMes-Agent-Dialog", "1");
             using var dialogResponse = await client.SendAsync(dialogRequest);
             dialogResponse.EnsureSuccessStatusCode();
             var dialog = await dialogResponse.Content.ReadAsStringAsync();
@@ -217,7 +217,7 @@ public class AgentManagementTests
         var enablePath = $"{profile}/enable";
         Assert.Contains($"data-agent-dialog-link href=\"{enablePath}\"", disabledProfile);
         using var enableRequest = new HttpRequestMessage(HttpMethod.Get, enablePath);
-        enableRequest.Headers.Add("X-Relay-Agent-Dialog", "1");
+        enableRequest.Headers.Add("X-YuMes-Agent-Dialog", "1");
         using var enableResponse = await client.SendAsync(enableRequest);
         enableResponse.EnsureSuccessStatusCode();
         var enableDialog = await enableResponse.Content.ReadAsStringAsync();
@@ -280,7 +280,7 @@ public class AgentManagementTests
         Assert.Contains($"data-agent-dialog-link href=\"{activate}\"", history);
         Assert.DoesNotContain($"href=\"{versions}/{second.Id}/activate\"", history);
         using var request = new HttpRequestMessage(HttpMethod.Get, activate);
-        request.Headers.Add("X-Relay-Agent-Dialog", "1");
+        request.Headers.Add("X-YuMes-Agent-Dialog", "1");
         using var modal = await client.SendAsync(request);
         modal.EnsureSuccessStatusCode();
         var confirmation = await modal.Content.ReadAsStringAsync();
@@ -306,7 +306,7 @@ public class AgentManagementTests
         foreach (var url in new[] { $"{versions}/new", $"{versions}/new?sourceVersionId={second.Id}" })
         {
             using var draftRequest = new HttpRequestMessage(HttpMethod.Get, url);
-            draftRequest.Headers.Add("X-Relay-Agent-Dialog", "1");
+            draftRequest.Headers.Add("X-YuMes-Agent-Dialog", "1");
             using var draftResponse = await client.SendAsync(draftRequest);
             draftResponse.EnsureSuccessStatusCode();
             var draftModal = await draftResponse.Content.ReadAsStringAsync();
@@ -379,7 +379,7 @@ public class AgentManagementTests
         Assert.Contains("1 draft · 1 archived", html);
         Assert.DoesNotContain($"href=\"{profile}/versions/{draft.Id}/edit\"", html);
         using var editRequest = new HttpRequestMessage(HttpMethod.Get, $"{profile}/versions/{draft.Id}/edit");
-        editRequest.Headers.Add("X-Relay-Agent-Dialog", "1");
+        editRequest.Headers.Add("X-YuMes-Agent-Dialog", "1");
         using var editResponse = await client.SendAsync(editRequest);
         editResponse.EnsureSuccessStatusCode();
         var editModal = await editResponse.Content.ReadAsStringAsync();

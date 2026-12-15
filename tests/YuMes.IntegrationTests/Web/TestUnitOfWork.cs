@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 internal sealed class TestUnitOfWork : IUnitOfWork
 {

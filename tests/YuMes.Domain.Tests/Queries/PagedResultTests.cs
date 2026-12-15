@@ -1,6 +1,6 @@
-using Relay.Domain.Queries;
+using YuMes.Domain.Queries;
 
-namespace Relay.Domain.Tests.Queries;
+namespace YuMes.Domain.Tests.Queries;
 
 public class PagedResultTests
 {

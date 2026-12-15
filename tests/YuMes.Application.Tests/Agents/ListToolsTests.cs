@@ -1,10 +1,10 @@
 using System.Linq.Expressions;
-using Relay.Application.Tools.Queries;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Application.Tools.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Application.Tests.Agents;
+namespace YuMes.Application.Tests.Agents;
 
 public class ListToolsTests
 {

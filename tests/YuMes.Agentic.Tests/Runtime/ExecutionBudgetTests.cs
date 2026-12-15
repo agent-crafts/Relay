@@ -1,10 +1,10 @@
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Middleware.ToolInvocationBudget;
-using Relay.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Middleware.ToolInvocationBudget;
+using YuMes.Agentic.Abstractions.Middleware;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tests.Runtime;
+namespace YuMes.Agentic.Tests.Runtime;
 
 public sealed class ExecutionBudgetTests
 {

@@ -1,16 +1,16 @@
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Application.Agents.Commands;
-using Relay.Application.Agents.Enums;
-using Relay.Application.Agents.Queries;
-using Relay.Application.Tools;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
+using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Application.Agents.Commands;
+using YuMes.Application.Agents.Enums;
+using YuMes.Application.Agents.Queries;
+using YuMes.Application.Tools;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
 
-namespace Relay.Application.Tests.Agents;
+namespace YuMes.Application.Tests.Agents;
 
 public class RunAgentPlaygroundTests
 {

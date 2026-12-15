@@ -1,7 +1,7 @@
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 using Xunit;
 
-namespace Relay.Domain.Tests.Entities;
+namespace YuMes.Domain.Tests.Entities;
 
 public sealed class DepartmentTests
 {

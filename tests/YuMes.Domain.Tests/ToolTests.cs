@@ -1,8 +1,8 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
 using Xunit;
 
-namespace Relay.Domain.Tests;
+namespace YuMes.Domain.Tests;
 
 public class ToolTests
 {

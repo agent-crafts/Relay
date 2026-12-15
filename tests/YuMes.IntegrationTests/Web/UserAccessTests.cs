@@ -7,13 +7,13 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Queries;
-using Relay.Domain.Repositories;
-using Relay.Web.Authentication;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Queries;
+using YuMes.Domain.Repositories;
+using YuMes.Web.Authentication;
 
-namespace Relay.IntegrationTests.Web;
+namespace YuMes.IntegrationTests.Web;
 
 public class UserAccessTests
 {
@@ -50,8 +50,8 @@ public class UserAccessTests
             const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
             var options = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>().Get(scheme);
             var identity = new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()), new Claim(ClaimTypes.Role, account.Role.ToString()) }, scheme);
-            identity.AddClaim(new Claim(ClaimTypes.Name, "relay tester"));
-            if (scenario == "Owner") identity.AddClaim(new Claim(RelayAuthentication.PictureClaim, "https://lh3.googleusercontent.com/test-avatar"));
+            identity.AddClaim(new Claim(ClaimTypes.Name, "yumes tester"));
+            if (scenario == "Owner") identity.AddClaim(new Claim(YuMesAuthentication.PictureClaim, "https://lh3.googleusercontent.com/test-avatar"));
             var cookie = options.TicketDataFormat.Protect(new AuthenticationTicket(new ClaimsPrincipal(identity), scheme));
             client.DefaultRequestHeaders.Add("Cookie", $"{options.Cookie.Name}={cookie}");
         }
@@ -87,7 +87,7 @@ public class UserAccessTests
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("id=\"settings-heading\""));
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("href=\"/settings/users\""));
             Assert.Contains("class=\"avatar user-avatar\"", sidebar[0]);
-            Assert.Contains("<strong>Relay tester</strong>", sidebar[0]);
+            Assert.Contains("<strong>YuMes tester</strong>", sidebar[0]);
             Assert.Contains($"<small>{account.Role}</small>", sidebar[0]);
             Assert.DoesNotContain("class=\"avatar user-avatar\"", sidebar[1].Split("</header>", 2)[0]);
         }
