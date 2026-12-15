@@ -1,6 +1,6 @@
 using Microsoft.Extensions.AI;
 using OpenAI;
-using Relay.Agentic.Models;
+using Relay.Agentic.Providers;
 
 namespace Relay.Agentic.Providers.OpenAI;
 

@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Models;
+using Relay.Agentic.Providers;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Resolution;

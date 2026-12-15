@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Core;
-using Relay.Agentic.Models;
+using Relay.Agentic.Providers;
 
 namespace Relay.Agentic.Tests.Runtime;
 

@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Core;
-using Relay.Agentic.Models;
+using Relay.Agentic.Providers;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Schema;
 

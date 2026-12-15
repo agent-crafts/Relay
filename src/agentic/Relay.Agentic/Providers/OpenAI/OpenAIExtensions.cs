@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Models;
+using Relay.Agentic.Providers;
 using Relay.Agentic.Providers.OpenAI;
 
 namespace Relay.Agentic;

@@ -344,3 +344,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Removed redundant ConfigureRuntime callback; retained UseRunTimeout and added UseLogging for fluent configuration. Updated web registration, configuration test and consumer guide. CI pending.
 
 - 2026-12-15: Switched web registration to the AgentOptions callback without changing configuration values. CI pending.
+
+- 2026-12-15: Consolidated model provider infrastructure under Providers; moved IChatClientFactory and aligned known imports and documentation. No execution behavior changes. CI pending; mastery unchanged.
