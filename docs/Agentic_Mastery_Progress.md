@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Consolidated runtime contracts under Core and renamed AgentRunResult to AgentRunResponse on the SDK refactoring branch. Started technical and usage guides. Engineering verification pending CI; knowledge and mastery statuses unchanged.
+
 - 2026-12-15: Draft PR #36 adds typed Bearer, Basic and API key authentication strategies, protected registration tickets, credential rotation and removal, UI fields and runtime header isolation tests. Engineering changes are pending CI and integration verification; knowledge and mastery assessment statuses are unchanged.
 
 - 2026-12-14: Routed Relay Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.

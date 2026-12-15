@@ -1,0 +1,45 @@
+# Relay.Agentic — Technical tutorial
+
+Relay.Agentic is a .NET 10 agent runtime built on Microsoft Agent Framework (MAF) and Microsoft.Extensions.AI. The contracts are independent of the Relay application and framework implementation packages.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Host[Consumer application] --> Contracts[Relay.Agentic.Abstractions]
+    Host --> Runtime[Relay.Agentic]
+    Runtime --> Contracts
+    Runtime --> MAF[Microsoft Agent Framework]
+    Runtime --> MEAI[Microsoft.Extensions.AI]
+    Runtime --> MCP[MCP SDK]
+```
+
+## Core contracts
+
+| Contract | Responsibility |
+| --- | --- |
+| AgentDefinition | Name, instructions, optional model and temperature |
+| IAgentRuntime | Asynchronous agent execution |
+| AgentRunRequest | Agent definition, input, optional history and tools |
+| AgentRunResponse | Text output |
+| AgentConversationTurn | Completed user and assistant message pair |
+
+All five contracts use the namespace `Relay.Agentic.Abstractions.Core`.
+
+```mermaid
+sequenceDiagram
+    participant Host
+    participant Runtime as IAgentRuntime
+    participant MAF as MAF agent
+    Host->>Runtime: RunAsync(AgentRunRequest)
+    Note over Runtime: Resolve authorized tools and configure model
+    Runtime->>MAF: RunAsync(messages)
+    MAF-->>Runtime: Response
+    Runtime-->>Host: AgentRunResponse
+```
+
+The runtime creates a fresh agent per run. The host supplies conversation history; the response currently exposes text only. The response name distinguishes Relay contracts from MAF's AgentResponse.
+
+Tools, middleware and MCP contracts remain in their existing locations until their individual refactoring steps are approved. No execution or authorization behavior is intentionally changed by the Core reorganization.
+
+See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.

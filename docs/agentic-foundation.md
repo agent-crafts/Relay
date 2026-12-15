@@ -5,12 +5,11 @@ Relay.Application references only Relay.Agentic.Abstractions for agent execution
 ## Application usage
 
 ```csharp
-using Relay.Agentic.Abstractions.Agents;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 
 public sealed class TranslateHandler(IAgentRuntime runtime)
 {
-    public Task<AgentRunResult> HandleAsync(string input, CancellationToken ct)
+    public Task<AgentRunResponse> HandleAsync(string input, CancellationToken ct)
         => runtime.RunAsync(new AgentRunRequest(new AgentDefinition("Translator", "Translate into English."), input), ct);
 }
 ```
