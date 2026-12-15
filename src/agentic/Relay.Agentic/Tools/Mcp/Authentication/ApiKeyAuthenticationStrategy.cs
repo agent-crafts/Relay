@@ -6,7 +6,7 @@ internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy
 {
     public bool Supports(McpCredential credential) => credential is ApiKeyCredential;
 
-    public void Apply(HttpRequestMessage request, McpCredential credential)
+    public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not ApiKeyCredential apiKey ||
             !IsAllowedHeader(apiKey.HeaderName) ||
@@ -17,6 +17,7 @@ internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy
             throw new UnauthorizedAccessException("MCP API key credential is unavailable or invalid.");
 
         request.Headers.Add(apiKey.HeaderName, apiKey.Key);
+        return apiKey.HeaderName;
     }
 
     internal static bool IsAllowedHeader(string name) =>
