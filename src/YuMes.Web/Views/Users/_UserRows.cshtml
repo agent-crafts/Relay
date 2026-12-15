@@ -1,7 +1,7 @@
-@using Relay.Domain.Enums
+@using YuMes.Domain.Enums
 @using System.Security.Claims
-@using Relay.Web.ViewModels
-@model IReadOnlyList<Relay.Application.Users.Queries.UserSummary>
+@using YuMes.Web.ViewModels
+@model IReadOnlyList<YuMes.Application.Users.Queries.UserSummary>
 @{
     Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var sessionUserId);
     const string cell = "px-[10px] py-[12px] sm:px-[20px]";

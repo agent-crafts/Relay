@@ -1,17 +1,17 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Tools.Queries;
-using Relay.Application.Tools.Commands;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Application.Tools.Native.Commands;
-using Relay.Application.Tools.Native.Queries;
-using Relay.Application.Agents.Queries;
-using Relay.Domain.Enums;
-using Relay.Web.Authentication;
+using YuMes.Application.Tools.Queries;
+using YuMes.Application.Tools.Commands;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Application.Tools.Native.Commands;
+using YuMes.Application.Tools.Native.Queries;
+using YuMes.Application.Agents.Queries;
+using YuMes.Domain.Enums;
+using YuMes.Web.Authentication;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
 [Route("studio/tools")]
 public sealed class ToolsController(ListToolsHandler listTools, GetToolHandler getTool, SetToolPermissionsHandler setPermissions, ListAgentsHandler listAgents, SetToolUserPermissionsHandler setUserPermissions, ManageToolHandler manageTool, RenameToolHandler renameTool, ListMcpServersHandler listMcpServers, DiscoverNativeToolsHandler discoverNativeTools, RegisterNativeToolsHandler registerNativeTools) : Controller
 {

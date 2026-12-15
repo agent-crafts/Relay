@@ -1,15 +1,15 @@
 using Mediator;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Tools.Mcp.Commands;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Web.Authentication;
+using YuMes.Application.Tools.Mcp.Commands;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Web.Authentication;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
 [Route("studio/mcp-servers")]
 public sealed class McpServersController(
     ISender sender,

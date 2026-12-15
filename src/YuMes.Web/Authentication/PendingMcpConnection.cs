@@ -1,7 +1,7 @@
-using Relay.Domain.Enums;
-using Relay.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Domain.Enums;
+using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Web.Authentication;
+namespace YuMes.Web.Authentication;
 
 public sealed record PendingMcpConnection(
     string Name,

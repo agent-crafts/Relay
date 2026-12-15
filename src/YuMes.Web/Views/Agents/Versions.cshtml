@@ -1,5 +1,5 @@
-@model Relay.Application.Agents.Queries.AgentDetails
-@using Relay.Domain.Enums
+@model YuMes.Application.Agents.Queries.AgentDetails
+@using YuMes.Domain.Enums
 @{
     ViewData["Title"] = "Agent versions";
     ViewData["ShowAgentsBreadcrumb"] = true;
@@ -8,7 +8,7 @@
 <section class="agent-studio" aria-labelledby="agent-heading">
     <partial name="_AgentToast" />
     <dialog id="agent-profile-dialog" class="studio-profile-dialog" aria-labelledby="agent-profile-title"></dialog>
-    @if (ViewData["OpenDraftForm"] is Relay.Web.ViewModels.DraftForm draft)
+    @if (ViewData["OpenDraftForm"] is YuMes.Web.ViewModels.DraftForm draft)
     {
         <div class="panel studio-profile-fallback" data-agent-profile-fallback><partial name="_DraftForm" model="draft" /></div>
     }

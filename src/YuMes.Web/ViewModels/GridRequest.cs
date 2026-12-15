@@ -1,4 +1,4 @@
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed class GridRequest
 {

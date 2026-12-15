@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Projects.Commands;
-using Relay.Application.Projects.Queries;
-using Relay.Application.Users.Queries;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
-using Relay.Web.Authentication;
-using Relay.Web.ViewModels;
+using YuMes.Application.Projects.Commands;
+using YuMes.Application.Projects.Queries;
+using YuMes.Application.Users.Queries;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
+using YuMes.Web.Authentication;
+using YuMes.Web.ViewModels;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.ProjectManagementPolicy)]
+[Authorize(Policy = YuMesAuthentication.ProjectManagementPolicy)]
 [AutoValidateAntiforgeryToken]
 public sealed class ProjectsController(IApplicationContext application, CheckProjectAssignmentHandler assignment) : Controller
 {
@@ -39,7 +39,7 @@ public sealed class ProjectsController(IApplicationContext application, CheckPro
     }
 
     [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    [Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
     public Task<IActionResult> Create([FromForm] ProjectForm form, [FromServices] CreateProjectHandler handler, CancellationToken token) =>
         SaveAsync(form, () => handler.HandleAsync(new(form.Name, form.Description, form.LogoUrl), token), "Project created successfully.");
 
@@ -52,7 +52,7 @@ public sealed class ProjectsController(IApplicationContext application, CheckPro
     }
 
     [HttpPost]
-    [Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+    [Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
     public async Task<IActionResult> Delete(Guid id, [FromForm] string? confirmationName, [FromServices] DeleteProjectHandler handler, CancellationToken token) =>
         id == Guid.Empty ? BadRequest() : Notice(await handler.HandleAsync(new(id, confirmationName), token), "Project deleted successfully.");
 

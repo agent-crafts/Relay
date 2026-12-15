@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 
-namespace Relay.Web.Authentication;
+namespace YuMes.Web.Authentication;
 
 public sealed class McpRegistrationTicketProtector(IDataProtectionProvider dataProtection)
 {

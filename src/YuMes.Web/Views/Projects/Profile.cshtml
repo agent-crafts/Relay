@@ -1,4 +1,4 @@
-@model Relay.Web.ViewModels.ProjectProfileViewModel
+@model YuMes.Web.ViewModels.ProjectProfileViewModel
 @{
     var project = Model.Project;
 
@@ -15,7 +15,7 @@
         <div class="panelhead studio-profile-hero flex-wrap border-0">
             <div class="studio-person">
                 <span class="studio-icon">
-                    @if (!string.IsNullOrWhiteSpace(project.LogoUrl) && Relay.Web.ViewModels.ProjectForm.IsSafeLogo(project.LogoUrl))
+                    @if (!string.IsNullOrWhiteSpace(project.LogoUrl) && YuMes.Web.ViewModels.ProjectForm.IsSafeLogo(project.LogoUrl))
                     { <img src="@project.LogoUrl" alt="" width="32" height="32" referrerpolicy="no-referrer" /> }
                     else { @await Html.PartialAsync("_SidebarIcon", "overview") }
                 </span>
@@ -35,7 +35,7 @@
             @foreach (var member in Model.Members)
             {
                 <li class="project-member-row">
-                    <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(member.DisplayName, member.PictureUrl))<div><strong>@Relay.Web.Formatting.AccountName.ForDisplay(member.DisplayName)</strong><small>@member.Email</small></div></div>
+                    <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new YuMes.Web.ViewModels.AvatarViewModel(member.DisplayName, member.PictureUrl))<div><strong>@YuMes.Web.Formatting.AccountName.ForDisplay(member.DisplayName)</strong><small>@member.Email</small></div></div>
                     <button class="btn studio-icon-button studio-danger-link" type="button" data-project-dialog="project-remove-@member.UserId" aria-label="Remove @member.DisplayName" aria-haspopup="dialog" aria-controls="project-remove-@member.UserId" title="Remove member">@await Html.PartialAsync("_SidebarIcon", "trash")</button>
                 </li>
             }
@@ -109,7 +109,7 @@
                 @foreach (var user in results.Results.Items)
                 {
                     <li class="project-member-row">
-                        <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new Relay.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@Relay.Web.Formatting.AccountName.ForDisplay(user.DisplayName)</strong><small>@user.Email</small></div></div>
+                        <div class="project-member-identity">@await Html.PartialAsync("_UserAvatar", new YuMes.Web.ViewModels.AvatarViewModel(user.DisplayName, user.PictureUrl))<div><strong>@YuMes.Web.Formatting.AccountName.ForDisplay(user.DisplayName)</strong><small>@user.Email</small></div></div>
                         @if (!user.IsActive) { <span class="studio-pill">Inactive</span> }
                         else
                         {

@@ -1,5 +1,5 @@
-@using Relay.Web.ViewModels
-@model Relay.Application.Users.Queries.UserPage
+@using YuMes.Web.ViewModels
+@model YuMes.Application.Users.Queries.UserPage
 @{
     ViewData["Title"] = "Members";
     var grid = new GridViewModel(Url.Action("Index", "Users")!, "accounts-heading", Model.Search, "Search all columns",

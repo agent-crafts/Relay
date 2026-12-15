@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed class TeamMemberForm
 {

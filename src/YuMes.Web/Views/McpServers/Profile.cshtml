@@ -1,4 +1,4 @@
-@model Relay.Domain.Entities.McpServer
+@model YuMes.Domain.Entities.McpServer
 @{
     ViewData["Title"] = Model.Name;
     ViewData["ShowToolsBreadcrumb"] = true;
@@ -6,8 +6,8 @@
     var tabs = new[] { "Overview", "Tools", "Configuration" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
     if (ViewData["ShowDiscovery"] is true) selected = "Tools";
-    var details = ((IReadOnlyList<Relay.Domain.Entities.Tool>)ViewData["ToolDetails"]!).ToDictionary(t => t.Id);
-    var tools = (IReadOnlyList<Relay.Domain.Entities.McpTool>)ViewData["RemoteTools"]!;
+    var details = ((IReadOnlyList<YuMes.Domain.Entities.Tool>)ViewData["ToolDetails"]!).ToDictionary(t => t.Id);
+    var tools = (IReadOnlyList<YuMes.Domain.Entities.McpTool>)ViewData["RemoteTools"]!;
 }
 <section class="agent-studio studio-profile tool-profile" aria-labelledby="server-heading">
     @if (TempData["McpToolsNotice"] is string toolsNotice)
@@ -81,7 +81,7 @@
                 </div>
                 <div class="studio-field studio-confirmation-field">
                     <label for="mcp-confirmation-name">Type the server’s exact name to confirm</label>
-                    <input id="mcp-confirmation-name" name="confirmationName" maxlength="@Relay.Domain.Entities.McpServer.NameLimit" required autocomplete="off" spellcheck="false" data-expected-name="@Model.Name" autofocus />
+                    <input id="mcp-confirmation-name" name="confirmationName" maxlength="@YuMes.Domain.Entities.McpServer.NameLimit" required autocomplete="off" spellcheck="false" data-expected-name="@Model.Name" autofocus />
                 </div>
                 <div class="studio-footer">
                     <button type="button" class="btn" data-mcp-manage-close>Cancel</button>
@@ -100,7 +100,7 @@
                 </form>
             </div>
             @if (ViewData["DiscoveryError"] is string error) { <p role="alert">@error</p> }
-            @if (ViewData["DiscoveredTools"] is IReadOnlyList<Relay.Agentic.Abstractions.Mcp.McpToolMetadata> discovered)
+            @if (ViewData["DiscoveredTools"] is IReadOnlyList<YuMes.Agentic.Abstractions.Mcp.McpToolMetadata> discovered)
             {
                 <dialog id="mcp-discovered-tools" class="studio-profile-dialog" aria-labelledby="mcp-discovered-title" data-mcp-discovery-dialog>
                     <form class="studio-form" asp-action="AddTools" asp-route-id="@Model.Id" method="post" data-mcp-submit data-mcp-discovery-selection>
@@ -197,12 +197,12 @@
                     <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
                 </dl>
             </section>
-            @if (Model.AuthenticationType is Relay.Domain.Enums.McpAuthenticationType.BearerToken or Relay.Domain.Enums.McpAuthenticationType.Basic or Relay.Domain.Enums.McpAuthenticationType.ApiKey)
+            @if (Model.AuthenticationType is YuMes.Domain.Enums.McpAuthenticationType.BearerToken or YuMes.Domain.Enums.McpAuthenticationType.Basic or YuMes.Domain.Enums.McpAuthenticationType.ApiKey)
             {
                 <section class="panel studio-profile-panel" aria-labelledby="authentication-heading">
                     <h2 id="authentication-heading">Authentication</h2>
                     <dl class="studio-metadata">
-                        <div><dt>Type</dt><dd>@(Model.AuthenticationType switch { Relay.Domain.Enums.McpAuthenticationType.Basic => "Basic authentication", Relay.Domain.Enums.McpAuthenticationType.ApiKey => "API key", _ => "Bearer token" })</dd></div>
+                        <div><dt>Type</dt><dd>@(Model.AuthenticationType switch { YuMes.Domain.Enums.McpAuthenticationType.Basic => "Basic authentication", YuMes.Domain.Enums.McpAuthenticationType.ApiKey => "API key", _ => "Bearer token" })</dd></div>
                         <div><dt>Credential</dt><dd>@(Model.ProtectedCredential is null ? "Not configured" : Model.ExpiresAtUtc <= DateTimeOffset.UtcNow ? "Expired" : "Configured")</dd></div>
                         <div><dt>Expiration (UTC)</dt><dd>@(Model.ExpiresAtUtc?.ToString("u") ?? "Not specified")</dd></div>
                     </dl>
@@ -218,12 +218,12 @@
                             <input type="hidden" name="authenticationType" value="@Model.AuthenticationType" />
                             <div class="studio-dialog-heading"><h2 id="mcp-save-credential-title">Save credential</h2></div>
                             <p id="mcp-save-credential-description">@(Model.ProtectedCredential is null ? $"Add a credential for {Model.Name}." : $"Replace the existing credential for {Model.Name}.")</p>
-                            @if (Model.AuthenticationType == Relay.Domain.Enums.McpAuthenticationType.Basic)
+                            @if (Model.AuthenticationType == YuMes.Domain.Enums.McpAuthenticationType.Basic)
                             {
                                 <div class="studio-field"><label for="mcp-username">Username</label><input id="mcp-username" name="username" maxlength="1024" required autocomplete="off" /></div>
                                 <div class="studio-field"><label for="mcp-password">Password or token</label><input id="mcp-password" name="password" type="password" autocomplete="new-password" maxlength="8192" required /></div>
                             }
-                            else if (Model.AuthenticationType == Relay.Domain.Enums.McpAuthenticationType.ApiKey)
+                            else if (Model.AuthenticationType == YuMes.Domain.Enums.McpAuthenticationType.ApiKey)
                             {
                                 <div class="studio-field"><label for="mcp-key-header">Header name</label><input id="mcp-key-header" name="apiKeyHeader" maxlength="128" placeholder="X-API-Key" required /></div>
                                 <div class="studio-field"><label for="mcp-key">API key</label><input id="mcp-key" name="apiKey" type="password" autocomplete="new-password" maxlength="8192" required /></div>

@@ -1,10 +1,10 @@
 using Mediator;
-using Relay.Agentic;
-using Relay.Application;
-using Relay.Application.Tools.Mcp.Queries;
-using Relay.Infrastructure;
-using Relay.Domain.Services;
-using Relay.Web.Authentication;
+using YuMes.Agentic;
+using YuMes.Application;
+using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Infrastructure;
+using YuMes.Domain.Services;
+using YuMes.Web.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
@@ -29,7 +29,7 @@ builder.Services.AddAgenticAI(options =>
 });
 
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddRelayAuthentication(builder.Configuration);
+builder.Services.AddYuMesAuthentication(builder.Configuration);
 
 var app = builder.Build();
 app.UseHttpsRedirection();

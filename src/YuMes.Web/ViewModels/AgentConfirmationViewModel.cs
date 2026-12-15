@@ -1,7 +1,7 @@
-using Relay.Application.Agents.Queries;
-using Relay.Domain.Enums;
+using YuMes.Application.Agents.Queries;
+using YuMes.Domain.Enums;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public enum AgentConfirmationAction { Enable, Disable, Delete, Activate }
 

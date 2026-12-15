@@ -1,6 +1,6 @@
-@model Relay.Web.ViewModels.TeamDirectoryPage
-@using Relay.Domain.Repositories
-@using Relay.Web.ViewModels
+@model YuMes.Web.ViewModels.TeamDirectoryPage
+@using YuMes.Domain.Repositories
+@using YuMes.Web.ViewModels
 @{
     ViewData["Title"] = "Team directory";
     var byId = Model.Directory.Members.ToDictionary(m => m.Id);
@@ -78,7 +78,7 @@
     @if (Model.CanManage)
     {
         <dialog id="member-profile-dialog" class="studio-profile-dialog" aria-labelledby="member-profile-title"></dialog>
-        @if (ViewData["OpenMemberForm"] is Relay.Web.ViewModels.TeamMemberEditPage editPage)
+        @if (ViewData["OpenMemberForm"] is YuMes.Web.ViewModels.TeamMemberEditPage editPage)
         {
             <div class="panel studio-profile-fallback" data-member-profile-fallback>
                 <partial name="_MemberForm" model="editPage" />

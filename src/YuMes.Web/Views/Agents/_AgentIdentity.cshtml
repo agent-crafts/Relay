@@ -1,5 +1,5 @@
-@model Relay.Application.Agents.Queries.AgentDetails
-@using Relay.Domain.Enums
+@model YuMes.Application.Agents.Queries.AgentDetails
+@using YuMes.Domain.Enums
 @{
     var role = Model.Role switch { AgentRole.Qa => "QA", AgentRole.Docs => "Documentation", _ => Model.Role.ToString() };
     var icon = Model.Role switch

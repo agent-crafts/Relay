@@ -1,5 +1,5 @@
-@model Relay.Domain.Repositories.TeamDirectoryResult
-@using Relay.Domain.Enums
+@model YuMes.Domain.Repositories.TeamDirectoryResult
+@using YuMes.Domain.Enums
 @{
     ViewData["Title"] = "Headquarters";
     var rooms = Model.Departments.Select(d => (Name: d.Name, Id: d.Id, People: Model.Members.Where(m => m.DepartmentId == d.Id).OrderBy(m => m.ReportsToId.HasValue).ThenBy(m => m.Name).ToArray())).Where(room => room.People.Length > 0).ToArray();

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <AssemblyName>Relay.Web</AssemblyName>
-    <RootNamespace>Relay.Web</RootNamespace>
+    <AssemblyName>YuMes.Web</AssemblyName>
+    <RootNamespace>YuMes.Web</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UserSecretsId>Relay-Web-LocalDevelopment</UserSecretsId>

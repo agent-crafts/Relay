@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Application.Users.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Application.Users.Queries;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed class ProjectForm
 {

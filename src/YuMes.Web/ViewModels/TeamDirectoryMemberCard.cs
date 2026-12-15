@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed record TeamDirectoryMemberCard(TeamMemberSummary Member, string DepartmentName, string ManagerName, bool CanManage);
 public sealed record TeamDirectoryBranch(TeamDirectoryMemberCard Card, IReadOnlyList<TeamDirectoryBranch> Children);

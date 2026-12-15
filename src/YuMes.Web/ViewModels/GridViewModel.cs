@@ -1,6 +1,6 @@
-using Relay.Domain.Queries;
+using YuMes.Domain.Queries;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed record GridColumn(string Label, string? SortKey = null);
 public sealed record GridViewModel(string Url, string HeadingId, string Search, string SearchPlaceholder,

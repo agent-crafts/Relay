@@ -11,12 +11,12 @@
         <label for="add-mcp-auth">Authentication</label>
         <select id="add-mcp-auth" name="authenticationType" data-mcp-auth-type>
             <option value="None">Anonymous</option>
-            <option value="BearerToken" selected="@(ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.BearerToken)">Bearer token</option>
-            <option value="Basic" selected="@(ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.Basic)">Basic authentication</option>
-            <option value="ApiKey" selected="@(ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.ApiKey)">API key</option>
+            <option value="BearerToken" selected="@(ViewData["AuthenticationType"] is YuMes.Domain.Enums.McpAuthenticationType.BearerToken)">Bearer token</option>
+            <option value="Basic" selected="@(ViewData["AuthenticationType"] is YuMes.Domain.Enums.McpAuthenticationType.Basic)">Basic authentication</option>
+            <option value="ApiKey" selected="@(ViewData["AuthenticationType"] is YuMes.Domain.Enums.McpAuthenticationType.ApiKey)">API key</option>
         </select>
     </div>
-    @{ var bearer = ViewData["AuthenticationType"] is Relay.Domain.Enums.McpAuthenticationType.BearerToken; }
+    @{ var bearer = ViewData["AuthenticationType"] is YuMes.Domain.Enums.McpAuthenticationType.BearerToken; }
     <div class="studio-field" data-mcp-auth-fields="BearerToken" hidden="@(!bearer)">
         <div class="studio-field"><label for="add-mcp-token">Bearer token</label><input id="add-mcp-token" name="bearerToken" type="password" autocomplete="new-password" maxlength="8192" disabled="@(!bearer)" required /></div>
     </div>

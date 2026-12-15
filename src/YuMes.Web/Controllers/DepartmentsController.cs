@@ -1,14 +1,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Departments.Commands;
-using Relay.Application.Departments.Queries;
-using Relay.Domain.Repositories;
-using Relay.Web.Authentication;
-using Relay.Web.ViewModels;
+using YuMes.Application.Departments.Commands;
+using YuMes.Application.Departments.Queries;
+using YuMes.Domain.Repositories;
+using YuMes.Web.Authentication;
+using YuMes.Web.ViewModels;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
 [AutoValidateAntiforgeryToken]
 public sealed class DepartmentsController(ListDepartmentsHandler departments) : Controller
 {

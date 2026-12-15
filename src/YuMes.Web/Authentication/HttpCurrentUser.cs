@@ -1,7 +1,7 @@
 using System.Security.Claims;
-using Relay.Domain.Services;
+using YuMes.Domain.Services;
 
-namespace Relay.Web.Authentication;
+namespace YuMes.Web.Authentication;
 
 internal sealed class HttpApplicationContext(IHttpContextAccessor accessor) : IApplicationContext
 {

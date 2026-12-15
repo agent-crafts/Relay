@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.TeamDirectory.Queries;
+using YuMes.Application.TeamDirectory.Queries;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
 [Authorize]
 public sealed class HomeController(ListTeamDirectoryHandler directory) : Controller

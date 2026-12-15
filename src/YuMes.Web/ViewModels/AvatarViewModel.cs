@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using Relay.Web.Authentication;
+using YuMes.Web.Authentication;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed record AvatarViewModel(string? Name, string? PictureUrl)
 {
     public static AvatarViewModel FromSession(ClaimsPrincipal user) =>
-        new(user.Identity?.Name, user.FindFirstValue(RelayAuthentication.PictureClaim));
+        new(user.Identity?.Name, user.FindFirstValue(YuMesAuthentication.PictureClaim));
 }

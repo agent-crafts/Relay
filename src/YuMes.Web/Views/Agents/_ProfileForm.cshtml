@@ -1,6 +1,6 @@
-@model Relay.Web.ViewModels.AgentForm
-@using Relay.Domain.Entities
-@using Relay.Domain.Enums
+@model YuMes.Web.ViewModels.AgentForm
+@using YuMes.Domain.Entities
+@using YuMes.Domain.Enums
 @{
     var id = ViewData["AgentId"] as Guid?;
     var action = id.HasValue ? "Edit" : "Create";

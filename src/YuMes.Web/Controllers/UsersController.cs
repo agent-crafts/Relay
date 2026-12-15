@@ -1,16 +1,16 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Users.Queries;
-using Relay.Application.Users.Commands;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Web.Authentication;
-using Relay.Web.ViewModels;
+using YuMes.Application.Users.Queries;
+using YuMes.Application.Users.Commands;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Web.Authentication;
+using YuMes.Web.ViewModels;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
 [Route("settings/users")]
 public sealed class UsersController(ListUsersHandler users) : Controller
 {

@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Web.ViewModels;
+namespace YuMes.Web.ViewModels;
 
 public sealed record TeamDirectoryPage(TeamDirectoryResult Directory, bool CanManage);
 public sealed record TeamMemberEditPage(Guid? Id, TeamMemberForm Form, TeamDirectoryResult Directory, IReadOnlyList<AgentSummary> Agents);

@@ -3,20 +3,20 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
-using Relay.Application.Users.Commands;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
+using YuMes.Application.Users.Commands;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Web.Authentication;
+namespace YuMes.Web.Authentication;
 
-public static class RelayAuthentication
+public static class YuMesAuthentication
 {
     public const string OwnerPolicy = "WorkspaceOwner";
     public const string ProjectManagementPolicy = "ProjectManagementAccess";
     public const string TeamDirectoryPolicy = "TeamDirectoryAccess";
     public const string PictureClaim = "relay:google-picture";
 
-    public static IServiceCollection AddRelayAuthentication(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddYuMesAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
         var auth = services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
         {

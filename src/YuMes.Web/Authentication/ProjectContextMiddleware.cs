@@ -1,8 +1,8 @@
-using Relay.Application.Projects.Queries;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
+using YuMes.Application.Projects.Queries;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
 
-namespace Relay.Web.Authentication;
+namespace YuMes.Web.Authentication;
 
 public sealed class ProjectContextMiddleware(RequestDelegate next)
 {

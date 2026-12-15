@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Web.ViewModels;
+using YuMes.Web.ViewModels;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
 [Route("account")]
 public sealed class AccountController(IAuthenticationSchemeProvider schemes) : Controller

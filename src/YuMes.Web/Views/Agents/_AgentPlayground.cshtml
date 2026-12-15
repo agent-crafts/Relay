@@ -1,5 +1,5 @@
-@model Relay.Application.Agents.Queries.AgentDetails
-@using Relay.Domain.Enums
+@model YuMes.Application.Agents.Queries.AgentDetails
+@using YuMes.Domain.Enums
 @{
     var version = Model.Versions.SingleOrDefault(v => v.Status == AgentVersionStatus.Active);
     var available = Model.Status == AgentStatus.Active && version is not null

@@ -1,20 +1,20 @@
 using Markdig;
 using Ganss.Xss;
-using Relay.Application.Agents.Enums;
-using Relay.Domain.Services;
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Application.Agents.Enums;
+using YuMes.Domain.Services;
+using YuMes.Agentic.Abstractions.Core;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Application.Agents.Commands;
-using Relay.Application.Agents.Queries;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Web.Authentication;
-using Relay.Web.ViewModels;
+using YuMes.Application.Agents.Commands;
+using YuMes.Application.Agents.Queries;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Web.Authentication;
+using YuMes.Web.ViewModels;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
-[Authorize(Policy = RelayAuthentication.OwnerPolicy)]
+[Authorize(Policy = YuMesAuthentication.OwnerPolicy)]
 [AutoValidateAntiforgeryToken]
 [Route("studio/agents")]
 public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandler getAgent, IConfigService configService) : Controller
@@ -73,7 +73,7 @@ public sealed class AgentsController(ListAgentsHandler listAgents, GetAgentHandl
             var logger = HttpContext.RequestServices.GetRequiredService<ILogger<AgentsController>>();
             var environment = HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>();
             var reference = HttpContext.TraceIdentifier;
-            var stage = exception.Data["Relay.ExecutionStage"] as string ?? "Application";
+            var stage = exception.Data["YuMes.ExecutionStage"] as string ?? "Application";
             var error = stage switch
             {
                 "ToolResolution" => "Tool resolution failed. Check tool availability and MCP connectivity.",

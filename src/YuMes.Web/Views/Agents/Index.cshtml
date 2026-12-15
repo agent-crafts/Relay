@@ -1,6 +1,6 @@
-@model IReadOnlyList<Relay.Domain.Repositories.AgentSummary>
-@using Relay.Domain.Enums
-@using Relay.Web.ViewModels
+@model IReadOnlyList<YuMes.Domain.Repositories.AgentSummary>
+@using YuMes.Domain.Enums
+@using YuMes.Web.ViewModels
 @{
     ViewData["Title"] = "Agents";
     var activeCount = Model.Count(agent => agent.Status == AgentStatus.Active);
@@ -29,7 +29,7 @@
                 <span class="tile" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", "agents")</span>
                 <div>
                     <h1 id="agents-heading" class="m-0 text-[18px] tracking-tight">Agents</h1>
-                    <p class="studio-roster-description">Manage Relay OS agents.</p>
+                    <p class="studio-roster-description">Manage YuMes OS agents.</p>
                 </div>
             </div>
             <a class="btn primary studio-add-agent studio-icon-button" aria-label="Add agent" title="Add agent" asp-action="Create" data-agent-dialog-link>@await Html.PartialAsync("_SidebarIcon", "plus")</a>

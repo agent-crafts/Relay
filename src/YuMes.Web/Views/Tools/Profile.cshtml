@@ -1,19 +1,19 @@
-@model Relay.Application.Tools.Queries.ToolSummary
+@model YuMes.Application.Tools.Queries.ToolSummary
 @{
-    static string RoleIcon(Relay.Domain.Enums.AgentRole role) => role switch
+    static string RoleIcon(YuMes.Domain.Enums.AgentRole role) => role switch
     {
-        Relay.Domain.Enums.AgentRole.Planner => "agent-planner",
-        Relay.Domain.Enums.AgentRole.Architect => "office",
-        Relay.Domain.Enums.AgentRole.Coder => "agent-coder",
-        Relay.Domain.Enums.AgentRole.Reviewer => "agent-reviewer",
+        YuMes.Domain.Enums.AgentRole.Planner => "agent-planner",
+        YuMes.Domain.Enums.AgentRole.Architect => "office",
+        YuMes.Domain.Enums.AgentRole.Coder => "agent-coder",
+        YuMes.Domain.Enums.AgentRole.Reviewer => "agent-reviewer",
         _ => "agents"
     };
-    var agents = ViewData["AvailableAgents"] as IReadOnlyList<Relay.Domain.Repositories.AgentSummary> ?? [];
+    var agents = ViewData["AvailableAgents"] as IReadOnlyList<YuMes.Domain.Repositories.AgentSummary> ?? [];
     var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();
     var toolIcon = "tools";
     ViewData["Title"] = "Tool profile";
     ViewData["ShowToolsBreadcrumb"] = true;
-    var disabled = Model.Status == Relay.Domain.Enums.ToolStatus.Disabled;
+    var disabled = Model.Status == YuMes.Domain.Enums.ToolStatus.Disabled;
     var statusAction = disabled ? "Enable" : "Disable";
     var tabs = new[] { "Overview", "About", "Schema" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
@@ -46,7 +46,7 @@
             <div class="studio-dialog-heading"><h2 id="tool-edit-title">Edit tool profile</h2></div>
             <div class="studio-field">
                 <label for="tool-display-name">Display name</label>
-                <input id="tool-display-name" name="displayName" value="@Model.DisplayName" maxlength="@Relay.Domain.Entities.Tool.DisplayNameLimit" required autofocus />
+                <input id="tool-display-name" name="displayName" value="@Model.DisplayName" maxlength="@YuMes.Domain.Entities.Tool.DisplayNameLimit" required autofocus />
             </div>
             <div class="studio-footer">
                 <button type="button" class="btn" data-tool-edit-close>Cancel</button>
@@ -149,7 +149,7 @@
                 <fieldset class="studio-fieldset">
                     <legend class="tool-secondary-legend">Allowed user roles</legend>
                     <div class="tool-permissions-grid">
-                        @foreach (var role in Enum.GetValues<Relay.Domain.Enums.UserRole>())
+                        @foreach (var role in Enum.GetValues<YuMes.Domain.Enums.UserRole>())
                         {
                             <label class="tool-permission-option"><input type="checkbox" name="roles" value="@role" checked="@Model.AllowedUserRoles.Contains(role)" /><span>@role</span></label>
                         }

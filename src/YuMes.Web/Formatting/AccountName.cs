@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Relay.Web.Formatting;
+namespace YuMes.Web.Formatting;
 
 public static class AccountName
 {

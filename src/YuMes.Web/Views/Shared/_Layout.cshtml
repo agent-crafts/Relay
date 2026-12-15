@@ -110,7 +110,7 @@
         </div>
         <div class="sidefoot">
             <div class="identity">
-                <partial name="_UserAvatar" model="@Relay.Web.ViewModels.AvatarViewModel.FromSession(User)" />
+                <partial name="_UserAvatar" model="@YuMes.Web.ViewModels.AvatarViewModel.FromSession(User)" />
                 <div>
                     <strong>@sidebarName</strong>
                     @if (role is not null) { <small>@role</small> }
@@ -131,7 +131,7 @@
                 {
                     <a asp-controller="Agents" asp-action="Index" asp-route-id="">Agents</a><em aria-hidden="true">/</em>
                 }
-                @if (ViewData["AgentProfileBreadcrumb"] is Relay.Application.Agents.Queries.AgentDetails agent)
+                @if (ViewData["AgentProfileBreadcrumb"] is YuMes.Application.Agents.Queries.AgentDetails agent)
                 {
                     <a asp-controller="Agents" asp-action="Profile" asp-route-id="@agent.Id">@agent.Name</a><em aria-hidden="true">/</em>
                 }
@@ -139,7 +139,7 @@
                 {
                     <a asp-controller="Projects" asp-action="Index" asp-route-id="">Projects</a><em aria-hidden="true">/</em>
                 }
-                @if (ViewData["ProjectProfileBreadcrumb"] is Relay.Domain.Entities.Project project)
+                @if (ViewData["ProjectProfileBreadcrumb"] is YuMes.Domain.Entities.Project project)
                 {
                     <a asp-controller="Projects" asp-action="Profile" asp-route-id="@project.Id">@project.Name</a><em aria-hidden="true">/</em>
                 }

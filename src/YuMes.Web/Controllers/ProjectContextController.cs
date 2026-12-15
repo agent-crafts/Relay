@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Relay.Domain.Repositories;
-using Relay.Domain.Services;
-using Relay.Web.Authentication;
+using YuMes.Domain.Repositories;
+using YuMes.Domain.Services;
+using YuMes.Web.Authentication;
 
-namespace Relay.Web.Controllers;
+namespace YuMes.Web.Controllers;
 
 [Authorize]
 [AutoValidateAntiforgeryToken]
