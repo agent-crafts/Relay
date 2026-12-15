@@ -400,3 +400,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Unified MCP client creation under CreateAsync(McpConnectionOptions, IMcpCredentialProvider?, CancellationToken). Factory selects authentication and owns failure cleanup; scope delegates creation. Structural endpoint validation remains in McpConnectionOptions; public address validation remains in factory. CI pending.
 
 - 2026-12-15: Simplified McpClientScope to one GetOrCreateAsync overload, clarified cache and disposal naming and documented sequential usage. Retained shared McpConnectionIdentity for McpToolFactory. CI pending.
+
+- 2026-12-15: Replaced tuple-based MCP connection keys with a readonly record struct shared by client and tool discovery caches. Preserved absolute URI and credential reference equality. CI pending.

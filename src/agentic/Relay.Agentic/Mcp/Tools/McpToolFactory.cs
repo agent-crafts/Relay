@@ -10,7 +10,7 @@ namespace Relay.Agentic.Mcp;
 /// <summary>Resolves remote functions and caches discovery results for one resolution operation.</summary>
 internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
 {
-    private readonly Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> _discovered = new();
+    private readonly Dictionary<McpConnectionIdentity, IList<McpClientTool>> _discovered = new();
 
     public bool CanCreate(ToolDefinition definition) => definition is McpToolDefinition;
 
@@ -64,7 +64,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
         CancellationToken cancellationToken)
     {
         var client = await scope.GetOrCreateAsync(connection, cancellationToken);
-        var key = McpConnectionIdentity.GetKey(connection);
+        var key = McpConnectionIdentity.From(connection);
 
         if (!_discovered.TryGetValue(key, out var remoteTools))
         {

@@ -2,8 +2,11 @@ using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
 
-internal static class McpConnectionIdentity
+/// <summary>Identifies a connection by its endpoint and credential reference.</summary>
+internal readonly record struct McpConnectionIdentity(
+    string Endpoint,
+    string? CredentialReference)
 {
-    internal static (string Endpoint, string? CredentialReference) GetKey(McpConnectionOptions connection) =>
-        (connection.Endpoint.AbsoluteUri, connection.CredentialReference);
+    public static McpConnectionIdentity From(McpConnectionOptions connection) =>
+        new(connection.Endpoint.AbsoluteUri, connection.CredentialReference);
 }

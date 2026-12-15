@@ -12,7 +12,7 @@ internal sealed class McpClientScope(
     McpClientFactory clientFactory,
     IMcpCredentialProvider? credentialProvider = null) : IAsyncDisposable
 {
-    private readonly Dictionary<(string Endpoint, string? CredentialReference), McpClient> _clients = new();
+    private readonly Dictionary<McpConnectionIdentity, McpClient> _clients = new();
     private bool _isDisposed;
 
     /// <summary>Returns a cached client or creates one for the specified connection.</summary>
@@ -24,7 +24,7 @@ internal sealed class McpClientScope(
         ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var connectionKey = McpConnectionIdentity.GetKey(connection);
+        var connectionKey = McpConnectionIdentity.From(connection);
         if (_clients.TryGetValue(connectionKey, out var existingClient))
             return existingClient;
 
