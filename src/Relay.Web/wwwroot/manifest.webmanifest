@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Relay HQ",
-  "short_name": "Relay",
+  "name": "YuMes HQ",
+  "short_name": "YuMes",
   "description": "AI engineering workspace",
   "start_url": "./hq",
   "scope": "./",
