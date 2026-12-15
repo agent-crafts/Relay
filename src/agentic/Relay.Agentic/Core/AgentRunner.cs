@@ -1,38 +1,46 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Mcp;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Core;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Models;
-using Relay.Agentic.Tools.Resolution;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
+using Relay.Agentic.Tools.Resolution;
 
 namespace Relay.Agentic.Core;
 
-internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
-    IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRunner
+/// <summary>Executes agent requests through Microsoft Agent Framework.</summary>
+internal sealed class AgentRunner(
+    IChatClientFactory chatClientFactory,
+    McpClientFactory mcpClientFactory,
+    IServiceScopeFactory scopeFactory,
+    AgenticOptions options) : IAgentRunner
 {
-    private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
+    private readonly IChatClientFactory _chatClientFactory =
+        chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
-    public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+    public Task<AgentRunResponse> RunAsync(
+        AgentRunRequest request,
+        CancellationToken cancellationToken = default)
         => ExecuteAsync(request, async (agent, messages, token) =>
         {
             var response = await agent.RunAsync(messages, cancellationToken: token);
             return new AgentRunResponse(response.Text);
         }, cancellationToken);
 
-    public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
+    public Task<AgentRunResponse<T>> RunAsync<T>(
+        AgentRunRequest request,
+        CancellationToken cancellationToken = default)
         => ExecuteAsync(request, async (agent, messages, token) =>
         {
             var response = await agent.RunAsync<T>(messages, cancellationToken: token);
             return new AgentRunResponse<T>(response.Result);
         }, cancellationToken);
 
-    private async Task<TResponse> ExecuteAsync<TResponse>(AgentRunRequest request,
+    private async Task<TResponse> ExecuteAsync<TResponse>(
+        AgentRunRequest request,
         Func<AIAgent, IReadOnlyList<ChatMessage>, CancellationToken, Task<TResponse>> execute,
         CancellationToken cancellationToken)
     {
@@ -40,26 +48,30 @@ internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClien
 
         using var deadline = CreateDeadline(cancellationToken);
         string? abortReason = null;
+
         void AbortRun(string reason)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(reason);
             Interlocked.CompareExchange(ref abortReason, reason, null);
             deadline.Cancel();
         }
+
         var stage = "ToolResolution";
 
         try
         {
-            await using var middlewareScope = scopeFactory.CreateAsyncScope();
-            var credentialProvider = middlewareScope.ServiceProvider.GetService<IMcpCredentialProvider>();
-            await using var scope = new McpClientScope(mcpClientFactory, credentialProvider);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, scope, deadline.Token);
+            await using var runScope = scopeFactory.CreateAsyncScope();
+            var credentialProvider = runScope.ServiceProvider.GetService<IMcpCredentialProvider>();
+            await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
+            var tools = await ToolResolver.ResolveAsync(request.Tools, mcpScope, deadline.Token);
 
             stage = "ModelSetup";
-            var builder = CreateAgent(request, tools).AsBuilder();
-            foreach (var middleware in middlewareScope.ServiceProvider.GetServices<IToolMiddleware>())
-                builder.Use(new ToolMiddlewareAdapter(middleware, AbortRun, deadline.Token).InvokeAsync);
-            var agent = builder.Build();
+            var agent = BuildAgent(
+                request,
+                tools,
+                runScope.ServiceProvider,
+                AbortRun,
+                deadline.Token);
             var messages = BuildMessages(request);
 
             stage = "AgentExecution";
@@ -97,6 +109,24 @@ internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClien
         return deadline;
     }
 
+    private AIAgent BuildAgent(
+        AgentRunRequest request,
+        IReadOnlyList<AITool> tools,
+        IServiceProvider services,
+        Action<string> abortRun,
+        CancellationToken cancellationToken)
+    {
+        var builder = CreateAgent(request, tools).AsBuilder();
+
+        foreach (var middleware in services.GetServices<IToolMiddleware>())
+        {
+            var adapter = new ToolMiddlewareAdapter(middleware, abortRun, cancellationToken);
+            builder.Use(adapter.InvokeAsync);
+        }
+
+        return builder.Build();
+    }
+
     private AIAgent CreateAgent(AgentRunRequest request, IReadOnlyList<AITool> tools)
     {
         var client = _chatClientFactory.Create(request.Agent.Model);
@@ -129,7 +159,9 @@ internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClien
 
     private static TimeoutException CreateTimeoutException(Exception exception, string stage, string? abortReason)
     {
-        var failure = new TimeoutException(abortReason ?? "Agent execution exceeded the configured deadline.", exception);
+        var failure = new TimeoutException(
+            abortReason ?? "Agent execution exceeded the configured deadline.",
+            exception);
 
         failure.Data["Relay.ExecutionStage"] = stage;
         return failure;

@@ -326,3 +326,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Placed RemoteName second in McpToolDefinition constructor, before Description; migrated known call sites. Verification pending.
 
 - 2026-12-15: Abstractions baseline passed Relay CI #655 and Learning Hub #351 at b757345. Started implementation folder refactoring: moved AgentRunner to Core and aligned namespace and known references; no execution logic changes. New CI verification pending; mastery unchanged.
+
+- 2026-12-15: Cleaned AgentRunner imports and formatting, clarified scope names and extracted MAF middleware assembly into BuildAgent. Verification pending; mastery unchanged.
