@@ -12,7 +12,7 @@ Last reviewed: 2026-12-15 | Baseline v0.2
 - Next milestone: a context-aware, instrumented MAF agent run with authorized tools, explicit context budget and repeatable evaluation.
 - Assessment boundary: repository README, engineering instructions, learning tracker and recent commit metadata reviewed. Full source, runtime versions, builds and tests not independently verified. No mastery gate certified.
 
-- Engineering update (2026-12-15): YuMes rebranding in PR #42 spans SDK, application, infrastructure, web and tests; CI and release verification pending. Knowledge position unchanged; mastery remains unassessed.
+- Engineering update (2026-12-15): YuMes rebranding in PR #42 spans SDK, application, infrastructure, web, tests, documentation, Learning Hub and handbook; CI, remaining asset audit and release verification pending. Knowledge position unchanged; mastery remains unassessed.
 
 ## 2. Progress legend and roadmap
 
@@ -72,7 +72,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 1.11 | Context Isolation | User, agent, project, session and tenant boundaries | U | U | U | — |
 | 1.12 | Context Evaluation | Relevance, groundedness, token efficiency, ablation | U | U | U | — |
 
-**Relay deliverable:** Reusable MAF context assembly pipeline with explicit budgets and measurable quality.
+**YuMes deliverable:** Reusable MAF context assembly pipeline with explicit budgets and measurable quality.
 
 **Mastery gate:** Design, implement and evaluate context strategies under different token and task constraints.
 
@@ -96,7 +96,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 2.12 | Harness Extensibility | Dependency injection, plugins, extension points, contracts | U | U | U | — |
 | 2.13 | Harness Testing | Mocks, loop tests, policy enforcement, integration tests | U | U | U | — |
 
-**Relay deliverable:** Framework-aligned reusable harness with bounded execution and extensibility.
+**YuMes deliverable:** Framework-aligned reusable harness with bounded execution and extensibility.
 
 **Mastery gate:** Build different agents on the same harness without changing core execution logic.
 
@@ -116,12 +116,12 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 3.8 | Tool Discovery & Selection | Semantic matching, dynamic sets, relevance filtering | U | U | U | — |
 | 3.9 | Tool Authorization | Least privilege, assignments, scopes, runtime enforcement | U | B | U | #28 direct assignments; runtime enforcement pending |
 | 3.10 | Result Processing | Filtering, normalization, truncation, pagination, budgets | U | U | U | — |
-| 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; Relay verification pending |
-| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | V | U | Stored MCP credential lookups use a fresh projected query; PostgreSQL regression verified credential rotation and removal during a run (Relay CI 597, 2026-12-14). Mastery remains unassessed. |
+| 3.11 | Failure Handling | Timeouts, retries, cancellation, circuit breakers, error classification | U | S | U | Prior MCP failure experiment; YuMes verification pending |
+| 3.12 | Tool Security | Untrusted outputs, injection, SSRF, credential isolation | U | V | U | Stored MCP credential lookups use a fresh projected query; PostgreSQL regression verified credential rotation and removal during a run (YuMes CI 597, 2026-12-14). Mastery remains unassessed. |
 | 3.13 | Tool Observability | Traces, latency, failure rates, audit records | U | U | U | Proposed per-run OpenTelemetry inspector; deferred by owner |
 | 3.14 | Tool Evaluation | Selection accuracy, argument correctness, execution success | U | U | U | — |
 
-**Relay deliverable:** Unified authorized native and MCP execution with consistent result processing and failures.
+**YuMes deliverable:** Unified authorized native and MCP execution with consistent result processing and failures.
 
 **Mastery gate:** Integrate an external tool independently, enforce permissions and recover from realistic failures.
 
@@ -145,7 +145,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 4.12 | Multi-Agent Security | Identity, trust boundaries, delegated permissions | U | U | U | — |
 | 4.13 | Multi-Agent Evaluation | Task success, coordination quality, communication overhead | U | U | U | — |
 
-**Relay deliverable:** Collaborative Architect, Developer, Reviewer and Project Manager workflows.
+**YuMes deliverable:** Collaborative Architect, Developer, Reviewer and Project Manager workflows.
 
 **Mastery gate:** Execute validated delegation and controlled handoffs with recovery from agent failures.
 
@@ -169,7 +169,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 5.12 | Execution Versioning | Agent and workflow versions, state compatibility | U | U | U | — |
 | 5.13 | Durable Execution Testing | Crash simulation, replay, recovery verification | U | U | U | — |
 
-**Relay deliverable:** Persistent runs and workflows surviving restarts, failures and delayed approvals.
+**YuMes deliverable:** Persistent runs and workflows surviving restarts, failures and delayed approvals.
 
 **Mastery gate:** Interrupt a workflow, restart and safely resume without duplicating completed side effects.
 
@@ -196,7 +196,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 6.15 | AgentOps & LLMOps | Deployment, monitoring, versioning, rollback, incidents | U | U | U | — |
 | 6.16 | Production Reliability | SLOs, capacity, load tests, readiness | U | U | U | — |
 
-**Relay deliverable:** Integrated evaluation, telemetry and governance across agent runs.
+**YuMes deliverable:** Integrated evaluation, telemetry and governance across agent runs.
 
 **Mastery gate:** Measure quality, detect regressions, investigate traces and enforce policies in production-like scenarios.
 
@@ -223,7 +223,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 | 7.15 | Business Value Evaluation | Productivity, quality, cost, risk, outcomes | U | U | U | — |
 | 7.16 | Enterprise Capstone | Complete autonomous-assisted engineering workflow | U | U | U | — |
 
-**Relay deliverable:** Requirements-to-reviewed, tested and human-approved engineering outcomes.
+**YuMes deliverable:** Requirements-to-reviewed, tested and human-approved engineering outcomes.
 
 **Mastery gate:** Architect, implement and operate an end-to-end governed solution with measurable business value.
 
@@ -245,7 +245,7 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - [ ] Verify runtime source, MAF/MAFI versions, branch and existing tests; reconcile baseline.
 - [ ] Resume Day 4 external systems integration; assess L1/L2 knowledge and close critical gaps, including MCP response limits.
 - [ ] Learn context engineering from first principles; implement a minimal context assembler and budget tests.
-- [ ] Integrate the context pipeline into Relay's MAF runtime with traces, authorization and baseline evals.
+- [ ] Integrate the context pipeline into YuMes's MAF runtime with traces, authorization and baseline evals.
 - [ ] Complete independent L3 assessment and record evidence; then expand to multi-agent execution.
 
 ## 6. Evidence and source references
@@ -257,8 +257,8 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - [#20 Production configuration](https://github.com/agent-crafts/Relay/pull/20)
 - [#24 Learning Hub](https://github.com/agent-crafts/Relay/pull/24)
 - [GH-600 learning tracker](handbook/outline.md): theory complete for Days 1–3, three daily assessments totaling 41/42, Day 4 checkpoint 5/6. The tracker reports 59 passing CI tests for the earlier Day 3 lab; these are historical results, not current verification.
-- [Relay architecture and engineering roadmap](../README.md)
-- Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; Relay is the current implementation repository per project instructions.
+- [YuMes architecture and engineering roadmap](../README.md)
+- Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; YuMes is the current implementation repository per project instructions.
 - Previous session observations: context engineering learning and MCP import/execution debugging; not independently reverified.
 
 ## 7. Living update protocol
@@ -293,11 +293,11 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: Draft PR #36 adds typed Bearer, Basic and API key authentication strategies, protected registration tickets, credential rotation and removal, UI fields and runtime header isolation tests. Engineering changes are pending CI and integration verification; knowledge and mastery assessment statuses are unchanged.
 
-- 2026-12-14: Routed Relay Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.
+- 2026-12-14: Routed YuMes Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.
 
 - 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for credential updates and compatibility with existing registration tickets.
 
-- 2026-12-14: Fixed stored MCP credential freshness and verified the rotation/removal PostgreSQL regression in Relay CI 597 (151 tests passed, 0 skipped). Mastery remains unassessed.
+- 2026-12-14: Fixed stored MCP credential freshness and verified the rotation/removal PostgreSQL regression in YuMes CI 597 (151 tests passed, 0 skipped). Mastery remains unassessed.
 
 - 2026-12-09: MCP architecture and transport checkpoints 4/5 and 6/6; started production domain model. No practical mastery or live execution verified.
 
@@ -327,7 +327,7 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: Placed RemoteName second in McpToolDefinition constructor, before Description; migrated known call sites. Verification pending.
 
-- 2026-12-15: Abstractions baseline passed Relay CI #655 and Learning Hub #351 at b757345. Started implementation folder refactoring: moved AgentRunner to Core and aligned namespace and known references; no execution logic changes. New CI verification pending; mastery unchanged.
+- 2026-12-15: Abstractions baseline passed YuMes CI #655 and Learning Hub #351 at b757345. Started implementation folder refactoring: moved AgentRunner to Core and aligned namespace and known references; no execution logic changes. New CI verification pending; mastery unchanged.
 
 - 2026-12-15: Cleaned AgentRunner imports and formatting, clarified scope names and extracted MAF middleware assembly into BuildAgent. Verification pending; mastery unchanged.
 
@@ -335,7 +335,7 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: Added opt-in AgenticOptions.EnableLogging (default false) for AgentRunner lifecycle logs; disabled runs use NullLogger. Updated consumer guide. Verification pending.
 
-- 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining Relay.Agentic namespace and existing configuration behavior. Verification pending.
+- 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining YuMes.Agentic namespace and existing configuration behavior. Verification pending.
 
 - 2026-12-15: Separated runtime options, OpenAI configuration and middleware registration; introduced fluent AgenticBuilder and retained callback registration overload. Added configuration tests and migrated web registration. CI pending; mastery unchanged.
 
@@ -357,7 +357,7 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: Removed redundant dependency injection namespace import from OpenAIExtensions. CI pending.
 
-- 2026-12-15: Verified Core and Providers baseline (Relay CI #671 and Learning Hub #367 passed). Reorganized implementation files into flat Tools, Middleware and Mcp folders, preserving namespaces and behavior for subsequent component-by-component review. New CI pending; mastery unchanged.
+- 2026-12-15: Verified Core and Providers baseline (YuMes CI #671 and Learning Hub #367 passed). Reorganized implementation files into flat Tools, Middleware and Mcp folders, preserving namespaces and behavior for subsequent component-by-component review. New CI pending; mastery unchanged.
 
 - 2026-12-15: Renamed ToolFactory to FunctionFactory, aligned its namespace with Tools and updated resolver/schema consumers. No behavior changes. CI pending.
 
@@ -389,7 +389,7 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: Fixed CI #689 CS7036 in the budget override test by passing its request into ToolInvocationContext. Reverification pending.
 
-- 2026-12-15: Relay CI #690 and Learning Hub #386 passed on 08a66d5. Started MCP implementation review; renamed registration extension to McpExtensions.AddMcp without changing service lifetimes. New CI pending.
+- 2026-12-15: YuMes CI #690 and Learning Hub #386 passed on 08a66d5. Started MCP implementation review; renamed registration extension to McpExtensions.AddMcp without changing service lifetimes. New CI pending.
 
 - 2026-12-15: Cleaned McpClientFactory naming, shared transport creation and literal address validation. Preserved outbound restrictions, ownership and timeouts; namespace migration deferred. CI pending.
 
@@ -433,6 +433,6 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 - 2026-12-15: PR #37 squash merged after both CI workflows passed. Align internal MCP namespaces with folders and update authentication test imports; preserve public root extension namespaces. CI pending for cleanup. Mastery unassessed.
 
-- 2026-12-15: Namespace cleanup Relay CI passed. Added consumer SDK README, expanded installation and usage documentation, and documented DI ownership after static registration review. Local package creation and examples not independently executed; mastery remains unassessed.
+- 2026-12-15: Namespace cleanup YuMes CI passed. Added consumer SDK README, expanded installation and usage documentation, and documented DI ownership after static registration review. Local package creation and examples not independently executed; mastery remains unassessed.
 
 - 2026-12-15: Renamed src/agentic to src/Agentic and updated known solution, project and documentation references. CI pending.
