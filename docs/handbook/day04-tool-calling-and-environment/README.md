@@ -116,7 +116,7 @@ The agent requests an action through authorized tools, receives observations fro
 > [!IMPORTANT]
 > **Key principle:** An environment is the world an agent interacts with; tools are the controlled interfaces into that world.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Tool anatomy
 
@@ -273,7 +273,7 @@ flowchart TD
 > [!IMPORTANT]
 > **Key principle:** Discovery answers what exists; authorization answers what is allowed; selection answers what should be used.
 
-**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
+**Source reference:** [ImportMcpServerCommand.cs](../../../src/Relay.Application/Tools/Mcp/Commands/ImportMcpServerCommand.cs) · [DiscoverMcpToolsQuery.cs](../../../src/Relay.Application/Tools/Mcp/Queries/DiscoverMcpToolsQuery.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs)
 
 ### Tool selection
 
@@ -329,7 +329,7 @@ For a hypothetical issue-reading tool, the contract might require a repository n
 > [!IMPORTANT]
 > **Key principle:** A schema describes input structure; it does not establish business validity, permission or successful execution.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Structured arguments and validation
 
@@ -575,7 +575,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** MCP standardizes capability communication; it does not replace agent orchestration or application security.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### Host client and server
 
@@ -608,7 +608,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
 
-**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientScope.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
+**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientScope.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ### Data layer and transport layer
 
@@ -630,7 +630,7 @@ A notification does not expect a JSON-RPC response. A request identifier correla
 > [!IMPORTANT]
 > **Key principle:** The data layer defines what is communicated; the transport defines how it is delivered.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientFactory.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs) · [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### MCP primitives
 
@@ -653,7 +653,7 @@ Tools are often model-driven, resources application-driven and prompts user-driv
 > [!IMPORTANT]
 > **Key principle:** Tools perform operations, resources supply context, and prompts prepare interactions.
 
-**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
+**Source reference:** [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ### Lifecycle and capability negotiation
 
@@ -684,7 +684,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** Protocol compatibility, capability availability, permission and approval are separate concerns.
 
-**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientFactory.cs) · [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientScope.cs)
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs) · [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientScope.cs)
 
 ### MCP discovery and authorization
 
@@ -775,7 +775,7 @@ Local processes need process isolation and lifecycle management. HTTP services n
 > [!IMPORTANT]
 > **Key principle:** Choose a transport according to deployment and security requirements, not according to the tool's business purpose.
 
-**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/McpClientFactory.cs)
+**Source reference:** [McpClientFactory.cs](../../../src/agentic/Relay.Agentic/Mcp/Clients/McpClientFactory.cs)
 
 ### Native functions MCP and REST
 
@@ -798,7 +798,7 @@ These approaches can coexist. A native function or MCP server can call a REST AP
 > [!IMPORTANT]
 > **Key principle:** Choose the simplest boundary that meets the business need; MCP is not mandatory for every tool.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [McpToolDiscovery.cs](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ## Part 6 — External systems integration
 

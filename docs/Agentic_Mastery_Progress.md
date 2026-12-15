@@ -426,3 +426,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Extracted Basic credential validation and encoding helpers, preserving existing validation and UTF-8 Base64 encoding. CI pending.
 
 - 2026-12-15: Extracted API key credential validation and named length limit, preserving header policy and duplicate header rejection. Retained internal IsAllowedHeader wrapper pending full consumer scan. MCP class review complete; namespace cleanup and CI pending.
+
+- 2026-12-15: Fixed stale Day 4 handbook source links identified by Learning Hub CI after MCP folder reorganization. Reverification pending.

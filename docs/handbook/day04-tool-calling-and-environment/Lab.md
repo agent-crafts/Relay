@@ -496,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open source](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
