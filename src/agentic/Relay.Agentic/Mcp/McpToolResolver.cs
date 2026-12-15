@@ -11,11 +11,22 @@ internal sealed class McpToolResolver(McpClientScope scope)
 {
     private readonly Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> _discovered = new();
 
+    public static void Validate(McpToolDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition.Connection, "mcp.Connection");
+        ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
+
+        if (definition.Authorize is null)
+            throw new UnauthorizedAccessException("MCP tool authorization is required.");
+    }
+
     public async Task<AIFunction> ResolveAsync(
         McpToolDefinition definition,
         HashSet<string> names,
         CancellationToken cancellationToken)
     {
+        Validate(definition);
+
         // Authorize before connecting to the remote server.
         if (!await definition.Authorize!(cancellationToken))
             throw new UnauthorizedAccessException("Tool access denied.");

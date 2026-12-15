@@ -17,7 +17,7 @@ internal static class ToolResolver
         if (definitions is null || definitions.Count == 0)
             return [];
 
-        var names = ToolValidator.Validate(definitions);
+        var names = ValidateDefinitions(definitions);
         var mcpResolver = new McpToolResolver(scope);
         var tools = new List<AITool>(definitions.Count);
 
@@ -37,6 +37,36 @@ internal static class ToolResolver
         }
 
         return tools.AsReadOnly();
+    }
+
+    private static HashSet<string> ValidateDefinitions(IReadOnlyList<ToolDefinition> definitions)
+    {
+        // Reserve function tool names before assigning MCP aliases.
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var definition in definitions)
+        {
+            ToolValidator.Validate(definition);
+
+            switch (definition)
+            {
+                case FunctionDefinition functionTool:
+                    if (!names.Add(functionTool.Name))
+                        throw new ArgumentException("Duplicate tool name.", nameof(definitions));
+
+                    FunctionFactory.Validate(functionTool);
+                    break;
+
+                case McpToolDefinition mcp:
+                    McpToolResolver.Validate(mcp);
+                    break;
+
+                default:
+                    throw new NotSupportedException("Unsupported tool definition type.");
+            }
+        }
+
+        return names;
     }
 
     private static AIFunction ApplyAuthorization(
