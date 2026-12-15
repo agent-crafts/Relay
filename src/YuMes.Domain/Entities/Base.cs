@@ -1,4 +1,4 @@
-namespace Relay.Domain.Entities;
+namespace YuMes.Domain.Entities;
 
 public abstract class Base
 {

@@ -1,6 +1,6 @@
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public interface IDepartmentRepository : IGenericRepository<Department>
 {

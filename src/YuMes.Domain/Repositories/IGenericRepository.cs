@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 /// <summary>Entity writes are staged until SaveChangesAsync commits the current scope.</summary>
 public interface IGenericRepository<TEntity> where TEntity : Base

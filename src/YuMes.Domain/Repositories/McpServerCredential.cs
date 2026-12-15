@@ -1,6 +1,6 @@
-using Relay.Domain.Enums;
+using YuMes.Domain.Enums;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public sealed record McpServerCredential(
     string Endpoint,

@@ -1,4 +1,4 @@
-namespace Relay.Domain.Queries;
+namespace YuMes.Domain.Queries;
 
 public sealed record PagedResult<T>(IReadOnlyList<T> Items, PageInfo Pagination)
 {

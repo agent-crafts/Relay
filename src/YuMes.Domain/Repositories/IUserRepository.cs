@@ -1,8 +1,8 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Queries;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Queries;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public interface IUserRepository : IGenericRepository<User>
 {

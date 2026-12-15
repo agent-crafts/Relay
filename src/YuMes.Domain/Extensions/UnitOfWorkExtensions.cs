@@ -1,6 +1,6 @@
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Domain.Extensions;
+namespace YuMes.Domain.Extensions;
 
 public static class UnitOfWorkExtensions
 {

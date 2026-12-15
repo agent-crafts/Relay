@@ -1,4 +1,4 @@
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public interface IUnitOfWork
 {

@@ -1,4 +1,4 @@
-namespace Relay.Domain.Services;
+namespace YuMes.Domain.Services;
 
 public interface ISecretProtector
 {

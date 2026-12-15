@@ -1,4 +1,4 @@
-namespace Relay.Domain.Enums;
+namespace YuMes.Domain.Enums;
 
 public enum McpAuthenticationType
 {

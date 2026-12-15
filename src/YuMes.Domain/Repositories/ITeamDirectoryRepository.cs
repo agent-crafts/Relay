@@ -1,7 +1,7 @@
-using Relay.Domain.Enums;
-using Relay.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Entities;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public interface ITeamDirectoryRepository : IGenericRepository<TeamMember>
 {

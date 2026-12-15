@@ -1,7 +1,7 @@
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
 
-namespace Relay.Domain.Repositories;
+namespace YuMes.Domain.Repositories;
 
 public sealed record AuthorizedTool(Guid Id, string Name, string Description, ToolType Type, string? Endpoint = null, string? RemoteName = null, Guid? ServerId = null, McpAuthenticationType AuthenticationType = McpAuthenticationType.None);
 

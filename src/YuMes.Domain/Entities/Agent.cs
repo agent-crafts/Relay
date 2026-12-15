@@ -1,6 +1,6 @@
-using Relay.Domain.Enums;
+using YuMes.Domain.Enums;
 
-namespace Relay.Domain.Entities;
+namespace YuMes.Domain.Entities;
 
 public sealed class Agent : Base
 {

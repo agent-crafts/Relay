@@ -1,5 +1,5 @@
-using Relay.Domain.Enums;
-namespace Relay.Domain.Entities;
+using YuMes.Domain.Enums;
+namespace YuMes.Domain.Entities;
 public sealed class ToolPermission : Base
 {
     private ToolPermission(Guid toolId, UserRole role)
