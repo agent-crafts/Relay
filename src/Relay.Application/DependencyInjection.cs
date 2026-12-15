@@ -32,7 +32,7 @@ public static class DependencyInjection
         services.AddSingleton<IConfigService, ConfigService>()
             .AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
-            .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
+            .AddScoped<IFunctionProvider, ListEngineeringAgentsTool>()
             .AddScoped<AuthorizedToolProvider>()
             .AddScoped<IMcpCredentialProvider, StoredMcpCredentialProvider>()
             .AddScoped<NativeToolDefinitions>()

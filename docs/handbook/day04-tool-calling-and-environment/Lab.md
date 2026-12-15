@@ -75,7 +75,7 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/ToolDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/AgentToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
@@ -93,7 +93,7 @@ The existing agent summary and repository projection now include the nullable ag
 
 ### Step 05 — Native tool registration and discovery
 
-AddApplication registers ListEngineeringAgentsTool as a scoped IToolDefinitionProvider. Consumers can discover registered providers through IEnumerable<IToolDefinitionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
+AddApplication registers ListEngineeringAgentsTool as a scoped IFunctionProvider. Consumers can discover registered providers through IEnumerable<IFunctionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
 
 ### Step 06 — Owner Playground role-based authorization
 
@@ -410,7 +410,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Automatic versus manual function invocation**
 
-[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
