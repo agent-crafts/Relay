@@ -432,7 +432,7 @@ These are general middleware patterns; not every system implements every stage.
 
 *General middleware pattern — successful forwarding path. Middleware may also short-circuit execution.*
 
-**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ExecutionBudgetMiddleware counts invocation attempts per run. FunctionAccessGuard remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
+**Relay example:** Relay exposes IToolMiddleware for consumer-defined interception and adapts it to MAF. The optional built-in ToolInvocationBudgetMiddleware counts invocation attempts per run. FunctionAccessGuard remains a separate authorization decorator. Advanced execution history and observability remain outside the current scope.
 
 > [!IMPORTANT]
 > **Key principle:** Middleware handles shared execution concerns; tools retain responsibility for their business operations.

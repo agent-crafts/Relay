@@ -1,9 +1,9 @@
 using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools.Execution.Middleware;
+namespace Relay.Agentic.Middleware.ToolInvocationBudget;
 
-internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
+/// <summary>Limits tool invocation attempts within an agent run.</summary>
+internal sealed class ToolInvocationBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
 {
     private int _invocationCount;
 
@@ -13,8 +13,8 @@ internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolM
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var attempt = Interlocked.Increment(ref _invocationCount);
-        if (attempt <= 0 || attempt > maxToolInvocations)
+        var invocationCount = Interlocked.Increment(ref _invocationCount);
+        if (invocationCount <= 0 || invocationCount > maxToolInvocations)
         {
             var reason = $"Agent tool invocation budget exceeded ({maxToolInvocations} calls maximum).";
             context.AbortRun(reason);

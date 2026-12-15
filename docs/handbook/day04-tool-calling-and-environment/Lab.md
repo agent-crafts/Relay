@@ -362,14 +362,14 @@ internal sealed class FunctionAccessGuard(
 
 **Short-circuiting — optional built-in budget**
 
-[Open source](../../../src/agentic/Relay.Agentic/Middleware/ExecutionBudgetMiddleware.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
 
 ```csharp
 using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools.Execution.Middleware;
+namespace Relay.Agentic.Middleware.ToolInvocationBudget;
 
-internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
+internal sealed class ToolInvocationBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
 {
     private int _invocationCount;
 

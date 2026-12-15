@@ -374,3 +374,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Removed standalone ToolValidator and consolidated common metadata validation into ToolFactory. MCP alias generation shares the same name length limit. No intended behavior changes; CI pending.
 
 - 2026-12-15: Aligned ToolMiddlewareAdapter namespace with Middleware folder, extracted context mapping and clarified linked cancellation handling. Preserved MAF signature and single-next enforcement. CI pending.
+
+- 2026-12-15: Grouped tool invocation budget middleware, extensions and options under Middleware/ToolInvocationBudget; renamed types and aligned feature namespace while retaining UseExecutionBudget and root extension namespace. Updated known consumers. CI pending.
