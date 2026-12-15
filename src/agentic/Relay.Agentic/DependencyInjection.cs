@@ -6,7 +6,7 @@ using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Core;
 using Relay.Agentic.Providers;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools.Schema;
+using Relay.Agentic.Tools;
 
 namespace Relay.Agentic;
 
