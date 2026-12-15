@@ -1,17 +1,14 @@
 using Microsoft.Extensions.AI;
-using ModelContextProtocol.Client;
-using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Mcp;
+using Relay.Agentic.Abstractions.Tools;
+using Relay.Agentic.Mcp;
 using Relay.Agentic.Tools.Mcp;
 
-using Relay.Agentic.Tools;
+namespace Relay.Agentic.Tools;
 
-namespace Relay.Agentic.Tools.Resolution;
-
+/// <summary>Coordinates validation, resolution and authorization of agent tools.</summary>
 internal static class ToolResolver
 {
-    private const int MaxToolNameLength = 64;
-
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
         IReadOnlyList<ToolDefinition>? definitions,
         McpClientScope scope,
@@ -20,140 +17,26 @@ internal static class ToolResolver
         if (definitions is null || definitions.Count == 0)
             return [];
 
-        var names = ValidateDefinitions(definitions);
-        var discovered = new Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>>();
+        var names = ToolValidator.Validate(definitions);
+        var mcpResolver = new McpToolResolver(scope);
         var tools = new List<AITool>(definitions.Count);
 
         foreach (var definition in definitions)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var function = await ResolveFunctionAsync(
-                definition, scope, names, discovered, cancellationToken);
+            var function = definition switch
+            {
+                FunctionDefinition local => FunctionFactory.Create(local),
+                McpToolDefinition remote => await mcpResolver.ResolveAsync(
+                    remote, names, cancellationToken),
+                _ => throw new NotSupportedException("Unsupported tool definition type.")
+            };
 
             tools.Add(ApplyAuthorization(function, definition));
         }
 
         return tools.AsReadOnly();
-    }
-
-    private static HashSet<string> ValidateDefinitions(IReadOnlyList<ToolDefinition> definitions)
-    {
-        // Reserve function tool names before assigning MCP aliases.
-        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var definition in definitions)
-        {
-            ValidateMetadata(definition);
-
-            switch (definition)
-            {
-                case FunctionDefinition functionTool:
-                    if (!names.Add(functionTool.Name))
-                        throw new ArgumentException("Duplicate tool name.", nameof(definitions));
-
-                    ArgumentNullException.ThrowIfNull(functionTool.Handler);
-                    break;
-
-                case McpToolDefinition mcp:
-                    ValidateMcpDefinition(mcp);
-                    break;
-
-                default:
-                    throw new NotSupportedException("Unsupported tool definition type.");
-            }
-        }
-
-        return names;
-    }
-
-    private static void ValidateMetadata(ToolDefinition definition)
-    {
-        ArgumentNullException.ThrowIfNull(definition);
-        ArgumentException.ThrowIfNullOrWhiteSpace(definition.Name);
-        ArgumentException.ThrowIfNullOrWhiteSpace(definition.Description);
-
-        if (definition.Name.Length > MaxToolNameLength ||
-            !definition.Name.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-'))
-            throw new ArgumentException("Invalid tool name.", "definitions");
-    }
-
-    private static void ValidateMcpDefinition(McpToolDefinition definition)
-    {
-        ArgumentNullException.ThrowIfNull(definition.Connection, "mcp.Connection");
-        ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
-
-        if (definition.Authorize is null)
-            throw new UnauthorizedAccessException("MCP tool authorization is required.");
-    }
-
-    private static async Task<AIFunction> ResolveFunctionAsync(
-        ToolDefinition definition,
-        McpClientScope scope,
-        HashSet<string> names,
-        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
-        CancellationToken cancellationToken)
-    {
-        if (definition is FunctionDefinition functionTool)
-            return FunctionFactory.Create(functionTool);
-
-        return await ResolveMcpFunctionAsync(
-            (McpToolDefinition)definition, scope, names, discovered, cancellationToken);
-    }
-
-    private static async Task<AIFunction> ResolveMcpFunctionAsync(
-        McpToolDefinition definition,
-        McpClientScope scope,
-        HashSet<string> names,
-        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
-        CancellationToken cancellationToken)
-    {
-        // Authorize before connecting to the remote server.
-        if (!await definition.Authorize!(cancellationToken))
-            throw new UnauthorizedAccessException("Tool access denied.");
-
-        cancellationToken.ThrowIfCancellationRequested();
-
-        var remoteTools = await DiscoverMcpToolsAsync(
-            definition.Connection, scope, discovered, cancellationToken);
-
-        var remote = remoteTools.SingleOrDefault(t => t.Name == definition.RemoteName)
-            ?? throw new InvalidOperationException("Configured MCP tool was not found.");
-
-        var alias = ReserveUniqueName(definition.Name, names);
-        return new NamedFunction(remote, alias, definition.Description);
-    }
-
-    private static async Task<IList<McpClientTool>> DiscoverMcpToolsAsync(
-        McpConnectionOptions connection,
-        McpClientScope scope,
-        Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
-        CancellationToken cancellationToken)
-    {
-        var client = await scope.GetOrCreateAsync(connection, cancellationToken);
-        var key = McpConnectionIdentity.GetKey(connection);
-
-        if (!discovered.TryGetValue(key, out var remoteTools))
-        {
-            remoteTools = (await client.ListToolsAsync(cancellationToken: cancellationToken)).ToList();
-            discovered.Add(key, remoteTools);
-        }
-
-        return remoteTools;
-    }
-
-    private static string ReserveUniqueName(string name, HashSet<string> names)
-    {
-        var alias = name;
-        var suffix = 2;
-
-        while (!names.Add(alias))
-        {
-            var tail = "_" + suffix++;
-            alias = name[..Math.Min(name.Length, MaxToolNameLength - tail.Length)] + tail;
-        }
-
-        return alias;
     }
 
     private static AIFunction ApplyAuthorization(
@@ -164,12 +47,5 @@ internal static class ToolResolver
             return function;
 
         return new FunctionAccessGuard(function, authorize, (definition as McpToolDefinition)?.AuthorizeArguments);
-    }
-
-    private sealed class NamedFunction(AIFunction inner, string name, string description)
-        : DelegatingAIFunction(inner)
-    {
-        public override string Name => name;
-        public override string Description => description;
     }
 }

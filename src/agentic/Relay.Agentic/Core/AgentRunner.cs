@@ -10,7 +10,7 @@ using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Providers;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools.Resolution;
+using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Core;
 
