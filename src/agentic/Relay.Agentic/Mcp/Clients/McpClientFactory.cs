@@ -1,3 +1,4 @@
+using Relay.Agentic.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Mcp;
@@ -6,7 +7,7 @@ using Relay.Agentic.Mcp.Transport;
 namespace Relay.Agentic.Tools.Mcp;
 
 /// <summary>Creates anonymous and authenticated MCP clients with public HTTPS outbound access only.</summary>
-internal sealed class McpClientFactory : IDisposable
+internal sealed class McpClientFactory(McpAuthenticationStrategyFactory strategyFactory) : IDisposable
 {
     private readonly HttpClient _anonymousHttpClient = new(McpHttpHandlerFactory.Create());
 
@@ -47,7 +48,7 @@ internal sealed class McpClientFactory : IDisposable
             ?? throw new UnauthorizedAccessException("MCP credential provider is required.");
 
         return new HttpClient(new McpAuthenticationHandler(
-            connection, provider, McpHttpHandlerFactory.Create()));
+            connection, provider, strategyFactory, McpHttpHandlerFactory.Create()));
     }
 
     private static HttpClientTransport CreateTransport(Uri endpoint, HttpClient httpClient, bool ownsHttpClient) =>

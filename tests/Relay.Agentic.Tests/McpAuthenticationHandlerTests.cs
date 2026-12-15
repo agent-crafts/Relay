@@ -1,3 +1,6 @@
+using Microsoft.Extensions.DependencyInjection;
+using Relay.Agentic.Mcp;
+using Relay.Agentic.Tools.Mcp.Authentication;
 using System.Net;
 using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
@@ -5,8 +8,19 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tests;
 
-public sealed class McpAuthenticationHandlerTests
+public sealed class McpAuthenticationHandlerTests : IDisposable
 {
+    private readonly ServiceProvider _services = CreateServices();
+
+    private static ServiceProvider CreateServices()
+    {
+        var services = new ServiceCollection();
+        services.AddMcp();
+        return services.BuildServiceProvider();
+    }
+
+    public void Dispose() => _services.Dispose();
+
     private static readonly Uri Endpoint = new("https://example.com/mcp");
 
     [Theory]
@@ -16,7 +30,7 @@ public sealed class McpAuthenticationHandlerTests
     {
         McpCredential credential = apiKey ? new ApiKeyCredential(header, "test-key") : new BasicCredential("user", "pass");
         var sink = new Sink(header);
-        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(credential), sink));
+        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(credential), _services.GetRequiredService<McpAuthenticationStrategyFactory>(), sink));
         using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint);
         using var response = await client.SendAsync(request);
         Assert.Equal(expected, sink.Value);
@@ -30,7 +44,7 @@ public sealed class McpAuthenticationHandlerTests
     public async Task RejectsUnsafeApiKeyHeader(string header)
     {
         var sink = new Sink(header);
-        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(new ApiKeyCredential(header, "test-key")), sink));
+        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(new ApiKeyCredential(header, "test-key")), _services.GetRequiredService<McpAuthenticationStrategyFactory>(), sink));
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => client.GetAsync(Endpoint));
         Assert.Equal(0, sink.Calls);
     }

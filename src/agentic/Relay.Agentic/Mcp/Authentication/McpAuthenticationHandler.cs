@@ -11,6 +11,7 @@ namespace Relay.Agentic.Tools.Mcp;
 internal sealed class McpAuthenticationHandler(
     McpConnectionOptions connection,
     IMcpCredentialProvider credentialProvider,
+    McpAuthenticationStrategyFactory strategyFactory,
     HttpMessageHandler innerHandler) : DelegatingHandler(innerHandler)
 {
     protected override async Task<HttpResponseMessage> SendAsync(
@@ -24,7 +25,7 @@ internal sealed class McpAuthenticationHandler(
         var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var strategy = McpAuthenticationStrategyFactory.Create(credential);
+        var strategy = strategyFactory.Create(credential);
         var headerName = strategy.Apply(request, credential);
         try
         {
