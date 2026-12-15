@@ -20,7 +20,7 @@ YuMes uses .NET 10, ASP.NET Core MVC, PostgreSQL, Microsoft Agent Framework, and
 
 The following diagram describes the **target architecture**, not a claim that all capabilities already exist.
 
-![YuMes target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/relay-target-architecture.svg)
+![YuMes target architecture showing human oversight, orchestration, specialized agents, runtime, and tool integration](docs/images/agentic/yumes-target-architecture.svg)
 
 
 ### Component interaction chart
