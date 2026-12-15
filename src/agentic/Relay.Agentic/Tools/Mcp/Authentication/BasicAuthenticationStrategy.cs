@@ -8,7 +8,7 @@ internal sealed class BasicAuthenticationStrategy : IMcpAuthenticationStrategy
 {
     public bool Supports(McpCredential credential) => credential is BasicCredential;
 
-    public void Apply(HttpRequestMessage request, McpCredential credential)
+    public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not BasicCredential basic ||
             string.IsNullOrWhiteSpace(basic.Username) ||
@@ -20,5 +20,6 @@ internal sealed class BasicAuthenticationStrategy : IMcpAuthenticationStrategy
 
         var encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{basic.Username}:{basic.Password}"));
         request.Headers.Authorization = new AuthenticationHeaderValue("Basic", encoded);
+        return "Authorization";
     }
 }
