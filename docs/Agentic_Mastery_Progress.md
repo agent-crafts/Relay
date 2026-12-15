@@ -354,3 +354,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Cleaned OpenAIExtensions formatting and documented registration, fallback model and deferred validation semantics. No behavior changes. CI pending.
 
 - 2026-12-15: Removed redundant dependency injection namespace import from OpenAIExtensions. CI pending.
+
+- 2026-12-15: Verified Core and Providers baseline (Relay CI #671 and Learning Hub #367 passed). Reorganized implementation files into flat Tools, Middleware and Mcp folders, preserving namespaces and behavior for subsequent component-by-component review. New CI pending; mastery unchanged.
