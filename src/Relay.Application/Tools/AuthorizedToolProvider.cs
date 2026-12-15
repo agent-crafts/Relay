@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Enums;
@@ -46,11 +47,12 @@ public sealed class AuthorizedToolProvider(
             ToolType.Native => native.GetValueOrDefault(entry.Name),
             ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
                 entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.None =>
-                new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
+                new McpToolDefinition(entry.Name, entry.Description,
+                    new McpConnectionDefinition(new Uri(entry.Endpoint)), entry.RemoteName),
             ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
                 entry.ServerId is not null && entry.AuthenticationType is (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) =>
-                new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName)
-                { CredentialReference = entry.ServerId.Value.ToString("D") },
+                new McpToolDefinition(entry.Name, entry.Description,
+                    new McpConnectionDefinition(new Uri(entry.Endpoint), entry.ServerId.Value.ToString("D")), entry.RemoteName),
             _ => null
         };
     }

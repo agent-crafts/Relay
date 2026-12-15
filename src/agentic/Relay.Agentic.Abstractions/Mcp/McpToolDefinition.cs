@@ -2,23 +2,17 @@ using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic.Abstractions.Mcp;
 
-/// <summary>Identifies a remote MCP capability to resolve for an agent run. An authorization callback is required.</summary>
+/// <summary>Defines a remote MCP tool that an agent can invoke. An authorization callback is required.</summary>
 /// <param name="Name">Model-facing tool identifier; runtime may disambiguate collisions.</param>
-/// <param name="Description">Description presented to the model.</param>
-/// <param name="Endpoint">Trusted public HTTPS MCP server endpoint.</param>
-/// <param name="RemoteName">Exact tool name advertised by the server.</param>
+/// <param name="Description">Description of the tool's purpose.</param>
+/// <param name="Connection">Trusted MCP server connection configuration.</param>
+/// <param name="RemoteName">Exact tool name advertised by the remote server.</param>
 public sealed record McpToolDefinition(
     string Name,
     string Description,
-    Uri Endpoint,
+    McpConnectionDefinition Connection,
     string RemoteName) : ToolDefinition(Name, Description)
 {
-    /// <summary>Trusted host-provided secret reference; never a model argument.</summary>
-    public string? CredentialReference { get; init; }
-
-    /// <summary>Host policy evaluated against actual invocation arguments.</summary>
+    /// <summary>Defines authorization rules for tool invocation arguments.</summary>
     public Func<IReadOnlyDictionary<string, object?>, bool>? AuthorizeArguments { get; init; }
-
-    /// <summary>Creates the connection identity used for session isolation.</summary>
-    public McpConnectionDefinition GetConnection() => new(Endpoint, CredentialReference);
 }

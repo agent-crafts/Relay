@@ -79,7 +79,7 @@ internal static class ToolResolver
 
     private static void ValidateMcpDefinition(McpToolDefinition definition)
     {
-        ArgumentNullException.ThrowIfNull(definition.Endpoint, "mcp.Endpoint");
+        ArgumentNullException.ThrowIfNull(definition.Connection, "mcp.Connection");
         ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
 
         if (definition.Authorize is null)
@@ -114,7 +114,7 @@ internal static class ToolResolver
         cancellationToken.ThrowIfCancellationRequested();
 
         var remoteTools = await DiscoverMcpToolsAsync(
-            definition.GetConnection(), scope, discovered, cancellationToken);
+            definition.Connection, scope, discovered, cancellationToken);
 
         var remote = remoteTools.SingleOrDefault(t => t.Name == definition.RemoteName)
             ?? throw new InvalidOperationException("Configured MCP tool was not found.");
