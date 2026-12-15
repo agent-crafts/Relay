@@ -16,7 +16,23 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
 {
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
-    public async Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+    public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+        => ExecuteAsync(request, async (agent, messages, token) =>
+        {
+            var response = await agent.RunAsync(messages, cancellationToken: token);
+            return new AgentRunResponse(response.Text);
+        }, cancellationToken);
+
+    public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
+        => ExecuteAsync(request, async (agent, messages, token) =>
+        {
+            var response = await agent.RunAsync<T>(messages, cancellationToken: token);
+            return new AgentRunResponse<T>(response.Result);
+        }, cancellationToken);
+
+    private async Task<TResponse> ExecuteAsync<TResponse>(AgentRunRequest request,
+        Func<AIAgent, IReadOnlyList<ChatMessage>, CancellationToken, Task<TResponse>> execute,
+        CancellationToken cancellationToken)
     {
         ValidateRequest(request, cancellationToken);
 
@@ -45,11 +61,11 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             var messages = BuildMessages(request);
 
             stage = "AgentExecution";
-            var response = await agent.RunAsync(messages, cancellationToken: deadline.Token);
+            var response = await execute(agent, messages, deadline.Token);
             deadline.Token.ThrowIfCancellationRequested();
 
             stage = "ToolCleanup";
-            return new AgentRunResponse(response.Text);
+            return response;
         }
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {

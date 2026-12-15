@@ -84,6 +84,9 @@ public class RunAgentPlaygroundTests
     {
         public AgentRunRequest? Request { get; private set; }
 
+        public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
+            => throw new NotSupportedException("Structured output is not used by this test double.");
+
         public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
         {
             Request = request;

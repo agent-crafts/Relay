@@ -52,6 +52,9 @@ public sealed class DependencyInjectionTests
 
     private sealed class StubRuntime : IAgentRuntime
     {
+        public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
+            => throw new NotSupportedException("Structured output is not used by this test double.");
+
         public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
             => Task.FromResult(new AgentRunResponse("stub"));
     }

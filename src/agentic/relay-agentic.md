@@ -38,8 +38,12 @@ sequenceDiagram
     Runtime-->>Host: AgentRunResponse
 ```
 
-The runtime creates a fresh agent per run. The host supplies conversation history; the response currently exposes text only. The response name distinguishes Relay contracts from MAF's AgentResponse.
+The runtime creates a fresh agent per run. The host supplies conversation history; the non-generic response exposes text, while the generic response exposes typed output. The response name distinguishes Relay contracts from MAF's AgentResponse.
 
 Tools, middleware and MCP contracts remain in their existing locations until their individual refactoring steps are approved. No execution or authorization behavior is intentionally changed by the Core reorganization.
 
 See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
+
+## Structured output
+
+`RunAsync<T>` uses MAF's native generic execution and maps its Result to `AgentRunResponse<T>.Output`. Both overloads share validation, history, tool resolution, middleware, cancellation and cleanup. A compatible model is required; failures propagate without manual text fallback. Consumers remain responsible for business validation.

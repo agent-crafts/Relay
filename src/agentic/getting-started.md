@@ -48,3 +48,16 @@ Console.WriteLine(response.Output);
 The runtime is scoped. Keep the scope alive until execution completes. The host can supply prior user/assistant turns through the request's History property.
 
 See the [console sample](../../samples/Relay.Agentic.Console/) for additional examples and the [technical tutorial](relay-agentic.md) for architecture. Tool and middleware usage chapters will be expanded as their contracts are reviewed.
+
+## Structured output
+
+Define a DTO and request it at execution time using a model that supports structured output:
+
+```csharp
+var decision = await runtime.RunAsync<ArchitectureDecision>(request);
+Console.WriteLine(decision.Output.Recommendation);
+
+public sealed record ArchitectureDecision(string Recommendation);
+```
+
+No consumer JSON parsing is required. Unsupported model capabilities and invalid structured responses can fail the run. Validate business constraints separately.
