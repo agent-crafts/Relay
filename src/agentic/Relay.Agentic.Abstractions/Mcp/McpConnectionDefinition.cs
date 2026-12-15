@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp;
+namespace Relay.Agentic.Abstractions.Mcp;
 
 /// <summary>
 /// Trusted connection configuration supplied by the host, never by model arguments.

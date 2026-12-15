@@ -1,6 +1,6 @@
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
 
-namespace Relay.Agentic.Abstractions.Tools.Mcp;
+namespace Relay.Agentic.Abstractions.Mcp.Authentication;
 
 /// <summary>
 /// Resolves bearer credentials for trusted MCP connections. Implementations must

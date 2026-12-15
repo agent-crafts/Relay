@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+namespace Relay.Agentic.Abstractions.Mcp.Authentication;
 
 /// <summary>Transient secret material. Never serialize or log credentials.</summary>
 public abstract class McpCredential

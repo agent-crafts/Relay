@@ -1,4 +1,6 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Tools;
+
+namespace Relay.Agentic.Abstractions.Mcp;
 
 /// <summary>Identifies a remote MCP capability to resolve for an agent run. An authorization callback is required.</summary>
 /// <param name="Name">Model-facing tool identifier; runtime may disambiguate collisions.</param>

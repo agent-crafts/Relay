@@ -1,4 +1,6 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+
+namespace Relay.Agentic.Abstractions.Mcp;
 
 /// <summary>Discovers tool metadata from a remote MCP server.</summary>
 public interface IMcpToolDiscovery

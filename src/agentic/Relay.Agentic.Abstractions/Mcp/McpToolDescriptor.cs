@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp;
+namespace Relay.Agentic.Abstractions.Mcp;
 
 /// <summary>Metadata discovered from a remote server, independent of a live client.</summary>
 /// <param name="Name">Exact remote tool name.</param>

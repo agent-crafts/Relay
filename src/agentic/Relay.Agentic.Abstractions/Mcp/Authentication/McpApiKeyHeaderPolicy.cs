@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+namespace Relay.Agentic.Abstractions.Mcp.Authentication;
 
 public static class McpApiKeyHeaderPolicy
 {
