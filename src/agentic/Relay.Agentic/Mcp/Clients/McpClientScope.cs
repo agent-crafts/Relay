@@ -1,30 +1,26 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Agentic.Tools.Mcp;
 
 /// <summary>
-/// Reuses MCP clients by connection identity within a single execution or discovery scope.
-/// Clients must be resolved sequentially and are disposed when the scope ends.
+/// Owns and reuses MCP clients within a single agent run or tool discovery operation.
 /// </summary>
+/// <remarks>Resolve clients sequentially. This scope is not thread-safe.</remarks>
 internal sealed class McpClientScope(
     McpClientFactory clientFactory,
     IMcpCredentialProvider? credentialProvider = null) : IAsyncDisposable
 {
     private readonly Dictionary<(string Endpoint, string? CredentialReference), McpClient> _clients = new();
-    private bool _disposed;
+    private bool _isDisposed;
 
-    public Task<McpClient> GetOrCreateAsync(
-        Uri endpoint,
-        CancellationToken cancellationToken = default) =>
-        GetOrCreateAsync(new McpConnectionOptions(endpoint), cancellationToken);
-
+    /// <summary>Returns a cached client or creates one for the specified connection.</summary>
     public async Task<McpClient> GetOrCreateAsync(
         McpConnectionOptions connection,
         CancellationToken cancellationToken = default)
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);
+        ObjectDisposedException.ThrowIf(_isDisposed, this);
         ArgumentNullException.ThrowIfNull(connection);
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -32,19 +28,23 @@ internal sealed class McpClientScope(
         if (_clients.TryGetValue(connectionKey, out var existingClient))
             return existingClient;
 
-        var client = await clientFactory.CreateAsync(connection, credentialProvider, cancellationToken);
-        _clients.Add(connectionKey, client);
-        return client;
+        var newClient = await clientFactory.CreateAsync(
+            connection, credentialProvider, cancellationToken);
+
+        _clients.Add(connectionKey, newClient);
+        return newClient;
     }
 
+    /// <summary>Disposes all owned clients, reporting any cleanup failures together.</summary>
     public async ValueTask DisposeAsync()
     {
-        if (_disposed)
+        if (_isDisposed)
             return;
 
-        _disposed = true;
+        _isDisposed = true;
         var disposalErrors = new List<Exception>();
 
+        // Attempt every cleanup even if an individual client fails to dispose.
         foreach (var client in _clients.Values)
         {
             try
