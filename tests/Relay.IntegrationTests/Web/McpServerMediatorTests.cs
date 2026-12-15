@@ -105,14 +105,13 @@ public sealed class McpServerMediatorTests
 
     private sealed class TestDiscovery : IMcpToolDiscovery
     {
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default) =>
-            throw new InvalidOperationException("The connection requires a bearer token.");
-
-        public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
+        public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
             McpConnectionDefinition connection,
-            IMcpCredentialProvider credentialProvider,
+            IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
+            Assert.True(connection.RequiresAuthentication);
+            Assert.NotNull(credentialProvider);
             Assert.Equal(TestToken, Assert.IsType<BearerCredential>(await credentialProvider.GetCredentialAsync(connection, cancellationToken)).Token);
 
             return [new McpToolDescriptor("test_tool", "Test tool", "{}")];

@@ -48,14 +48,13 @@ public sealed class McpAuthenticationCommandTests
 
     private sealed class TestDiscovery(TestStore store, bool connectionFails) : IMcpToolDiscovery
     {
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default) =>
-            throw new NotSupportedException();
-
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
+        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(
             McpConnectionDefinition connection,
-            IMcpCredentialProvider credentialProvider,
+            IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
+            Assert.True(connection.RequiresAuthentication);
+            Assert.NotNull(credentialProvider);
             Assert.False(store.InTransaction);
 
             if (connectionFails)

@@ -19,7 +19,7 @@ public sealed class DiscoverMcpServerToolsHandler(
         var endpoint = new Uri(server.Endpoint, UriKind.Absolute);
 
         if (server.AuthenticationType == McpAuthenticationType.None)
-            return await discovery.DiscoverAsync(endpoint, token);
+            return await discovery.DiscoverAsync(new McpConnectionDefinition(endpoint), cancellationToken: token);
 
         if (server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) ||
             credentialProvider is null ||
@@ -29,6 +29,6 @@ public sealed class DiscoverMcpServerToolsHandler(
 
         var connection = new McpConnectionDefinition(endpoint, server.Id.ToString("D"));
 
-        return await discovery.DiscoverAuthenticatedAsync(connection, credentialProvider, token);
+        return await discovery.DiscoverAsync(connection, credentialProvider, token);
     }
 }

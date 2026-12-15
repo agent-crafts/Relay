@@ -19,7 +19,7 @@ public sealed class McpRuntimeTests
         using var scope = provider.CreateScope();
         var discovery = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            discovery.DiscoverAsync(new Uri(endpoint)));
+            discovery.DiscoverAsync(new McpConnectionDefinition(new Uri(endpoint))));
     }
 
     [Theory]

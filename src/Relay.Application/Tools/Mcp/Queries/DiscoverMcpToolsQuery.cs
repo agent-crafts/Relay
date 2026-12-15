@@ -26,7 +26,7 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
         var uri = new Uri(endpoint, UriKind.Absolute);
 
         if (authenticationType == McpAuthenticationType.None && string.IsNullOrEmpty(bearerToken) && expiresAtUtc is null && query.Credential is null)
-            return await discovery.DiscoverAsync(uri, token);
+            return await discovery.DiscoverAsync(new McpConnectionDefinition(uri), cancellationToken: token);
 
         var credential = query.Credential ?? (bearerToken is null ? null : new BearerCredential(bearerToken));
         if (!McpCredentialValidation.IsValid(authenticationType, credential, expiresAtUtc))
@@ -35,7 +35,7 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
         var connection = new McpConnectionDefinition(uri, "registration");
         var credentialProvider = new RegistrationCredential(connection, credential!);
 
-        return await discovery.DiscoverAuthenticatedAsync(connection, credentialProvider, token);
+        return await discovery.DiscoverAsync(connection, credentialProvider, token);
     }
 
     private sealed class RegistrationCredential(McpConnectionDefinition expected, McpCredential credential) : IMcpCredentialProvider
@@ -48,8 +48,5 @@ public sealed class DiscoverMcpToolsHandler(IMcpToolDiscovery discovery)
             return Task.FromResult(credential);
         }
 
-        public async Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
-            await GetCredentialAsync(connection, cancellationToken) is BearerCredential bearer
-                ? bearer.Token : throw new UnauthorizedAccessException("Invalid bearer credential.");
     }
 }

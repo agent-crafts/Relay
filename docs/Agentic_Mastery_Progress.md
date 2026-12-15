@@ -312,3 +312,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Co-located ApiKeyCredential and ApiKeyHeaderPolicy in ApiKeyCredential.cs in PR #37, preserving separate public types and behavior. Build/test verification pending.
 
 - 2026-12-15: Simplified IMcpCredentialProvider to polymorphic GetCredentialAsync; migrated known implementations and tests in PR #37. Verification pending.
+
+- 2026-12-15: Unified MCP discovery in PR #37 with optional execution-scoped credential override for temporary registration secrets and scoped DI fallback. Verification pending.
