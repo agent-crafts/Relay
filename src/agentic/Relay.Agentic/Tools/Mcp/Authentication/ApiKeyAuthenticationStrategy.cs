@@ -20,12 +20,5 @@ internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy
         return apiKey.HeaderName;
     }
 
-    internal static bool IsAllowedHeader(string name) =>
-        !string.IsNullOrEmpty(name) && name.Length <= 128 &&
-        (name.StartsWith("X-", StringComparison.OrdinalIgnoreCase) ||
-         name.Equals("Api-Key", StringComparison.OrdinalIgnoreCase)) &&
-        name.All(c => char.IsAsciiLetterOrDigit(c) || c == '-') &&
-        !name.StartsWith("X-Forwarded-", StringComparison.OrdinalIgnoreCase) &&
-        !name.Equals("X-Real-IP", StringComparison.OrdinalIgnoreCase) &&
-        !name.Equals("X-HTTP-Method-Override", StringComparison.OrdinalIgnoreCase);
+    internal static bool IsAllowedHeader(string name) => McpApiKeyHeaderPolicy.IsAllowed(name);
 }
