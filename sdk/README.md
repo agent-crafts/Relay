@@ -52,7 +52,7 @@ For standalone console applications, also install:
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
-YuMes.Agentic includes both the runtime and its public contracts in a single NuGet package.
+A single NuGet package delivers the complete agent execution SDK, including the runtime and public APIs.
 
 For local package installation, see the [Getting Started guide](https://github.com/agent-crafts/YuMes/blob/main/sdk/getting-started.md).
 
