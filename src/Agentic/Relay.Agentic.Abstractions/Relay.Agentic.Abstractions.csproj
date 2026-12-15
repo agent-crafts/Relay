@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <IsPackable>true</IsPackable>
+    <IsPackable>false</IsPackable>
     <PackageId>Relay.Agentic.Abstractions</PackageId>
     <Description>Framework-independent contracts for agent execution, tools, middleware and MCP integration.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

@@ -13,5 +13,6 @@
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <Using Include="Xunit" />
     <ProjectReference Include="../../src/Agentic/Relay.Agentic/Relay.Agentic.csproj" />
+    <ProjectReference Include="../../src/Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
   </ItemGroup>
 </Project>

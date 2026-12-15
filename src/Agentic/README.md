@@ -2,12 +2,9 @@
 
 A reusable .NET 10 agent execution library built on Microsoft Agent Framework (MAF), Microsoft.Extensions.AI and the MCP SDK. It is independent of the Relay application.
 
-## Packages
+## Package
 
-| Package | Purpose |
-| --- | --- |
-| Relay.Agentic.Abstractions | Framework-independent agent, tool, middleware and MCP contracts |
-| Relay.Agentic | Runtime, OpenAI configuration, tool execution, MCP integration and dependency injection |
+`Relay.Agentic` includes the runtime and framework-independent contracts in two assemblies. Concrete runtime types are internal.
 
 ## Capabilities
 
@@ -21,7 +18,13 @@ A reusable .NET 10 agent execution library built on Microsoft Agent Framework (M
 
 ## Installation and usage
 
-Requires .NET 10 and an OpenAI API key and model identifier. Public NuGet publication has not been established. Use project references or follow the local packaging instructions in the [getting started guide](getting-started.md).
+Requires .NET 10 and an OpenAI API key and model identifier. Starting with preview.2, install only `Relay.Agentic` after the version is published:
+
+```sh
+dotnet add package Relay.Agentic --version 0.1.0-preview.2
+```
+
+See the [getting started guide](getting-started.md) for local packaging.
 
 Start with AddAgenticAI and UseOpenAI, resolve IAgentRunner from a service scope, and call RunAsync with an AgentRunRequest.
 

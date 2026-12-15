@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to the Relay.Agentic SDK packages are documented here. Both packages share a Semantic Versioning release version.
+All notable changes to the Relay.Agentic SDK packages are documented here. 
 
-## [0.1.0-preview.1] — Unreleased
+## [0.1.0-preview.2] — Unreleased
+
+- Distribute both SDK assemblies in one Relay.Agentic package; no separate abstractions package dependency.
+- Validate runtime exported types and clean consumer DI registration in packaging CI.
+- Preserve namespaces and internal runtime implementation.
+
+## [0.1.0-preview.1]
 
 ### Added
 
@@ -20,4 +26,3 @@ All notable changes to the Relay.Agentic SDK packages are documented here. Both 
 - Preview APIs may change before 1.0.
 - Hosts own identity, authorization, secrets, persistence and business validation.
 - Persistent MAF sessions, context retrieval and durable workflows are not included.
-- Public NuGet publication is pending.
