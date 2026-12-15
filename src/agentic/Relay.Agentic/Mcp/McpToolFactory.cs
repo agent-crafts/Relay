@@ -83,7 +83,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
         while (!names.Add(alias))
         {
             var tail = "_" + suffix++;
-            alias = name[..Math.Min(name.Length, ToolValidator.MaxToolNameLength - tail.Length)] + tail;
+            alias = name[..Math.Min(name.Length, ToolFactory.MaxToolNameLength - tail.Length)] + tail;
         }
 
         return alias;
