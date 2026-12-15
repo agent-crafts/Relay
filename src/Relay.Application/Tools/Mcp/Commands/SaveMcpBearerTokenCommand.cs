@@ -1,4 +1,4 @@
-using Relay.Application.Tools.Mcp.Helpers;
+using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
 using Mediator;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Enums;
@@ -19,43 +19,8 @@ public sealed class SaveMcpBearerTokenHandler(
     IUnitOfWork unitOfWork,
     DiscoverMcpToolsHandler discovery) : ICommandHandler<SaveMcpBearerTokenCommand, McpAuthenticationResult>
 {
-    public async ValueTask<McpAuthenticationResult> Handle(SaveMcpBearerTokenCommand command, CancellationToken token)
-    {
-        var (id, bearerToken, expiresAtUtc) = command;
-        var serverEndpoint = await servers.GetEndpointAsync(id, token);
-        if (serverEndpoint is null)
-            return McpAuthenticationResult.ServerNotFound;
-
-        if (!McpBearerTokenValidation.IsValid(bearerToken, expiresAtUtc))
-            return McpAuthenticationResult.InvalidSettings;
-
-        var endpoint = new Uri(serverEndpoint);
-        if (endpoint.Port != 443 || endpoint.IsLoopback)
-            return McpAuthenticationResult.InvalidSettings;
-
-        try
-        {
-            await discovery.Handle(
-                new DiscoverMcpToolsQuery(serverEndpoint, McpAuthenticationType.BearerToken, bearerToken, expiresAtUtc), token);
-        }
-        catch (Exception) when (!token.IsCancellationRequested)
-        {
-            return McpAuthenticationResult.ConnectionFailed;
-        }
-
-        return await unitOfWork.ExecuteAsync(async ct =>
-        {
-            var server = await servers.GetByIdAsync(id, ct);
-            if (server is null)
-                return McpAuthenticationResult.ServerNotFound;
-
-            if (!McpBearerTokenValidation.IsValid(bearerToken, expiresAtUtc))
-                return McpAuthenticationResult.InvalidSettings;
-
-            var protectedToken = protector.Protect(bearerToken!, $"mcp:{id:D}:{endpoint.AbsoluteUri}");
-            server.ConfigureBearerAuthentication(protectedToken, expiresAtUtc);
-
-            return McpAuthenticationResult.Success;
-        }, McpAuthenticationResult.Success, _ => McpAuthenticationResult.PersistenceConflict, token);
-    }
+    public ValueTask<McpAuthenticationResult> Handle(SaveMcpBearerTokenCommand command, CancellationToken token) =>
+        new SaveMcpCredentialHandler(servers, protector, unitOfWork, discovery).Handle(
+            new SaveMcpCredentialCommand(command.ServerId, McpAuthenticationType.BearerToken,
+                new BearerCredential(command.BearerToken ?? string.Empty), command.ExpiresAtUtc), token);
 }
