@@ -36,4 +36,4 @@ This baseline is for fresh databases. If a database already applied the previous
 
 ### Existing local database rename
 
-To retain existing data, stop the application and disconnect clients from the old database. Connect to the `postgres` maintenance database as an authorized administrator and execute `ALTER DATABASE yumes RENAME TO yumes;`. Update any user secrets or deployment connection strings to use `ConnectionStrings:YuMes` (environment variable `ConnectionStrings__YuMes`) and `Database=yumes`. Do not create a replacement database if you intend to preserve existing data.
+To retain existing data, stop the application and disconnect clients from the old database. Connect to the `postgres` maintenance database as an authorized administrator and execute `ALTER DATABASE relay RENAME TO yumes;`. Update any user secrets or deployment connection strings to use `ConnectionStrings:YuMes` (environment variable `ConnectionStrings__YuMes`) and `Database=yumes`. Do not create a replacement database if you intend to preserve existing data.
