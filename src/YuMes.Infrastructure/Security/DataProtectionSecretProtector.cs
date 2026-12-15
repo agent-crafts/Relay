@@ -6,8 +6,8 @@ namespace YuMes.Infrastructure.Security;
 internal sealed class DataProtectionSecretProtector(IDataProtectionProvider provider) : ISecretProtector
 {
     public string Protect(string secret, string purpose) =>
-        provider.CreateProtector("Relay.Secrets.v1", purpose).Protect(secret);
+        provider.CreateProtector("YuMes.Secrets.v1", purpose).Protect(secret);
 
     public string Unprotect(string protectedSecret, string purpose) =>
-        provider.CreateProtector("Relay.Secrets.v1", purpose).Unprotect(protectedSecret);
+        provider.CreateProtector("YuMes.Secrets.v1", purpose).Unprotect(protectedSecret);
 }
