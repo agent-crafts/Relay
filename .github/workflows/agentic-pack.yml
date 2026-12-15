@@ -25,7 +25,22 @@ jobs:
           cd "$RUNNER_TEMP/consumer"
           dotnet nuget add source "$RUNNER_TEMP/packages" --name agentic-local
           dotnet add package Relay.Agentic --version 0.1.0-preview.1
-          dotnet build -c Release
+          dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+          cat > Program.cs <<'CS'
+          using Microsoft.Extensions.DependencyInjection;
+          using Relay.Agentic;
+          using Relay.Agentic.Abstractions.Core;
+          using Relay.Agentic.Abstractions.Mcp;
+
+          var services = new ServiceCollection();
+          services.AddAgenticAI(options => options.UseOpenAI("smoke-test-key", "smoke-test-model"));
+          await using var provider = services.BuildServiceProvider();
+          await using var scope = provider.CreateAsyncScope();
+          _ = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
+          _ = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
+          Console.WriteLine("Agentic package DI smoke test passed.");
+          CS
+          dotnet run -c Release
       - uses: actions/upload-artifact@v4
         with:
           name: agentic-packages
