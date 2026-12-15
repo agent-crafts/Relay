@@ -16,3 +16,9 @@ public sealed class BasicCredential(string username, string password) : McpCrede
     public string Username { get; } = username;
     public string Password { get; } = password;
 }
+
+public sealed class ApiKeyCredential(string headerName, string key) : McpCredential
+{
+    public string HeaderName { get; } = headerName;
+    public string Key { get; } = key;
+}
