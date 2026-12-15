@@ -20,12 +20,16 @@ Agent Studio configures agents and their versions. Office and Team Directory rep
 
 The current SDK supports:
 
-- Text and typed structured agent responses.
-- Host-supplied conversation history (without persistent MAF sessions).
-- Delegate-backed function tools with generated input schemas.
-- MCP tool discovery and authorized execution, including Bearer, Basic and API key authentication.
-- Scoped tool middleware, tool invocation budgets and cooperative cancellation.
-- Optional agent lifecycle logging.
+- **Agent Execution** — Execute AI agents powered by Microsoft Agent Framework, with OpenAI integration.
+- **Structured Outputs** — Generate text responses and strongly typed results.
+- **Conversation Context** — Maintain multi-turn conversations through host-managed message history.
+- **Function Calling** — Expose .NET delegates as agent tools with automatic input schema generation.
+- **MCP Integration** — Discover and execute remote tools through the Model Context Protocol.
+- **Tool Authorization & Authentication** — Control tool access with authorization policies and Bearer, Basic, and API key authentication for MCP servers.
+- **Extensible Middleware** — Customize tool execution through scoped middleware.
+- **Execution Control** — Configure execution timeouts, tool invocation budgets, and cooperative cancellation.
+- **Observability** — Enable agent lifecycle logging for execution monitoring and diagnostics.
+- **Dependency Injection** — Integrate with .NET applications through standard dependency injection and fluent configuration.
 
 It currently exposes OpenAI provider configuration through dependency injection. The SDK ships as one `YuMes.Agentic` NuGet package containing runtime and abstractions assemblies. **Version 0.1.0-preview.3 is documented as unreleased**; the installation instructions do not imply public availability.
 
