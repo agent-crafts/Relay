@@ -20,5 +20,5 @@ internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy
         return apiKey.HeaderName;
     }
 
-    internal static bool IsAllowedHeader(string name) => McpApiKeyHeaderPolicy.IsAllowed(name);
+    internal static bool IsAllowedHeader(string name) => ApiKeyHeaderPolicy.IsAllowed(name);
 }
