@@ -12,8 +12,8 @@ using Relay.Infrastructure.Persistence;
 namespace Relay.Infrastructure.Migrations
 {
     [DbContext(typeof(RelayDbContext))]
-    [Migration("20261215120000_RenameMcpServerProtectedCredentialToProtectedCredential")]
-    partial class RenameMcpServerProtectedCredentialToProtectedCredential
+    [Migration("20261215120000_RenameMcpServerProtectedTokenToProtectedCredential")]
+    partial class RenameMcpServerProtectedTokenToProtectedCredential
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
