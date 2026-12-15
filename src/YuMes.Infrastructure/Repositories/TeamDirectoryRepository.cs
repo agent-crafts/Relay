@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 using Z.EntityFramework.Plus;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericRepository<TeamMember>(context), ITeamDirectoryRepository
 {

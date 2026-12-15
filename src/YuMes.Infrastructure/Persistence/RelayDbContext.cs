@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
-using Relay.Domain.Services;
-using Relay.Infrastructure.Persistence.Configurations;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Services;
+using YuMes.Infrastructure.Persistence.Configurations;
 
-namespace Relay.Infrastructure.Persistence;
+namespace YuMes.Infrastructure.Persistence;
 
 public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IApplicationContext? applicationContext = null) : DbContext(options)
 {

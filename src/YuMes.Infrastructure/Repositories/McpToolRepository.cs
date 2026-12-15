@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class McpToolRepository(RelayDbContext context) : GenericRepository<McpTool>(context), IMcpToolRepository
 {
@@ -11,7 +11,7 @@ internal sealed class McpToolRepository(RelayDbContext context) : GenericReposit
     {
         var rows = await (from remote in context.McpTools.AsNoTracking()
                           join tool in context.Tools.AsNoTracking() on remote.ToolId equals tool.Id
-                          where remote.McpServerId == serverId && tool.Type == Relay.Domain.Enums.ToolType.Mcp
+                          where remote.McpServerId == serverId && tool.Type == YuMes.Domain.Enums.ToolType.Mcp
                           orderby remote.RemoteName, remote.Id
                           select new { RemoteTool = remote, Detail = tool }).ToListAsync(token);
         return rows.Select(row => (row.RemoteTool, row.Detail)).ToArray();

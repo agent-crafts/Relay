@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Relay.Domain.Entities;
+using YuMes.Domain.Entities;
 
-namespace Relay.Infrastructure.Persistence.Configurations;
+namespace YuMes.Infrastructure.Persistence.Configurations;
 
 internal sealed class ToolConfiguration : BaseEntityConfiguration<Tool>
 {

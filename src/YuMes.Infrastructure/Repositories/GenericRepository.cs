@@ -1,10 +1,10 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal class GenericRepository<TEntity>(RelayDbContext context) : IGenericRepository<TEntity>
     where TEntity : Base

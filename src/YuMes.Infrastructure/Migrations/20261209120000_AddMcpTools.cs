@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace Relay.Infrastructure.Migrations;
+namespace YuMes.Infrastructure.Migrations;
 
 public partial class AddMcpTools : Migration
 {

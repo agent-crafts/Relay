@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Relay.Infrastructure.Persistence;
+using YuMes.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace Relay.Infrastructure.Migrations
+namespace YuMes.Infrastructure.Migrations
 {
     [DbContext(typeof(RelayDbContext))]
     [Migration("20261130074721_AddAgentVersions")]
@@ -25,7 +25,7 @@ namespace Relay.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Agent", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -88,7 +88,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.AgentVersion", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentVersion", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -160,7 +160,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.User", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -215,9 +215,9 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.AgentVersion", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentVersion", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Agent", "Agent")
+                    b.HasOne("YuMes.Domain.Entities.Agent", "Agent")
                         .WithMany("Versions")
                         .HasForeignKey("AgentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -226,7 +226,7 @@ namespace Relay.Infrastructure.Migrations
                     b.Navigation("Agent");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Agent", b =>
                 {
                     b.Navigation("Versions");
                 });

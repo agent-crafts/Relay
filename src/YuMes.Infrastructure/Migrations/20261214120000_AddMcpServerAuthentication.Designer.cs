@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Relay.Infrastructure.Persistence;
+using YuMes.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace Relay.Infrastructure.Migrations
+namespace YuMes.Infrastructure.Migrations
 {
     [DbContext(typeof(RelayDbContext))]
     [Migration("20261214120000_AddMcpServerAuthentication")]
@@ -24,7 +24,7 @@ namespace Relay.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Agent", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -93,7 +93,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.AgentVersion", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentVersion", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -173,7 +173,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.Department", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Department", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -216,7 +216,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("departments");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.Project", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Project", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -263,7 +263,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("projects");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.ProjectMember", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.ProjectMember", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -291,7 +291,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("project_members");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.TeamMember", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -371,7 +371,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.McpServer", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.McpServer", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
                     b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
@@ -388,7 +388,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("mcp_servers");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.McpTool", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.McpTool", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
                     b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
@@ -404,7 +404,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("mcp_tools");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.Tool", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Tool", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
                     b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("timestamp with time zone").HasColumnName("created_at_utc");
@@ -429,7 +429,7 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.AgentTool", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentTool", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
                     b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
@@ -442,7 +442,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("agent_tools");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.ToolPermission", b =>
                 {
                     b.Property<Guid>("Id").HasColumnType("uuid").HasColumnName("id");
                     b.Property<Guid>("ToolId").HasColumnType("uuid").HasColumnName("tool_id");
@@ -454,7 +454,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("tool_permissions", null, t => t.HasCheckConstraint("ck_tool_permissions_user_role", "role IN (0,1,2)"));
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.User", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -518,15 +518,15 @@ namespace Relay.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.ProjectMember", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.ProjectMember", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict).IsRequired();
-                    b.HasOne("Relay.Domain.Entities.User", null).WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.User", null).WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Restrict).IsRequired();
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.AgentVersion", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentVersion", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Agent", "Agent")
+                    b.HasOne("YuMes.Domain.Entities.Agent", "Agent")
                         .WithMany("Versions")
                         .HasForeignKey("AgentId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -535,32 +535,32 @@ namespace Relay.Infrastructure.Migrations
                     b.Navigation("Agent");
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.TeamMember", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.TeamMember", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict);
-                    b.HasOne("Relay.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
-                    b.HasOne("Relay.Domain.Entities.Department", null).WithMany().HasForeignKey("DepartmentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
-                    b.HasOne("Relay.Domain.Entities.TeamMember", null).WithMany().HasForeignKey("ReportsToId").OnDelete(DeleteBehavior.Restrict);
+                    b.HasOne("YuMes.Domain.Entities.Project", null).WithMany().HasForeignKey("ProjectId").OnDelete(DeleteBehavior.Restrict);
+                    b.HasOne("YuMes.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Department", null).WithMany().HasForeignKey("DepartmentId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.TeamMember", null).WithMany().HasForeignKey("ReportsToId").OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Agent", b =>
                 {
                     b.Navigation("Versions");
                 });
-            modelBuilder.Entity("Relay.Domain.Entities.AgentTool", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.AgentTool", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Cascade).IsRequired();
-                    b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("Permissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Agent", null).WithMany().HasForeignKey("AgentId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Tool", null).WithMany("Permissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                 });
-            modelBuilder.Entity("Relay.Domain.Entities.ToolPermission", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.ToolPermission", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Tool", null).WithMany("UserPermissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Tool", null).WithMany("UserPermissions").HasForeignKey("ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
                 });
-            modelBuilder.Entity("Relay.Domain.Entities.Tool", b => { b.Navigation("Permissions"); b.Navigation("UserPermissions"); });
-            modelBuilder.Entity("Relay.Domain.Entities.McpTool", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Tool", b => { b.Navigation("Permissions"); b.Navigation("UserPermissions"); });
+            modelBuilder.Entity("YuMes.Domain.Entities.McpTool", b =>
                 {
-                    b.HasOne("Relay.Domain.Entities.Tool", null).WithOne().HasForeignKey("Relay.Domain.Entities.McpTool", "ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
-                    b.HasOne("Relay.Domain.Entities.McpServer", null).WithMany().HasForeignKey("McpServerId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.Tool", null).WithOne().HasForeignKey("YuMes.Domain.Entities.McpTool", "ToolId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+                    b.HasOne("YuMes.Domain.Entities.McpServer", null).WithMany().HasForeignKey("McpServerId").OnDelete(DeleteBehavior.Restrict).IsRequired();
                 });
 #pragma warning restore 612, 618
         }

@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class ToolRepository(RelayDbContext context, IDbContextFactory<RelayDbContext> factory) : GenericRepository<Tool>(context), IToolRepository
 {

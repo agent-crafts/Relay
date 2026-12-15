@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using Relay.Domain.Entities;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 using Z.EntityFramework.Plus;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class ProjectRepository(RelayDbContext context) : GenericRepository<Project>(context), IProjectRepository
 {

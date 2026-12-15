@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.DataProtection;
-using Relay.Domain.Services;
+using YuMes.Domain.Services;
 
-namespace Relay.Infrastructure.Security;
+namespace YuMes.Infrastructure.Security;
 
 internal sealed class DataProtectionSecretProtector(IDataProtectionProvider provider) : ISecretProtector
 {

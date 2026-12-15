@@ -1,9 +1,9 @@
 using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
-using Relay.Domain.Repositories;
+using YuMes.Domain.Repositories;
 
-namespace Relay.Infrastructure.Persistence;
+namespace YuMes.Infrastructure.Persistence;
 
 internal sealed class UnitOfWork(RelayDbContext context) : IUnitOfWork
 {

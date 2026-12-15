@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Relay.Infrastructure.Persistence;
+using YuMes.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace Relay.Infrastructure.Migrations
+namespace YuMes.Infrastructure.Migrations
 {
     [DbContext(typeof(RelayDbContext))]
     [Migration("20261130073321_AddAgents")]
@@ -25,7 +25,7 @@ namespace Relay.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Relay.Domain.Entities.Agent", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.Agent", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -68,7 +68,7 @@ namespace Relay.Infrastructure.Migrations
                     b.ToTable("agents", (string)null);
                 });
 
-            modelBuilder.Entity("Relay.Domain.Entities.User", b =>
+            modelBuilder.Entity("YuMes.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")

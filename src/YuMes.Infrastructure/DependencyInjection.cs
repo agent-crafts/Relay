@@ -1,14 +1,14 @@
 using Microsoft.AspNetCore.DataProtection;
-using Relay.Domain.Services;
-using Relay.Infrastructure.Security;
+using YuMes.Domain.Services;
+using YuMes.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
-using Relay.Infrastructure.Repositories;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
+using YuMes.Infrastructure.Repositories;
 
-namespace Relay.Infrastructure;
+namespace YuMes.Infrastructure;
 
 public static class DependencyInjection
 {

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Relay.Domain.Entities;
-namespace Relay.Infrastructure.Persistence.Configurations;
+using YuMes.Domain.Entities;
+namespace YuMes.Infrastructure.Persistence.Configurations;
 
 internal sealed class AgentToolConfiguration : BaseEntityConfiguration<AgentTool>
 {

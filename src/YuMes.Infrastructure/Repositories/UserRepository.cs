@@ -2,13 +2,13 @@ using System.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Z.EntityFramework.Plus;
-using Relay.Domain.Entities;
-using Relay.Domain.Enums;
-using Relay.Domain.Queries;
-using Relay.Domain.Repositories;
-using Relay.Infrastructure.Persistence;
+using YuMes.Domain.Entities;
+using YuMes.Domain.Enums;
+using YuMes.Domain.Queries;
+using YuMes.Domain.Repositories;
+using YuMes.Infrastructure.Persistence;
 
-namespace Relay.Infrastructure.Repositories;
+namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class UserRepository : GenericRepository<User>, IUserRepository
 {

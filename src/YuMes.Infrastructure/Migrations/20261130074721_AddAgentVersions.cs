@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Relay.Infrastructure.Migrations
+namespace YuMes.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class AddAgentVersions : Migration

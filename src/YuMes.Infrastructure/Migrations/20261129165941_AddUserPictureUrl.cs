@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Relay.Infrastructure.Migrations
+namespace YuMes.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class AddUserPictureUrl : Migration

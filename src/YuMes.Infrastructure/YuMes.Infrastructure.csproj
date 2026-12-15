@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>Relay.Infrastructure</AssemblyName>
-    <RootNamespace>Relay.Infrastructure</RootNamespace>
+    <AssemblyName>YuMes.Infrastructure</AssemblyName>
+    <RootNamespace>YuMes.Infrastructure</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
