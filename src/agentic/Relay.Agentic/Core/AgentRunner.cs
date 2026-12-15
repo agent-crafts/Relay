@@ -82,7 +82,7 @@ internal sealed class AgentRunner(
                 // Reuse MCP clients by connection identity and dispose them before scoped services.
                 await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
                 // Validate and resolve Relay tool definitions into Microsoft AI tools without invoking them.
-                var tools = await ToolResolver.ResolveAsync(request.Tools, mcpScope, deadline.Token);
+                var tools = await ToolFactory.CreateAsync(request.Tools, mcpScope, deadline.Token);
                 _logger.LogDebug("Agent run {RunId} resolved {ToolCount} tools", runId, tools.Count);
 
                 stage = "ModelSetup";

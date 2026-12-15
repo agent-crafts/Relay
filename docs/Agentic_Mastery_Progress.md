@@ -366,3 +366,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Split ToolResolver into orchestration, ToolValidator and per-resolution McpToolResolver. Preserved pre-discovery authorization, invocation guard, shared name reservation, connection-identity discovery cache and cancellation. CI pending; mastery unchanged.
 
 - 2026-12-15: Restricted ToolValidator to common metadata of one ToolDefinition. Moved collection validation/name reservation to ToolResolver and subtype checks to FunctionFactory and McpToolResolver; retained full preflight before remote connections. CI pending.
+
+- 2026-12-15: Renamed ToolResolver to ToolFactory and its entry point to CreateAsync; updated AgentRunner and current documentation references. No intended behavior changes. CI pending.

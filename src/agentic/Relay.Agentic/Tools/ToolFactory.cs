@@ -6,10 +6,10 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tools;
 
-/// <summary>Coordinates validation, resolution and authorization of agent tools.</summary>
-internal static class ToolResolver
+/// <summary>Creates executable agent tools from definitions, applying validation and authorization.</summary>
+internal static class ToolFactory
 {
-    public static async Task<IReadOnlyList<AITool>> ResolveAsync(
+    public static async Task<IReadOnlyList<AITool>> CreateAsync(
         IReadOnlyList<ToolDefinition>? definitions,
         McpClientScope scope,
         CancellationToken cancellationToken)
