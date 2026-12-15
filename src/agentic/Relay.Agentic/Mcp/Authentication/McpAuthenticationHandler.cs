@@ -1,6 +1,6 @@
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Tools.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
 
@@ -19,23 +19,29 @@ internal sealed class McpAuthenticationHandler(
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (!connection.RequiresAuthentication ||
-            request.RequestUri is not { IsAbsoluteUri: true } target ||
-            !string.Equals(target.AbsoluteUri, connection.Endpoint.AbsoluteUri, StringComparison.Ordinal) ||
-            request.Headers.Authorization is not null)
-            throw new UnauthorizedAccessException("MCP credential destination is not authorized.");
+        ValidateRequest(request);
 
         var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
+
         var strategy = McpAuthenticationStrategyResolver.Resolve(credential);
-        var header = strategy.Apply(request, credential);
+        var headerName = strategy.Apply(request, credential);
         try
         {
             return await base.SendAsync(request, cancellationToken);
         }
         finally
         {
-            request.Headers.Remove(header);
+            request.Headers.Remove(headerName);
         }
+    }
+
+    private void ValidateRequest(HttpRequestMessage request)
+    {
+        if (!connection.RequiresAuthentication ||
+            request.RequestUri is not { IsAbsoluteUri: true } target ||
+            !string.Equals(target.AbsoluteUri, connection.Endpoint.AbsoluteUri, StringComparison.Ordinal) ||
+            request.Headers.Authorization is not null)
+            throw new UnauthorizedAccessException("MCP credential destination is not authorized.");
     }
 }
