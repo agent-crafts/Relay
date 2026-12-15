@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Middleware.ToolInvocationBudget;
 
 namespace Relay.Agentic;
@@ -39,13 +38,6 @@ public static class ToolInvocationBudgetExtensions
             return;
         }
 
-        services.AddSingleton(budget);
-
-        // Each run receives its own middleware instance and invocation counter.
-        services.AddScoped<IToolMiddleware>(provider =>
-        {
-            var configuredBudget = provider.GetRequiredService<ToolInvocationBudgetOptions>();
-            return new ToolInvocationBudgetMiddleware(configuredBudget.MaxToolInvocations);
-        });
+        services.AddSingleton<ToolInvocationBudgetOptions>(budget);
     }
 }

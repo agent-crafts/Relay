@@ -380,3 +380,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Improved readability and documentation of all three ToolInvocationBudget files; extracted budget registration and limit checks, retained public configuration API, scoped counters, cancellation and repeat-registration behavior. CI pending.
 
 - 2026-12-15: Converted AgentRunRequest to required/init properties and added optional per-run tool invocation budget override. Preserved global defaults and run isolation; explicit overrides enable budget for that run even without global registration. CI pending.
+
+- 2026-12-15: Removed budget-specific pipeline resolution. A scoped AgentRunContext carries the request; the budget middleware resolves its own limit and passes through when neither request nor global options specify one. Generic middleware collection restored. Built-in budget middleware is registered once by default, with enforcement opt-in. CI pending.

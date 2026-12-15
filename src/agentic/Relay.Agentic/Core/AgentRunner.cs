@@ -8,7 +8,6 @@ using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Providers;
 using Relay.Agentic.Middleware;
-using Relay.Agentic.Middleware.ToolInvocationBudget;
 using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Core;
@@ -75,6 +74,7 @@ internal sealed class AgentRunner(
             {
                 // Isolate scoped dependencies, including stateful middleware, for each run.
                 await using var runScope = scopeFactory.CreateAsyncScope();
+                runScope.ServiceProvider.GetRequiredService<AgentRunContext>().Request = request;
                 // Resolve factories within the run scope, which owns their resources.
                 var toolFactory = runScope.ServiceProvider.GetRequiredService<ToolFactory>();
                 var tools = await toolFactory.CreateAsync(request.Tools, deadline.Token);
@@ -156,7 +156,7 @@ internal sealed class AgentRunner(
         var builder = CreateAgent(request, tools).AsBuilder();
 
         // Adapt framework-independent middleware to the MAF function invocation pipeline.
-        foreach (var middleware in ToolInvocationBudgetPipeline.Resolve(services, request.MaxToolInvocations))
+        foreach (var middleware in services.GetServices<IToolMiddleware>())
         {
             var adapter = new ToolMiddlewareAdapter(middleware, abortRun, cancellationToken);
             builder.Use(adapter.InvokeAsync);

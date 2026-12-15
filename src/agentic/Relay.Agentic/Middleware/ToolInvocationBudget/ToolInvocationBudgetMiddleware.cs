@@ -1,11 +1,14 @@
 using Relay.Agentic.Abstractions.Middleware;
+using Relay.Agentic.Core;
 
 namespace Relay.Agentic.Middleware.ToolInvocationBudget;
 
 /// <summary>Enforces a shared invocation limit across all tools in an agent run.</summary>
 internal sealed class ToolInvocationBudgetMiddleware(
-    int maxToolInvocations) : IToolMiddleware
+    AgentRunContext runContext,
+    ToolInvocationBudgetOptions? options = null) : IToolMiddleware
 {
+    private readonly int? _limit = runContext.Request?.MaxToolInvocations ?? options?.MaxToolInvocations;
     private int _invocationCount;
 
     public async ValueTask<object?> InvokeAsync(
@@ -15,9 +18,12 @@ internal sealed class ToolInvocationBudgetMiddleware(
     {
         cancellationToken.ThrowIfCancellationRequested();
 
+        if (_limit is not int maxToolInvocations)
+            return await next(cancellationToken);
+
         // Count attempts atomically because tools may execute concurrently.
         var invocationCount = Interlocked.Increment(ref _invocationCount);
-        if (IsBudgetExceeded(invocationCount))
+        if (IsBudgetExceeded(invocationCount, maxToolInvocations))
         {
             var reason = $"Agent tool invocation budget exceeded ({maxToolInvocations} calls maximum).";
 
@@ -30,6 +36,6 @@ internal sealed class ToolInvocationBudgetMiddleware(
         return await next(cancellationToken);
     }
 
-    private bool IsBudgetExceeded(int invocationCount) =>
+    private static bool IsBudgetExceeded(int invocationCount, int maxToolInvocations) =>
         invocationCount <= 0 || invocationCount > maxToolInvocations;
 }

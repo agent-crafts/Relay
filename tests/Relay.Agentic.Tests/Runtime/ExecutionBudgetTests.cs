@@ -1,3 +1,5 @@
+using Relay.Agentic.Core;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Middleware.ToolInvocationBudget;
 using Relay.Agentic.Abstractions.Middleware;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,7 +14,7 @@ public sealed class ExecutionBudgetTests
     {
         var services = new ServiceCollection();
         services.AddAgenticAI(options => options.UseOpenAI(null));
-        Assert.DoesNotContain(services, s => s.ServiceType == typeof(IToolMiddleware));
+        Assert.DoesNotContain(services, s => s.ServiceType == typeof(ToolInvocationBudgetOptions));
     }
 
     [Theory]
@@ -77,7 +79,7 @@ public sealed class ExecutionBudgetTests
         });
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
-        Assert.IsType<CustomMiddleware>(Assert.Single(scope.ServiceProvider.GetServices<IToolMiddleware>()));
+        Assert.Single(scope.ServiceProvider.GetServices<IToolMiddleware>().OfType<CustomMiddleware>());
     }
 
     [Theory]
@@ -97,7 +99,13 @@ public sealed class ExecutionBudgetTests
         using var first = provider.CreateScope();
         using var second = provider.CreateScope();
 
-        var middleware = Assert.Single(ToolInvocationBudgetPipeline.Resolve(first.ServiceProvider, 1));
+        first.ServiceProvider.GetRequiredService<AgentRunContext>().Request = new AgentRunRequest
+        {
+            Agent = new AgentDefinition("Atlas", "Test budget"),
+            Input = "Test",
+            MaxToolInvocations = 1
+        };
+        var middleware = Assert.Single(first.ServiceProvider.GetServices<IToolMiddleware>());
         var context = new ToolInvocationContext("tool", new Dictionary<string, object?>(), _ => { });
         ValueTask<object?> Next(CancellationToken token) => ValueTask.FromResult<object?>(42);
 
@@ -105,7 +113,7 @@ public sealed class ExecutionBudgetTests
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => middleware.InvokeAsync(context, Next, default).AsTask());
 
-        var defaults = ToolInvocationBudgetPipeline.Resolve(second.ServiceProvider, null).ToArray();
+        var defaults = second.ServiceProvider.GetServices<IToolMiddleware>().ToArray();
         if (configure)
         {
             var other = Assert.Single(defaults);
@@ -116,7 +124,9 @@ public sealed class ExecutionBudgetTests
         }
         else
         {
-            Assert.Empty(defaults);
+            var other = Assert.Single(defaults);
+            for (var i = 0; i < 12; i++)
+                await other.InvokeAsync(context, Next, default);
         }
     }
 
