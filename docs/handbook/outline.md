@@ -40,7 +40,7 @@
 | 16 | [Team Workflow Integration](day16-team-workflow-integration/README.md) · [Practice](day16-team-workflow-integration/Lab.md) | Not started | Not started |
 | 17 | [Guardrails And Security](day17-guardrails-and-security/README.md) · [Practice](day17-guardrails-and-security/Lab.md) | Not started | Not started |
 | 18 | [Human Oversight And Accountability](day18-human-oversight-and-accountability/README.md) · [Practice](day18-human-oversight-and-accountability/Lab.md) | Not started | Not started |
-| 19 | [Integrated YuMes Capstone](day19-integrated-relay-capstone/README.md) · [Practice](day19-integrated-relay-capstone/Lab.md) | Not started | Not started |
+| 19 | [Integrated YuMes Capstone](day19-integrated-yumes-capstone/README.md) · [Practice](day19-integrated-yumes-capstone/Lab.md) | Not started | Not started |
 | 20 | [Exam Review And Practice](day20-exam-review-and-practice/README.md) · [Practice](day20-exam-review-and-practice/Lab.md) | Not started | Not started |
 | 21 | [Final Assessment And Retrospective](day21-final-assessment-and-retrospective/README.md) · [Practice](day21-final-assessment-and-retrospective/Lab.md) | Not started | Not started |
 
@@ -171,9 +171,9 @@ Days 5–21 are a proposed learning sequence, not an official exam schedule or a
 - [ ] [Daily Assessment](day18-human-oversight-and-accountability/assessment.md)
 
 ### Day 19
-- [ ] [Theory](day19-integrated-relay-capstone/README.md)
-- [ ] [Lab](day19-integrated-relay-capstone/Lab.md)
-- [ ] [Daily Assessment](day19-integrated-relay-capstone/assessment.md)
+- [ ] [Theory](day19-integrated-yumes-capstone/README.md)
+- [ ] [Lab](day19-integrated-yumes-capstone/Lab.md)
+- [ ] [Daily Assessment](day19-integrated-yumes-capstone/assessment.md)
 
 ### Day 20
 - [ ] [Theory](day20-exam-review-and-practice/README.md)

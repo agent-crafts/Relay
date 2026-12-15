@@ -48,7 +48,7 @@ Explore the execution controller, state, orchestration, contracts and independen
     - [Why the boundary matters](#why-the-boundary-matters)
   - [Reliability and recovery](#reliability-and-recovery)
 - [Practical lab](#practical-lab)
-- [YuMes engineering workflow](#relay-engineering-workflow)
+- [YuMes engineering workflow](#yumes-engineering-workflow)
 
 ## Day 2 — Designing agentic AI architectures
 

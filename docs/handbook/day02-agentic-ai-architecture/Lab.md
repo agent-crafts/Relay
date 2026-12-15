@@ -76,7 +76,7 @@ Expected: a plan covering correlation ID definition, middleware, logging, outbou
 
 See [runtime architecture](../../agentic-foundation.md) and [console sample](../../../samples/YuMes.Agentic.Console/README.md). PR #7 introduced the contract-based runtime and OpenAI sample; PR #8 relocates samples to the repository root.
 
-![YuMes runtime architecture](images/relay-runtime.svg)
+![YuMes runtime architecture](images/yumes-runtime.svg)
 
 Application code uses only AgentDefinition, AgentRunRequest, AgentRunResponse and IAgentRunner. The sample composition root configures OpenAI and calls AddAgenticAI. The runtime currently creates a fresh agent per run and returns text; sessions, tools, persistence and orchestration are deferred.
 

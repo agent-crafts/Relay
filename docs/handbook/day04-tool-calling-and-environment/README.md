@@ -56,7 +56,7 @@ Begin with the environment and tool anatomy, then follow a tool request through 
 - [Part 8 — Reliability and error recovery](#part-8--reliability-and-error-recovery)
 - [Part 9 — Atlas repository intelligence](#part-9--atlas-repository-intelligence-practical-integration)
 - [Part 10 — Integrated verification and mastery](#part-10--integrated-verification-and-mastery)
-- [Part 11 — YuMes architecture](#part-11--relay-architecture)
+- [Part 11 — YuMes architecture](#part-11--yumes-architecture)
 - [Scenario-based architecture review](#scenario-based-architecture-review)
 - [Key takeaways](#key-takeaways)
 - [Further reading and practice](#further-reading-and-practice)

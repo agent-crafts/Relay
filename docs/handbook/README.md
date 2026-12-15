@@ -28,7 +28,7 @@ See the [Learning Hub specification and agent handoff](../../learning-hub/README
 - [Day 16 — Team Workflow Integration](day16-team-workflow-integration/README.md) · [Practice](day16-team-workflow-integration/Lab.md)
 - [Day 17 — Guardrails And Security](day17-guardrails-and-security/README.md) · [Practice](day17-guardrails-and-security/Lab.md)
 - [Day 18 — Human Oversight And Accountability](day18-human-oversight-and-accountability/README.md) · [Practice](day18-human-oversight-and-accountability/Lab.md)
-- [Day 19 — Integrated YuMes Capstone](day19-integrated-relay-capstone/README.md) · [Practice](day19-integrated-relay-capstone/Lab.md)
+- [Day 19 — Integrated YuMes Capstone](day19-integrated-yumes-capstone/README.md) · [Practice](day19-integrated-yumes-capstone/Lab.md)
 - [Day 20 — Exam Review And Practice](day20-exam-review-and-practice/README.md) · [Practice](day20-exam-review-and-practice/Lab.md)
 - [Day 21 — Final Assessment And Retrospective](day21-final-assessment-and-retrospective/README.md) · [Practice](day21-final-assessment-and-retrospective/Lab.md)
 
