@@ -38,7 +38,7 @@ internal static class ToolResolver
 
     private static HashSet<string> ValidateDefinitions(IReadOnlyList<ToolDefinition> definitions)
     {
-        // Reserve native names before assigning MCP aliases.
+        // Reserve function tool names before assigning MCP aliases.
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var definition in definitions)
@@ -47,11 +47,11 @@ internal static class ToolResolver
 
             switch (definition)
             {
-                case FunctionToolDefinition native:
-                    if (!names.Add(native.Name))
+                case FunctionToolDefinition functionTool:
+                    if (!names.Add(functionTool.Name))
                         throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
-                    ArgumentNullException.ThrowIfNull(native.Handler);
+                    ArgumentNullException.ThrowIfNull(functionTool.Handler);
                     break;
 
                 case McpToolDefinition mcp:
@@ -93,8 +93,8 @@ internal static class ToolResolver
         Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
-        if (definition is FunctionToolDefinition native)
-            return ToolFactory.Create(native);
+        if (definition is FunctionToolDefinition functionTool)
+            return ToolFactory.Create(functionTool);
 
         return await ResolveMcpFunctionAsync(
             (McpToolDefinition)definition, scope, names, discovered, cancellationToken);
