@@ -6,7 +6,7 @@ using Z.EntityFramework.Plus;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class ProjectRepository(RelayDbContext context) : GenericRepository<Project>(context), IProjectRepository
+internal sealed class ProjectRepository(YuMesDbContext context) : GenericRepository<Project>(context), IProjectRepository
 {
     private IQueryable<ProjectSummary> Summaries(IQueryable<Project> projects) =>
         projects.AsNoTracking().OrderBy(p => p.Name).ThenBy(p => p.Id)

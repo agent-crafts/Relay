@@ -5,7 +5,7 @@ using YuMes.Domain.Repositories;
 
 namespace YuMes.Infrastructure.Persistence;
 
-internal sealed class UnitOfWork(RelayDbContext context) : IUnitOfWork
+internal sealed class UnitOfWork(YuMesDbContext context) : IUnitOfWork
 {
     public Task<int> SaveChangesAsync(CancellationToken token = default) => context.SaveChangesAsync(token);
 

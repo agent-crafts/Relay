@@ -10,8 +10,8 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Migrations
 {
-    [DbContext(typeof(RelayDbContext))]
-    partial class RelayDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(YuMesDbContext))]
+    partial class YuMesDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {

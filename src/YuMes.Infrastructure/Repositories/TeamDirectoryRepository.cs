@@ -6,7 +6,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class TeamDirectoryRepository(RelayDbContext context) : GenericRepository<TeamMember>(context), ITeamDirectoryRepository
+internal sealed class TeamDirectoryRepository(YuMesDbContext context) : GenericRepository<TeamMember>(context), ITeamDirectoryRepository
 {
     private IQueryable<TeamMember> Scoped => context.TeamMembers.Where(m => context.CurrentProjectId.HasValue && m.ProjectId == context.CurrentProjectId);
 

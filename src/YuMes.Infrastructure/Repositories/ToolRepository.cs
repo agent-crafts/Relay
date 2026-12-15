@@ -6,7 +6,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class ToolRepository(RelayDbContext context, IDbContextFactory<RelayDbContext> factory) : GenericRepository<Tool>(context), IToolRepository
+internal sealed class ToolRepository(YuMesDbContext context, IDbContextFactory<YuMesDbContext> factory) : GenericRepository<Tool>(context), IToolRepository
 {
     public async Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default)
     {

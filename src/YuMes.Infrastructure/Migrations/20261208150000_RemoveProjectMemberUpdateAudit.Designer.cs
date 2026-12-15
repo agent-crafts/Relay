@@ -11,7 +11,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Migrations
 {
-    [DbContext(typeof(RelayDbContext))]
+    [DbContext(typeof(YuMesDbContext))]
     [Migration("20261208150000_RemoveProjectMemberUpdateAudit")]
     partial class RemoveProjectMemberUpdateAudit
     {

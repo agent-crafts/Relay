@@ -5,7 +5,7 @@ using YuMes.Infrastructure.Persistence.Configurations;
 
 namespace YuMes.Infrastructure.Persistence;
 
-public sealed class RelayDbContext(DbContextOptions<RelayDbContext> options, IApplicationContext? applicationContext = null) : DbContext(options)
+public sealed class YuMesDbContext(DbContextOptions<YuMesDbContext> options, IApplicationContext? applicationContext = null) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Tool> Tools => Set<Tool>();

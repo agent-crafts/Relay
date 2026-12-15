@@ -5,7 +5,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class McpServerRepository(RelayDbContext context, IDbContextFactory<RelayDbContext> factory) : GenericRepository<McpServer>(context), IMcpServerRepository
+internal sealed class McpServerRepository(YuMesDbContext context, IDbContextFactory<YuMesDbContext> factory) : GenericRepository<McpServer>(context), IMcpServerRepository
 {
     public async Task<McpServerCredential?> GetCredentialAsync(Guid id, CancellationToken token)
     {

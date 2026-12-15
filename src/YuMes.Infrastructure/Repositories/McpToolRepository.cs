@@ -5,7 +5,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class McpToolRepository(RelayDbContext context) : GenericRepository<McpTool>(context), IMcpToolRepository
+internal sealed class McpToolRepository(YuMesDbContext context) : GenericRepository<McpTool>(context), IMcpToolRepository
 {
     public async Task<IReadOnlyList<(McpTool RemoteTool, Tool Detail)>> ListCatalogByServerIdAsync(Guid serverId, CancellationToken token = default)
     {

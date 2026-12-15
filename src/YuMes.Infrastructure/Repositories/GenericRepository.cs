@@ -6,7 +6,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal class GenericRepository<TEntity>(RelayDbContext context) : IGenericRepository<TEntity>
+internal class GenericRepository<TEntity>(YuMesDbContext context) : IGenericRepository<TEntity>
     where TEntity : Base
 {
     private readonly DbSet<TEntity> entities = context.Set<TEntity>();

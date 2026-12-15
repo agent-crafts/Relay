@@ -6,7 +6,7 @@ using YuMes.Infrastructure.Persistence;
 
 namespace YuMes.Infrastructure.Repositories;
 
-internal sealed class DepartmentRepository(RelayDbContext context) : GenericRepository<Department>(context), IDepartmentRepository
+internal sealed class DepartmentRepository(YuMesDbContext context) : GenericRepository<Department>(context), IDepartmentRepository
 {
     public async Task<IReadOnlyList<DepartmentSummary>> ListAsync(CancellationToken token) =>
         await context.Departments.AsNoTracking().OrderBy(d => d.Name).ThenBy(d => d.Id)

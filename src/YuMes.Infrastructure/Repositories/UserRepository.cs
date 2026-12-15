@@ -12,9 +12,9 @@ namespace YuMes.Infrastructure.Repositories;
 
 internal sealed class UserRepository : GenericRepository<User>, IUserRepository
 {
-    private readonly RelayDbContext context;
+    private readonly YuMesDbContext context;
 
-    public UserRepository(RelayDbContext context) : base(context) => this.context = context;
+    public UserRepository(YuMesDbContext context) : base(context) => this.context = context;
 
     public async Task<bool> SetAccessAsync(Guid ownerId, Guid userId, UserRole role, bool active, CancellationToken cancellationToken = default)
     {
