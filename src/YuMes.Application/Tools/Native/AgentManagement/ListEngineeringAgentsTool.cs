@@ -9,7 +9,7 @@ internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : 
 
     public FunctionDefinition GetDefinition() => new FunctionDefinition(
         Name: ToolName,
-        Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
+        Description: "Lists configured YuMes agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
         Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);
 
     private async Task<IReadOnlyList<EngineeringTeamMember>> ListEngineeringAgentsAsync(CancellationToken token)
