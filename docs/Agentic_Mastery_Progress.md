@@ -376,3 +376,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Aligned ToolMiddlewareAdapter namespace with Middleware folder, extracted context mapping and clarified linked cancellation handling. Preserved MAF signature and single-next enforcement. CI pending.
 
 - 2026-12-15: Grouped tool invocation budget middleware, extensions and options under Middleware/ToolInvocationBudget; renamed types and aligned feature namespace while retaining UseExecutionBudget and root extension namespace. Updated known consumers. CI pending.
+
+- 2026-12-15: Improved readability and documentation of all three ToolInvocationBudget files; extracted budget registration and limit checks, retained public configuration API, scoped counters, cancellation and repeat-registration behavior. CI pending.
