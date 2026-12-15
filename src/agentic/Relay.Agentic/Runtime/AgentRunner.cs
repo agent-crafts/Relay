@@ -1,6 +1,7 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;

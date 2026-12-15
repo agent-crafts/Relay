@@ -1,7 +1,7 @@
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Tools.Execution;
 using Relay.Agentic.Tools.Mcp;
 

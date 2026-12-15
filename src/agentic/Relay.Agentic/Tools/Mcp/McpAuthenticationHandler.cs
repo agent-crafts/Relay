@@ -1,5 +1,6 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Tools.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
 

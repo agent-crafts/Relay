@@ -1,5 +1,5 @@
 using System.Net.Http.Headers;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Agentic.Tools.Mcp.Authentication;
 
