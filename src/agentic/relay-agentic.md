@@ -47,3 +47,7 @@ See [getting started](getting-started.md) for usage and [the foundation guide](.
 ## Structured output
 
 `RunAsync<T>` uses MAF's native generic execution and maps its Result to `AgentRunResponse<T>.Output`. Both overloads share validation, history, tool resolution, middleware, cancellation and cleanup. A compatible model is required; failures propagate without manual text fallback. Consumers remain responsible for business validation.
+
+## Abstractions folder layout
+
+The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Existing public namespaces and type names are preserved until the individual contract review is approved.

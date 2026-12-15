@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Flattened Abstractions into Core, Tools, Middleware and Mcp (with Authentication) in PR #37. Physical moves only; public namespaces and type names preserved pending contract review. Verification pending.
+
 - 2026-12-15: Renamed IAgentRuntime and its implementation to IAgentRunner and AgentRunner in PR #37 to align with the RunAsync API. Execution behavior unchanged by the rename; verification pending.
 
 - 2026-12-15: Added typed agent responses using native MAF structured output and a shared runtime pipeline in PR #37. Added offline fake-client regression tests; build and test verification pending. Knowledge and demonstrated mastery unchanged.
