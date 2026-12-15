@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Enums;
@@ -84,10 +84,10 @@ public class RunAgentPlaygroundTests
     {
         public AgentRunRequest? Request { get; private set; }
 
-        public Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+        public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
         {
             Request = request;
-            return Task.FromResult(new AgentRunResult("Test output"));
+            return Task.FromResult(new AgentRunResponse("Test output"));
         }
     }
 

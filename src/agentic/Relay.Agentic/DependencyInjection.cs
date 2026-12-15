@@ -1,7 +1,7 @@
 using Relay.Agentic.Tools.Execution.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Agentic.Tools.Mcp;
 using Relay.Agentic.Tools.Schema;

@@ -3,7 +3,7 @@ using Relay.Agentic.Abstractions.Tools.Mcp;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Models;
 using Relay.Agentic.Tools.Resolution;
 using Relay.Agentic.Tools.Execution.Middleware;
@@ -16,7 +16,7 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
 {
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
-    public async Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+    public async Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
     {
         ValidateRequest(request, cancellationToken);
 
@@ -49,7 +49,7 @@ internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClie
             deadline.Token.ThrowIfCancellationRequested();
 
             stage = "ToolCleanup";
-            return new AgentRunResult(response.Text);
+            return new AgentRunResponse(response.Text);
         }
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {

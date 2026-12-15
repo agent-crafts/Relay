@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Agents;
+namespace Relay.Agentic.Abstractions.Core;
 
 /// <summary>Defines the model configuration and instructions for an agent.</summary>
 /// <param name="Name">Nonblank agent name.</param>

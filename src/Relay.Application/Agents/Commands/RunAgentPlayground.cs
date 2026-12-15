@@ -1,7 +1,6 @@
 using Relay.Application.Agents.Enums;
 using Relay.Application.Agents.Playground;
-using Relay.Agentic.Abstractions.Agents;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Application.Tools;
 using Relay.Application.Agents.Queries;
 using Relay.Domain.Enums;

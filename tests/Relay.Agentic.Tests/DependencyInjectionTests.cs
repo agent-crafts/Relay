@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.AI;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 
 namespace Relay.Agentic.Tests;
 
@@ -52,7 +52,7 @@ public sealed class DependencyInjectionTests
 
     private sealed class StubRuntime : IAgentRuntime
     {
-        public Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
-            => Task.FromResult(new AgentRunResult("stub"));
+        public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+            => Task.FromResult(new AgentRunResponse("stub"));
     }
 }

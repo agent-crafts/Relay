@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Agents;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 
 namespace Relay.Agentic.Tests.Runtime;

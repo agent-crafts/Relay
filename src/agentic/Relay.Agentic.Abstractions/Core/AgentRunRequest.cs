@@ -1,7 +1,6 @@
-using Relay.Agentic.Abstractions.Agents;
 using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Abstractions.Runtime;
+namespace Relay.Agentic.Abstractions.Core;
 
 /// <summary>Describes a single agent execution.</summary>
 /// <param name="Agent">Agent configuration and instructions.</param>

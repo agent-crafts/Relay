@@ -1,4 +1,4 @@
-namespace Relay.Agentic.Abstractions.Runtime;
+namespace Relay.Agentic.Abstractions.Core;
 
 /// <summary>Executes agents without exposing the underlying AI framework.</summary>
 public interface IAgentRuntime
@@ -7,5 +7,5 @@ public interface IAgentRuntime
     /// <param name="request">Agent configuration, input, history and tools.</param>
     /// <param name="cancellationToken">Token used to request cancellation of the run.</param>
     /// <returns>The completed agent response.</returns>
-    Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default);
+    Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default);
 }
