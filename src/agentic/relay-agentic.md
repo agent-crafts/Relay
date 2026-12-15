@@ -40,7 +40,7 @@ sequenceDiagram
 
 The runtime creates a fresh agent per run. The host supplies conversation history; the non-generic response exposes text, while the generic response exposes typed output. The response name distinguishes Relay contracts from MAF's AgentResponse.
 
-Tools, middleware and MCP contracts have been relocated into their dedicated folders; individual contract reviews remain pending. No execution or authorization behavior is intentionally changed by the Core reorganization.
+Tools, middleware and MCP contracts are organized in dedicated folders. The runtime uses MAF for agent execution and adapts Relay tool definitions and middleware to framework types.
 
 See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
 
@@ -50,7 +50,7 @@ See [getting started](getting-started.md) for usage and [the foundation guide](.
 
 ## Abstractions folder layout
 
-The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Existing public namespaces and type names are preserved until the individual contract review is approved.
+The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Public configuration extensions remain in Relay.Agentic; internal MCP namespaces follow their folders.
 
 ## Tool contracts
 
@@ -58,4 +58,28 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 
 Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.
 
-Middleware contracts reside in `Relay.Agentic.Abstractions.Middleware`. The invocation context contains the tool name, arguments and run-abort callback; it does not carry the agent name.
+Middleware contracts reside in `Relay.Agentic.Abstractions.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
+
+## Dependency injection and resource ownership
+
+| Service | Lifetime | Responsibility |
+| --- | --- | --- |
+| AgentOptions | Singleton | Startup configuration |
+| IChatClientFactory | Singleton | OpenAI client creation |
+| IAgentRunner | Scoped | Run entry point; creates an independent async scope per execution |
+| ToolFactory and IToolFactory implementations | Scoped | Tool validation and resolution |
+| IToolSchemaProvider | Scoped | Function schema generation |
+| IToolMiddleware implementations | Scoped | Per-run invocation policies |
+| ToolInvocationBudgetOptions | Singleton, when configured | Default attempt limit |
+| McpClientFactory | Singleton | Shared anonymous HTTP client; authenticated client creation |
+| McpAuthenticationStrategyFactory and keyed strategies | Singleton | Stateless credential-type dispatch |
+| McpClientScope | Scoped | Sequential remote client reuse and async disposal |
+| IMcpToolDiscovery | Scoped | Independent discovery client disposed after discovery |
+
+The runner resolves tools and middleware inside its own async scope. Host-scoped services are not automatically shared with that scope. Credential providers must therefore resolve authorization and identity explicitly and must not depend on implicit sharing of caller scope state. The singleton client factory does not capture the scoped credential provider. Authenticated requests receive credentials through a request handler; anonymous HTTP transport is shared. MCP client caching is sequential, not thread-safe.
+
+Static review identifies no direct singleton-to-scoped dependency in these registrations. This is not a concurrency or resource-leak certification. Configure options at startup only; repeated provider registration preserves the first factory, while repeated budget configuration updates its default.
+
+## MCP security boundaries
+
+MCP endpoints are restricted to public HTTPS on port 443, with address validation and redirects, proxies and cookies disabled. These controls do not establish trust in a remote server. The host must authorize tools, protect credentials, restrict arguments and decide which servers are trusted. Authentication strategy selection uses keyed DI based on credential type. Discovery uses a separate client; run-scoped clients are reused by endpoint and credential reference and disposed at run completion.

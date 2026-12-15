@@ -430,3 +430,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Fixed stale Day 4 handbook source links identified by Learning Hub CI after MCP folder reorganization. Reverification pending.
 
 - 2026-12-15: PR #37 squash merged after both CI workflows passed. Align internal MCP namespaces with folders and update authentication test imports; preserve public root extension namespaces. CI pending for cleanup. Mastery unassessed.
+
+- 2026-12-15: Namespace cleanup Relay CI passed. Added consumer SDK README, expanded installation and usage documentation, and documented DI ownership after static registration review. Local package creation and examples not independently executed; mastery remains unassessed.
