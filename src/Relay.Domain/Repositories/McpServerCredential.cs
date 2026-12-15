@@ -5,5 +5,5 @@ namespace Relay.Domain.Repositories;
 public sealed record McpServerCredential(
     string Endpoint,
     McpAuthenticationType AuthenticationType,
-    string? ProtectedToken,
+    string? ProtectedCredential,
     DateTimeOffset? ExpiresAtUtc);
