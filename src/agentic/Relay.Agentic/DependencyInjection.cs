@@ -9,7 +9,7 @@ using Relay.Agentic.Tools.Schema;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Models;
 using Relay.Agentic.Providers.OpenAI;
-using Relay.Agentic.Runtime;
+using Relay.Agentic.Core;
 
 namespace Relay.Agentic;
 

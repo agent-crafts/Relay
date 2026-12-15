@@ -410,7 +410,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Automatic versus manual function invocation**
 
-[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions

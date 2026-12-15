@@ -11,7 +11,7 @@ using Relay.Agentic.Tools.Resolution;
 using Relay.Agentic.Tools.Execution.Middleware;
 using Relay.Agentic.Tools.Mcp;
 
-namespace Relay.Agentic.Runtime;
+namespace Relay.Agentic.Core;
 
 internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
     IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRunner

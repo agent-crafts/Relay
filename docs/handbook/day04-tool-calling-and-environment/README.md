@@ -191,7 +191,7 @@ Classify tools by their actual behavior, not just their names. Use the classific
 > [!IMPORTANT]
 > **Key principle:** The model requests an operation; trusted software performs it and reports what actually happened.
 
-**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Tool calling lifecycle
 
@@ -235,7 +235,7 @@ The diagram shows the successful path. The model can answer without calling any 
 > [!IMPORTANT]
 > **Key principle:** The model decides, the runtime controls, the tool executes, and the model interprets the result.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 
 ### Tool discovery
@@ -408,7 +408,7 @@ The exact stages depend on the operation; resource-specific rules remain at the 
 > [!IMPORTANT]
 > **Key principle:** The execution host owns the control boundary between a model request and a real operation.
 
-**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ### Middleware and cross-cutting concerns
 
@@ -459,7 +459,7 @@ Cancellation is cooperative: it does not prove that remote work has stopped or t
 > [!IMPORTANT]
 > **Key principle:** Fail closed when required permission cannot be established, and enforce execution limits outside the model.
 
-**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ### Tool execution context
 
@@ -514,7 +514,7 @@ Both approaches require application-specific authorization, safe execution bound
 > [!IMPORTANT]
 > **Key principle:** Reuse framework orchestration where appropriate, but keep application policies under application control.
 
-**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Source reference:** [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 ## Part 4 — Native functions
 
@@ -544,7 +544,7 @@ Creating the function does not execute it. Direct invocation tests the function 
 > [!IMPORTANT]
 > **Key principle:** Native tools connect the model to existing business logic through a controlled function contract.
 
-**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+**Source reference:** [ListEngineeringAgentsTool.cs](../../../src/Relay.Application/Tools/Native/AgentManagement/ListEngineeringAgentsTool.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ## Part 5 — Model Context Protocol (MCP)
 
@@ -608,7 +608,7 @@ flowchart LR
 > [!IMPORTANT]
 > **Key principle:** The host coordinates, the client communicates, and the server provides capabilities.
 
-**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+**Source reference:** [McpClientScope.cs](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpClientScope.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ### Data layer and transport layer
 
@@ -752,7 +752,7 @@ sequenceDiagram
 > [!IMPORTANT]
 > **Key principle:** The model's tool call and the MCP protocol call are different operations connected by the trusted host.
 
-**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs)
+**Source reference:** [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ### MCP transports
 
@@ -899,7 +899,7 @@ The diagram represents logical responsibilities rather than a complete project d
 > [!IMPORTANT]
 > **Key principle:** Keep business logic, application policy, model orchestration and protocol communication separate.
 
-**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Runtime/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
+**Source references:** [AuthorizedToolProvider.cs](../../../src/Relay.Application/Tools/AuthorizedToolProvider.cs) · [AgentRunner.cs](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs) · [ToolResolver.cs](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs)
 
 **Current and target boundaries:** The existing runtime supports native and anonymous public MCP tools. Authenticated connectivity, resource-level authorization and operation-aware recovery are proposed M3 extensions, not verified capabilities. See Parts 7–10 and the Lab for constraints and verification criteria.
 
