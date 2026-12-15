@@ -1,4 +1,3 @@
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
 using Relay.Agentic.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 
@@ -28,19 +27,14 @@ internal sealed class McpAuthenticationHandler(
         var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
         var strategy = McpAuthenticationStrategyResolver.Resolve(credential);
-        var removeApiKey = credential is ApiKeyCredential apiKey &&
-            ApiKeyAuthenticationStrategy.IsAllowedHeader(apiKey.HeaderName) &&
-            !request.Headers.Contains(apiKey.HeaderName);
+        var header = strategy.Apply(request, credential);
         try
         {
-            strategy.Apply(request, credential);
             return await base.SendAsync(request, cancellationToken);
         }
         finally
         {
-            request.Headers.Authorization = null;
-            if (removeApiKey && credential is ApiKeyCredential appliedKey)
-                request.Headers.Remove(appliedKey.HeaderName);
+            request.Headers.Remove(header);
         }
     }
 }
