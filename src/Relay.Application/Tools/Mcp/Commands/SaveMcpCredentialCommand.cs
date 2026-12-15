@@ -1,6 +1,6 @@
 using Relay.Application.Tools.Mcp.Helpers;
 using Mediator;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;

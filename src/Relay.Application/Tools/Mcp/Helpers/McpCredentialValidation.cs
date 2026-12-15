@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Tools.Mcp.Helpers;
@@ -16,7 +16,7 @@ internal static class McpCredentialValidation
                 !string.IsNullOrEmpty(basic.Password) && basic.Password.Length <= 8192 &&
                 !basic.Password.Any(char.IsControl),
             (McpAuthenticationType.ApiKey, ApiKeyCredential key) =>
-                McpApiKeyHeaderPolicy.IsAllowed(key.HeaderName) &&
+                ApiKeyHeaderPolicy.IsAllowed(key.HeaderName) &&
                 !string.IsNullOrWhiteSpace(key.Key) && key.Key.Length <= 8192 &&
                 key.Key.All(c => c >= 32 && c <= 126),
             _ => false

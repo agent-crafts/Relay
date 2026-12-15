@@ -75,13 +75,13 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/ToolDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/Definitions/AgentToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Runtime/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../src/agentic/Relay.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
-The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
+The internal ToolFactory converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs).
+Implementation: [ToolFactory](../../../src/agentic/Relay.Agentic/Tools/ToolFactory.cs).
 
 ### Step 03 — Runtime binding
 
@@ -93,7 +93,7 @@ The existing agent summary and repository projection now include the nullable ag
 
 ### Step 05 — Native tool registration and discovery
 
-AddApplication registers ListEngineeringAgentsTool as a scoped IToolDefinitionProvider. Consumers can discover registered providers through IEnumerable<IToolDefinitionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
+AddApplication registers ListEngineeringAgentsTool as a scoped IFunctionProvider. Consumers can discover registered providers through IEnumerable<IFunctionProvider> and obtain definitions using GetDefinition(). No additional registry is required. The scoped lifetime preserves the lifetime of the application query handler and repository. Registration and discovery do not grant permission or invoke handlers. No Playground consumer is wired yet; authorization policy and live execution remain pending. CI verification is pending.
 
 ### Step 06 — Owner Playground role-based authorization
 
@@ -332,14 +332,14 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline — authorization decorator**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/AuthorizedFunction.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/FunctionAccessGuard.cs)
 
 ```csharp
 using Microsoft.Extensions.AI;
 
 namespace Relay.Agentic.Tools.Execution;
 
-internal sealed class AuthorizedFunction(
+internal sealed class FunctionAccessGuard(
     AIFunction inner,
     Func<CancellationToken, Task<bool>> authorize)
     : DelegatingAIFunction(inner)
@@ -362,14 +362,14 @@ internal sealed class AuthorizedFunction(
 
 **Short-circuiting — optional built-in budget**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/Middleware/ExecutionBudgetMiddleware.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
 
 ```csharp
 using Relay.Agentic.Abstractions.Tools;
 
-namespace Relay.Agentic.Tools.Execution.Middleware;
+namespace Relay.Agentic.Middleware.ToolInvocationBudget;
 
-internal sealed class ExecutionBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
+internal sealed class ToolInvocationBudgetMiddleware(int maxToolInvocations) : IToolMiddleware
 {
     private int _invocationCount;
 
@@ -410,7 +410,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Automatic versus manual function invocation**
 
-[Open source](../../../src/agentic/Relay.Agentic/Runtime/AgentRuntime.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Core/AgentRunner.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -496,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

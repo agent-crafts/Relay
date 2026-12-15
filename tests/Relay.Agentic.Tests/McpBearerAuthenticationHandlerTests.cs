@@ -1,11 +1,26 @@
+using Microsoft.Extensions.DependencyInjection;
+using Relay.Agentic.Mcp;
+using Relay.Agentic.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tests;
 
-public sealed class McpBearerAuthenticationHandlerTests
+public sealed class McpBearerAuthenticationHandlerTests : IDisposable
 {
+    private readonly ServiceProvider _services = CreateServices();
+
+    private static ServiceProvider CreateServices()
+    {
+        var services = new ServiceCollection();
+        services.AddMcp();
+        return services.BuildServiceProvider();
+    }
+
+    public void Dispose() => _services.Dispose();
+
     private static readonly Uri Endpoint = new("https://example.com/mcp");
 
     [Fact]
@@ -46,16 +61,16 @@ public sealed class McpBearerAuthenticationHandlerTests
         Assert.Equal(0, sink.Calls);
     }
 
-    private static HttpClient CreateClient(Provider provider, Sink sink) =>
-        new(new McpAuthenticationHandler(new McpConnectionDefinition(Endpoint, "atlas"), provider, sink));
+    private HttpClient CreateClient(Provider provider, Sink sink) =>
+        new(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "atlas"), provider, _services.GetRequiredService<McpAuthenticationStrategyFactory>(), sink));
 
     private sealed class Provider(string token) : IMcpCredentialProvider
     {
         public int Calls { get; private set; }
-        public Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default)
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default)
         {
             Calls++;
-            return Task.FromResult(token);
+            return Task.FromResult<McpCredential>(new BearerCredential(token));
         }
     }
 

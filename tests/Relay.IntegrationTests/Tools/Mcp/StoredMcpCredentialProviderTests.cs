@@ -1,6 +1,7 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
@@ -28,7 +29,7 @@ public sealed class StoredMcpCredentialProviderTests
         var endpoint = $"https://mcp-{Guid.NewGuid():N}.example.org/mcp";
         var server = McpServer.Create("Credential refresh test", endpoint);
         var credentialReference = server.Id.ToString("D");
-        var connection = new McpConnectionDefinition(new Uri(endpoint), credentialReference);
+        var connection = new McpConnectionOptions(new Uri(endpoint), credentialReference);
         var initialToken = "initial-token";
         var rotatedToken = "rotated-token";
 
@@ -49,23 +50,23 @@ public sealed class StoredMcpCredentialProviderTests
             var agentServers = agentRun.ServiceProvider.GetRequiredService<IMcpServerRepository>();
 
             Assert.NotNull(await agentServers.GetByIdAsync(server.Id));
-            Assert.Equal(initialToken, await credentials.GetBearerTokenAsync(connection));
+            Assert.Equal(initialToken, Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token);
 
             var parallelTokens = await Task.WhenAll(Enumerable.Range(0, 16)
-                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+                .Select(async _ => Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token));
             Assert.All(parallelTokens, value => Assert.Equal(initialToken, value));
 
             await UpdateCredential(rotatedToken);
 
-            Assert.Equal(rotatedToken, await credentials.GetBearerTokenAsync(connection));
+            Assert.Equal(rotatedToken, Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token);
             var rotatedTokens = await Task.WhenAll(Enumerable.Range(0, 16)
-                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+                .Select(async _ => Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token));
             Assert.All(rotatedTokens, value => Assert.Equal(rotatedToken, value));
 
             await RemoveCredential();
 
             await Assert.ThrowsAsync<UnauthorizedAccessException>(
-                () => credentials.GetBearerTokenAsync(connection));
+                () => credentials.GetCredentialAsync(connection));
         }
         finally
         {

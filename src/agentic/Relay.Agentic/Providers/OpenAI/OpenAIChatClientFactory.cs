@@ -1,24 +1,28 @@
 using Microsoft.Extensions.AI;
 using OpenAI;
-using Relay.Agentic.Models;
 
 namespace Relay.Agentic.Providers.OpenAI;
 
+/// <summary>Creates OpenAI chat clients backed by the Responses API.</summary>
 internal sealed class OpenAIChatClientFactory(string? apiKey, string? defaultModel) : IChatClientFactory
 {
     public IChatClient Create(string? model = null)
     {
-        var selectedModel = string.IsNullOrWhiteSpace(model) ? defaultModel : model;
-
         if (string.IsNullOrWhiteSpace(apiKey))
             throw new InvalidOperationException("OpenAI API key is not configured.");
+
+        var selectedModel = string.IsNullOrWhiteSpace(model)
+            ? defaultModel
+            : model;
 
         if (string.IsNullOrWhiteSpace(selectedModel))
             throw new InvalidOperationException("OpenAI model is not configured.");
 
-        // The Responses adapter is experimental in the pinned SDK; required for reasoning with tools.
+        var client = new OpenAIClient(apiKey);
+
+        // The pinned SDK marks the Responses adapter as experimental.
 #pragma warning disable OPENAI001
-        return new OpenAIClient(apiKey).GetResponsesClient().AsIChatClient(selectedModel);
+        return client.GetResponsesClient().AsIChatClient(selectedModel);
 #pragma warning restore OPENAI001
     }
 }

@@ -265,6 +265,30 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Separated MCP credential types into individual files and documented secret handling in PR #37. Public API and redaction behavior unchanged by design; verification pending.
+
+- 2026-12-15: Renamed ApiKeyHeaderPolicy and extracted named validation predicates in PR #37; security rules preserved by design, regression verification pending.
+
+- 2026-12-15: Aligned MCP contract namespaces with Mcp and Mcp.Authentication folders in PR #37; updated known runtime, application and test imports. Full reference scan and CI pending; knowledge and mastery unchanged.
+
+- 2026-12-15: Aligned middleware namespaces with their folder, removed unused agent name from invocation context, and refined XML documentation in PR #37. Verification pending; knowledge and mastery unchanged.
+
+- 2026-12-15: Generalized schema generation to IToolSchemaProvider<TDefinition> with a function-specific implementation in PR #37. MCP schema support deferred; verification pending. Knowledge and mastery unchanged.
+
+- 2026-12-15: Simplified Tools contract names to FunctionDefinition, IFunctionProvider and IFunctionSchemaProvider in PR #37; ToolDefinition retained. Verification pending.
+
+- 2026-12-15: Standardized function tool terminology in SDK Tools source files and XML documentation in PR #37; no behavior changes intended. Verification pending.
+
+- 2026-12-15: Renamed four Tools contracts in PR #37 to ToolDefinition, FunctionToolDefinition, IFunctionToolProvider and IFunctionToolSchemaProvider. Consumer updates made; verification pending. Knowledge and mastery unchanged.
+
+- 2026-12-15: Flattened Abstractions into Core, Tools, Middleware and Mcp (with Authentication) in PR #37. Physical moves only; public namespaces and type names preserved pending contract review. Verification pending.
+
+- 2026-12-15: Renamed IAgentRuntime and its implementation to IAgentRunner and AgentRunner in PR #37 to align with the RunAsync API. Execution behavior unchanged by the rename; verification pending.
+
+- 2026-12-15: Added typed agent responses using native MAF structured output and a shared runtime pipeline in PR #37. Added offline fake-client regression tests; build and test verification pending. Knowledge and demonstrated mastery unchanged.
+
+- 2026-12-15: Consolidated runtime contracts under Core and renamed AgentRunResult to AgentRunResponse on the SDK refactoring branch. Started technical and usage guides. Engineering verification pending CI; knowledge and mastery statuses unchanged.
+
 - 2026-12-15: Draft PR #36 adds typed Bearer, Basic and API key authentication strategies, protected registration tickets, credential rotation and removal, UI fields and runtime header isolation tests. Engineering changes are pending CI and integration verification; knowledge and mastery assessment statuses are unchanged.
 
 - 2026-12-14: Routed Relay Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.
@@ -284,3 +308,123 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-09: Added All / Started / Remaining overview derived from capability statuses; no assessment status changed.
 
 - 2026-12-09: Initial consolidated baseline; proposed L0–L6 structure, recent commit evidence, L3 focus and assessment gaps. Reconciled with the existing GH-600 learning tracker; pending user review.
+
+- 2026-12-15: Co-located ApiKeyCredential and ApiKeyHeaderPolicy in ApiKeyCredential.cs in PR #37, preserving separate public types and behavior. Build/test verification pending.
+
+- 2026-12-15: Simplified IMcpCredentialProvider to polymorphic GetCredentialAsync; migrated known implementations and tests in PR #37. Verification pending.
+
+- 2026-12-15: Unified MCP discovery in PR #37 with optional execution-scoped credential override for temporary registration secrets and scoped DI fallback. Verification pending.
+
+- 2026-12-15: Composed McpToolDefinition with McpConnectionDefinition in PR #37; migrated known consumers and retained runtime authorization checks. Verification pending.
+
+- 2026-12-15: Renamed McpToolDescriptor to McpToolMetadata and migrated known discovery consumers in PR #37. Verification pending.
+
+- 2026-12-15: Renamed McpConnectionDefinition to McpConnectionOptions, moved cache identity to internal runtime helper, migrated known consumers and corrected stale tool composition test. Abstractions design review complete; build and regression verification pending. No mastery assessment performed.
+
+- 2026-12-15: Reordered McpToolDefinition constructor to place RemoteName before Connection; updated known call sites. Verification pending.
+
+- 2026-12-15: Placed RemoteName second in McpToolDefinition constructor, before Description; migrated known call sites. Verification pending.
+
+- 2026-12-15: Abstractions baseline passed Relay CI #655 and Learning Hub #351 at b757345. Started implementation folder refactoring: moved AgentRunner to Core and aligned namespace and known references; no execution logic changes. New CI verification pending; mastery unchanged.
+
+- 2026-12-15: Cleaned AgentRunner imports and formatting, clarified scope names and extracted MAF middleware assembly into BuildAgent. Verification pending; mastery unchanged.
+
+- 2026-12-15: Added structured AgentRunner lifecycle logging with optional host logger, per-run correlation and elapsed time; no exception messages or payloads logged. CI and logging-specific tests pending.
+
+- 2026-12-15: Added opt-in AgenticOptions.EnableLogging (default false) for AgentRunner lifecycle logs; disabled runs use NullLogger. Updated consumer guide. Verification pending.
+
+- 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining Relay.Agentic namespace and existing configuration behavior. Verification pending.
+
+- 2026-12-15: Separated runtime options, OpenAI configuration and middleware registration; introduced fluent AgenticBuilder and retained callback registration overload. Added configuration tests and migrated web registration. CI pending; mastery unchanged.
+
+- 2026-12-15: Replaced AgenticBuilder with extensible AgentOptions and feature-owned extension methods for OpenAI, middleware, execution budget and runtime settings. Exposed service collection for external extensions. Verification pending; mastery unchanged.
+
+- 2026-12-15: Consolidated runtime configuration methods into AgentOptions and removed AgentOptionsExtensions; feature-specific extensions remain independent. Verification pending.
+
+- 2026-12-15: Removed redundant ConfigureRuntime callback; retained UseRunTimeout and added UseLogging for fluent configuration. Updated web registration, configuration test and consumer guide. CI pending.
+
+- 2026-12-15: Switched web registration to the AgentOptions callback without changing configuration values. CI pending.
+
+- 2026-12-15: Consolidated model provider infrastructure under Providers; moved IChatClientFactory and aligned known imports and documentation. No execution behavior changes. CI pending; mastery unchanged.
+
+- 2026-12-15: Simplified OpenAIChatClientFactory to consume OpenAIOptions directly, clarified model selection and Responses adapter creation, and updated registration. Preserved deferred validation and client creation behavior. CI pending.
+
+- 2026-12-15: Removed unnecessary OpenAIOptions wrapper; OpenAIChatClientFactory receives API key and default model directly. Retained deferred validation and Responses API integration. CI pending.
+
+- 2026-12-15: Cleaned OpenAIExtensions formatting and documented registration, fallback model and deferred validation semantics. No behavior changes. CI pending.
+
+- 2026-12-15: Removed redundant dependency injection namespace import from OpenAIExtensions. CI pending.
+
+- 2026-12-15: Verified Core and Providers baseline (Relay CI #671 and Learning Hub #367 passed). Reorganized implementation files into flat Tools, Middleware and Mcp folders, preserving namespaces and behavior for subsequent component-by-component review. New CI pending; mastery unchanged.
+
+- 2026-12-15: Renamed ToolFactory to FunctionFactory, aligned its namespace with Tools and updated resolver/schema consumers. No behavior changes. CI pending.
+
+- 2026-12-15: Simplified FunctionSchemaProvider formatting and documentation, aligned its namespace with Tools and updated DI imports. Preserved schema generation and scoped registration. CI pending.
+
+- 2026-12-15: Renamed AuthorizedFunction to FunctionAccessGuard, aligned its namespace with Tools and separated function and argument authorization checks for readability. Preserved authorization order, cancellation and denial behavior. CI pending; guardrails remain future scope.
+
+- 2026-12-15: Split ToolResolver into orchestration, ToolValidator and per-resolution McpToolResolver. Preserved pre-discovery authorization, invocation guard, shared name reservation, connection-identity discovery cache and cancellation. CI pending; mastery unchanged.
+
+- 2026-12-15: Restricted ToolValidator to common metadata of one ToolDefinition. Moved collection validation/name reservation to ToolResolver and subtype checks to FunctionFactory and McpToolResolver; retained full preflight before remote connections. CI pending.
+
+- 2026-12-15: Renamed ToolResolver to ToolFactory and its entry point to CreateAsync; updated AgentRunner and current documentation references. No intended behavior changes. CI pending.
+
+- 2026-12-15: Introduced internal IToolFactory strategies, moved MCP creation and argument authorization into McpToolFactory and MCP registration into its feature folder. ToolFactory and AgentRunner no longer reference MCP types. Run-scoped DI owns MCP client disposal; shared preflight and name reservation retained. CI pending.
+
+- 2026-12-15: Removed standalone ToolValidator and consolidated common metadata validation into ToolFactory. MCP alias generation shares the same name length limit. No intended behavior changes; CI pending.
+
+- 2026-12-15: Aligned ToolMiddlewareAdapter namespace with Middleware folder, extracted context mapping and clarified linked cancellation handling. Preserved MAF signature and single-next enforcement. CI pending.
+
+- 2026-12-15: Grouped tool invocation budget middleware, extensions and options under Middleware/ToolInvocationBudget; renamed types and aligned feature namespace while retaining UseExecutionBudget and root extension namespace. Updated known consumers. CI pending.
+
+- 2026-12-15: Improved readability and documentation of all three ToolInvocationBudget files; extracted budget registration and limit checks, retained public configuration API, scoped counters, cancellation and repeat-registration behavior. CI pending.
+
+- 2026-12-15: Converted AgentRunRequest to required/init properties and added optional per-run tool invocation budget override. Preserved global defaults and run isolation; explicit overrides enable budget for that run even without global registration. CI pending.
+
+- 2026-12-15: Removed budget-specific pipeline resolution. A scoped AgentRunContext carries the request; the budget middleware resolves its own limit and passes through when neither request nor global options specify one. Generic middleware collection restored. Built-in budget middleware is registered once by default, with enforcement opt-in. CI pending.
+
+- 2026-12-15: Simplified middleware request propagation using existing ToolInvocationContext and adapter; removed AgentRunContext and its DI registration. Budget middleware resolves request override or configured default without shared mutable state. Updated budget tests. CI pending.
+
+- 2026-12-15: Fixed CI #689 CS7036 in the budget override test by passing its request into ToolInvocationContext. Reverification pending.
+
+- 2026-12-15: Relay CI #690 and Learning Hub #386 passed on 08a66d5. Started MCP implementation review; renamed registration extension to McpExtensions.AddMcp without changing service lifetimes. New CI pending.
+
+- 2026-12-15: Cleaned McpClientFactory naming, shared transport creation and literal address validation. Preserved outbound restrictions, ownership and timeouts; namespace migration deferred. CI pending.
+
+- 2026-12-15: Organized MCP implementation into Clients, Tools and existing Authentication folders. Physical moves only; namespaces and behavior unchanged. Transport extraction deferred to its own review. CI pending.
+
+- 2026-12-15: Extracted public HTTPS handler creation and network address validation into Transport/McpHttpHandlerFactory. Preserved client ownership, transport configuration and outbound security policy. No new DI registrations. CI pending.
+
+- 2026-12-15: Clarified McpClientScope cache lookup, client creation and disposal naming. Preserved sequential resolution, connection identity and aggregate disposal errors. CI pending.
+
+- 2026-12-15: Unified MCP client creation under CreateAsync(McpConnectionOptions, IMcpCredentialProvider?, CancellationToken). Factory selects authentication and owns failure cleanup; scope delegates creation. Structural endpoint validation remains in McpConnectionOptions; public address validation remains in factory. CI pending.
+
+- 2026-12-15: Simplified McpClientScope to one GetOrCreateAsync overload, clarified cache and disposal naming and documented sequential usage. Retained shared McpConnectionIdentity for McpToolFactory. CI pending.
+
+- 2026-12-15: Replaced tuple-based MCP connection keys with a readonly record struct shared by client and tool discovery caches. Preserved absolute URI and credential reference equality. CI pending.
+
+- 2026-12-15: Clarified MCP HTTP handler networking logic and separated IPv4/IPv6 address predicates without intentionally changing the outbound policy. CI and security regression verification pending.
+
+- 2026-12-15: Simplified MCP tool discovery to create and dispose a single client directly, removing unnecessary run-level caching. Retained credential selection and timeout; disposal exceptions now propagate directly. CI pending.
+
+- 2026-12-15: Consolidated MCP tool creation into CreateAsync, clarified remote tool cache naming, and retained pre-connection and invocation authorization, aliasing and run-level caching. CI pending.
+
+- 2026-12-15: Renamed MCP-specific validation helper to private ValidateDefinition, preserving the IToolFactory contract and validation logic. CI pending.
+
+- 2026-12-15: Changed FunctionFactory and McpToolFactory validation to implicit interface implementation; retained IToolFactory contract and validation behavior. CI pending.
+
+- 2026-12-15: Extracted MCP authentication request validation and clarified header naming while retaining destination checks, per-request credentials and cleanup. CI pending.
+
+- 2026-12-15: Split MCP authentication strategy contract and resolver into separate files; grouped concrete Bearer, Basic and API key strategies under Authentication/Strategies. Retained existing namespaces and security behavior. CI pending.
+
+- 2026-12-15: Replaced MCP authentication strategy resolver with a pattern-matching factory, removed Supports from contract and implementations, retained credential validation and header cleanup. CI pending.
+
+- 2026-12-15: Registered authentication strategies as keyed singletons, resolved them through the DI-backed factory, passed the factory through client and handler construction, and adapted direct handler tests. No new scopes; credential provider remains execution-specific. CI pending.
+
+- 2026-12-15: Extracted Bearer token and character validation helpers, preserving existing accepted characters and rejection behavior. CI pending.
+
+- 2026-12-15: Extracted Basic credential validation and encoding helpers, preserving existing validation and UTF-8 Base64 encoding. CI pending.
+
+- 2026-12-15: Extracted API key credential validation and named length limit, preserving header policy and duplicate header rejection. Retained internal IsAllowedHeader wrapper pending full consumer scan. MCP class review complete; namespace cleanup and CI pending.
+
+- 2026-12-15: Fixed stale Day 4 handbook source links identified by Learning Hub CI after MCP folder reorganization. Reverification pending.

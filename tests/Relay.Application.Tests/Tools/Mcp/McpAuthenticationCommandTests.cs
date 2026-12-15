@@ -1,5 +1,6 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application.Tools.Mcp.Commands;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
@@ -47,20 +48,19 @@ public sealed class McpAuthenticationCommandTests
 
     private sealed class TestDiscovery(TestStore store, bool connectionFails) : IMcpToolDiscovery
     {
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default) =>
-            throw new NotSupportedException();
-
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
-            McpConnectionDefinition connection,
-            IMcpCredentialProvider credentialProvider,
+        public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
+            McpConnectionOptions connection,
+            IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
+            Assert.True(connection.RequiresAuthentication);
+            Assert.NotNull(credentialProvider);
             Assert.False(store.InTransaction);
 
             if (connectionFails)
                 throw new HttpRequestException("Test connection failure.");
 
-            return Task.FromResult<IReadOnlyList<McpToolDescriptor>>([]);
+            return Task.FromResult<IReadOnlyList<McpToolMetadata>>([]);
         }
     }
 

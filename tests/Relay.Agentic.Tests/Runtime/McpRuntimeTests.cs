@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Agents;
-using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Core;
+using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tests.Runtime;
 
@@ -20,7 +19,7 @@ public sealed class McpRuntimeTests
         using var scope = provider.CreateScope();
         var discovery = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            discovery.DiscoverAsync(new Uri(endpoint)));
+            discovery.DiscoverAsync(new McpConnectionOptions(new Uri(endpoint))));
     }
 
     [Theory]
@@ -32,13 +31,13 @@ public sealed class McpRuntimeTests
         services.AddAgenticAI(options => options.UseOpenAI(null));
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
-        var tool = new McpToolDefinition("remote_tool", "Read remote data",
-            new Uri("https://example.invalid/mcp"), "remote")
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
+        var tool = new McpToolDefinition("remote_tool", "remote", "Read remote data",
+            new McpConnectionOptions(new Uri("https://example.invalid/mcp")))
         {
             Authorize = callback ? _ => Task.FromResult(false) : null
         };
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => runtime.RunAsync(
-            new AgentRunRequest(new AgentDefinition("Atlas", "Read data"), "Read", Tools: [tool])));
+            new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Read data"), Input = "Read", Tools = [tool] }));
     }
 }

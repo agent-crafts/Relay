@@ -1,6 +1,7 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Application.Tools;
 using Relay.Application.Tools.Mcp;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Domain.Services;
@@ -31,7 +32,7 @@ public static class DependencyInjection
         services.AddSingleton<IConfigService, ConfigService>()
             .AddScoped<ResolveGoogleUserHandler>().AddScoped<ListUsersHandler>().AddScoped<UpdateUserAccessHandler>()
             .AddScoped<ListAgentsHandler>().AddScoped<GetAgentHandler>().AddScoped<RunAgentPlaygroundHandler>()
-            .AddScoped<IToolDefinitionProvider, ListEngineeringAgentsTool>()
+            .AddScoped<IFunctionProvider, ListEngineeringAgentsTool>()
             .AddScoped<AuthorizedToolProvider>()
             .AddScoped<IMcpCredentialProvider, StoredMcpCredentialProvider>()
             .AddScoped<NativeToolDefinitions>()

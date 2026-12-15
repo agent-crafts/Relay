@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -7,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 using Relay.IntegrationTests.Repositories;
@@ -104,17 +105,16 @@ public sealed class McpServerMediatorTests
 
     private sealed class TestDiscovery : IMcpToolDiscovery
     {
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default) =>
-            throw new InvalidOperationException("The connection requires a bearer token.");
-
-        public async Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
-            McpConnectionDefinition connection,
-            IMcpCredentialProvider credentialProvider,
+        public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
+            McpConnectionOptions connection,
+            IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
-            Assert.Equal(TestToken, await credentialProvider.GetBearerTokenAsync(connection, cancellationToken));
+            Assert.True(connection.RequiresAuthentication);
+            Assert.NotNull(credentialProvider);
+            Assert.Equal(TestToken, Assert.IsType<BearerCredential>(await credentialProvider.GetCredentialAsync(connection, cancellationToken)).Token);
 
-            return [new McpToolDescriptor("test_tool", "Test tool", "{}")];
+            return [new McpToolMetadata("test_tool", "Test tool", "{}")];
         }
     }
 

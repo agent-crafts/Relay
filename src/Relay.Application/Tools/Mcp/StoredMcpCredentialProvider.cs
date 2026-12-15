@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
 using Relay.Domain.Services;
@@ -14,12 +14,8 @@ internal sealed class StoredMcpCredentialProvider(
 {
     private const string UnavailableCredential = "MCP credential is unavailable or unauthorized.";
 
-    public async Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
-        await GetCredentialAsync(connection, cancellationToken) is BearerCredential bearer
-            ? bearer.Token : throw new UnauthorizedAccessException(UnavailableCredential);
-
     public async Task<McpCredential> GetCredentialAsync(
-        McpConnectionDefinition connection,
+        McpConnectionOptions connection,
         CancellationToken cancellationToken = default)
     {
         if (!Guid.TryParse(connection.CredentialReference, out var serverId))

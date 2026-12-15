@@ -1,62 +1,46 @@
-using Relay.Agentic.Tools.Execution.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Relay.Agentic.Abstractions.Runtime;
-using Relay.Agentic.Abstractions.Tools.Mcp;
-using Relay.Agentic.Tools.Mcp;
-using Relay.Agentic.Tools.Schema;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Tools;
-using Relay.Agentic.Models;
-using Relay.Agentic.Providers.OpenAI;
-using Relay.Agentic.Runtime;
+using Relay.Agentic.Core;
+using Relay.Agentic.Abstractions.Middleware;
+using Relay.Agentic.Middleware.ToolInvocationBudget;
+using Relay.Agentic.Providers;
+using Relay.Agentic.Mcp;
+using Relay.Agentic.Tools;
 
 namespace Relay.Agentic;
 
 /// <summary>Dependency injection extensions for the Relay agentic runtime.</summary>
 public static class DependencyInjection
 {
-    /// <summary>Registers the agent runtime, provider, tool discovery, schema services and configured middleware.</summary>
-    /// <param name="services">Application service collection.</param>
-    /// <param name="configure">Configuration callback; select an AI provider here.</param>
-    /// <returns>The service collection for further registration.</returns>
-    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
-    /// <exception cref="InvalidOperationException">No AI provider is configured.</exception>
-    public static IServiceCollection AddAgenticAI(
-        this IServiceCollection services,
-        Action<AgenticOptions> configure)
+    /// <summary>Registers runtime services and returns the configuration options.</summary>
+    public static AgentOptions AddAgenticAI(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
-        ArgumentNullException.ThrowIfNull(configure);
 
-        var options = new AgenticOptions();
-        configure(options);
-
-        if (!options.OpenAIConfigured)
-            throw new InvalidOperationException("Configure an AI provider using UseOpenAI.");
-
-        var apiKey = options.ApiKey;
-        var defaultModel = options.DefaultModel;
-
-        services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
-        services.TryAddSingleton<McpClientFactory>();
-        services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
-        services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
-        foreach (var middlewareType in options.MiddlewareTypes)
-        {
-            if (middlewareType == typeof(ExecutionBudgetMiddleware))
-            {
-                var limit = options.ExecutionBudgetLimit;
-                services.AddScoped<IToolMiddleware>(_ => new ExecutionBudgetMiddleware(limit));
-            }
-            else
-            {
-                services.AddScoped(typeof(IToolMiddleware), middlewareType);
-            }
-        }
-
+        var existing = services.FirstOrDefault(s => s.ServiceType == typeof(AgentOptions));
+        var options = existing?.ImplementationInstance as AgentOptions ?? new AgentOptions(services);
         services.TryAddSingleton(options);
-        services.TryAddScoped<IAgentRuntime, AgentRuntime>();
+        services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolMiddleware, ToolInvocationBudgetMiddleware>());
+        services.TryAddScoped<ToolFactory>();
+        services.TryAddEnumerable(ServiceDescriptor.Scoped<IToolFactory, FunctionFactory>());
+        services.AddMcp();
+        services.TryAddScoped<IToolSchemaProvider<FunctionDefinition>, FunctionSchemaProvider>();
+        services.TryAddScoped<IAgentRunner, AgentRunner>();
 
+        return options;
+    }
+
+    /// <summary>Registers and configures the runtime using a configuration callback.</summary>
+    public static IServiceCollection AddAgenticAI(
+        this IServiceCollection services,
+        Action<AgentOptions> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(services.AddAgenticAI());
+        if (!services.Any(s => s.ServiceType == typeof(IChatClientFactory)))
+            throw new InvalidOperationException("Configure an AI provider using UseOpenAI.");
         return services;
     }
 }

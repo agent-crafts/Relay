@@ -1,3 +1,6 @@
+using Relay.Agentic.Abstractions.Core;
+using Relay.Agentic.Middleware.ToolInvocationBudget;
+using Relay.Agentic.Abstractions.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Tools;
 
@@ -10,7 +13,7 @@ public sealed class ExecutionBudgetTests
     {
         var services = new ServiceCollection();
         services.AddAgenticAI(options => options.UseOpenAI(null));
-        Assert.DoesNotContain(services, s => s.ServiceType == typeof(IToolMiddleware));
+        Assert.DoesNotContain(services, s => s.ServiceType == typeof(ToolInvocationBudgetOptions));
     }
 
     [Theory]
@@ -48,7 +51,7 @@ public sealed class ExecutionBudgetTests
         Assert.NotSame(middleware, other);
         var calls = 0;
         string? reason = null;
-        var context = new ToolInvocationContext("agent", "tool", new Dictionary<string, object?>(), value => reason = value);
+        var context = new ToolInvocationContext(new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Test budget"), Input = "Test" }, "tool", new Dictionary<string, object?>(), value => reason = value);
         ValueTask<object?> Next(CancellationToken token)
         {
             calls++;
@@ -75,7 +78,56 @@ public sealed class ExecutionBudgetTests
         });
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
-        Assert.IsType<CustomMiddleware>(Assert.Single(scope.ServiceProvider.GetServices<IToolMiddleware>()));
+        Assert.Single(scope.ServiceProvider.GetServices<IToolMiddleware>().OfType<CustomMiddleware>());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RequestOverride_IsIndependentOfGlobalBudget(bool configure)
+    {
+        var services = new ServiceCollection();
+        services.AddAgenticAI(options =>
+        {
+            options.UseOpenAI(null);
+            if (configure)
+                options.UseExecutionBudget(budget => budget.MaxToolInvocations = 3);
+        });
+
+        using var provider = services.BuildServiceProvider();
+        using var first = provider.CreateScope();
+        using var second = provider.CreateScope();
+
+        var request = new AgentRunRequest
+        {
+            Agent = new AgentDefinition("Atlas", "Test budget"),
+            Input = "Test",
+            MaxToolInvocations = 1
+        };
+        var middleware = Assert.Single(first.ServiceProvider.GetServices<IToolMiddleware>());
+        var context = new ToolInvocationContext(request, "tool", new Dictionary<string, object?>(), _ => { });
+        ValueTask<object?> Next(CancellationToken token) => ValueTask.FromResult<object?>(42);
+
+        await middleware.InvokeAsync(context, Next, default);
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => middleware.InvokeAsync(context, Next, default).AsTask());
+
+        var defaultContext = context with { Request = request with { MaxToolInvocations = null } };
+        var defaults = second.ServiceProvider.GetServices<IToolMiddleware>().ToArray();
+        if (configure)
+        {
+            var other = Assert.Single(defaults);
+            for (var i = 0; i < 3; i++)
+                await other.InvokeAsync(defaultContext, Next, default);
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                () => other.InvokeAsync(defaultContext, Next, default).AsTask());
+        }
+        else
+        {
+            var other = Assert.Single(defaults);
+            for (var i = 0; i < 12; i++)
+                await other.InvokeAsync(defaultContext, Next, default);
+        }
     }
 
     public sealed class CustomMiddleware : IToolMiddleware

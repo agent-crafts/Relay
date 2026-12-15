@@ -22,7 +22,9 @@ builder.Services.AddAgenticAI(options =>
     options.UseOpenAI(
         builder.Configuration["AgenticAI:OpenAI:ApiKey"],
         builder.Configuration["AgenticAI:OpenAI:DefaultModel"]);
+
     options.UseRunTimeout(TimeSpan.FromMinutes(2));
+
     options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 });
 

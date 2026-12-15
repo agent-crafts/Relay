@@ -1,4 +1,5 @@
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
 
@@ -31,7 +32,7 @@ public sealed class DiscoverMcpServerToolsTests
         await query.Handle(new DiscoverMcpServerToolsQuery(server), CancellationToken.None);
 
         Assert.Null(discovery.AnonymousEndpoint);
-        Assert.Equal(new McpConnectionDefinition(new Uri(server.Endpoint), server.Id.ToString("D")),
+        Assert.Equal(new McpConnectionOptions(new Uri(server.Endpoint), server.Id.ToString("D")),
             discovery.AuthenticatedConnection);
         Assert.Same(credentials, discovery.CredentialProvider);
     }
@@ -54,29 +55,28 @@ public sealed class DiscoverMcpServerToolsTests
     private sealed class RecordingDiscovery : IMcpToolDiscovery
     {
         public Uri? AnonymousEndpoint { get; private set; }
-        public McpConnectionDefinition? AuthenticatedConnection { get; private set; }
+        public McpConnectionOptions? AuthenticatedConnection { get; private set; }
         public IMcpCredentialProvider? CredentialProvider { get; private set; }
 
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAsync(Uri endpoint, CancellationToken cancellationToken = default)
-        {
-            AnonymousEndpoint = endpoint;
-            return Task.FromResult<IReadOnlyList<McpToolDescriptor>>([]);
-        }
-
-        public Task<IReadOnlyList<McpToolDescriptor>> DiscoverAuthenticatedAsync(
-            McpConnectionDefinition connection,
-            IMcpCredentialProvider credentialProvider,
+        public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
+            McpConnectionOptions connection,
+            IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
-            AuthenticatedConnection = connection;
-            CredentialProvider = credentialProvider;
-            return Task.FromResult<IReadOnlyList<McpToolDescriptor>>([]);
+            if (connection.RequiresAuthentication)
+            {
+                AuthenticatedConnection = connection;
+                CredentialProvider = credentialProvider;
+            }
+            else
+                AnonymousEndpoint = connection.Endpoint;
+            return Task.FromResult<IReadOnlyList<McpToolMetadata>>([]);
         }
     }
 
     private sealed class TestCredentialProvider : IMcpCredentialProvider
     {
-        public Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
     }
 }

@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Runtime;
+using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Tools;
 using Relay.Application.Agents.Commands;
 using Relay.Application.Agents.Enums;
@@ -40,7 +40,7 @@ public class RunAgentPlaygroundTests
         var request = Assert.IsType<AgentRunRequest>(runtime.Request);
         if (allowed)
         {
-            var tool = Assert.IsType<ToolDefinition>(Assert.Single(request.Tools!));
+            var tool = Assert.IsType<FunctionDefinition>(Assert.Single(request.Tools!));
             Assert.Equal("list_engineering_agents", tool.Name);
             Assert.NotNull(tool.Authorize);
         }
@@ -75,19 +75,22 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
-    private sealed class TestTool(string name) : IToolDefinitionProvider
+    private sealed class TestTool(string name) : IFunctionProvider
     {
-        public ToolDefinition GetDefinition() => new ToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
+        public FunctionDefinition GetDefinition() => new FunctionDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
-    private sealed class CapturingRuntime : IAgentRuntime
+    private sealed class CapturingRuntime : IAgentRunner
     {
         public AgentRunRequest? Request { get; private set; }
 
-        public Task<AgentRunResult> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
+        public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
+            => throw new NotSupportedException("Structured output is not used by this test double.");
+
+        public Task<AgentRunResponse> RunAsync(AgentRunRequest request, CancellationToken cancellationToken = default)
         {
             Request = request;
-            return Task.FromResult(new AgentRunResult("Test output"));
+            return Task.FromResult(new AgentRunResponse("Test output"));
         }
     }
 

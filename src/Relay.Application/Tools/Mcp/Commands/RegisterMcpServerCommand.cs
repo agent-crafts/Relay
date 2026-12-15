@@ -1,5 +1,5 @@
 using Relay.Application.Tools.Mcp.Helpers;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;
@@ -22,7 +22,7 @@ public sealed class RegisterMcpServerHandler(
         CancellationToken token)
     {
         var server = McpServer.Create(name, endpoint);
-        var connection = new McpConnectionDefinition(new Uri(server.Endpoint));
+        var connection = new McpConnectionOptions(new Uri(server.Endpoint));
 
         return unitOfWork.ExecuteAsync<Guid?>(async ct =>
         {
