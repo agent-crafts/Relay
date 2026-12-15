@@ -9,7 +9,7 @@ public sealed record McpToolDefinition(
     string Name,
     string Description,
     Uri Endpoint,
-    string RemoteName) : AgentToolDefinition(Name, Description)
+    string RemoteName) : ToolDefinition(Name, Description)
 {
     /// <summary>Trusted host-provided secret reference; never a model argument.</summary>
     public string? CredentialReference { get; init; }

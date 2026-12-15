@@ -12,7 +12,7 @@ internal static class ToolResolver
     private const int MaxToolNameLength = 64;
 
     public static async Task<IReadOnlyList<AITool>> ResolveAsync(
-        IReadOnlyList<AgentToolDefinition>? definitions,
+        IReadOnlyList<ToolDefinition>? definitions,
         McpClientScope scope,
         CancellationToken cancellationToken)
     {
@@ -36,7 +36,7 @@ internal static class ToolResolver
         return tools.AsReadOnly();
     }
 
-    private static HashSet<string> ValidateDefinitions(IReadOnlyList<AgentToolDefinition> definitions)
+    private static HashSet<string> ValidateDefinitions(IReadOnlyList<ToolDefinition> definitions)
     {
         // Reserve native names before assigning MCP aliases.
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -47,7 +47,7 @@ internal static class ToolResolver
 
             switch (definition)
             {
-                case ToolDefinition native:
+                case FunctionToolDefinition native:
                     if (!names.Add(native.Name))
                         throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
@@ -66,7 +66,7 @@ internal static class ToolResolver
         return names;
     }
 
-    private static void ValidateMetadata(AgentToolDefinition definition)
+    private static void ValidateMetadata(ToolDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentException.ThrowIfNullOrWhiteSpace(definition.Name);
@@ -87,13 +87,13 @@ internal static class ToolResolver
     }
 
     private static async Task<AIFunction> ResolveFunctionAsync(
-        AgentToolDefinition definition,
+        ToolDefinition definition,
         McpClientScope scope,
         HashSet<string> names,
         Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
-        if (definition is ToolDefinition native)
+        if (definition is FunctionToolDefinition native)
             return ToolFactory.Create(native);
 
         return await ResolveMcpFunctionAsync(
@@ -157,7 +157,7 @@ internal static class ToolResolver
 
     private static AIFunction ApplyAuthorization(
         AIFunction function,
-        AgentToolDefinition definition)
+        ToolDefinition definition)
     {
         if (definition.Authorize is not { } authorize)
             return function;

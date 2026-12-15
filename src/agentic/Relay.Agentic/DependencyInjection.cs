@@ -40,7 +40,7 @@ public static class DependencyInjection
         services.TryAddSingleton<IChatClientFactory>(_ => new OpenAIChatClientFactory(apiKey, defaultModel));
         services.TryAddSingleton<McpClientFactory>();
         services.TryAddScoped<IMcpToolDiscovery, McpToolDiscovery>();
-        services.TryAddScoped<IToolSchemaProvider, ToolSchemaProvider>();
+        services.TryAddScoped<IFunctionToolSchemaProvider, ToolSchemaProvider>();
         foreach (var middlewareType in options.MiddlewareTypes)
         {
             if (middlewareType == typeof(ExecutionBudgetMiddleware))

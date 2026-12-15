@@ -3,11 +3,11 @@ using Relay.Application.Agents.Queries;
 
 namespace Relay.Application.Tools.Native.AgentManagement;
 
-internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : IToolDefinitionProvider
+internal sealed class ListEngineeringAgentsTool(ListAgentsHandler listAgents) : IFunctionToolProvider
 {
     public const string ToolName = "list_engineering_agents";
 
-    public ToolDefinition GetDefinition() => new ToolDefinition(
+    public FunctionToolDefinition GetDefinition() => new FunctionToolDefinition(
         Name: ToolName,
         Description: "Lists configured Relay agents with their IDs, names, roles, descriptions and configuration status. Does not indicate duty or workload availability.",
         Handler: (Func<CancellationToken, Task<IReadOnlyList<EngineeringTeamMember>>>)ListEngineeringAgentsAsync);

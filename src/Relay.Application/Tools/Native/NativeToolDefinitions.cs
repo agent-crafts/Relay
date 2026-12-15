@@ -2,7 +2,7 @@ using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Application.Tools.Native;
 
-public sealed class NativeToolDefinitions(IEnumerable<IToolDefinitionProvider> providers, IToolSchemaProvider schemas)
+public sealed class NativeToolDefinitions(IEnumerable<IFunctionToolProvider> providers, IFunctionToolSchemaProvider schemas)
 {
     public IReadOnlyList<NativeCatalogEntry> List() => providers.Select(p => p.GetDefinition())
         .Select(d => new NativeCatalogEntry(d.Name,
