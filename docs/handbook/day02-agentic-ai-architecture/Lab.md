@@ -65,7 +65,7 @@ var model = Environment.GetEnvironmentVariable("OPENAI_MODEL")
 IChatClient client = new OpenAIClient(key).GetChatClient(model).AsIChatClient();
 AIAgent planner = client.AsAIAgent(
     instructions: "Produce plans only. Identify risks and tests. Do not invent repository contents.",
-    name: "RelayPlanner");
+    name: "YuMesPlanner");
 var result = await planner.RunAsync("Plan correlation ID support for a .NET application.");
 Console.WriteLine(result);
 ```

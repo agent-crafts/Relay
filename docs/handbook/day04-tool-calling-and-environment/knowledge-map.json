@@ -323,7 +323,7 @@
           "example": "Resolve authorized definitions before MAF execution.",
           "source": {
             "file": "README.md",
-            "anchor": "part-11--relay-architecture"
+            "anchor": "part-11--yumes-architecture"
           },
           "status": "theory"
         }
