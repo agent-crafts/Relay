@@ -1,11 +1,10 @@
 using Relay.Agentic.Abstractions.Middleware;
-using Relay.Agentic.Abstractions.Tools;
 using Relay.Agentic.Tools.Execution.Middleware;
 
 namespace Relay.Agentic;
 
 /// <summary>Configures the AI provider, run timeout, logging and tool middleware.</summary>
-public sealed class AgenticOptions
+public sealed class AgentRuntimeOptions
 {
     internal string? ApiKey { get; private set; }
     internal string? DefaultModel { get; private set; }

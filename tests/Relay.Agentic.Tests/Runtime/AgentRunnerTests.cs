@@ -20,6 +20,6 @@ public sealed class AgentRunnerTests
         Assert.Equal(3, exported.Length);
         Assert.Contains(typeof(Relay.Agentic.Tools.Execution.Middleware.ExecutionBudgetOptions), exported);
         Assert.Contains(typeof(DependencyInjection), exported);
-        Assert.Contains(typeof(AgenticOptions), exported);
+        Assert.Contains(typeof(AgentRuntimeOptions), exported);
     }
 }

@@ -19,7 +19,7 @@ internal sealed class AgentRunner(
     IChatClientFactory chatClientFactory,
     McpClientFactory mcpClientFactory,
     IServiceScopeFactory scopeFactory,
-    AgenticOptions options,
+    AgentRuntimeOptions options,
     ILogger<AgentRunner>? logger = null) : IAgentRunner
 {
     private readonly IChatClientFactory _chatClientFactory =

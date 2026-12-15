@@ -24,12 +24,12 @@ public static class DependencyInjection
     /// <exception cref="InvalidOperationException">No AI provider is configured.</exception>
     public static IServiceCollection AddAgenticAI(
         this IServiceCollection services,
-        Action<AgenticOptions> configure)
+        Action<AgentRuntimeOptions> configure)
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configure);
 
-        var options = new AgenticOptions();
+        var options = new AgentRuntimeOptions();
         configure(options);
 
         if (!options.OpenAIConfigured)

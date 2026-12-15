@@ -332,3 +332,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Added structured AgentRunner lifecycle logging with optional host logger, per-run correlation and elapsed time; no exception messages or payloads logged. CI and logging-specific tests pending.
 
 - 2026-12-15: Added opt-in AgenticOptions.EnableLogging (default false) for AgentRunner lifecycle logs; disabled runs use NullLogger. Updated consumer guide. Verification pending.
+
+- 2026-12-15: Moved SDK configuration to Core/AgentRuntimeOptions.cs and renamed the public options type, retaining Relay.Agentic namespace and existing configuration behavior. Verification pending.
