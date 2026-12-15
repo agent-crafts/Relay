@@ -48,12 +48,12 @@ public sealed class McpBearerAuthenticationHandlerTests
     }
 
     private static HttpClient CreateClient(Provider provider, Sink sink) =>
-        new(new McpAuthenticationHandler(new McpConnectionDefinition(Endpoint, "atlas"), provider, sink));
+        new(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "atlas"), provider, sink));
 
     private sealed class Provider(string token) : IMcpCredentialProvider
     {
         public int Calls { get; private set; }
-        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default)
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default)
         {
             Calls++;
             return Task.FromResult<McpCredential>(new BearerCredential(token));

@@ -318,3 +318,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Composed McpToolDefinition with McpConnectionDefinition in PR #37; migrated known consumers and retained runtime authorization checks. Verification pending.
 
 - 2026-12-15: Renamed McpToolDescriptor to McpToolMetadata and migrated known discovery consumers in PR #37. Verification pending.
+
+- 2026-12-15: Renamed McpConnectionDefinition to McpConnectionOptions, moved cache identity to internal runtime helper, migrated known consumers and corrected stale tool composition test. Abstractions design review complete; build and regression verification pending. No mastery assessment performed.

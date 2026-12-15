@@ -32,7 +32,7 @@ public sealed class DiscoverMcpServerToolsTests
         await query.Handle(new DiscoverMcpServerToolsQuery(server), CancellationToken.None);
 
         Assert.Null(discovery.AnonymousEndpoint);
-        Assert.Equal(new McpConnectionDefinition(new Uri(server.Endpoint), server.Id.ToString("D")),
+        Assert.Equal(new McpConnectionOptions(new Uri(server.Endpoint), server.Id.ToString("D")),
             discovery.AuthenticatedConnection);
         Assert.Same(credentials, discovery.CredentialProvider);
     }
@@ -55,11 +55,11 @@ public sealed class DiscoverMcpServerToolsTests
     private sealed class RecordingDiscovery : IMcpToolDiscovery
     {
         public Uri? AnonymousEndpoint { get; private set; }
-        public McpConnectionDefinition? AuthenticatedConnection { get; private set; }
+        public McpConnectionOptions? AuthenticatedConnection { get; private set; }
         public IMcpCredentialProvider? CredentialProvider { get; private set; }
 
         public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-            McpConnectionDefinition connection,
+            McpConnectionOptions connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
@@ -76,7 +76,7 @@ public sealed class DiscoverMcpServerToolsTests
 
     private sealed class TestCredentialProvider : IMcpCredentialProvider
     {
-        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
     }
 }

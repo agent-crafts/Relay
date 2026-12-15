@@ -16,7 +16,7 @@ public sealed class McpAuthenticationHandlerTests
     {
         McpCredential credential = apiKey ? new ApiKeyCredential(header, "test-key") : new BasicCredential("user", "pass");
         var sink = new Sink(header);
-        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionDefinition(Endpoint, "test"), new Provider(credential), sink));
+        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(credential), sink));
         using var request = new HttpRequestMessage(HttpMethod.Post, Endpoint);
         using var response = await client.SendAsync(request);
         Assert.Equal(expected, sink.Value);
@@ -30,14 +30,14 @@ public sealed class McpAuthenticationHandlerTests
     public async Task RejectsUnsafeApiKeyHeader(string header)
     {
         var sink = new Sink(header);
-        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionDefinition(Endpoint, "test"), new Provider(new ApiKeyCredential(header, "test-key")), sink));
+        using var client = new HttpClient(new McpAuthenticationHandler(new McpConnectionOptions(Endpoint, "test"), new Provider(new ApiKeyCredential(header, "test-key")), sink));
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => client.GetAsync(Endpoint));
         Assert.Equal(0, sink.Calls);
     }
 
     private sealed class Provider(McpCredential credential) : IMcpCredentialProvider
     {
-        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) => Task.FromResult(credential);
+        public Task<McpCredential> GetCredentialAsync(McpConnectionOptions connection, CancellationToken cancellationToken = default) => Task.FromResult(credential);
     }
 
     private sealed class Sink(string header) : HttpMessageHandler

@@ -49,7 +49,7 @@ public sealed class McpAuthenticationCommandTests
     private sealed class TestDiscovery(TestStore store, bool connectionFails) : IMcpToolDiscovery
     {
         public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-            McpConnectionDefinition connection,
+            McpConnectionOptions connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {

@@ -19,7 +19,7 @@ public sealed class McpRuntimeTests
         using var scope = provider.CreateScope();
         var discovery = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>
-            discovery.DiscoverAsync(new McpConnectionDefinition(new Uri(endpoint))));
+            discovery.DiscoverAsync(new McpConnectionOptions(new Uri(endpoint))));
     }
 
     [Theory]
@@ -33,7 +33,7 @@ public sealed class McpRuntimeTests
         using var scope = provider.CreateScope();
         var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
         var tool = new McpToolDefinition("remote_tool", "Read remote data",
-            new McpConnectionDefinition(new Uri("https://example.invalid/mcp")), "remote")
+            new McpConnectionOptions(new Uri("https://example.invalid/mcp")), "remote")
         {
             Authorize = callback ? _ => Task.FromResult(false) : null
         };

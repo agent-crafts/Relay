@@ -106,7 +106,7 @@ public sealed class McpServerMediatorTests
     private sealed class TestDiscovery : IMcpToolDiscovery
     {
         public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-            McpConnectionDefinition connection,
+            McpConnectionOptions connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {

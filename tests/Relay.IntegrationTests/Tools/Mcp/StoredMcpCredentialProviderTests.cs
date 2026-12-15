@@ -29,7 +29,7 @@ public sealed class StoredMcpCredentialProviderTests
         var endpoint = $"https://mcp-{Guid.NewGuid():N}.example.org/mcp";
         var server = McpServer.Create("Credential refresh test", endpoint);
         var credentialReference = server.Id.ToString("D");
-        var connection = new McpConnectionDefinition(new Uri(endpoint), credentialReference);
+        var connection = new McpConnectionOptions(new Uri(endpoint), credentialReference);
         var initialToken = "initial-token";
         var rotatedToken = "rotated-token";
 
