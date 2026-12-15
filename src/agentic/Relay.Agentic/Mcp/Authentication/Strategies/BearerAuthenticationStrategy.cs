@@ -3,16 +3,26 @@ using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Agentic.Tools.Mcp.Authentication;
 
+/// <summary>Applies Bearer token authentication to outgoing MCP requests.</summary>
 internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy
 {
     public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not BearerCredential bearer ||
-            string.IsNullOrWhiteSpace(bearer.Token) ||
-            bearer.Token.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '.' or '_' or '~' or '+' or '/' or '=')))
+            !IsValidToken(bearer.Token))
+        {
             throw new UnauthorizedAccessException("MCP bearer credential is unavailable or invalid.");
+        }
 
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer.Token);
         return "Authorization";
     }
+
+    private static bool IsValidToken(string token) =>
+        !string.IsNullOrWhiteSpace(token) &&
+        token.All(IsValidTokenCharacter);
+
+    private static bool IsValidTokenCharacter(char character) =>
+        char.IsAsciiLetterOrDigit(character) ||
+        character is '-' or '.' or '_' or '~' or '+' or '/' or '=';
 }
