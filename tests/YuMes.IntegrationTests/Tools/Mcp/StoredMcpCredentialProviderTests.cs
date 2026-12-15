@@ -19,7 +19,7 @@ public sealed class StoredMcpCredentialProviderTests
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
         }).Build();
         await using var provider = new ServiceCollection()
             .AddApplication()

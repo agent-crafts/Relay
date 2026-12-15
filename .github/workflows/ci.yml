@@ -20,20 +20,20 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_USER: relay_ci
-          POSTGRES_PASSWORD: relay_ci_disposable
-          POSTGRES_DB: relay_ci
+          POSTGRES_USER: yumes_ci
+          POSTGRES_PASSWORD: yumes_ci_disposable
+          POSTGRES_DB: yumes_ci
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U relay_ci -d relay_ci"
+          --health-cmd "pg_isready -U yumes_ci -d yumes_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 12
     env:
       ASPNETCORE_ENVIRONMENT: Testing
-      ConnectionStrings__Relay: Host=127.0.0.1;Port=5432;Database=relay_ci;Username=relay_ci;Password=relay_ci_disposable
-      RELAY_TEST_POSTGRES: Host=127.0.0.1;Port=5432;Database=relay_ci;Username=relay_ci;Password=relay_ci_disposable
+      ConnectionStrings__YuMes: Host=127.0.0.1;Port=5432;Database=yumes_ci;Username=yumes_ci;Password=yumes_ci_disposable
+      YUMES_TEST_POSTGRES: Host=127.0.0.1;Port=5432;Database=yumes_ci;Username=yumes_ci;Password=yumes_ci_disposable
       Authentication__Google__ClientId: ""
       Authentication__Google__ClientSecret: ""
     steps:
@@ -57,10 +57,10 @@ jobs:
 
       - name: Apply migrations to disposable database
         run: |
-          test -n "$RELAY_TEST_POSTGRES"
-          test "$ConnectionStrings__Relay" = "$RELAY_TEST_POSTGRES"
-          dotnet ef migrations script --idempotent --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --output "$RUNNER_TEMP/relay-ci-migrations.sql"
-          dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$RELAY_TEST_POSTGRES"
+          test -n "$YUMES_TEST_POSTGRES"
+          test "$ConnectionStrings__YuMes" = "$YUMES_TEST_POSTGRES"
+          dotnet ef migrations script --idempotent --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --output "$RUNNER_TEMP/yumes-ci-migrations.sql"
+          dotnet ef database update --no-build --project src/YuMes.Infrastructure --startup-project src/YuMes.Web --connection "$YUMES_TEST_POSTGRES"
 
       - name: Run all tests
         run: dotnet test YuMes.slnx --no-build --logger trx

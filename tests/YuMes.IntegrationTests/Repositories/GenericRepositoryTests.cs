@@ -12,8 +12,8 @@ public sealed class PostgreSqlFactAttribute : FactAttribute
 {
     public PostgreSqlFactAttribute()
     {
-        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")))
-            Skip = "Set RELAY_TEST_POSTGRES to a migrated PostgreSQL test database.";
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")))
+            Skip = "Set YUMES_TEST_POSTGRES to a migrated PostgreSQL test database.";
     }
 }
 
@@ -24,11 +24,11 @@ public class GenericRepositoryTests
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
         }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var work = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         var repo = scope.ServiceProvider.GetRequiredService<IGenericRepository<User>>();
         await using var transaction = await db.Database.BeginTransactionAsync();

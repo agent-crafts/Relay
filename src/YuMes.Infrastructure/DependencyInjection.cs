@@ -27,7 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<ITeamDirectoryRepository, TeamDirectoryRepository>();
         return services.AddDbContextFactory<YuMesDbContext>(options => options.UseNpgsql(
-            configuration.GetConnectionString("Relay") ?? throw new InvalidOperationException(
-                "Set ConnectionStrings__Relay before using the PostgreSQL database.")), ServiceLifetime.Scoped);
+            configuration.GetConnectionString("YuMes") ?? throw new InvalidOperationException(
+                "Set ConnectionStrings__YuMes before using the PostgreSQL database.")), ServiceLifetime.Scoped);
     }
 }

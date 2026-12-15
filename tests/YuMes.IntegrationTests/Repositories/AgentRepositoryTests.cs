@@ -17,11 +17,11 @@ public class AgentRepositoryTests
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
         }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
         async Task<AgentSaveResult> AddAsync(Agent entity, CancellationToken token)
         {
@@ -79,11 +79,11 @@ public class AgentRepositoryTests
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
         }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var repository = scope.ServiceProvider.GetRequiredService<IAgentRepository>();
         async Task<AgentSaveResult> AddAsync(Agent entity, CancellationToken token)
         {

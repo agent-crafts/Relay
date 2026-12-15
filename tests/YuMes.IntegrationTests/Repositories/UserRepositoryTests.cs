@@ -15,10 +15,10 @@ public class UserRepositoryTests
     public async Task Access_updates_require_another_active_owner()
     {
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-        { ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES") }).Build();
+        { ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES") }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(config).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var users = scope.ServiceProvider.GetRequiredService<IUserRepository>();
         await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var owner = User.CreateOwner(Guid.NewGuid().ToString(), "owner@example.test");
@@ -44,10 +44,10 @@ public class UserRepositoryTests
     public async Task Concurrent_demotions_leave_one_active_owner()
     {
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-        { ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES") }).Build();
+        { ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES") }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(config).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var first = User.CreateOwner(Guid.NewGuid().ToString(), "first@example.test");
         var second = User.CreateOwner(Guid.NewGuid().ToString(), "second@example.test");
         db.Users.AddRange(first, second);
@@ -73,10 +73,10 @@ public class UserRepositoryTests
     public async Task Grid_filters_literal_text_and_sorts_before_paging()
     {
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-        { ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES") }).Build();
+        { ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES") }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(config).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var scopedDb = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var scopedDb = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         await using var scopedTransaction = await scopedDb.Database.BeginTransactionAsync();
         var users = scope.ServiceProvider.GetRequiredService<IUserRepository>();
         var key = Guid.NewGuid().ToString("N");
@@ -117,11 +117,11 @@ public class UserRepositoryTests
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["ConnectionStrings:Relay"] = Environment.GetEnvironmentVariable("RELAY_TEST_POSTGRES")
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
         }).Build();
         await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<RelayDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
         var users = scope.ServiceProvider.GetRequiredService<IUserRepository>();
         await using var transaction = await db.Database.BeginTransactionAsync();
         var subject = $"test-{Guid.NewGuid():N}";

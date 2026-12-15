@@ -1,12 +1,12 @@
-# Relay PostgreSQL migrations
+# YuMes PostgreSQL migrations
 
-Run these PowerShell commands from the solution root. In Development, Relay.Web uses the password-free `ConnectionStrings:Relay` entry in `appsettings.Development.json`. Supply the password through a PostgreSQL password file, or override the full connection string with .NET user secrets. In other environments configure `ConnectionStrings__Relay` through deployment configuration. The MVC homepage does not require a database; database operations do. The app never migrates a database automatically.
+Run these PowerShell commands from the solution root. In Development, YuMes.Web uses the password-free `ConnectionStrings:YuMes` entry in `appsettings.Development.json`. Supply the password through a PostgreSQL password file, or override the full connection string with .NET user secrets. In other environments configure `ConnectionStrings__YuMes` through deployment configuration. The MVC homepage does not require a database; database operations do. The app never migrates a database automatically.
 
 ```powershell
 dotnet tool restore
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
-# The local login role must exist and have migration privileges on the relay database.
-# An existing ConnectionStrings__Relay environment variable overrides appsettings and user secrets.
+# The local login role must exist and have migration privileges on the yumes database.
+# An existing ConnectionStrings__YuMes environment variable overrides appsettings and user secrets.
 
 # Review SQL without changing the database.
 dotnet ef migrations script --idempotent --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
@@ -33,3 +33,7 @@ This baseline is for fresh databases. If a database already applied the previous
 `AddDepartmentDescription` adds a nullable `departments.description` column limited to 1000 characters. Existing departments retain their names and have no description until edited. Downgrading removes stored department descriptions.
 
 `RemoveTeamMemberJobTitle` drops `team_members.job_title`. The directory displays the linked agent name instead. Downgrading restores the column with empty values; previously stored titles cannot be recovered without a backup.
+
+### Existing local database rename
+
+To retain existing data, stop the application and disconnect clients from the old database. Connect to the `postgres` maintenance database as an authorized administrator and execute `ALTER DATABASE relay RENAME TO yumes;`. Update any user secrets or deployment connection strings to use `ConnectionStrings:YuMes` (environment variable `ConnectionStrings__YuMes`) and `Database=yumes`. Do not create a replacement database if you intend to preserve existing data.
