@@ -30,7 +30,7 @@ internal sealed class StoredMcpCredentialProvider(
 
         if (server is null ||
             server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) ||
-            server.ProtectedToken is null ||
+            server.ProtectedCredential is null ||
             server.ExpiresAtUtc <= DateTimeOffset.UtcNow ||
             new Uri(server.Endpoint).AbsoluteUri != endpoint)
             throw new UnauthorizedAccessException(UnavailableCredential);
@@ -39,9 +39,9 @@ internal sealed class StoredMcpCredentialProvider(
         {
             var purpose = $"mcp:{serverId:D}:{endpoint}";
             if (server.AuthenticationType == McpAuthenticationType.BearerToken)
-                return new BearerCredential(protector.Unprotect(server.ProtectedToken, purpose));
+                return new BearerCredential(protector.Unprotect(server.ProtectedCredential, purpose));
 
-            var payload = protector.Unprotect(server.ProtectedToken, $"{purpose}:{server.AuthenticationType}");
+            var payload = protector.Unprotect(server.ProtectedCredential, $"{purpose}:{server.AuthenticationType}");
             return server.AuthenticationType switch
             {
                 McpAuthenticationType.Basic => JsonSerializer.Deserialize<BasicCredential>(payload)
