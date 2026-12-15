@@ -1,4 +1,3 @@
-using YuMes.Agentic.Mcp.Authentication;
 using System.Net.Http.Headers;
 using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
