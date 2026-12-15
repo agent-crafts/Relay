@@ -1,5 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic;
+using YuMes.Agentic;
 using YuMes.Agentic.ConsoleSample;
 
 if (args is ["--lab-01"])

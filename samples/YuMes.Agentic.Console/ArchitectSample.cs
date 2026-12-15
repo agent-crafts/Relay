@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Core;
+using YuMes.Agentic.Abstractions.Core;
 
 namespace YuMes.Agentic.ConsoleSample;
 

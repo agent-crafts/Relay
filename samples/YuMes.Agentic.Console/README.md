@@ -17,4 +17,4 @@ dotnet run --project samples/YuMes.Agentic.Console -- "Design a distributed noti
 
 Expected: a real text response from the selected model. Ctrl+C requests cancellation. Requests may consume provider quota or incur charges. No model response is simulated.
 
-The sample does not change Relay.Web or introduce provider dependencies into the contracts project. Package compatibility, build and live inference must be verified before merging.
+The sample does not change YuMes.Web or introduce provider dependencies into the contracts project. Package compatibility, build and live inference must be verified before merging.
