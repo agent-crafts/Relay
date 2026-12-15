@@ -48,7 +48,7 @@ public sealed class AuthorizedToolProvider(
                 entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.None =>
                 new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName),
             ToolType.Mcp when entry.Endpoint is not null && entry.RemoteName is not null &&
-                entry.ServerId is not null && entry.AuthenticationType == McpAuthenticationType.BearerToken =>
+                entry.ServerId is not null && entry.AuthenticationType is (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) =>
                 new McpToolDefinition(entry.Name, entry.Description, new Uri(entry.Endpoint), entry.RemoteName)
                 { CredentialReference = entry.ServerId.Value.ToString("D") },
             _ => null
