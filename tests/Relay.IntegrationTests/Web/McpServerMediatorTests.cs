@@ -1,3 +1,4 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -7,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;
 using Relay.IntegrationTests.Repositories;

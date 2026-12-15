@@ -1,6 +1,7 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application;
 using Relay.Domain.Entities;
 using Relay.Domain.Repositories;

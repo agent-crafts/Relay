@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 
 namespace Relay.Agentic.Tests;
 

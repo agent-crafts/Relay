@@ -1,5 +1,6 @@
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using System.Linq.Expressions;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application.Tools.Mcp.Commands;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;

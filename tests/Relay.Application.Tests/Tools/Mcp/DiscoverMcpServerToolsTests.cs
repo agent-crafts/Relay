@@ -1,4 +1,5 @@
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Application.Tools.Mcp.Queries;
 using Relay.Domain.Entities;
 

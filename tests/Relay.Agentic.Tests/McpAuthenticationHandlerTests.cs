@@ -1,6 +1,6 @@
 using System.Net;
-using Relay.Agentic.Abstractions.Tools.Mcp;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Tests;
