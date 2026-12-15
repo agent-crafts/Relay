@@ -42,14 +42,14 @@ It provides a clean, unified API for agent execution, structured responses, tool
 
 Once version `0.1.0-preview.3` is published, install YuMes.Agentic:
 
-```bash
-dotnet add package YuMes.Agentic --version 0.1.0-preview.3
+```console
+$ dotnet add package YuMes.Agentic --version 0.1.0-preview.3
 ```
 
 For standalone console applications, also install:
 
-```bash
-dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+```console
+$ dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
 A single NuGet package delivers the complete agent execution SDK, including the runtime and public APIs.
@@ -62,12 +62,12 @@ Build and execute your first AI agent in four steps.
 
 ### 1. Create a console application
 
-```bash
-dotnet new console -n AgentDemo --framework net10.0
-cd AgentDemo
+```console
+$ dotnet new console -n AgentDemo --framework net10.0
+$ cd AgentDemo
 
-dotnet add package YuMes.Agentic --version 0.1.0-preview.3
-dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+$ dotnet add package YuMes.Agentic --version 0.1.0-preview.3
+$ dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
 ### 2. Configure OpenAI
@@ -136,8 +136,8 @@ Console.WriteLine(response.Output);
 
 ### 4. Run the application
 
-```bash
-dotnet run
+```console
+$ dotnet run
 ```
 
 The agent processes your input using the configured OpenAI model and returns a text response.
