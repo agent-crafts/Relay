@@ -308,3 +308,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-09: Added All / Started / Remaining overview derived from capability statuses; no assessment status changed.
 
 - 2026-12-09: Initial consolidated baseline; proposed L0–L6 structure, recent commit evidence, L3 focus and assessment gaps. Reconciled with the existing GH-600 learning tracker; pending user review.
+
+- 2026-12-15: Co-located ApiKeyCredential and ApiKeyHeaderPolicy in ApiKeyCredential.cs in PR #37, preserving separate public types and behavior. Build/test verification pending.
