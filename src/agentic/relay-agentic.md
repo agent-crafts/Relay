@@ -54,4 +54,6 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 
 ## Tool contracts
 
-`ToolDefinition` is the common base; `FunctionDefinition` describes a delegate-backed function. `IFunctionProvider` supplies its definition and `IFunctionSchemaProvider` exposes its input schema.
+`ToolDefinition` is the common base; `FunctionDefinition` describes a delegate-backed function. `IFunctionProvider` supplies its definition and `IToolSchemaProvider<FunctionDefinition>` exposes its input schema.
+
+Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.

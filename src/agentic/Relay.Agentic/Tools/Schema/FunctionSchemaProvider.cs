@@ -3,9 +3,9 @@ using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic.Tools.Schema;
 
-internal sealed class ToolSchemaProvider : IFunctionSchemaProvider
+internal sealed class FunctionSchemaProvider : IToolSchemaProvider<FunctionDefinition>
 {
-    public string GetInputSchema(FunctionDefinition definition) =>
+    public string GenerateInputSchema(FunctionDefinition definition) =>
         ToolFactory.Create(definition)
             .JsonSchema.GetRawText();
 }
