@@ -94,6 +94,11 @@ Never commit API keys to source control.
 
 Replace the contents of `Program.cs`:
 
+![C# quick start with VS Code syntax colors](https://raw.githubusercontent.com/agent-crafts/YuMes/docs/agentic-sdk-guides/sdk/assets/quick-start-dark.svg)
+
+<details>
+<summary>Copy C# source</summary>
+
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 using YuMes.Agentic;
@@ -133,6 +138,8 @@ var response = await runner.RunAsync(new AgentRunRequest
 
 Console.WriteLine(response.Output);
 ```
+
+</details>
 
 ### 4. Run the application
 
