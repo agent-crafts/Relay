@@ -75,13 +75,13 @@ Tool registration and authorization contracts must be agreed before runtime chan
 
 The current common AgentToolDefinition carries a stable name and semantic description. ToolDefinition derives from it and adds a trusted .NET delegate. AgentRunRequest.Tools accepts common definitions; MCP-specific definitions are deferred until the integration is designed. Unsupported tool types must be rejected during future resolution. The application supplies definitions per run, without referencing MEAI. Existing callers may omit tools. Registration does not invoke the handler or grant authorization. The runtime does not yet consume these definitions; resolution, validation, binding and execution are subsequent steps. Delegates must remain within their owning service scope and must never be deserialized from user input.
 
-Implementation: [ToolDefinition](../../../src/Agentic/YuMes.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../src/Agentic/YuMes.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../src/Agentic/YuMes.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
+Implementation: [ToolDefinition](../../../sdk/YuMes.Agentic.Abstractions/Tools/FunctionDefinition.cs), [AgentToolDefinition](../../../sdk/YuMes.Agentic.Abstractions/Tools/ToolDefinition.cs) and [AgentRunRequest](../../../sdk/YuMes.Agentic.Abstractions/Core/AgentRunRequest.cs). Contract tests cover optional tools and non-invocation; execution verification is pending CI.
 
 ### Step 02 — Tool resolution and validation
 
 The internal ToolFactory converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative YuMes compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolFactory](../../../src/Agentic/YuMes.Agentic/Tools/ToolFactory.cs).
+Implementation: [ToolFactory](../../../sdk/YuMes.Agentic/Tools/ToolFactory.cs).
 
 ### Step 03 — Runtime binding
 
@@ -332,7 +332,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline — authorization decorator**
 
-[Open source](../../../src/Agentic/YuMes.Agentic/Tools/FunctionAccessGuard.cs)
+[Open source](../../../sdk/YuMes.Agentic/Tools/FunctionAccessGuard.cs)
 
 ```csharp
 using Microsoft.Extensions.AI;
@@ -362,7 +362,7 @@ internal sealed class FunctionAccessGuard(
 
 **Short-circuiting — optional built-in budget**
 
-[Open source](../../../src/Agentic/YuMes.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
+[Open source](../../../sdk/YuMes.Agentic/Middleware/ToolInvocationBudget/ToolInvocationBudgetMiddleware.cs)
 
 ```csharp
 using YuMes.Agentic.Abstractions.Tools;
@@ -410,7 +410,7 @@ options.UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 **Automatic versus manual function invocation**
 
-[Open source](../../../src/Agentic/YuMes.Agentic/Core/AgentRunner.cs)
+[Open source](../../../sdk/YuMes.Agentic/Core/AgentRunner.cs)
 
 ```csharp
             var agent = client.AsAIAgent(new ChatClientAgentOptions
@@ -496,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open source](../../../src/Agentic/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
+[Open source](../../../sdk/YuMes.Agentic/Mcp/Tools/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
