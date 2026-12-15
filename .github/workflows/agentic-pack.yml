@@ -1,0 +1,87 @@
+name: Agentic packages
+on:
+  pull_request:
+    paths:
+      - 'src/Agentic/**'
+      - '.github/workflows/agentic-pack.yml'
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pack SDK
+        run: |
+          dotnet pack src/Agentic/Relay.Agentic.Abstractions -c Release -o "$RUNNER_TEMP/packages"
+          dotnet pack src/Agentic/Relay.Agentic -c Release -o "$RUNNER_TEMP/packages"
+      - name: Inspect packages
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, zipfile, xml.etree.ElementTree as ET
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "packages"
+          for name in ("Relay.Agentic.Abstractions", "Relay.Agentic"):
+              package = root / f"{name}.0.1.0-preview.1.nupkg"
+              with zipfile.ZipFile(package) as z:
+                  assert z.testzip() is None
+                  assert {"README.md", "LICENSE", "icon.png", f"lib/net10.0/{name}.dll"} <= set(z.namelist())
+                  assert z.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n")
+                  metadata = ET.fromstring(z.read(f"{name}.nuspec"))
+                  assert metadata.find(".//{*}id").text == name
+                  assert metadata.find(".//{*}version").text == "0.1.0-preview.1"
+                  assert metadata.find(".//{*}authors").text == "Eslam Elsayed Heikal"
+                  assert metadata.find(".//{*}license").text == "MIT"
+                  if name == "Relay.Agentic":
+                      assert any(d.get("id") == "Relay.Agentic.Abstractions" and "0.1.0-preview.1" in d.get("version", "") for d in metadata.findall(".//{*}dependency"))
+              assert (root / f"{name}.0.1.0-preview.1.snupkg").is_file()
+          PY
+      - name: Validate clean consumer
+        run: |
+          dotnet new console -f net10.0 -o "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          cat > NuGet.Config <<'XML'
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="agentic-local" value="LOCAL_PACKAGES" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+            <packageSourceMapping>
+              <packageSource key="agentic-local">
+                <package pattern="Relay.Agentic" />
+                <package pattern="Relay.Agentic.Abstractions" />
+              </packageSource>
+              <packageSource key="nuget.org">
+                <package pattern="*" />
+              </packageSource>
+            </packageSourceMapping>
+          </configuration>
+          XML
+          sed -i "s|LOCAL_PACKAGES|$RUNNER_TEMP/packages|" NuGet.Config
+          export NUGET_PACKAGES="$RUNNER_TEMP/consumer-packages"
+          dotnet add package Relay.Agentic --version 0.1.0-preview.1
+          dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+          cat > Program.cs <<'CS'
+          using Microsoft.Extensions.DependencyInjection;
+          using Relay.Agentic;
+          using Relay.Agentic.Abstractions.Core;
+          using Relay.Agentic.Abstractions.Mcp;
+
+          var services = new ServiceCollection();
+          services.AddAgenticAI(options => options.UseOpenAI("smoke-test-key", "smoke-test-model"));
+          await using var provider = services.BuildServiceProvider();
+          await using var scope = provider.CreateAsyncScope();
+          _ = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
+          _ = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
+          Console.WriteLine("Agentic package DI smoke test passed.");
+          CS
+          dotnet run -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agentic-packages
+          path: ${{ runner.temp }}/packages/*
