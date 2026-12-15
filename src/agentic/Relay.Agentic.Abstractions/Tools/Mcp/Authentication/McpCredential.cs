@@ -10,3 +10,9 @@ public sealed class BearerCredential(string token) : McpCredential
 {
     public string Token { get; } = token;
 }
+
+public sealed class BasicCredential(string username, string password) : McpCredential
+{
+    public string Username { get; } = username;
+    public string Password { get; } = password;
+}
