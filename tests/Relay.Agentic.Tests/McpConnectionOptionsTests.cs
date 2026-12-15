@@ -37,7 +37,7 @@ public sealed class McpConnectionOptionsTests
     public void ToolDefinitionPreservesConnectionIdentity()
     {
         var connection = new McpConnectionOptions(new Uri("https://example.com/mcp"), "atlas");
-        var tool = new McpToolDefinition("read", "Read issue", connection, "issue_read");
+        var tool = new McpToolDefinition("read", "Read issue", "issue_read", connection);
 
         Assert.Same(connection, tool.Connection);
         Assert.Equal("atlas", tool.Connection.CredentialReference);

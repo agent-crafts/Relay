@@ -32,8 +32,8 @@ public sealed class McpRuntimeTests
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
         var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
-        var tool = new McpToolDefinition("remote_tool", "Read remote data",
-            new McpConnectionOptions(new Uri("https://example.invalid/mcp")), "remote")
+        var tool = new McpToolDefinition("remote_tool", "Read remote data", "remote",
+            new McpConnectionOptions(new Uri("https://example.invalid/mcp")))
         {
             Authorize = callback ? _ => Task.FromResult(false) : null
         };
