@@ -32,4 +32,19 @@ public sealed class AgentOptions
 
     /// <summary>Enables agent runner lifecycle logging. Disabled by default.</summary>
     public bool EnableLogging { get; set; }
+
+    /// <summary>Configures runtime execution settings.</summary>
+    public AgentOptions ConfigureRuntime(Action<AgentOptions> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        configure(this);
+        return this;
+    }
+
+    /// <summary>Sets the cooperative execution deadline.</summary>
+    public AgentOptions UseRunTimeout(TimeSpan timeout)
+    {
+        RunTimeout = timeout;
+        return this;
+    }
 }

@@ -17,11 +17,10 @@ public sealed class AgentRunnerTests
     {
         var exported = typeof(DependencyInjection).Assembly.GetExportedTypes();
 
-        Assert.Equal(7, exported.Length);
+        Assert.Equal(6, exported.Length);
         Assert.Contains(typeof(OpenAIExtensions), exported);
         Assert.Contains(typeof(MiddlewareExtensions), exported);
         Assert.Contains(typeof(ExecutionBudgetExtensions), exported);
-        Assert.Contains(typeof(AgentOptionsExtensions), exported);
         Assert.Contains(typeof(Relay.Agentic.Tools.Execution.Middleware.ExecutionBudgetOptions), exported);
         Assert.Contains(typeof(DependencyInjection), exported);
         Assert.Contains(typeof(AgentOptions), exported);
