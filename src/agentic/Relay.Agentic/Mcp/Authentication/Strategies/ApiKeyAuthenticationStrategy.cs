@@ -2,21 +2,32 @@ using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Agentic.Tools.Mcp.Authentication;
 
+/// <summary>Applies API key authentication to outgoing MCP requests.</summary>
 internal sealed class ApiKeyAuthenticationStrategy : IMcpAuthenticationStrategy
 {
+    private const int MaxApiKeyLength = 8192;
+
     public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not ApiKeyCredential apiKey ||
-            !IsAllowedHeader(apiKey.HeaderName) ||
-            string.IsNullOrWhiteSpace(apiKey.Key) ||
-            apiKey.Key.Length > 8192 ||
-            apiKey.Key.Any(c => c < 32 || c > 126) ||
+            !IsValidCredential(apiKey) ||
             request.Headers.Contains(apiKey.HeaderName))
+        {
             throw new UnauthorizedAccessException("MCP API key credential is unavailable or invalid.");
+        }
 
         request.Headers.Add(apiKey.HeaderName, apiKey.Key);
         return apiKey.HeaderName;
     }
 
     internal static bool IsAllowedHeader(string name) => ApiKeyHeaderPolicy.IsAllowed(name);
+
+    private static bool IsValidCredential(ApiKeyCredential credential) =>
+        ApiKeyHeaderPolicy.IsAllowed(credential.HeaderName) &&
+        !string.IsNullOrWhiteSpace(credential.Key) &&
+        credential.Key.Length <= MaxApiKeyLength &&
+        credential.Key.All(IsValidKeyCharacter);
+
+    private static bool IsValidKeyCharacter(char character) =>
+        character is >= ' ' and <= '~';
 }
