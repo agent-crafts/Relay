@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Validate release ref
         run: |
-          test "$GITHUB_REF_NAME" = "agentic/v0.1.0-preview.1"
+          test "$GITHUB_REF_NAME" = "agentic/v0.1.0-preview.2"
           git fetch origin main
           git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-dotnet@v4
@@ -50,5 +50,4 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push packages/Relay.Agentic.Abstractions.0.1.0-preview.1.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
-          dotnet nuget push packages/Relay.Agentic.0.1.0-preview.1.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+          dotnet nuget push packages/Relay.Agentic.0.1.0-preview.2.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
