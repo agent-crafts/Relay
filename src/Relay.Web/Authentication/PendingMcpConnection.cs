@@ -1,5 +1,5 @@
 using Relay.Domain.Enums;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Web.Authentication;
 
