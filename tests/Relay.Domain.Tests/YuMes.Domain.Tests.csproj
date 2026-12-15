@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <AssemblyName>Relay.Domain.Tests</AssemblyName>
+    <RootNamespace>Relay.Domain.Tests</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -19,6 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/Relay.Domain/Relay.Domain.csproj" />
+    <ProjectReference Include="../../src/Relay.Domain/YuMes.Domain.csproj" />
   </ItemGroup>
 </Project>

@@ -1,21 +1,21 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Relay.Domain/Relay.Domain.csproj" />
-    <Project Path="src/Relay.Application/Relay.Application.csproj" />
-    <Project Path="src/Relay.Infrastructure/Relay.Infrastructure.csproj" />
-    <Project Path="src/Relay.Web/Relay.Web.csproj" />
+    <Project Path="src/Relay.Domain/YuMes.Domain.csproj" />
+    <Project Path="src/Relay.Application/YuMes.Application.csproj" />
+    <Project Path="src/Relay.Infrastructure/YuMes.Infrastructure.csproj" />
+    <Project Path="src/Relay.Web/YuMes.Web.csproj" />
   </Folder>
   <Folder Name="/src/Agentic/">
-    <Project Path="src/Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
-    <Project Path="src/Agentic/Relay.Agentic/Relay.Agentic.csproj" />
+    <Project Path="src/Agentic/Relay.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
+    <Project Path="src/Agentic/Relay.Agentic/YuMes.Agentic.csproj" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/Relay.Agentic.Console/Relay.Agentic.Console.csproj" />
+    <Project Path="samples/Relay.Agentic.Console/YuMes.Agentic.Console.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Relay.Domain.Tests/Relay.Domain.Tests.csproj" />
-    <Project Path="tests/Relay.Application.Tests/Relay.Application.Tests.csproj" />
-    <Project Path="tests/Relay.IntegrationTests/Relay.IntegrationTests.csproj" />
-    <Project Path="tests/Relay.Agentic.Tests/Relay.Agentic.Tests.csproj" />
+    <Project Path="tests/Relay.Domain.Tests/YuMes.Domain.Tests.csproj" />
+    <Project Path="tests/Relay.Application.Tests/YuMes.Application.Tests.csproj" />
+    <Project Path="tests/Relay.IntegrationTests/YuMes.IntegrationTests.csproj" />
+    <Project Path="tests/Relay.Agentic.Tests/YuMes.Agentic.Tests.csproj" />
   </Folder>
 </Solution>

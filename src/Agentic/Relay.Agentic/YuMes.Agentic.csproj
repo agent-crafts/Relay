@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <AssemblyName>Relay.Agentic</AssemblyName>
+    <RootNamespace>Relay.Agentic</RootNamespace>
     <IsPackable>true</IsPackable>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeAbstractionsAssembly</TargetsForTfmSpecificBuildOutput>
     <PackageId>Relay.Agentic</PackageId>
@@ -15,7 +17,7 @@
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
     <PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
     <PackageReference Include="ModelContextProtocol.Core" Version="2.4.0" />
-    <ProjectReference Include="../Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" PrivateAssets="all" />
+    <ProjectReference Include="../Relay.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Relay.Agentic.Tests" />

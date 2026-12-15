@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <AssemblyName>Relay.Agentic.Abstractions</AssemblyName>
+    <RootNamespace>Relay.Agentic.Abstractions</RootNamespace>
     <IsPackable>false</IsPackable>
     <PackageId>Relay.Agentic.Abstractions</PackageId>
     <Description>Framework-independent contracts for agent execution, tools, middleware and MCP integration.</Description>
