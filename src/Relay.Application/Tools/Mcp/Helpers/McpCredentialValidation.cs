@@ -1,4 +1,4 @@
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Domain.Enums;
 
 namespace Relay.Application.Tools.Mcp.Helpers;

@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
 using Relay.Domain.Services;

@@ -1,5 +1,5 @@
 using Relay.Application.Tools.Mcp.Helpers;
-using Relay.Agentic.Abstractions.Tools.Mcp;
+using Relay.Agentic.Abstractions.Mcp;
 using Relay.Domain.Entities;
 using Relay.Domain.Enums;
 using Relay.Domain.Extensions;

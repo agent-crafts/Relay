@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Domain.Enums;
 using Relay.Domain.Services;
 
