@@ -54,9 +54,11 @@ internal sealed class AgentRunner(
     {
         ValidateRequest(request, cancellationToken);
 
+        // Share a cooperative deadline across tool resolution and agent execution.
         using var deadline = CreateDeadline(cancellationToken);
         string? abortReason = null;
 
+        // Middleware can abort the entire run; preserve the first reason across concurrent calls.
         void AbortRun(string reason)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(reason);
@@ -73,9 +75,13 @@ internal sealed class AgentRunner(
         {
             TResponse response;
             {
+                // Isolate scoped dependencies, including stateful middleware, for each run.
                 await using var runScope = scopeFactory.CreateAsyncScope();
+                // Credentials are optional until an authenticated MCP connection is required.
                 var credentialProvider = runScope.ServiceProvider.GetService<IMcpCredentialProvider>();
+                // Reuse MCP clients by connection identity and dispose them before scoped services.
                 await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
+                // Validate and resolve Relay tool definitions into Microsoft AI tools without invoking them.
                 var tools = await ToolResolver.ResolveAsync(request.Tools, mcpScope, deadline.Token);
                 _logger.LogDebug("Agent run {RunId} resolved {ToolCount} tools", runId, tools.Count);
 
@@ -93,11 +99,13 @@ internal sealed class AgentRunner(
                 response = await execute(agent, messages, deadline.Token);
                 deadline.Token.ThrowIfCancellationRequested();
 
+                // Leaving this block disposes MCP clients and then the DI scope.
                 stage = "ToolCleanup";
             }
             _logger.LogInformation("Agent run {RunId} completed in {ElapsedMilliseconds} ms", runId, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
             return response;
         }
+        // Distinguish an internal deadline or middleware abort from caller cancellation.
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
             var reason = Volatile.Read(ref abortReason);
@@ -150,6 +158,7 @@ internal sealed class AgentRunner(
     {
         var builder = CreateAgent(request, tools).AsBuilder();
 
+        // Adapt framework-independent middleware to the MAF function invocation pipeline.
         foreach (var middleware in services.GetServices<IToolMiddleware>())
         {
             var adapter = new ToolMiddlewareAdapter(middleware, abortRun, cancellationToken);
@@ -179,6 +188,7 @@ internal sealed class AgentRunner(
     {
         var messages = new List<ChatMessage>();
 
+        // Preserve chronological user/assistant turns before appending the current input.
         foreach (var turn in request.History ?? [])
         {
             messages.Add(new ChatMessage(ChatRole.User, turn.User));
