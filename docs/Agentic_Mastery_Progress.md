@@ -404,3 +404,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Replaced tuple-based MCP connection keys with a readonly record struct shared by client and tool discovery caches. Preserved absolute URI and credential reference equality. CI pending.
 
 - 2026-12-15: Clarified MCP HTTP handler networking logic and separated IPv4/IPv6 address predicates without intentionally changing the outbound policy. CI and security regression verification pending.
+
+- 2026-12-15: Simplified MCP tool discovery to create and dispose a single client directly, removing unnecessary run-level caching. Retained credential selection and timeout; disposal exceptions now propagate directly. CI pending.

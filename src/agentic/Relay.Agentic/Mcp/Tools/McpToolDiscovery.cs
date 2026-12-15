@@ -1,10 +1,12 @@
-using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Mcp;
+using Relay.Agentic.Abstractions.Mcp.Authentication;
 
 namespace Relay.Agentic.Tools.Mcp;
 
 /// <summary>Discovers metadata from trusted MCP endpoints without retaining a live client.</summary>
-internal sealed class McpToolDiscovery(McpClientFactory clientFactory, IMcpCredentialProvider? defaultCredentialProvider = null) : IMcpToolDiscovery
+internal sealed class McpToolDiscovery(
+    McpClientFactory clientFactory,
+    IMcpCredentialProvider? defaultCredentialProvider = null) : IMcpToolDiscovery
 {
     public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
         McpConnectionOptions connection,
@@ -12,14 +14,22 @@ internal sealed class McpToolDiscovery(McpClientFactory clientFactory, IMcpCrede
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(connection);
+
         if (!connection.RequiresAuthentication && credentialProvider is not null)
             throw new ArgumentException("An authenticated MCP connection is required for a credential override.", nameof(connection));
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(60));
 
-        await using var scope = new McpClientScope(clientFactory, connection.RequiresAuthentication ? credentialProvider ?? defaultCredentialProvider : null);
-        var client = await scope.GetOrCreateAsync(connection, timeout.Token);
+        var effectiveCredentialProvider = connection.RequiresAuthentication
+            ? credentialProvider ?? defaultCredentialProvider
+            : null;
+
+        await using var client = await clientFactory.CreateAsync(
+            connection,
+            effectiveCredentialProvider,
+            timeout.Token);
+
         var tools = await client.ListToolsAsync(cancellationToken: timeout.Token);
 
         return tools.Select(tool => new McpToolMetadata(
