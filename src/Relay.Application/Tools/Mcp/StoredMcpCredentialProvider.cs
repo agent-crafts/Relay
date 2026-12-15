@@ -1,4 +1,6 @@
 using System.Security.Cryptography;
+using System.Text.Json;
+using Relay.Agentic.Abstractions.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 using Relay.Domain.Enums;
 using Relay.Domain.Repositories;
@@ -12,7 +14,11 @@ internal sealed class StoredMcpCredentialProvider(
 {
     private const string UnavailableCredential = "MCP credential is unavailable or unauthorized.";
 
-    public async Task<string> GetBearerTokenAsync(
+    public async Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
+        await GetCredentialAsync(connection, cancellationToken) is BearerCredential bearer
+            ? bearer.Token : throw new UnauthorizedAccessException(UnavailableCredential);
+
+    public async Task<McpCredential> GetCredentialAsync(
         McpConnectionDefinition connection,
         CancellationToken cancellationToken = default)
     {
@@ -23,7 +29,7 @@ internal sealed class StoredMcpCredentialProvider(
         var endpoint = connection.Endpoint.AbsoluteUri;
 
         if (server is null ||
-            server.AuthenticationType != McpAuthenticationType.BearerToken ||
+            server.AuthenticationType is not (McpAuthenticationType.BearerToken or McpAuthenticationType.Basic or McpAuthenticationType.ApiKey) ||
             server.ProtectedToken is null ||
             server.ExpiresAtUtc <= DateTimeOffset.UtcNow ||
             new Uri(server.Endpoint).AbsoluteUri != endpoint)
@@ -31,9 +37,21 @@ internal sealed class StoredMcpCredentialProvider(
 
         try
         {
-            return protector.Unprotect(server.ProtectedToken, $"mcp:{serverId:D}:{endpoint}");
+            var purpose = $"mcp:{serverId:D}:{endpoint}";
+            if (server.AuthenticationType == McpAuthenticationType.BearerToken)
+                return new BearerCredential(protector.Unprotect(server.ProtectedToken, purpose));
+
+            var payload = protector.Unprotect(server.ProtectedToken, $"{purpose}:{server.AuthenticationType}");
+            return server.AuthenticationType switch
+            {
+                McpAuthenticationType.Basic => JsonSerializer.Deserialize<BasicCredential>(payload)
+                    ?? throw new UnauthorizedAccessException(UnavailableCredential),
+                McpAuthenticationType.ApiKey => JsonSerializer.Deserialize<ApiKeyCredential>(payload)
+                    ?? throw new UnauthorizedAccessException(UnavailableCredential),
+                _ => throw new UnauthorizedAccessException(UnavailableCredential)
+            };
         }
-        catch (CryptographicException)
+        catch (Exception ex) when (ex is CryptographicException or JsonException)
         {
             throw new UnauthorizedAccessException(UnavailableCredential);
         }
