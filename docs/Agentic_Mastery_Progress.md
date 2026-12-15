@@ -408,3 +408,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Simplified MCP tool discovery to create and dispose a single client directly, removing unnecessary run-level caching. Retained credential selection and timeout; disposal exceptions now propagate directly. CI pending.
 
 - 2026-12-15: Consolidated MCP tool creation into CreateAsync, clarified remote tool cache naming, and retained pre-connection and invocation authorization, aliasing and run-level caching. CI pending.
+
+- 2026-12-15: Renamed MCP-specific validation helper to private ValidateDefinition, preserving the IToolFactory contract and validation logic. CI pending.

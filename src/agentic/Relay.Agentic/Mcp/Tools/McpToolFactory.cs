@@ -15,7 +15,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
     public bool CanCreate(ToolDefinition definition) => definition is McpToolDefinition;
 
     void IToolFactory.Validate(ToolDefinition definition, HashSet<string> names) =>
-        Validate((McpToolDefinition)definition);
+        ValidateDefinition((McpToolDefinition)definition);
 
     public async Task<AIFunction> CreateAsync(
         ToolDefinition definition,
@@ -23,7 +23,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
         CancellationToken cancellationToken)
     {
         var mcpDefinition = (McpToolDefinition)definition;
-        Validate(mcpDefinition);
+        ValidateDefinition(mcpDefinition);
 
         // Authorize before connecting to the remote server.
         if (!await mcpDefinition.Authorize!(cancellationToken))
@@ -44,7 +44,7 @@ internal sealed class McpToolFactory(McpClientScope scope) : IToolFactory
             function, mcpDefinition.Authorize!, mcpDefinition.AuthorizeArguments);
     }
 
-    public static void Validate(McpToolDefinition definition)
+    private static void ValidateDefinition(McpToolDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition.Connection, "mcp.Connection");
         ArgumentException.ThrowIfNullOrWhiteSpace(definition.RemoteName, "mcp.RemoteName");
