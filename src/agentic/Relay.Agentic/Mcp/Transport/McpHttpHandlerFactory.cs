@@ -6,6 +6,7 @@ namespace Relay.Agentic.Mcp.Transport;
 /// <summary>Creates HTTP handlers restricted to public HTTPS connections.</summary>
 internal static class McpHttpHandlerFactory
 {
+    /// <summary>Creates a handler restricted to public HTTPS connections.</summary>
     internal static SocketsHttpHandler Create() => new()
     {
         AllowAutoRedirect = false,
@@ -17,6 +18,7 @@ internal static class McpHttpHandlerFactory
         ConnectCallback = ConnectToPublicAddressAsync
     };
 
+    /// <summary>Rejects non-public IP literals before opening a connection.</summary>
     internal static void ValidatePublicAddress(Uri endpoint)
     {
         if (IPAddress.TryParse(endpoint.IdnHost.Trim('[', ']'), out var address) && !IsPublicAddress(address))
@@ -24,27 +26,29 @@ internal static class McpHttpHandlerFactory
     }
 
     // Resolve and connect to vetted IPs directly to prevent DNS rebinding.
-    private static async ValueTask<Stream> ConnectToPublicAddressAsync(SocketsHttpConnectionContext context, CancellationToken token)
+    private static async ValueTask<Stream> ConnectToPublicAddressAsync(SocketsHttpConnectionContext context,
+        CancellationToken cancellationToken)
     {
         if (context.DnsEndPoint.Port != 443 || context.InitialRequestMessage.RequestUri?.Scheme != Uri.UriSchemeHttps)
             throw new UnauthorizedAccessException("Only HTTPS outbound connections on port 443 are permitted.");
-        var addresses = await Dns.GetHostAddressesAsync(context.DnsEndPoint.Host, token);
-        if (addresses.Length == 0 || addresses.Any(a => !IsPublicAddress(a)))
+
+        var resolvedAddresses = await Dns.GetHostAddressesAsync(context.DnsEndPoint.Host, cancellationToken);
+        if (resolvedAddresses.Length == 0 || resolvedAddresses.Any(address => !IsPublicAddress(address)))
             throw new UnauthorizedAccessException("MCP host must resolve exclusively to public addresses.");
 
-        SocketException? lastError = null;
-        foreach (var address in addresses)
+        SocketException? lastConnectionError = null;
+        foreach (var address in resolvedAddresses)
         {
             var socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
             try
             {
-                await socket.ConnectAsync(new IPEndPoint(address, context.DnsEndPoint.Port), token);
+                await socket.ConnectAsync(new IPEndPoint(address, context.DnsEndPoint.Port), cancellationToken);
                 return new NetworkStream(socket, ownsSocket: true);
             }
             catch (SocketException ex)
             {
                 socket.Dispose();
-                lastError = ex;
+                lastConnectionError = ex;
             }
             catch
             {
@@ -52,7 +56,7 @@ internal static class McpHttpHandlerFactory
                 throw;
             }
         }
-        throw new HttpRequestException("Could not connect to MCP host.", lastError);
+        throw new HttpRequestException("Could not connect to MCP host.", lastConnectionError);
     }
 
     private static bool IsPublicAddress(IPAddress address)
@@ -60,20 +64,61 @@ internal static class McpHttpHandlerFactory
         if (address.IsIPv4MappedToIPv6)
             address = address.MapToIPv4();
 
-        var b = address.GetAddressBytes();
-        if (address.AddressFamily == AddressFamily.InterNetwork)
-            return !(b[0] is 0 or 10 or 127 || b[0] >= 224 ||
-                (b[0] == 100 && b[1] is >= 64 and <= 127) ||
-                (b[0] == 169 && b[1] == 254) ||
-                (b[0] == 172 && b[1] is >= 16 and <= 31) ||
-                (b[0] == 192 && (b[1] == 168 || b[1] == 0 || (b[1] == 88 && b[2] == 99))) ||
-                (b[0] == 198 && (b[1] is 18 or 19 || (b[1] == 51 && b[2] == 100))) ||
-                (b[0] == 203 && b[1] == 0 && b[2] == 113));
-        // Conservatively allow global unicast only; exclude special-purpose and transition ranges.
-        return address.AddressFamily == AddressFamily.InterNetworkV6 &&
-            (b[0] & 0xe0) == 0x20 &&
-            !(b[0] == 0x20 && (b[1] == 0x02 || (b[1] == 0x01 &&
-                (b[2] < 0x20 || (b[2] == 0x0d && b[3] == 0xb8))))) &&
-            !(b[0] == 0x3f && b[1] == 0xff);
+        var addressBytes = address.GetAddressBytes();
+
+        return address.AddressFamily switch
+        {
+            AddressFamily.InterNetwork => IsPublicIPv4Address(addressBytes),
+            AddressFamily.InterNetworkV6 => IsPublicIPv6Address(addressBytes),
+            _ => false
+        };
+    }
+
+    private static bool IsPublicIPv4Address(byte[] addressBytes)
+    {
+        var firstOctet = addressBytes[0];
+        var secondOctet = addressBytes[1];
+        var thirdOctet = addressBytes[2];
+
+        // Unspecified, private, loopback, multicast and reserved ranges.
+        if (firstOctet is 0 or 10 or 127 || firstOctet >= 224)
+            return false;
+
+        // Shared carrier-grade NAT, link-local and private networks.
+        if ((firstOctet == 100 && secondOctet is >= 64 and <= 127) ||
+            (firstOctet == 169 && secondOctet == 254) ||
+            (firstOctet == 172 && secondOctet is >= 16 and <= 31))
+            return false;
+
+        // Private, protocol assignment and legacy relay ranges.
+        if (firstOctet == 192 &&
+            (secondOctet == 168 || secondOctet == 0 ||
+                (secondOctet == 88 && thirdOctet == 99)))
+            return false;
+
+        // Benchmarking and documentation ranges.
+        if (firstOctet == 198 &&
+            (secondOctet is 18 or 19 || (secondOctet == 51 && thirdOctet == 100)))
+            return false;
+
+        return !(firstOctet == 203 && secondOctet == 0 && thirdOctet == 113);
+    }
+
+    private static bool IsPublicIPv6Address(byte[] addressBytes)
+    {
+        // Conservatively allow global unicast only (2000::/3).
+        if ((addressBytes[0] & 0xe0) != 0x20)
+            return false;
+
+        // Exclude transition, special-purpose and documentation ranges.
+        if (addressBytes[0] == 0x20 &&
+            (addressBytes[1] == 0x02 ||
+                (addressBytes[1] == 0x01 &&
+                    (addressBytes[2] < 0x20 ||
+                        (addressBytes[2] == 0x0d && addressBytes[3] == 0xb8)))))
+            return false;
+
+        // Preserve the existing exclusion for the 3fff::/16 range.
+        return !(addressBytes[0] == 0x3f && addressBytes[1] == 0xff);
     }
 }
