@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Draft PR #36 adds typed Bearer, Basic and API key authentication strategies, protected registration tickets, credential rotation and removal, UI fields and runtime header isolation tests. Engineering changes are pending CI and integration verification; knowledge and mastery assessment statuses are unchanged.
+
 - 2026-12-14: Routed Relay Studio's MCP server commands and queries through Mediator. Commands retain the existing unit of work.
 
 - 2026-12-14: Standardized MCP command handlers, reused catalog import rules, and kept remote credential checks outside write transactions. Added regression coverage for credential updates and compatibility with existing registration tickets.
