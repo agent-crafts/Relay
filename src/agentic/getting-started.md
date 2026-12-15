@@ -64,13 +64,13 @@ No consumer JSON parsing is required. Unsupported model capabilities and invalid
 
 ## Agent runner logging
 
-Lifecycle logging is disabled by default. Set `options.EnableLogging = true` in `.ConfigureRuntime(options => ...)` to enable it. Configure a logging provider in the host; host log-level filters still apply. This option does not control logging emitted independently by model providers or other host components.
+Lifecycle logging is disabled by default. Call `.UseLogging()` or set `options.EnableLogging = true` in the registration callback to enable it. Configure a logging provider in the host; host log-level filters still apply. This option does not control logging emitted independently by model providers or other host components.
 
 ## Fluent configuration
 
 ```csharp
 services.AddAgenticAI()
     .UseOpenAI(apiKey, defaultModel)
-    .ConfigureRuntime(options => options.EnableLogging = true)
+    .UseLogging()
     .UseExecutionBudget();
 ```

@@ -56,11 +56,8 @@ public sealed class DependencyInjectionTests
         var services = new ServiceCollection();
         services.AddAgenticAI()
             .UseOpenAI(null)
-            .ConfigureRuntime(options =>
-            {
-                options.RunTimeout = TimeSpan.FromMinutes(5);
-                options.EnableLogging = true;
-            });
+            .UseRunTimeout(TimeSpan.FromMinutes(5))
+            .UseLogging();
 
         using var provider = services.BuildServiceProvider();
         var options = provider.GetRequiredService<AgentOptions>();

@@ -21,7 +21,7 @@ builder.Services.AddAgenticAI()
     .UseOpenAI(
         builder.Configuration["AgenticAI:OpenAI:ApiKey"],
         builder.Configuration["AgenticAI:OpenAI:DefaultModel"])
-    .ConfigureRuntime(options => options.RunTimeout = TimeSpan.FromMinutes(2))
+    .UseRunTimeout(TimeSpan.FromMinutes(2))
     .UseExecutionBudget(budget => budget.MaxToolInvocations = 10);
 
 builder.Services.AddInfrastructure(builder.Configuration);

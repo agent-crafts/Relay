@@ -33,11 +33,10 @@ public sealed class AgentOptions
     /// <summary>Enables agent runner lifecycle logging. Disabled by default.</summary>
     public bool EnableLogging { get; set; }
 
-    /// <summary>Configures runtime execution settings.</summary>
-    public AgentOptions ConfigureRuntime(Action<AgentOptions> configure)
+    /// <summary>Enables or disables agent runner lifecycle logging.</summary>
+    public AgentOptions UseLogging(bool enabled = true)
     {
-        ArgumentNullException.ThrowIfNull(configure);
-        configure(this);
+        EnableLogging = enabled;
         return this;
     }
 

@@ -340,3 +340,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Replaced AgenticBuilder with extensible AgentOptions and feature-owned extension methods for OpenAI, middleware, execution budget and runtime settings. Exposed service collection for external extensions. Verification pending; mastery unchanged.
 
 - 2026-12-15: Consolidated runtime configuration methods into AgentOptions and removed AgentOptionsExtensions; feature-specific extensions remain independent. Verification pending.
+
+- 2026-12-15: Removed redundant ConfigureRuntime callback; retained UseRunTimeout and added UseLogging for fluent configuration. Updated web registration, configuration test and consumer guide. CI pending.
