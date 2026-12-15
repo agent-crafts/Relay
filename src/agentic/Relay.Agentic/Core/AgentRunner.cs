@@ -25,7 +25,9 @@ internal sealed class AgentRunner(
     private readonly IChatClientFactory _chatClientFactory =
         chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 
-    private readonly ILogger<AgentRunner> _logger = logger ?? NullLogger<AgentRunner>.Instance;
+    private readonly ILogger<AgentRunner> _logger = options.EnableLogging
+        ? logger ?? NullLogger<AgentRunner>.Instance
+        : NullLogger<AgentRunner>.Instance;
 
     public Task<AgentRunResponse> RunAsync(
         AgentRunRequest request,

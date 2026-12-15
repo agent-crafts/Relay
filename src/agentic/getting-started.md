@@ -61,3 +61,7 @@ public sealed record ArchitectureDecision(string Recommendation);
 ```
 
 No consumer JSON parsing is required. Unsupported model capabilities and invalid structured responses can fail the run. Validate business constraints separately.
+
+## Agent runner logging
+
+Lifecycle logging is disabled by default. Set `options.EnableLogging = true` in `AddAgenticAI` to enable it. Configure a logging provider in the host; host log-level filters still apply. This option does not control logging emitted independently by model providers or other host components.

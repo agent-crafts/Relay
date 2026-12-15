@@ -4,7 +4,7 @@ using Relay.Agentic.Tools.Execution.Middleware;
 
 namespace Relay.Agentic;
 
-/// <summary>Configures the AI provider, run timeout and tool middleware.</summary>
+/// <summary>Configures the AI provider, run timeout, logging and tool middleware.</summary>
 public sealed class AgenticOptions
 {
     internal string? ApiKey { get; private set; }
@@ -13,6 +13,9 @@ public sealed class AgenticOptions
     internal TimeSpan RunTimeout { get; private set; } = TimeSpan.FromMinutes(2);
     internal int ExecutionBudgetLimit { get; private set; }
     internal List<Type> MiddlewareTypes { get; } = [];
+
+    /// <summary>Enables agent runner lifecycle logging. Disabled by default.</summary>
+    public bool EnableLogging { get; set; }
 
     /// <summary>Configures OpenAI as the model provider.</summary>
     /// <param name="apiKey">API key required for model execution.</param>
