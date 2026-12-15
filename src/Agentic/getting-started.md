@@ -4,26 +4,23 @@
 
 - .NET 10 SDK
 - An OpenAI API key and model identifier
-- A checkout of this repository
 
 ## Installation
 
-NuGet distribution is planned; package publication is not established by this guide. For now, add project references to both SDK projects from your own .NET console application. Adjust paths to your checkout.
+Install the single SDK package after preview.2 is published:
 
 ```sh
-dotnet add reference /path/to/Relay/src/Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj
-dotnet add reference /path/to/Relay/src/Agentic/Relay.Agentic/Relay.Agentic.csproj
+dotnet add package Relay.Agentic --version 0.1.0-preview.2
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
-For local NuGet consumption, pack both projects with the same explicit version and add the output directory as a package source. From the repository root:
+For local development, from a repository checkout:
 
 ```sh
-dotnet pack src/Agentic/Relay.Agentic.Abstractions -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 dotnet pack src/Agentic/Relay.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
-From the consumer project, add that directory as a NuGet source and install `Relay.Agentic` version `0.1.0-local`. The abstractions package is a transitive dependency. These are proposed local packaging commands, not a published release or a verified packaging test.
+Add the output directory as a NuGet source in the consumer and install Relay.Agentic version 0.1.0-local. Both assemblies are included in the single package.
 
 Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secret configuration. Never commit credentials.
 
