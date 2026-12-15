@@ -352,3 +352,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Removed unnecessary OpenAIOptions wrapper; OpenAIChatClientFactory receives API key and default model directly. Retained deferred validation and Responses API integration. CI pending.
 
 - 2026-12-15: Cleaned OpenAIExtensions formatting and documented registration, fallback model and deferred validation semantics. No behavior changes. CI pending.
+
+- 2026-12-15: Removed redundant dependency injection namespace import from OpenAIExtensions. CI pending.
