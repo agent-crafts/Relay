@@ -40,7 +40,7 @@ sequenceDiagram
 
 The runtime creates a fresh agent per run. The host supplies conversation history; the non-generic response exposes text, while the generic response exposes typed output. The response name distinguishes Relay contracts from MAF's AgentResponse.
 
-Tools, middleware and MCP contracts remain in their existing locations until their individual refactoring steps are approved. No execution or authorization behavior is intentionally changed by the Core reorganization.
+Tools, middleware and MCP contracts have been relocated into their dedicated folders; individual contract reviews remain pending. No execution or authorization behavior is intentionally changed by the Core reorganization.
 
 See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
 
