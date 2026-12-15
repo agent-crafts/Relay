@@ -1,8 +1,8 @@
 # YuMes.Agentic
 
-A reusable .NET 10 SDK for executing AI agents with Microsoft Agent Framework (MAF), Microsoft.Extensions.AI and the Model Context Protocol (MCP) SDK.
+**YuMes.Agentic** is a lightweight, extensible .NET 10 SDK for building and executing AI agents, powered by Microsoft Agent Framework (MAF), Microsoft.Extensions.AI, and the Model Context Protocol (MCP).
 
-Build agent-enabled applications using a small public API without coupling your application to the underlying agent implementation or the YuMes platform.
+It provides a clean, unified API for agent execution, structured responses, tool integration, and execution policies, while keeping applications decoupled from the underlying agent framework and independent of the YuMes platform.
 
 ## Features
 
