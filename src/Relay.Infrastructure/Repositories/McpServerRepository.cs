@@ -14,7 +14,7 @@ internal sealed class McpServerRepository(RelayDbContext context) : GenericRepos
             .Select(server => new McpServerCredential(
                 server.Endpoint,
                 server.AuthenticationType,
-                server.ProtectedToken,
+                server.ProtectedCredential,
                 server.ExpiresAtUtc))
             .SingleOrDefaultAsync(token);
 
