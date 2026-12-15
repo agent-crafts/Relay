@@ -17,7 +17,7 @@ dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 For local development, from a repository checkout:
 
 ```sh
-dotnet pack Agentic/Relay.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
+dotnet pack Agentic/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
 Add the output directory as a NuGet source in the consumer and install Relay.Agentic version 0.1.0-local. Both assemblies are included in the single package.
@@ -51,7 +51,7 @@ Console.WriteLine(response.Output);
 
 The runtime is scoped. Keep the scope alive until execution completes. The host can supply prior user/assistant turns through the request's History property.
 
-See the [console sample](../../samples/Relay.Agentic.Console/) for additional examples and the [technical tutorial](relay-agentic.md) for architecture. The examples below cover function tools, MCP and middleware.
+See the [console sample](../../samples/YuMes.Agentic.Console/) for additional examples and the [technical tutorial](relay-agentic.md) for architecture. The examples below cover function tools, MCP and middleware.
 
 ## Structured output
 

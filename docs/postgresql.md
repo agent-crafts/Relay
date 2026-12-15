@@ -9,10 +9,10 @@ $env:ASPNETCORE_ENVIRONMENT = 'Development'
 # An existing ConnectionStrings__Relay environment variable overrides appsettings and user secrets.
 
 # Review SQL without changing the database.
-dotnet ef migrations script --idempotent --project src/Relay.Infrastructure --startup-project src/Relay.Web
+dotnet ef migrations script --idempotent --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
 
 # Only after verifying the target database and credentials:
-dotnet ef database update --project src/Relay.Infrastructure --startup-project src/Relay.Web
+dotnet ef database update --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
 ```
 
 `InitialUsers` creates `users` with an application-generated UUID, a case-sensitive unique Google subject, profile fields, role, duty-independent account activation, and UTC timestamps. Email is not the identity key. This migration does not seed users, configure Google login, or create PostgreSQL credentials.
