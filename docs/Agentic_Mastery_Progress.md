@@ -342,3 +342,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Consolidated runtime configuration methods into AgentOptions and removed AgentOptionsExtensions; feature-specific extensions remain independent. Verification pending.
 
 - 2026-12-15: Removed redundant ConfigureRuntime callback; retained UseRunTimeout and added UseLogging for fluent configuration. Updated web registration, configuration test and consumer guide. CI pending.
+
+- 2026-12-15: Switched web registration to the AgentOptions callback without changing configuration values. CI pending.
