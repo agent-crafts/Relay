@@ -81,7 +81,7 @@ Implementation: [ToolDefinition](../../../src/agentic/Relay.Agentic.Abstractions
 
 The internal ToolResolver converts per-run definitions to MEAI AITool instances using AIFunctionFactory. It rejects null definitions, blank metadata, invalid names, duplicate names (case-insensitive), null native handlers and unsupported types. The 64-character ASCII identifier policy is a conservative Relay compatibility choice, not a universal tool standard. Resolution does not invoke business methods or establish authorization. Direct internal resolver tests are deferred in favor of public runtime behavior tests when binding is implemented. Production assemblies must not grant friend access to test assemblies. Runtime binding and CI verification remain pending.
 
-Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/Resolution/ToolResolver.cs).
+Implementation: [ToolResolver](../../../src/agentic/Relay.Agentic/Tools/ToolResolver.cs).
 
 ### Step 03 — Runtime binding
 
@@ -332,7 +332,7 @@ public async Task<TResult> InvokeAsync<TResult>(
 
 **Invocation pipeline — authorization decorator**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/AuthorizedFunction.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Tools/AuthorizedFunction.cs)
 
 ```csharp
 using Microsoft.Extensions.AI;
@@ -362,7 +362,7 @@ internal sealed class AuthorizedFunction(
 
 **Short-circuiting — optional built-in budget**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Execution/Middleware/ExecutionBudgetMiddleware.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Middleware/ExecutionBudgetMiddleware.cs)
 
 ```csharp
 using Relay.Agentic.Abstractions.Tools;
@@ -496,7 +496,7 @@ var result = await function.InvokeAsync(arguments);
 
 **Discovery and exposure policy**
 
-[Open source](../../../src/agentic/Relay.Agentic/Tools/Mcp/McpToolDiscovery.cs)
+[Open source](../../../src/agentic/Relay.Agentic/Mcp/McpToolDiscovery.cs)
 
 ```csharp
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
