@@ -24,6 +24,7 @@ public sealed class McpServer : Base
 
     public McpAuthenticationType AuthenticationType { get; private set; }
     public string? ProtectedToken { get; private set; }
+    public string? ProtectedCredential => ProtectedToken;
     public DateTimeOffset? ExpiresAtUtc { get; private set; }
 
     public void ConfigureBearerAuthentication(string protectedToken, DateTimeOffset? expiresAtUtc)
