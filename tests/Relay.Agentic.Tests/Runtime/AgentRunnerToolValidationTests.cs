@@ -4,7 +4,7 @@ using Relay.Agentic.Abstractions.Tools;
 
 namespace Relay.Agentic.Tests.Runtime;
 
-public sealed class AgentRuntimeToolValidationTests
+public sealed class AgentRunnerToolValidationTests
 {
     private static ToolDefinition Create(string name = "get_team", string description = "Read team")
         => new(name, description, (Func<string>)(() => "team"));
@@ -17,7 +17,7 @@ public sealed class AgentRuntimeToolValidationTests
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan work"), "Plan a task",
             Tools: tools);
 

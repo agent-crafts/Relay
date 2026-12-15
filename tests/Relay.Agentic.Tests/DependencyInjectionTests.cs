@@ -12,11 +12,11 @@ public sealed class DependencyInjectionTests
         var services = new ServiceCollection();
         Assert.Same(services, services.AddAgenticAI(options => options.UseOpenAI(null)));
         services.AddAgenticAI(options => options.UseOpenAI(null));
-        var registration = Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime));
+        var registration = Assert.Single(services, s => s.ServiceType == typeof(IAgentRunner));
         Assert.Equal(ServiceLifetime.Scoped, registration.Lifetime);
         Assert.NotNull(registration.ImplementationType);
         Assert.False(registration.ImplementationType!.IsVisible);
-        Assert.True(typeof(IAgentRuntime).IsAssignableFrom(registration.ImplementationType));
+        Assert.True(typeof(IAgentRunner).IsAssignableFrom(registration.ImplementationType));
         Assert.DoesNotContain(services, s => s.ServiceType == typeof(IChatClient));
         Assert.DoesNotContain(services, s => s.ServiceType == registration.ImplementationType);
     }
@@ -25,9 +25,9 @@ public sealed class DependencyInjectionTests
     public void AddAgenticAI_PreservesHostRegistration()
     {
         var services = new ServiceCollection();
-        services.AddTransient<IAgentRuntime>(_ => new StubRuntime());
+        services.AddTransient<IAgentRunner>(_ => new StubRuntime());
         services.AddAgenticAI(options => options.UseOpenAI(null));
-        Assert.Equal(ServiceLifetime.Transient, Assert.Single(services, s => s.ServiceType == typeof(IAgentRuntime)).Lifetime);
+        Assert.Equal(ServiceLifetime.Transient, Assert.Single(services, s => s.ServiceType == typeof(IAgentRunner)).Lifetime);
     }
 
     [Fact]
@@ -47,10 +47,10 @@ public sealed class DependencyInjectionTests
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
-        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAgentRuntime>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAgentRunner>());
     }
 
-    private sealed class StubRuntime : IAgentRuntime
+    private sealed class StubRuntime : IAgentRunner
     {
         public Task<AgentRunResponse<T>> RunAsync<T>(AgentRunRequest request, CancellationToken cancellationToken = default)
             => throw new NotSupportedException("Structured output is not used by this test double.");

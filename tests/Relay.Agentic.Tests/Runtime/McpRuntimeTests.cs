@@ -31,7 +31,7 @@ public sealed class McpRuntimeTests
         services.AddAgenticAI(options => options.UseOpenAI(null));
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
         var tool = new McpToolDefinition("remote_tool", "Read remote data",
             new Uri("https://example.invalid/mcp"), "remote")
         {

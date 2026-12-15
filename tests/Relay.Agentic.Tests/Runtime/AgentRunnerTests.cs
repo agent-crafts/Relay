@@ -2,12 +2,12 @@ using Relay.Agentic.Abstractions.Core;
 
 namespace Relay.Agentic.Tests.Runtime;
 
-public sealed class AgentRuntimeTests
+public sealed class AgentRunnerTests
 {
     [Fact]
     public void Contracts_DoNotReferenceAiFrameworkOrImplementation()
     {
-        Assert.DoesNotContain(typeof(IAgentRuntime).Assembly.GetReferencedAssemblies(), r =>
+        Assert.DoesNotContain(typeof(IAgentRunner).Assembly.GetReferencedAssemblies(), r =>
             r.Name == "Relay.Agentic" || r.Name!.StartsWith("Microsoft.Agents.", StringComparison.Ordinal) ||
             r.Name.StartsWith("Microsoft.Extensions.AI", StringComparison.Ordinal));
     }

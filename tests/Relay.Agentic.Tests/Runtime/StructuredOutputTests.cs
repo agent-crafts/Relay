@@ -15,7 +15,7 @@ public sealed class StructuredOutputTests
         var client = new FakeChatClient("{\"Recommendation\":\"Use CQRS\"}");
         using var provider = CreateProvider(client);
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
 
         var response = await runtime.RunAsync<Decision>(Request());
 
@@ -31,7 +31,7 @@ public sealed class StructuredOutputTests
         var client = new FakeChatClient("Plain text");
         using var provider = CreateProvider(client);
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
 
         var response = await runtime.RunAsync(Request());
 
@@ -44,7 +44,7 @@ public sealed class StructuredOutputTests
     {
         using var provider = CreateProvider(new FakeChatClient("not JSON"));
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
 
         var error = await Record.ExceptionAsync(() => runtime.RunAsync<Decision>(Request()));
         Assert.NotNull(error);
@@ -56,7 +56,7 @@ public sealed class StructuredOutputTests
     {
         using var provider = CreateProvider(new FakeChatClient("{}"));
         using var scope = provider.CreateScope();
-        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+        var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
 

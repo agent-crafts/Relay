@@ -80,7 +80,7 @@ public class RunAgentPlaygroundTests
         public ToolDefinition GetDefinition() => new ToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
-    private sealed class CapturingRuntime : IAgentRuntime
+    private sealed class CapturingRuntime : IAgentRunner
     {
         public AgentRunRequest? Request { get; private set; }
 

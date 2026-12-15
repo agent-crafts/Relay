@@ -11,8 +11,8 @@ using Relay.Agentic.Tools.Mcp;
 
 namespace Relay.Agentic.Runtime;
 
-internal sealed class AgentRuntime(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
-    IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRuntime
+internal sealed class AgentRunner(IChatClientFactory chatClientFactory, McpClientFactory mcpClientFactory,
+    IServiceScopeFactory scopeFactory, AgenticOptions options) : IAgentRunner
 {
     private readonly IChatClientFactory _chatClientFactory = chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
 

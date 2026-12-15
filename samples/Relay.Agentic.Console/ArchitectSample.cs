@@ -2,7 +2,7 @@ using Relay.Agentic.Abstractions.Core;
 
 namespace Relay.Agentic.ConsoleSample;
 
-internal sealed class ArchitectSample(IAgentRuntime runtime)
+internal sealed class ArchitectSample(IAgentRunner runtime)
 {
     public Task<AgentRunResponse> RunAsync(string input, CancellationToken cancellationToken)
         => runtime.RunAsync(

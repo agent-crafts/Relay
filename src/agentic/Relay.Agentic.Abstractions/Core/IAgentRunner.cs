@@ -1,7 +1,7 @@
 namespace Relay.Agentic.Abstractions.Core;
 
 /// <summary>Executes agents without exposing the underlying AI framework.</summary>
-public interface IAgentRuntime
+public interface IAgentRunner
 {
     /// <summary>Executes an agent with the supplied conversation and tools.</summary>
     /// <param name="request">Agent configuration, input, history and tools.</param>

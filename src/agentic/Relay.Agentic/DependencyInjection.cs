@@ -55,7 +55,7 @@ public static class DependencyInjection
         }
 
         services.TryAddSingleton(options);
-        services.TryAddScoped<IAgentRuntime, AgentRuntime>();
+        services.TryAddScoped<IAgentRunner, AgentRunner>();
 
         return services;
     }

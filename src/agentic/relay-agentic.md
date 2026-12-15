@@ -19,7 +19,7 @@ flowchart TD
 | Contract | Responsibility |
 | --- | --- |
 | AgentDefinition | Name, instructions, optional model and temperature |
-| IAgentRuntime | Asynchronous agent execution |
+| IAgentRunner | Asynchronous agent execution |
 | AgentRunRequest | Agent definition, input, optional history and tools |
 | AgentRunResponse | Text output |
 | AgentConversationTurn | Completed user and assistant message pair |
@@ -29,7 +29,7 @@ All five contracts use the namespace `Relay.Agentic.Abstractions.Core`.
 ```mermaid
 sequenceDiagram
     participant Host
-    participant Runtime as IAgentRuntime
+    participant Runtime as IAgentRunner
     participant MAF as MAF agent
     Host->>Runtime: RunAsync(AgentRunRequest)
     Note over Runtime: Resolve authorized tools and configure model

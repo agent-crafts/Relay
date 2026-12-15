@@ -10,7 +10,7 @@ namespace Relay.Application.Agents.Commands;
 
 public sealed record PlaygroundResult(PlaygroundResultStatus Status, string? Output = null, Guid? ActiveVersionId = null);
 
-public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRuntime runtime,
+public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRunner runtime,
     AuthorizedToolProvider toolProvider, IApplicationContext context)
 {
     public async Task<PlaygroundResult> HandleAsync(Guid id, string? prompt, IReadOnlyList<AgentConversationTurn> history, Guid? conversationVersion, CancellationToken token)

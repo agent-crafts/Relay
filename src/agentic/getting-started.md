@@ -35,7 +35,7 @@ services.AddAgenticAI(options => options.UseOpenAI(apiKey, model));
 
 await using var provider = services.BuildServiceProvider();
 await using var scope = provider.CreateAsyncScope();
-var runtime = scope.ServiceProvider.GetRequiredService<IAgentRuntime>();
+var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
 
 var request = new AgentRunRequest(
     new AgentDefinition("Assistant", "Explain software architecture concisely."),
