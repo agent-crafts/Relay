@@ -1,7 +1,8 @@
+using Relay.Agentic.Mcp.Clients;
 using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 
-namespace Relay.Agentic.Tools.Mcp;
+namespace Relay.Agentic.Mcp.Tools;
 
 /// <summary>Discovers metadata from trusted MCP endpoints without retaining a live client.</summary>
 internal sealed class McpToolDiscovery(

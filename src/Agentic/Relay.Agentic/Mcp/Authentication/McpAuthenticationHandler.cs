@@ -1,8 +1,7 @@
 using Relay.Agentic.Abstractions.Mcp;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
-using Relay.Agentic.Tools.Mcp.Authentication;
 
-namespace Relay.Agentic.Tools.Mcp;
+namespace Relay.Agentic.Mcp.Authentication;
 
 /// <summary>
 /// Resolves credentials per request and prevents forwarding them to another endpoint.

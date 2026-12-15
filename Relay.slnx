@@ -5,9 +5,9 @@
     <Project Path="src/Relay.Infrastructure/Relay.Infrastructure.csproj" />
     <Project Path="src/Relay.Web/Relay.Web.csproj" />
   </Folder>
-  <Folder Name="/src/agentic/">
-    <Project Path="src/agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
-    <Project Path="src/agentic/Relay.Agentic/Relay.Agentic.csproj" />
+  <Folder Name="/src/Agentic/">
+    <Project Path="src/Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
+    <Project Path="src/Agentic/Relay.Agentic/Relay.Agentic.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Relay.Agentic.Console/Relay.Agentic.Console.csproj" />

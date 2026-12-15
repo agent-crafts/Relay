@@ -30,7 +30,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.12" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../agentic/Relay.Agentic/Relay.Agentic.csproj" />
+    <ProjectReference Include="../Agentic/Relay.Agentic/Relay.Agentic.csproj" />
     <ProjectReference Include="../Relay.Application/Relay.Application.csproj" />
     <ProjectReference Include="../Relay.Infrastructure/Relay.Infrastructure.csproj" />
   </ItemGroup>
