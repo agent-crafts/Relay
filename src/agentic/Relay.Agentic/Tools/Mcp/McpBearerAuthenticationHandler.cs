@@ -1,4 +1,4 @@
-using System.Net.Http.Headers;
+using Relay.Agentic.Tools.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Tools.Mcp;
 
 namespace Relay.Agentic.Tools.Mcp;
@@ -24,16 +24,12 @@ internal sealed class McpBearerAuthenticationHandler(
             request.Headers.Authorization is not null)
             throw new UnauthorizedAccessException("MCP credential destination is not authorized.");
 
-        var token = await credentialProvider.GetBearerTokenAsync(connection, cancellationToken);
+        var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-
-        if (string.IsNullOrWhiteSpace(token) ||
-            token.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '.' or '_' or '~' or '+' or '/' or '=')))
-            throw new UnauthorizedAccessException("MCP bearer credential is unavailable or invalid.");
-
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        var strategy = McpAuthenticationStrategyResolver.Resolve(credential);
         try
         {
+            strategy.Apply(request, credential);
             return await base.SendAsync(request, cancellationToken);
         }
         finally
