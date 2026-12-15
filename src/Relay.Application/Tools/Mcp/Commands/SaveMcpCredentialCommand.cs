@@ -53,7 +53,9 @@ public sealed class SaveMcpCredentialHandler(
             if (!McpCredentialValidation.IsValid(authenticationType, credential, expiresAtUtc))
                 return McpAuthenticationResult.InvalidSettings;
 
-            if (server.AuthenticationType != authenticationType || new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
+            if ((server.AuthenticationType != McpAuthenticationType.None &&
+                 server.AuthenticationType != authenticationType) ||
+                new Uri(server.Endpoint).AbsoluteUri != endpoint.AbsoluteUri)
                 return McpAuthenticationResult.InvalidSettings;
 
             var protectedCredential = McpCredentialProtection.Protect(protector, id, endpoint.AbsoluteUri, authenticationType, credential);
