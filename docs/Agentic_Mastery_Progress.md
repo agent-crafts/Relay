@@ -372,3 +372,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Introduced internal IToolFactory strategies, moved MCP creation and argument authorization into McpToolFactory and MCP registration into its feature folder. ToolFactory and AgentRunner no longer reference MCP types. Run-scoped DI owns MCP client disposal; shared preflight and name reservation retained. CI pending.
 
 - 2026-12-15: Removed standalone ToolValidator and consolidated common metadata validation into ToolFactory. MCP alias generation shares the same name length limit. No intended behavior changes; CI pending.
+
+- 2026-12-15: Aligned ToolMiddlewareAdapter namespace with Middleware folder, extracted context mapping and clarified linked cancellation handling. Preserved MAF signature and single-next enforcement. CI pending.

@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Middleware;
 using Relay.Agentic.Providers;
-using Relay.Agentic.Tools.Execution.Middleware;
+using Relay.Agentic.Middleware;
 using Relay.Agentic.Tools;
 
 namespace Relay.Agentic.Core;
