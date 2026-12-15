@@ -265,6 +265,8 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 
 ## 8. Change log
 
+- 2026-12-15: Simplified Tools contract names to FunctionDefinition, IFunctionProvider and IFunctionSchemaProvider in PR #37; ToolDefinition retained. Verification pending.
+
 - 2026-12-15: Standardized function tool terminology in SDK Tools source files and XML documentation in PR #37; no behavior changes intended. Verification pending.
 
 - 2026-12-15: Renamed four Tools contracts in PR #37 to ToolDefinition, FunctionToolDefinition, IFunctionToolProvider and IFunctionToolSchemaProvider. Consumer updates made; verification pending. Knowledge and mastery unchanged.

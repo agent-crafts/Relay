@@ -8,7 +8,7 @@ namespace Relay.Application.Tools;
 /// <summary>Resolves application-authorized tools and supplies invocation-time authorization callbacks.</summary>
 public sealed class AuthorizedToolProvider(
     IToolRepository catalog,
-    IEnumerable<IFunctionToolProvider> nativeTools)
+    IEnumerable<IFunctionProvider> nativeTools)
 {
     /// <summary>Returns the tools available to the specified agent and user.</summary>
     public async Task<IReadOnlyList<ToolDefinition>> ResolveAsync(
@@ -39,7 +39,7 @@ public sealed class AuthorizedToolProvider(
 
     private static ToolDefinition? ResolveDefinition(
         AuthorizedTool entry,
-        IReadOnlyDictionary<string, FunctionToolDefinition> native)
+        IReadOnlyDictionary<string, FunctionDefinition> native)
     {
         return entry.Type switch
         {

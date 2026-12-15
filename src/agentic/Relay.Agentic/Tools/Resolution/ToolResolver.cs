@@ -47,7 +47,7 @@ internal static class ToolResolver
 
             switch (definition)
             {
-                case FunctionToolDefinition functionTool:
+                case FunctionDefinition functionTool:
                     if (!names.Add(functionTool.Name))
                         throw new ArgumentException("Duplicate tool name.", nameof(definitions));
 
@@ -93,7 +93,7 @@ internal static class ToolResolver
         Dictionary<(string Endpoint, string? CredentialReference), IList<McpClientTool>> discovered,
         CancellationToken cancellationToken)
     {
-        if (definition is FunctionToolDefinition functionTool)
+        if (definition is FunctionDefinition functionTool)
             return ToolFactory.Create(functionTool);
 
         return await ResolveMcpFunctionAsync(

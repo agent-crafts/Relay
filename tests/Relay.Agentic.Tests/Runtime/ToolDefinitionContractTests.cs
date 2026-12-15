@@ -18,7 +18,7 @@ public sealed class ToolDefinitionContractTests
     {
         var calls = 0;
         Func<string> handler = () => { calls++; return "team"; };
-        var definition = new FunctionToolDefinition("get_engineering_team", "Read team members", handler);
+        var definition = new FunctionDefinition("get_engineering_team", "Read team members", handler);
         var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task",
             Tools: [definition]);
 
