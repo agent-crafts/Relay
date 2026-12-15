@@ -6,7 +6,7 @@ using Relay.Infrastructure.Persistence;
 
 namespace Relay.Infrastructure.Repositories;
 
-internal sealed class ToolRepository(RelayDbContext context) : GenericRepository<Tool>(context), IToolRepository
+internal sealed class ToolRepository(RelayDbContext context, IDbContextFactory<RelayDbContext> factory) : GenericRepository<Tool>(context), IToolRepository
 {
     public async Task<IReadOnlyList<AuthorizedTool>> ListAuthorizedAsync(Guid agentId, Guid userId, CancellationToken token = default)
     {
@@ -25,14 +25,17 @@ internal sealed class ToolRepository(RelayDbContext context) : GenericRepository
             .ToListAsync(token);
     }
 
-    public Task<bool> IsAuthorizedAsync(AuthorizedTool tool, Guid agentId, Guid userId, CancellationToken token = default) =>
-        context.Tools.AnyAsync(t => t.Id == tool.Id && t.Name == tool.Name
+    public async Task<bool> IsAuthorizedAsync(AuthorizedTool tool, Guid agentId, Guid userId, CancellationToken token = default)
+    {
+        await using var readContext = await factory.CreateDbContextAsync(token);
+        return await readContext.Tools.AnyAsync(t => t.Id == tool.Id && t.Name == tool.Name
             && t.Description == tool.Description && t.Type == tool.Type && t.Status == ToolStatus.Active
             && t.Permissions.Any(p => p.AgentId == agentId)
-            && context.Set<User>().Any(u => u.Id == userId && u.IsActive && t.UserPermissions.Any(p => p.Role == u.Role))
+            && readContext.Set<User>().Any(u => u.Id == userId && u.IsActive && t.UserPermissions.Any(p => p.Role == u.Role))
             && (t.Type == ToolType.Native || (t.Type == ToolType.Mcp
-                && context.Set<McpTool>().Any(m => m.ToolId == t.Id && m.RemoteName == tool.RemoteName
-                    && context.Set<McpServer>().Any(s => s.Id == m.McpServerId && s.IsEnabled && s.Endpoint == tool.Endpoint && s.Id == tool.ServerId && s.AuthenticationType == tool.AuthenticationType)))), token);
+                && readContext.Set<McpTool>().Any(m => m.ToolId == t.Id && m.RemoteName == tool.RemoteName
+                    && readContext.Set<McpServer>().Any(s => s.Id == m.McpServerId && s.IsEnabled && s.Endpoint == tool.Endpoint && s.Id == tool.ServerId && s.AuthenticationType == tool.AuthenticationType)))), token);
+    }
 
     public async Task<IReadOnlyList<string>> ListAllowedNamesAsync(Guid agentId, Guid userId, ToolType type, CancellationToken token = default) =>
         await context.Tools
