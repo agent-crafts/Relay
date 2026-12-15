@@ -41,7 +41,7 @@ Analyze a real GitHub issue and repository context without manual copying.
 
 ## Existing code and execution
 
-[NativeFunctionLab.cs](../../../samples/YuMes.Agentic.Console/NativeFunctionLab.cs) and [Program.cs](../../../samples/YuMes.Agentic.Console/Program.cs) were merged in [PR #15](https://github.com/agent-crafts/Relay/pull/15). [CI run #7](https://github.com/agent-crafts/Relay/actions/runs/47656706983) passed build and automated tests before merge; direct lab execution remains unverified.
+[NativeFunctionLab.cs](../../../samples/YuMes.Agentic.Console/NativeFunctionLab.cs) and [Program.cs](../../../samples/YuMes.Agentic.Console/Program.cs) were merged in [PR #15](https://github.com/agent-crafts/YuMes/pull/15). [CI run #7](https://github.com/agent-crafts/YuMes/actions/runs/47656706983) passed build and automated tests before merge; direct lab execution remains unverified.
 
 ```bash
 dotnet run --project samples/YuMes.Agentic.Console -- --lab-01
@@ -51,7 +51,7 @@ Expected: function metadata and JSON schema, zero calls after creation, result 4
 
 ## Target business case
 
-[Issue #11](https://github.com/agent-crafts/Relay/issues/11) is a closed historical CI issue suitable for read-only analysis. The target Atlas prompt is: Read issue #11, inspect relevant repository files and propose an implementation architecture grounded in evidence. No GitHub connection or tool permissions have been approved for this implementation yet. Test denied writes, missing issues, unavailable service and untrusted issue content. Do not invent tool execution results.
+[Issue #11](https://github.com/agent-crafts/YuMes/issues/11) is a closed historical CI issue suitable for read-only analysis. The target Atlas prompt is: Read issue #11, inspect relevant repository files and propose an implementation architecture grounded in evidence. No GitHub connection or tool permissions have been approved for this implementation yet. Test denied writes, missing issues, unavailable service and untrusted issue content. Do not invent tool execution results.
 
 
 ## Lab 02 — Agent Team Planning
@@ -106,7 +106,7 @@ ToolPermissions centralizes the current Owner Playground role allowlist in Tools
 
 ## Lab 03 — Unified Native and Public MCP integration
 
-**Baseline:** [PR #31](https://github.com/agent-crafts/Relay/pull/31), commit `31b28b0`. Use the feature branch for the following exercises. Do not treat these expected outcomes as observed results.
+**Baseline:** [PR #31](https://github.com/agent-crafts/YuMes/pull/31), commit `31b28b0`. Use the feature branch for the following exercises. Do not treat these expected outcomes as observed results.
 
 ```mermaid
 flowchart TD

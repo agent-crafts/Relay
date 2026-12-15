@@ -66,7 +66,7 @@ The current Playground supports real model execution and temporary conversation 
 
 ## First tool-enabled engineering use case
 
-[Issue #11 — Establish continuous integration for YuMes](https://github.com/agent-crafts/Relay/issues/11) is a real engineering requirement used to guide incremental capability development.
+[Issue #11 — Establish continuous integration for YuMes](https://github.com/agent-crafts/YuMes/issues/11) is a real engineering requirement used to guide incremental capability development.
 
 The first target is to enable Atlas to retrieve the issue through an authorized read-only GitHub tool, analyze its actual requirements, and produce a grounded architecture proposal. The agent runtime should expose the appropriate tool, accept model-generated arguments, validate and execute the call, and return the result to the model for further reasoning.
 

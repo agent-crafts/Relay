@@ -250,12 +250,12 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 
 ## 6. Evidence and source references
 
-- [#18 Native tools and agent team planning](https://github.com/agent-crafts/Relay/pull/18)
-- [#28 Agent Studio tool management](https://github.com/agent-crafts/Relay/pull/28)
-- [#25 Project-scoped workspaces](https://github.com/agent-crafts/Relay/pull/25)
-- [#26 Project manager access](https://github.com/agent-crafts/Relay/pull/26)
-- [#20 Production configuration](https://github.com/agent-crafts/Relay/pull/20)
-- [#24 Learning Hub](https://github.com/agent-crafts/Relay/pull/24)
+- [#18 Native tools and agent team planning](https://github.com/agent-crafts/YuMes/pull/18)
+- [#28 Agent Studio tool management](https://github.com/agent-crafts/YuMes/pull/28)
+- [#25 Project-scoped workspaces](https://github.com/agent-crafts/YuMes/pull/25)
+- [#26 Project manager access](https://github.com/agent-crafts/YuMes/pull/26)
+- [#20 Production configuration](https://github.com/agent-crafts/YuMes/pull/20)
+- [#24 Learning Hub](https://github.com/agent-crafts/YuMes/pull/24)
 - [GH-600 learning tracker](handbook/outline.md): theory complete for Days 1–3, three daily assessments totaling 41/42, Day 4 checkpoint 5/6. The tracker reports 59 passing CI tests for the earlier Day 3 lab; these are historical results, not current verification.
 - [YuMes architecture and engineering roadmap](../README.md)
 - Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; YuMes is the current implementation repository per project instructions.

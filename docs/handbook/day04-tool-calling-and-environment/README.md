@@ -858,7 +858,7 @@ YuMes already propagates a run deadline. ToolMiddlewareAdapter permits next only
 
 ## Part 9 — Atlas repository intelligence (practical integration)
 
-Target: Atlas reads issue #11 and relevant files from agent-crafts/Relay, then produces an evidence-grounded architecture proposal. Compare native REST with remote MCP; remote MCP is the proposed direction, subject to actual authentication and tool contract verification.
+Target: Atlas reads issue #11 and relevant files from agent-crafts/YuMes, then produces an evidence-grounded architecture proposal. Compare native REST with remote MCP; remote MCP is the proposed direction, subject to actual authentication and tool contract verification.
 
 Reuse MAF for the agent loop, MEAI for function abstractions, MCP SDK for protocol communication and YuMes for application policy. Extend the existing anonymous connectivity with isolated credentials, enforce repository and operation authorization, then add bounded recovery and verify through Playground. Never expose credentials to the model or weaken existing outbound network protections. Credential-aware client reuse must not mix identities.
 

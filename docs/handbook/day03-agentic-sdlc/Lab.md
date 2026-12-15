@@ -38,7 +38,7 @@ Prevent unverified engineering changes from merging.
 
 ### Objective and actual execution
 
-[Issue #11](https://github.com/agent-crafts/Relay/issues/11) defined the requirements and acceptance criteria for automated validation of YuMes. [PR #13](https://github.com/agent-crafts/Relay/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
+[Issue #11](https://github.com/agent-crafts/YuMes/issues/11) defined the requirements and acceptance criteria for automated validation of YuMes. [PR #13](https://github.com/agent-crafts/YuMes/pull/13) implemented the workflow and corrected outdated regression assertions. The owner authorized the merge after successful CI. The issue was closed as completed.
 
 Atlas, Forge and Sentinel were configured as specialized architect, developer and reviewer agents. The actual repository changes were performed through ChatGPT's GitHub integration under human direction, not by autonomous YuMes agents. This distinction matters: role configuration does not establish tool access or automated orchestration.
 
@@ -62,9 +62,9 @@ The workflow also generates an idempotent migration script before applying migra
 
 | Run | Passed | Failed | Skipped |
 |---|---:|---:|---:|
-| [1](https://github.com/agent-crafts/Relay/actions/runs/47638046352) | 56 | 3 | 0 |
-| [2](https://github.com/agent-crafts/Relay/actions/runs/47638426064) | 58 | 1 | 0 |
-| [3](https://github.com/agent-crafts/Relay/actions/runs/47639376178) | 59 | 0 | 0 |
+| [1](https://github.com/agent-crafts/YuMes/actions/runs/47638046352) | 56 | 3 | 0 |
+| [2](https://github.com/agent-crafts/YuMes/actions/runs/47638426064) | 58 | 1 | 0 |
+| [3](https://github.com/agent-crafts/YuMes/actions/runs/47639376178) | 59 | 0 | 0 |
 
 The first run exposed obsolete toast selectors after consolidation into the shared notification component. Tests were updated to expect the actual data-toast attribute while retaining role and message checks. The second run exposed obsolete roster edit/delete links after management actions moved to the agent profile. The corrected test verifies the profile link, absence of edit/delete links on cards, presence of those links on the profile, and playground entry points on both surfaces. Existing lifecycle operations remain tested.
 
