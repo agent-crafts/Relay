@@ -5,8 +5,6 @@ namespace Relay.Agentic.Tools.Mcp.Authentication;
 
 internal sealed class BearerAuthenticationStrategy : IMcpAuthenticationStrategy
 {
-    public bool Supports(McpCredential credential) => credential is BearerCredential;
-
     public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not BearerCredential bearer ||

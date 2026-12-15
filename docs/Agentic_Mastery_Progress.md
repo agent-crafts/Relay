@@ -416,3 +416,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Extracted MCP authentication request validation and clarified header naming while retaining destination checks, per-request credentials and cleanup. CI pending.
 
 - 2026-12-15: Split MCP authentication strategy contract and resolver into separate files; grouped concrete Bearer, Basic and API key strategies under Authentication/Strategies. Retained existing namespaces and security behavior. CI pending.
+
+- 2026-12-15: Replaced MCP authentication strategy resolver with a pattern-matching factory, removed Supports from contract and implementations, retained credential validation and header cleanup. CI pending.

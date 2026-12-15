@@ -6,8 +6,6 @@ namespace Relay.Agentic.Tools.Mcp.Authentication;
 
 internal sealed class BasicAuthenticationStrategy : IMcpAuthenticationStrategy
 {
-    public bool Supports(McpCredential credential) => credential is BasicCredential;
-
     public string Apply(HttpRequestMessage request, McpCredential credential)
     {
         if (credential is not BasicCredential basic ||

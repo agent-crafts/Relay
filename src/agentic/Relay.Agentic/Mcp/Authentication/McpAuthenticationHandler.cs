@@ -24,7 +24,7 @@ internal sealed class McpAuthenticationHandler(
         var credential = await credentialProvider.GetCredentialAsync(connection, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
 
-        var strategy = McpAuthenticationStrategyResolver.Resolve(credential);
+        var strategy = McpAuthenticationStrategyFactory.Create(credential);
         var headerName = strategy.Apply(request, credential);
         try
         {
