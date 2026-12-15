@@ -346,3 +346,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Switched web registration to the AgentOptions callback without changing configuration values. CI pending.
 
 - 2026-12-15: Consolidated model provider infrastructure under Providers; moved IChatClientFactory and aligned known imports and documentation. No execution behavior changes. CI pending; mastery unchanged.
+
+- 2026-12-15: Simplified OpenAIChatClientFactory to consume OpenAIOptions directly, clarified model selection and Responses adapter creation, and updated registration. Preserved deferred validation and client creation behavior. CI pending.

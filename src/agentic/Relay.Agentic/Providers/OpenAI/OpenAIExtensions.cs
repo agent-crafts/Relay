@@ -14,7 +14,7 @@ public static class OpenAIExtensions
         ArgumentNullException.ThrowIfNull(options);
         var provider = new OpenAIOptions(apiKey, defaultModel);
         options.Services.TryAddSingleton<IChatClientFactory>(_ =>
-            new OpenAIChatClientFactory(provider.ApiKey, provider.DefaultModel));
+            new OpenAIChatClientFactory(provider));
         return options;
     }
 }
