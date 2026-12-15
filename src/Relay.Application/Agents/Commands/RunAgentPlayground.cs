@@ -41,8 +41,13 @@ public sealed class RunAgentPlaygroundHandler(GetAgentHandler getAgent, IAgentRu
         var userId = context.UserId ?? Guid.Empty;
         var tools = await toolProvider.ResolveAsync(agent.Id, userId, token);
 
-        var result = await runtime.RunAsync(new(new AgentDefinition(agent.Name, instructions,
-            version.Model, (float)version.Temperature), prompt, history, tools), token);
+        var result = await runtime.RunAsync(new AgentRunRequest
+        {
+            Agent = new AgentDefinition(agent.Name, instructions, version.Model, (float)version.Temperature),
+            Input = prompt,
+            History = history,
+            Tools = tools
+        }, token);
 
         return new(PlaygroundResultStatus.Completed, result.Output, version.Id);
     }

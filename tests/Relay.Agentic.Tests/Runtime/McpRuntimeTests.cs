@@ -38,6 +38,6 @@ public sealed class McpRuntimeTests
             Authorize = callback ? _ => Task.FromResult(false) : null
         };
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() => runtime.RunAsync(
-            new AgentRunRequest(new AgentDefinition("Atlas", "Read data"), "Read", Tools: [tool])));
+            new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Read data"), Input = "Read", Tools = [tool] }));
     }
 }

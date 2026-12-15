@@ -8,7 +8,7 @@ public sealed class ToolDefinitionContractTests
     [Fact]
     public void RunRequest_WithoutTools_PreservesExistingCallers()
     {
-        var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task");
+        var request = new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Plan engineering work"), Input = "Plan a task" };
 
         Assert.Null(request.Tools);
     }
@@ -19,8 +19,7 @@ public sealed class ToolDefinitionContractTests
         var calls = 0;
         Func<string> handler = () => { calls++; return "team"; };
         var definition = new FunctionDefinition("get_engineering_team", "Read team members", handler);
-        var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan engineering work"), "Plan a task",
-            Tools: [definition]);
+        var request = new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Plan engineering work"), Input = "Plan a task", Tools = [definition] };
 
         Assert.Same(definition, Assert.Single(request.Tools!));
         Assert.IsAssignableFrom<ToolDefinition>(definition);

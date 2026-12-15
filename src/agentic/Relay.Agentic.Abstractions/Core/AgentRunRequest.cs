@@ -3,9 +3,20 @@ using Relay.Agentic.Abstractions.Tools;
 namespace Relay.Agentic.Abstractions.Core;
 
 /// <summary>Describes a single agent execution.</summary>
-/// <param name="Agent">Agent configuration and instructions.</param>
-/// <param name="Input">Current nonblank user input.</param>
-/// <param name="History">Optional previous conversation turns in chronological order.</param>
-/// <param name="Tools">Optional capabilities available for this run; null or empty supplies no tools.</param>
-public sealed record AgentRunRequest(AgentDefinition Agent, string Input, IReadOnlyList<AgentConversationTurn>? History = null,
-    IReadOnlyList<ToolDefinition>? Tools = null);
+public sealed record AgentRunRequest
+{
+    /// <summary>Agent configuration and instructions.</summary>
+    public required AgentDefinition Agent { get; init; }
+
+    /// <summary>Current nonblank user input.</summary>
+    public required string Input { get; init; }
+
+    /// <summary>Optional previous conversation turns in chronological order.</summary>
+    public IReadOnlyList<AgentConversationTurn>? History { get; init; }
+
+    /// <summary>Optional capabilities available for this run.</summary>
+    public IReadOnlyList<ToolDefinition>? Tools { get; init; }
+
+    /// <summary>Optional positive invocation limit overriding the configured default for this run.</summary>
+    public int? MaxToolInvocations { get; init; }
+}

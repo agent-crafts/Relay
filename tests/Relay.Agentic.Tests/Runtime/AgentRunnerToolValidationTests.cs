@@ -18,8 +18,7 @@ public sealed class AgentRunnerToolValidationTests
         using var scope = provider.CreateScope();
 
         var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
-        var request = new AgentRunRequest(new AgentDefinition("Atlas", "Plan work"), "Plan a task",
-            Tools: tools);
+        var request = new AgentRunRequest { Agent = new AgentDefinition("Atlas", "Plan work"), Input = "Plan a task", Tools = tools };
 
         await runtime.RunAsync(request);
     }

@@ -64,9 +64,12 @@ public sealed class StructuredOutputTests
             () => runtime.RunAsync<Decision>(Request(), cancellation.Token));
     }
 
-    private static AgentRunRequest Request() => new(
-        new AgentDefinition("Architect", "Recommend an architecture."),
-        "Make a decision", [new AgentConversationTurn("Earlier question", "Earlier answer")]);
+    private static AgentRunRequest Request() => new()
+    {
+        Agent = new AgentDefinition("Architect", "Recommend an architecture."),
+        Input = "Make a decision",
+        History = [new AgentConversationTurn("Earlier question", "Earlier answer")]
+    };
 
     private static ServiceProvider CreateProvider(FakeChatClient client)
     {
