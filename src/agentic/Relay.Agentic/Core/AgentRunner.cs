@@ -1,6 +1,9 @@
+using System.Diagnostics;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Relay.Agentic.Abstractions.Core;
 using Relay.Agentic.Abstractions.Mcp.Authentication;
 using Relay.Agentic.Abstractions.Middleware;
@@ -16,10 +19,13 @@ internal sealed class AgentRunner(
     IChatClientFactory chatClientFactory,
     McpClientFactory mcpClientFactory,
     IServiceScopeFactory scopeFactory,
-    AgenticOptions options) : IAgentRunner
+    AgenticOptions options,
+    ILogger<AgentRunner>? logger = null) : IAgentRunner
 {
     private readonly IChatClientFactory _chatClientFactory =
         chatClientFactory ?? throw new ArgumentNullException(nameof(chatClientFactory));
+
+    private readonly ILogger<AgentRunner> _logger = logger ?? NullLogger<AgentRunner>.Instance;
 
     public Task<AgentRunResponse> RunAsync(
         AgentRunRequest request,
@@ -57,36 +63,60 @@ internal sealed class AgentRunner(
         }
 
         var stage = "ToolResolution";
+        var started = Stopwatch.GetTimestamp();
+        var runId = Guid.NewGuid();
+        _logger.LogInformation("Agent {AgentName} run {RunId} started", request.Agent.Name, runId);
 
         try
         {
-            await using var runScope = scopeFactory.CreateAsyncScope();
-            var credentialProvider = runScope.ServiceProvider.GetService<IMcpCredentialProvider>();
-            await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
-            var tools = await ToolResolver.ResolveAsync(request.Tools, mcpScope, deadline.Token);
+            TResponse response;
+            {
+                await using var runScope = scopeFactory.CreateAsyncScope();
+                var credentialProvider = runScope.ServiceProvider.GetService<IMcpCredentialProvider>();
+                await using var mcpScope = new McpClientScope(mcpClientFactory, credentialProvider);
+                var tools = await ToolResolver.ResolveAsync(request.Tools, mcpScope, deadline.Token);
+                _logger.LogDebug("Agent run {RunId} resolved {ToolCount} tools", runId, tools.Count);
 
-            stage = "ModelSetup";
-            var agent = BuildAgent(
-                request,
-                tools,
-                runScope.ServiceProvider,
-                AbortRun,
-                deadline.Token);
-            var messages = BuildMessages(request);
+                stage = "ModelSetup";
+                var agent = BuildAgent(
+                    request,
+                    tools,
+                    runScope.ServiceProvider,
+                    AbortRun,
+                    deadline.Token);
+                var messages = BuildMessages(request);
+                _logger.LogDebug("Agent run {RunId} configured agent and middleware", runId);
 
-            stage = "AgentExecution";
-            var response = await execute(agent, messages, deadline.Token);
-            deadline.Token.ThrowIfCancellationRequested();
+                stage = "AgentExecution";
+                response = await execute(agent, messages, deadline.Token);
+                deadline.Token.ThrowIfCancellationRequested();
 
-            stage = "ToolCleanup";
+                stage = "ToolCleanup";
+            }
+            _logger.LogInformation("Agent run {RunId} completed in {ElapsedMilliseconds} ms", runId, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
             return response;
         }
         catch (Exception exception) when (deadline.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            throw CreateTimeoutException(exception, stage, Volatile.Read(ref abortReason));
+            var reason = Volatile.Read(ref abortReason);
+            _logger.LogWarning(
+                "Agent run {RunId} {Outcome} at {ExecutionStage} after {ElapsedMilliseconds} ms",
+                runId, reason is null ? "timed out" : "aborted", stage,
+                Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            throw CreateTimeoutException(exception, stage, reason);
+        }
+        catch (OperationCanceledException)
+        {
+            _logger.LogDebug(
+                "Agent run {RunId} cancelled at {ExecutionStage} after {ElapsedMilliseconds} ms",
+                runId, stage, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            throw;
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
+            _logger.LogError(
+                "Agent run {RunId} failed at {ExecutionStage} with {ExceptionType} after {ElapsedMilliseconds} ms",
+                runId, stage, exception.GetType().Name, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
             exception.Data["Relay.ExecutionStage"] = stage;
             throw;
         }
