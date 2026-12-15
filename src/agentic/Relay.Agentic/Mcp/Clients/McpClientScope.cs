@@ -32,22 +32,9 @@ internal sealed class McpClientScope(
         if (_clients.TryGetValue(connectionKey, out var existingClient))
             return existingClient;
 
-        var client = await CreateClientAsync(connection, cancellationToken);
+        var client = await clientFactory.CreateAsync(connection, credentialProvider, cancellationToken);
         _clients.Add(connectionKey, client);
         return client;
-    }
-
-    private Task<McpClient> CreateClientAsync(
-        McpConnectionOptions connection,
-        CancellationToken cancellationToken)
-    {
-        if (!connection.RequiresAuthentication)
-            return clientFactory.CreateAsync(connection.Endpoint, cancellationToken);
-
-        var provider = credentialProvider
-            ?? throw new UnauthorizedAccessException("MCP credential provider is required.");
-
-        return clientFactory.CreateAuthenticatedAsync(connection, provider, cancellationToken);
     }
 
     public async ValueTask DisposeAsync()

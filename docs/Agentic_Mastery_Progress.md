@@ -396,3 +396,5 @@ At session start, read the latest version and verify relevant GitHub state. Afte
 - 2026-12-15: Extracted public HTTPS handler creation and network address validation into Transport/McpHttpHandlerFactory. Preserved client ownership, transport configuration and outbound security policy. No new DI registrations. CI pending.
 
 - 2026-12-15: Clarified McpClientScope cache lookup, client creation and disposal naming. Preserved sequential resolution, connection identity and aggregate disposal errors. CI pending.
+
+- 2026-12-15: Unified MCP client creation under CreateAsync(McpConnectionOptions, IMcpCredentialProvider?, CancellationToken). Factory selects authentication and owns failure cleanup; scope delegates creation. Structural endpoint validation remains in McpConnectionOptions; public address validation remains in factory. CI pending.
