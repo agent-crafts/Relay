@@ -28,7 +28,7 @@
     <PackageReference Include="Mediator.Abstractions" Version="3.0.2" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
-    <ProjectReference Include="../agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
+    <ProjectReference Include="../Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj" />
     <ProjectReference Include="../Relay.Domain/Relay.Domain.csproj" />
   </ItemGroup>
 </Project>

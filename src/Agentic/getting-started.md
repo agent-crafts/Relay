@@ -11,16 +11,16 @@
 NuGet distribution is planned; package publication is not established by this guide. For now, add project references to both SDK projects from your own .NET console application. Adjust paths to your checkout.
 
 ```sh
-dotnet add reference /path/to/Relay/src/agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj
-dotnet add reference /path/to/Relay/src/agentic/Relay.Agentic/Relay.Agentic.csproj
+dotnet add reference /path/to/Relay/src/Agentic/Relay.Agentic.Abstractions/Relay.Agentic.Abstractions.csproj
+dotnet add reference /path/to/Relay/src/Agentic/Relay.Agentic/Relay.Agentic.csproj
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
 For local NuGet consumption, pack both projects with the same explicit version and add the output directory as a package source. From the repository root:
 
 ```sh
-dotnet pack src/agentic/Relay.Agentic.Abstractions -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
-dotnet pack src/agentic/Relay.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
+dotnet pack src/Agentic/Relay.Agentic.Abstractions -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
+dotnet pack src/Agentic/Relay.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
 From the consumer project, add that directory as a NuGet source and install `Relay.Agentic` version `0.1.0-local`. The abstractions package is a transitive dependency. These are proposed local packaging commands, not a published release or a verified packaging test.
