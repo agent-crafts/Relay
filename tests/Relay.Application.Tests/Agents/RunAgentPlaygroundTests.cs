@@ -40,7 +40,7 @@ public class RunAgentPlaygroundTests
         var request = Assert.IsType<AgentRunRequest>(runtime.Request);
         if (allowed)
         {
-            var tool = Assert.IsType<ToolDefinition>(Assert.Single(request.Tools!));
+            var tool = Assert.IsType<FunctionToolDefinition>(Assert.Single(request.Tools!));
             Assert.Equal("list_engineering_agents", tool.Name);
             Assert.NotNull(tool.Authorize);
         }
@@ -75,9 +75,9 @@ public class RunAgentPlaygroundTests
 
     private sealed class TestContext : IApplicationContext { public Guid? UserId { get; } = Guid.NewGuid(); }
 
-    private sealed class TestTool(string name) : IToolDefinitionProvider
+    private sealed class TestTool(string name) : IFunctionToolProvider
     {
-        public ToolDefinition GetDefinition() => new ToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
+        public FunctionToolDefinition GetDefinition() => new FunctionToolDefinition(name, "Test tool", (Func<string>)(() => "test"));
     }
 
     private sealed class CapturingRuntime : IAgentRunner

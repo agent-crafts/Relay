@@ -51,3 +51,7 @@ See [getting started](getting-started.md) for usage and [the foundation guide](.
 ## Abstractions folder layout
 
 The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Existing public namespaces and type names are preserved until the individual contract review is approved.
+
+## Tool contracts
+
+`ToolDefinition` is the common base; `FunctionToolDefinition` describes a delegate-backed function. `IFunctionToolProvider` supplies its definition and `IFunctionToolSchemaProvider` exposes its input schema.

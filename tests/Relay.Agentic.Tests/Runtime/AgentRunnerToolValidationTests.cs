@@ -6,10 +6,10 @@ namespace Relay.Agentic.Tests.Runtime;
 
 public sealed class AgentRunnerToolValidationTests
 {
-    private static ToolDefinition Create(string name = "get_team", string description = "Read team")
+    private static FunctionToolDefinition Create(string name = "get_team", string description = "Read team")
         => new(name, description, (Func<string>)(() => "team"));
 
-    private static async Task RunAsync(params AgentToolDefinition[] tools)
+    private static async Task RunAsync(params ToolDefinition[] tools)
     {
         var services = new ServiceCollection();
         services.AddAgenticAI(options => options.UseOpenAI(null, "test-model"));
@@ -47,7 +47,7 @@ public sealed class AgentRunnerToolValidationTests
     [Fact]
     public async Task RunAsync_NullHandler_RejectsBeforeProviderCreation()
         => await Assert.ThrowsAsync<ArgumentNullException>(() => RunAsync(
-            new ToolDefinition("get_team", "Read team", null!)));
+            new FunctionToolDefinition("get_team", "Read team", null!)));
 
     [Fact]
     public async Task RunAsync_ValidTool_DoesNotInvokeDuringResolution()
@@ -56,11 +56,11 @@ public sealed class AgentRunnerToolValidationTests
         Func<string> handler = () => { calls++; return "team"; };
 
         var error = await Assert.ThrowsAsync<InvalidOperationException>(() => RunAsync(
-            new ToolDefinition("get_team", "Read team", handler)));
+            new FunctionToolDefinition("get_team", "Read team", handler)));
 
         Assert.Equal("OpenAI API key is not configured.", error.Message);
         Assert.Equal(0, calls);
     }
 
-    private sealed record UnsupportedTool() : AgentToolDefinition("unsupported", "Unsupported tool");
+    private sealed record UnsupportedTool() : ToolDefinition("unsupported", "Unsupported tool");
 }
