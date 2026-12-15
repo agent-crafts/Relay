@@ -5,9 +5,9 @@
     <Project Path="src/YuMes.Infrastructure/YuMes.Infrastructure.csproj" />
     <Project Path="src/YuMes.Web/YuMes.Web.csproj" />
   </Folder>
-  <Folder Name="/Agentic/">
-    <Project Path="Agentic/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
-    <Project Path="Agentic/YuMes.Agentic/YuMes.Agentic.csproj" />
+  <Folder Name="/sdk/">
+    <Project Path="sdk/YuMes.Agentic.Abstractions/YuMes.Agentic.Abstractions.csproj" />
+    <Project Path="sdk/YuMes.Agentic/YuMes.Agentic.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/YuMes.Agentic.Console/YuMes.Agentic.Console.csproj" />

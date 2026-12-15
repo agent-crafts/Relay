@@ -17,7 +17,7 @@ dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 For local development, from a repository checkout:
 
 ```sh
-dotnet pack Agentic/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
+dotnet pack sdk/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
 Add the output directory as a NuGet source in the consumer and install Relay.Agentic version 0.1.0-local. Both assemblies are included in the single package.

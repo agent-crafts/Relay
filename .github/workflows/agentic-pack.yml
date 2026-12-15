@@ -2,7 +2,7 @@ name: Agentic packages
 on:
   pull_request:
     paths:
-      - 'Agentic/**'
+      - 'sdk/**'
       - '.github/workflows/agentic-pack.yml'
   workflow_call:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Pack SDK
         run: |
-          dotnet pack Agentic/YuMes.Agentic -c Release -o "$RUNNER_TEMP/packages"
+          dotnet pack sdk/YuMes.Agentic -c Release -o "$RUNNER_TEMP/packages"
       - name: Inspect packages
         run: |
           python3 - <<'PY'
