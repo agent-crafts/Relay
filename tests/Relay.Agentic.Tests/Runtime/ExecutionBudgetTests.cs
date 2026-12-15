@@ -1,3 +1,4 @@
+using Relay.Agentic.Middleware.ToolInvocationBudget;
 using Relay.Agentic.Abstractions.Middleware;
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic.Abstractions.Tools;
@@ -77,6 +78,46 @@ public sealed class ExecutionBudgetTests
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
         Assert.IsType<CustomMiddleware>(Assert.Single(scope.ServiceProvider.GetServices<IToolMiddleware>()));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RequestOverride_IsIndependentOfGlobalBudget(bool configure)
+    {
+        var services = new ServiceCollection();
+        services.AddAgenticAI(options =>
+        {
+            options.UseOpenAI(null);
+            if (configure)
+                options.UseExecutionBudget(budget => budget.MaxToolInvocations = 3);
+        });
+
+        using var provider = services.BuildServiceProvider();
+        using var first = provider.CreateScope();
+        using var second = provider.CreateScope();
+
+        var middleware = Assert.Single(ToolInvocationBudgetPipeline.Resolve(first.ServiceProvider, 1));
+        var context = new ToolInvocationContext("tool", new Dictionary<string, object?>(), _ => { });
+        ValueTask<object?> Next(CancellationToken token) => ValueTask.FromResult<object?>(42);
+
+        await middleware.InvokeAsync(context, Next, default);
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => middleware.InvokeAsync(context, Next, default).AsTask());
+
+        var defaults = ToolInvocationBudgetPipeline.Resolve(second.ServiceProvider, null).ToArray();
+        if (configure)
+        {
+            var other = Assert.Single(defaults);
+            for (var i = 0; i < 3; i++)
+                await other.InvokeAsync(context, Next, default);
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                () => other.InvokeAsync(context, Next, default).AsTask());
+        }
+        else
+        {
+            Assert.Empty(defaults);
+        }
     }
 
     public sealed class CustomMiddleware : IToolMiddleware

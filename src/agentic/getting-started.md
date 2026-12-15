@@ -37,9 +37,7 @@ await using var provider = services.BuildServiceProvider();
 await using var scope = provider.CreateAsyncScope();
 var runtime = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
 
-var request = new AgentRunRequest(
-    new AgentDefinition("Assistant", "Explain software architecture concisely."),
-    "What is CQRS?");
+var request = new AgentRunRequest { Agent = new AgentDefinition("Assistant", "Explain software architecture concisely."), Input = "What is CQRS?" };
 
 AgentRunResponse response = await runtime.RunAsync(request);
 Console.WriteLine(response.Output);
@@ -74,3 +72,7 @@ services.AddAgenticAI()
     .UseLogging()
     .UseExecutionBudget();
 ```
+
+### Per-run tool invocation budget
+
+Set `MaxToolInvocations` on the request to override the configured budget for that execution. A positive override also enables the budget when no global budget is registered. Omit it to retain the default behavior.

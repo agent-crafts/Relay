@@ -10,7 +10,7 @@ using Relay.Agentic.Abstractions.Core;
 public sealed class TranslateHandler(IAgentRunner runtime)
 {
     public Task<AgentRunResponse> HandleAsync(string input, CancellationToken ct)
-        => runtime.RunAsync(new AgentRunRequest(new AgentDefinition("Translator", "Translate into English."), input), ct);
+        => runtime.RunAsync(new AgentRunRequest { Agent = new AgentDefinition("Translator", "Translate into English."), Input = input }, ct);
 }
 ```
 
