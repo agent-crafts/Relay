@@ -50,23 +50,23 @@ public sealed class StoredMcpCredentialProviderTests
             var agentServers = agentRun.ServiceProvider.GetRequiredService<IMcpServerRepository>();
 
             Assert.NotNull(await agentServers.GetByIdAsync(server.Id));
-            Assert.Equal(initialToken, await credentials.GetBearerTokenAsync(connection));
+            Assert.Equal(initialToken, Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token);
 
             var parallelTokens = await Task.WhenAll(Enumerable.Range(0, 16)
-                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+                .Select(async _ => Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token));
             Assert.All(parallelTokens, value => Assert.Equal(initialToken, value));
 
             await UpdateCredential(rotatedToken);
 
-            Assert.Equal(rotatedToken, await credentials.GetBearerTokenAsync(connection));
+            Assert.Equal(rotatedToken, Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token);
             var rotatedTokens = await Task.WhenAll(Enumerable.Range(0, 16)
-                .Select(_ => credentials.GetBearerTokenAsync(connection)));
+                .Select(async _ => Assert.IsType<BearerCredential>(await credentials.GetCredentialAsync(connection)).Token));
             Assert.All(rotatedTokens, value => Assert.Equal(rotatedToken, value));
 
             await RemoveCredential();
 
             await Assert.ThrowsAsync<UnauthorizedAccessException>(
-                () => credentials.GetBearerTokenAsync(connection));
+                () => credentials.GetCredentialAsync(connection));
         }
         finally
         {

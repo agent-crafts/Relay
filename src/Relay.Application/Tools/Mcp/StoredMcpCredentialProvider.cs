@@ -14,10 +14,6 @@ internal sealed class StoredMcpCredentialProvider(
 {
     private const string UnavailableCredential = "MCP credential is unavailable or unauthorized.";
 
-    public async Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
-        await GetCredentialAsync(connection, cancellationToken) is BearerCredential bearer
-            ? bearer.Token : throw new UnauthorizedAccessException(UnavailableCredential);
-
     public async Task<McpCredential> GetCredentialAsync(
         McpConnectionDefinition connection,
         CancellationToken cancellationToken = default)

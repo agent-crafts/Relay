@@ -38,7 +38,6 @@ public sealed class McpAuthenticationHandlerTests
     private sealed class Provider(McpCredential credential) : IMcpCredentialProvider
     {
         public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) => Task.FromResult(credential);
-        public Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     }
 
     private sealed class Sink(string header) : HttpMessageHandler

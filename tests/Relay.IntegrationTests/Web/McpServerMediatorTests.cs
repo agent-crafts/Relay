@@ -113,7 +113,7 @@ public sealed class McpServerMediatorTests
             IMcpCredentialProvider credentialProvider,
             CancellationToken cancellationToken = default)
         {
-            Assert.Equal(TestToken, await credentialProvider.GetBearerTokenAsync(connection, cancellationToken));
+            Assert.Equal(TestToken, Assert.IsType<BearerCredential>(await credentialProvider.GetCredentialAsync(connection, cancellationToken)).Token);
 
             return [new McpToolDescriptor("test_tool", "Test tool", "{}")];
         }

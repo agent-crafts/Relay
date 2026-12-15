@@ -77,7 +77,7 @@ public sealed class DiscoverMcpServerToolsTests
 
     private sealed class TestCredentialProvider : IMcpCredentialProvider
     {
-        public Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
+        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
     }
 }

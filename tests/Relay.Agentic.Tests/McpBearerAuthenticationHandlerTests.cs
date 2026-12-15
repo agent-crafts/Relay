@@ -53,10 +53,10 @@ public sealed class McpBearerAuthenticationHandlerTests
     private sealed class Provider(string token) : IMcpCredentialProvider
     {
         public int Calls { get; private set; }
-        public Task<string> GetBearerTokenAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default)
+        public Task<McpCredential> GetCredentialAsync(McpConnectionDefinition connection, CancellationToken cancellationToken = default)
         {
             Calls++;
-            return Task.FromResult(token);
+            return Task.FromResult<McpCredential>(new BearerCredential(token));
         }
     }
 
