@@ -10,7 +10,7 @@
     <Project Path="src/Agentic/Relay.Agentic/YuMes.Agentic.csproj" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/Relay.Agentic.Console/YuMes.Agentic.Console.csproj" />
+    <Project Path="samples/YuMes.Agentic.Console/YuMes.Agentic.Console.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Relay.Domain.Tests/YuMes.Domain.Tests.csproj" />

@@ -1,6 +1,6 @@
-# Relay.Agentic.Console
+# YuMes.Agentic.Console
 
-A single-turn, real-model smoke test using the OpenAI API. The composition root configures the provider and DI; ArchitectSample uses only Relay-owned contracts.
+A single-turn, real-model smoke test using the OpenAI API. The composition root configures the provider and DI; ArchitectSample uses only YuMes-owned contracts.
 
 ## Run
 
@@ -12,7 +12,7 @@ From the repository root:
 dotnet restore YuMes.slnx
 dotnet build YuMes.slnx --no-restore
 dotnet test YuMes.slnx --no-build
-dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed notification system."
+dotnet run --project samples/YuMes.Agentic.Console -- "Design a distributed notification system."
 ```
 
 Expected: a real text response from the selected model. Ctrl+C requests cancellation. Requests may consume provider quota or incur charges. No model response is simulated.

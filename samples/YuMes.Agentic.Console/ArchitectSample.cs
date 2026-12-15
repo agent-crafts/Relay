@@ -1,6 +1,6 @@
 using Relay.Agentic.Abstractions.Core;
 
-namespace Relay.Agentic.ConsoleSample;
+namespace YuMes.Agentic.ConsoleSample;
 
 internal sealed class ArchitectSample(IAgentRunner runtime)
 {

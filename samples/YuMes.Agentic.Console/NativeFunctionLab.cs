@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Text.Json;
 using Microsoft.Extensions.AI;
 
-namespace Relay.Agentic.ConsoleSample;
+namespace YuMes.Agentic.ConsoleSample;
 
 internal static class NativeFunctionLab
 {

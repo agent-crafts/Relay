@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Relay.Agentic;
-using Relay.Agentic.ConsoleSample;
+using YuMes.Agentic.ConsoleSample;
 
 if (args is ["--lab-01"])
 {
@@ -15,7 +15,7 @@ if (args.Length > 0)
 while (true)
 {
     Console.WriteLine();
-    Console.WriteLine("Relay Agentic Console");
+    Console.WriteLine("YuMes Agentic Console");
     Console.WriteLine("---------------------");
     Console.WriteLine("1. Lab 01 - Native Function Anatomy (offline)");
     Console.WriteLine("2. Architect Sample (OpenAI)");
