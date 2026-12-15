@@ -29,7 +29,7 @@ The host supplies credentials and an optional default model through the composit
 
 ## Validation
 
-Run dotnet restore Relay.slnx, dotnet build Relay.slnx --no-restore, and dotnet test Relay.slnx --no-build. DI and assembly boundary tests are included; build, tests and model execution remain unverified.
+Run dotnet restore YuMes.slnx, dotnet build YuMes.slnx --no-restore, and dotnet test YuMes.slnx --no-build. DI and assembly boundary tests are included; build, tests and model execution remain unverified.
 
 ## Runnable sample
 

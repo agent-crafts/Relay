@@ -9,9 +9,9 @@ Requires .NET 10, an OpenAI API key and API billing or credits. Choose a model I
 From the repository root:
 
 ```sh
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 dotnet run --project samples/Relay.Agentic.Console -- "Design a distributed notification system."
 ```
 

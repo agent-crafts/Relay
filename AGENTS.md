@@ -8,7 +8,7 @@ The files in `static/` are product and interaction prototypes, not production se
 
 ## Repository and architecture
 
-- Use .NET 10 and the root solution `Relay.slnx`.
+- Use .NET 10 and the root solution `YuMes.slnx`.
 - `src/Relay.Domain`: entities, enums, domain invariants, repository contracts and shared query models. Keep independent of persistence and web frameworks.
 - `src/Relay.Application`: feature-oriented commands and queries, application use cases and dependency registration. Depend on Domain, not Web or Infrastructure.
 - `src/Relay.Infrastructure`: EF Core, Npgsql/PostgreSQL, repository implementations, persistence configurations and migrations.
@@ -49,9 +49,9 @@ Tailwind utilities coexist with existing CSS; Preflight is intentionally omitted
 From the repository root, use the .NET 10 SDK:
 
 ```sh
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 ```
 
 For code changes, run the build and relevant existing tests; use the full solution test command when practical. Add focused regression tests for changed business rules, authorization, persistence or workflows. Verify affected UI behavior at mobile and desktop widths when applicable. Do not introduce arbitrary coverage targets or unrelated test suites.

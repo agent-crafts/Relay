@@ -49,11 +49,11 @@ jobs:
 
       - name: Restore dependencies and EF tools
         run: |
-          dotnet restore Relay.slnx
+          dotnet restore YuMes.slnx
           dotnet tool restore --tool-manifest dotnet-tools.json
 
       - name: Build solution
-        run: dotnet build Relay.slnx --no-restore
+        run: dotnet build YuMes.slnx --no-restore
 
       - name: Apply migrations to disposable database
         run: |
@@ -63,7 +63,7 @@ jobs:
           dotnet ef database update --no-build --project src/Relay.Infrastructure --startup-project src/Relay.Web --connection "$RELAY_TEST_POSTGRES"
 
       - name: Run all tests
-        run: dotnet test Relay.slnx --no-build --logger trx
+        run: dotnet test YuMes.slnx --no-build --logger trx
 
       - name: Verify integration tests were not skipped
         if: success()

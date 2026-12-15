@@ -83,9 +83,9 @@ See the [Agentic AI Engineering Handbook](docs/handbook/README.md) for detailed 
 Use the .NET 10 SDK from the repository root:
 
 ```sh
-dotnet restore Relay.slnx
-dotnet build Relay.slnx --no-restore
-dotnet test Relay.slnx --no-build
+dotnet restore YuMes.slnx
+dotnet build YuMes.slnx --no-restore
+dotnet test YuMes.slnx --no-build
 ```
 
 See [PostgreSQL configuration](docs/postgresql.md) for database setup and migrations. Keep credentials outside source control.
