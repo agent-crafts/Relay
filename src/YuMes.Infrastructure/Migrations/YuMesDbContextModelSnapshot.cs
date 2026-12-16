@@ -85,7 +85,6 @@ namespace YuMes.Infrastructure.Migrations
 
                     b.ToTable("agents", null, t =>
                         {
-                            t.HasCheckConstraint("ck_agents_role", "role IN (8,9,10,11,12,13)");
 
                             t.HasCheckConstraint("ck_agents_status", "status IN (0,1)");
                         });

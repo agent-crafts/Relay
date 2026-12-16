@@ -37,3 +37,5 @@ This baseline is for fresh databases. If a database already applied the previous
 
 
 `ReplaceAgentRolesWithDepartmentRoles` retires the eight historical agent role IDs and assigns Product Manager = 8, UX/UI Designer = 9, Software Engineer = 10, QA Engineer = 11, DevOps Engineer = 12, and Security Analyst = 13. Existing Architect/Coder agents become Software Engineer; QA becomes QA Engineer; Reviewer becomes Security Analyst; Researcher/Docs/Planner become Product Manager; DevOps becomes DevOps Engineer. Agent identities, assignments and version history are retained. Review the mapping before running the migration against existing data. Consolidation is irreversible; back up before applying and restore the backup if rollback is required.
+
+`RemoveAgentRoleCheckConstraint` removes the role-ID check constraint from the agents table. Role values remain validated by the domain on application writes. The migration does not modify existing agents; downgrading reinstates the six-role constraint and requires all stored roles to satisfy it.

@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Npgsql;
 using YuMes.Infrastructure;
 using YuMes.Infrastructure.Migrations;
 using YuMes.Infrastructure.Persistence;
@@ -13,7 +12,7 @@ namespace YuMes.IntegrationTests.Repositories;
 public class AgentRoleMigrationTests
 {
     [PostgreSqlFact]
-    public async Task Legacy_roles_are_consolidated_and_retired_values_are_rejected()
+    public async Task Legacy_roles_are_consolidated_and_database_role_constraint_is_removed()
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -57,10 +56,22 @@ public class AgentRoleMigrationTests
 
         await db.Database.ExecuteSqlRawAsync(
             "INSERT INTO pg_temp.agents (id, role) SELECT n, n FROM generate_series(8, 13) AS n");
-        var error = await Assert.ThrowsAsync<PostgresException>(() => db.Database.ExecuteSqlRawAsync(
-            "INSERT INTO pg_temp.agents (id, role) VALUES (100, 7)"));
-        Assert.Equal(PostgresErrorCodes.CheckViolation, error.SqlState);
-        Assert.Equal("ck_agents_role", error.ConstraintName);
+        var removeConstraint = new RemoveAgentRoleCheckConstraint();
+        foreach (var command in generator.Generate(removeConstraint.UpOperations))
+            await db.Database.ExecuteSqlRawAsync(command.CommandText);
+
+        Assert.False(Assert.Single(await db.Database.SqlQueryRaw<bool>(
+            """
+            SELECT EXISTS (
+                SELECT 1 FROM pg_constraint
+                WHERE conrelid = 'pg_temp.agents'::regclass AND conname = 'ck_agents_role'
+            ) AS "Value"
+            """).ToListAsync()));
+
+        // The database no longer restricts role IDs; Agent.Create/Update validate them in the domain.
+        await db.Database.ExecuteSqlRawAsync("INSERT INTO pg_temp.agents (id, role) VALUES (100, 7)");
+        Assert.Equal(7, Assert.Single(await db.Database.SqlQueryRaw<int>(
+            "SELECT role AS \"Value\" FROM pg_temp.agents WHERE id = 100").ToListAsync()));
 
         await transaction.RollbackAsync();
     }
