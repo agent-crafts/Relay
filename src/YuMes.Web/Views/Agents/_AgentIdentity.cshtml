@@ -2,12 +2,7 @@
 @using YuMes.Domain.Enums
 @{
     var role = Model.Role.GetDisplayName();
-    var icon = Model.Role switch
-    {
-        AgentRole.Planner => "agent-planner", AgentRole.Architect => "office",
-        AgentRole.Coder or AgentRole.SoftwareEngineer => "agent-coder",
-        AgentRole.Reviewer => "agent-reviewer", _ => "agents"
-    };
+    var icon = Model.Role.GetIconName();
 }
 <div class="studio-profile-identity">
     <span class="studio-icon" data-role="@Model.Role" aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", icon)</span>
