@@ -4,13 +4,11 @@ A product concept for a team where each person has a personal AI agent that help
 
 ## Vision
 
-Every person on a real team has a personal work agent, associated with their identity and professional responsibilities. The agent helps its owner do their work, remembers relevant context, follows commitments and progress, and can collaborate with the other agents in the team.
+YuMes connects a real team through personal AI agents. Each person works with an agent that helps them remember decisions, retrieve work context, and keep track of commitments and progress.
 
-Together, these agents form a connected layer of intelligence around the human team. People remain the decision-makers and owners of their work.
+With permission, these agents share relevant team knowledge and coordinate across members. This helps a teammate get context before asking a colleague, and helps a manager see progress, blockers, and dependencies in one place.
 
-> Every person. An agent. One connected team.
-
-The agents work alongside the people on the team, helping them retain useful context, find information, share knowledge and coordinate their work.
+The idea can be summarized as: **each person has an agent; the agents connect the team's work.**
 
 ## Problem
 
