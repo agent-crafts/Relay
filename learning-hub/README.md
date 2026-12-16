@@ -85,3 +85,6 @@ Standalone Docusaurus docs are disabled. Preparation projects lessons directly f
 
 ## Handbook ownership
 The authoritative curriculum now resides in `learning-hub/handbook/`. Its directory structure, published lesson routes and asset URLs are unchanged. The root `docs/` remains product documentation and the consolidated mastery record. No duplicate handbook is maintained. Verify preparation, link and search tests, type checking and the static build before merging.
+
+## Learning Hub branding
+The Learning Hub uses its own slate/blue version of the YuMes mark: `static/img/favicon.svg` uses the dark-theme raised surface (`#1c273a`) and accent (`#9ab5ff`) consistently in both color modes. Keep the existing mark geometry; regenerate the 192×192 and 512×512 PWA PNGs from this SVG when its colors change. These assets are local to the hub and do not replace YuMes product branding.
