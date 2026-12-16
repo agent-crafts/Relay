@@ -1,10 +1,22 @@
 @model YuMes.Application.Agents.Queries.AgentDetails
 @using YuMes.Domain.Enums
 @{
-    var role = Model.Role switch { AgentRole.Qa => "QA", AgentRole.Docs => "Documentation", _ => Model.Role.ToString() };
+    var role = Model.Role switch
+    {
+        AgentRole.Qa => "QA",
+        AgentRole.Docs => "Documentation",
+        AgentRole.ProductManager => "Product Manager",
+        AgentRole.Designer => "UX/UI Designer",
+        AgentRole.SoftwareEngineer => "Software Engineer",
+        AgentRole.QaEngineer => "QA Engineer",
+        AgentRole.DevOpsEngineer => "DevOps Engineer",
+        AgentRole.SecurityAnalyst => "Security Analyst",
+        _ => Model.Role.ToString()
+    };
     var icon = Model.Role switch
     {
-        AgentRole.Planner => "agent-planner", AgentRole.Architect => "office", AgentRole.Coder => "agent-coder",
+        AgentRole.Planner => "agent-planner", AgentRole.Architect => "office",
+        AgentRole.Coder or AgentRole.SoftwareEngineer => "agent-coder",
         AgentRole.Reviewer => "agent-reviewer", _ => "agents"
     };
 }
