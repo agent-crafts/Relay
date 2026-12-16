@@ -10,6 +10,26 @@ With permission, these agents share relevant team knowledge and coordinate acros
 
 The idea can be summarized as: **each person has an agent; the agents connect the team's work.**
 
+```mermaid
+flowchart LR
+    M1[Team member] <--> A1[Personal agent]
+    M2[Team member] <--> A2[Personal agent]
+    M3[Team member] <--> A3[Personal agent]
+
+    A1 <--> C[Shared team context]
+    A2 <--> C
+    A3 <--> C
+
+    C --> D[Decisions]
+    C --> U[Work updates]
+    C --> K[Commitments]
+    C --> P[Team progress]
+
+    D --> R[Remember]
+    U --> F[Find]
+    K --> O[Coordinate]
+```
+
 ## Problem
 
 Teams repeatedly spend time reconstructing context:
