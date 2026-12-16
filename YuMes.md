@@ -1,6 +1,6 @@
 # YuMes
 
-**Status:** Proposed for discussion and future validation (2026-12-16). This is a product concept, not an approved implementation specification or a claim of existing functionality.
+A product concept for a team where each person has a personal AI agent that helps with their work and, with permission, shares useful context across the team. It aims to make it easier to remember decisions, find updates, and coordinate work.
 
 ## Vision
 
