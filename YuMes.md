@@ -73,16 +73,40 @@ Each team member primarily interacts with their own named agent. For example, a 
 The agents know which other agents belong to the team and what responsibilities they represent. When additional context is needed, an agent can request permitted information from a colleague's agent, combine the responses with its owner's context, and explain what still needs human confirmation.
 
 ```mermaid
-flowchart TD
-    L[Team lead] --- LA[Lead's personal agent]
-    D[Developer] --- DA[Developer's personal agent]
-    Q[QA engineer] --- QA[QA engineer's personal agent]
-    LA <-->|Authorized work context| DA
-    LA <-->|Authorized work context| QA
-    DA <-->|Authorized work context| QA
+flowchart LR
+    subgraph PEOPLE["Your team"]
+        direction TB
+        DEV["Developer"]:::person
+        QA["QA engineer"]:::person
+        LEAD["Team lead"]:::person
+    end
+
+    subgraph PERSONAL["Personal agents"]
+        direction TB
+        DEV_AGENT(("Developer's agent")):::agent
+        QA_AGENT(("QA agent")):::agent
+        LEAD_AGENT(("Lead's agent")):::agent
+    end
+
+    DEV <--> DEV_AGENT
+    QA <--> QA_AGENT
+    LEAD <--> LEAD_AGENT
+
+    DEV_AGENT <--> SHARED["Shared, permitted team context"]:::shared
+    QA_AGENT <--> SHARED
+    LEAD_AGENT <--> SHARED
+
+    SHARED --> ANSWERS["Answers · progress · dependencies"]:::outcome
+
+    classDef person fill:#EEF4FF,stroke:#5478B8,color:#16345C,stroke-width:2px
+    classDef agent fill:#E4FAF6,stroke:#16A394,color:#07584F,stroke-width:2px
+    classDef shared fill:#183B56,stroke:#183B56,color:#FFFFFF,stroke-width:2px
+    classDef outcome fill:#FFF7E8,stroke:#E5A93D,color:#593B0A,stroke-width:2px
+    style PEOPLE fill:#F8FAFC,stroke:#CBD5E1
+    style PERSONAL fill:#F0FDFA,stroke:#7DD3C7
 ```
 
-This illustrates the desired collaboration experience, not a prescribed technical topology or protocol.
+Each person works with their own agent. With permission, the agents share relevant work context so teammates can get answers and managers can follow progress and dependencies.
 
 ### How a team request flows
 
