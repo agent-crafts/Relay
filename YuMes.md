@@ -10,7 +10,7 @@ Together, these agents form a connected layer of intelligence around the human t
 
 > Every person. An agent. One connected team.
 
-Unlike a virtual company composed solely of AI agents, this concept augments an existing human team. The goal is not to replace people or impersonate them; it is to improve how people remember, discover, share and act on work knowledge.
+The agents work alongside the people on the team, helping them retain useful context, find information, share knowledge and coordinate their work.
 
 ## Problem
 
