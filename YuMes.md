@@ -12,22 +12,46 @@ The idea can be summarized as: **each person has an agent; the agents connect th
 
 ```mermaid
 flowchart LR
-    M1[Team member] <--> A1[Personal agent]
-    M2[Team member] <--> A2[Personal agent]
-    M3[Team member] <--> A3[Personal agent]
+    subgraph TEAM["The team"]
+        direction TB
+        M1["Member 1"] <--> A1(("Personal agent"))
+        M2["Member 2"] <--> A2(("Personal agent"))
+        M3["Member 3"] <--> A3(("Personal agent"))
+    end
 
-    A1 <--> C[Shared team context]
+    subgraph CONTEXT["Shared team context"]
+        direction TB
+        C["Team knowledge"]
+        D["Decisions"]
+        W["Work updates"]
+        T["Commitments"]
+        C --- D
+        C --- W
+        C --- T
+    end
+
+    A1 <--> C
     A2 <--> C
     A3 <--> C
 
-    C --> D[Decisions]
-    C --> U[Work updates]
-    C --> K[Commitments]
-    C --> P[Team progress]
+    C --> R["Find answers"]
+    C --> P["Track progress"]
+    C --> O["Coordinate work"]
 
-    D --> R[Remember]
-    U --> F[Find]
-    K --> O[Coordinate]
+    classDef person fill:#EEF4FF,stroke:#5478B8,color:#16345C,stroke-width:2px
+    classDef agent fill:#E4FAF6,stroke:#16A394,color:#07584F,stroke-width:2px
+    classDef knowledge fill:#183B56,stroke:#183B56,color:#FFFFFF,stroke-width:2px
+    classDef detail fill:#FFF7E8,stroke:#E5A93D,color:#593B0A
+    classDef outcome fill:#F1F5F9,stroke:#718096,color:#243447
+
+    class M1,M2,M3 person
+    class A1,A2,A3 agent
+    class C knowledge
+    class D,W,T detail
+    class R,P,O outcome
+
+    style TEAM fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1px
+    style CONTEXT fill:#F0FDFA,stroke:#7DD3C7,stroke-width:2px
 ```
 
 ## Problem
