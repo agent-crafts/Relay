@@ -5,9 +5,18 @@
 - .NET 10 SDK
 - An OpenAI API key and model identifier
 
+## Create a consumer application
+
+From a directory outside the YuMes repository:
+
+```sh
+dotnet new console -n Agentic.Playground --framework net10.0
+cd Agentic.Playground
+```
+
 ## Installation
 
-Install the single SDK package after preview.2 is published:
+Install YuMes.Agentic and the DI container for the console application after preview.3 is published:
 
 ```sh
 dotnet add package YuMes.Agentic --version 0.1.0-preview.3
@@ -20,11 +29,23 @@ For local development, from a repository checkout:
 dotnet pack sdk/YuMes.Agentic -c Release -p:PackageVersion=0.1.0-local -o ./artifacts/nuget
 ```
 
-Add the output directory as a NuGet source in the consumer and install YuMes.Agentic 0.1.0-local. Both assemblies are included in the single package.
+From the consumer directory, install the local package using the absolute path to the output directory (replace the placeholder):
+
+```sh
+dotnet nuget add source /absolute/path/to/artifacts/nuget --name YuMesLocal
+dotnet add package YuMes.Agentic --version 0.1.0-local
+dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
+```
+
+Ensure nuget.org is enabled for external dependencies. A single NuGet package delivers the complete agent execution SDK, including the runtime and public APIs. Use a fresh local version when repacking to avoid cached package contents.
+
+Verify the installed SDK and its dependencies with `dotnet list package --include-transitive`. No additional YuMes packages are required.
 
 Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secret configuration. Never commit credentials.
 
-## Run an agent
+## Run your first agent
+
+Replace Program.cs with the following complete example:
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -49,9 +70,26 @@ AgentRunResponse response = await runner.RunAsync(request);
 Console.WriteLine(response.Output);
 ```
 
+Run `dotnet run`. A successful live response requires valid credentials, model access and network connectivity. Provider charges may apply.
+
 The runtime is scoped. Keep the scope alive until execution completes. The host can supply prior user/assistant turns through the request's History property.
 
-See the [console sample](../samples/YuMes.Agentic.Console/) for additional examples and the [technical tutorial](yumes-agentic.md) for architecture. The examples below cover function tools, MCP and middleware.
+See the [console sample](../samples/YuMes.Agentic.Console/) for additional examples and the [technical tutorial](yumes-agentic.md) for architecture. The examples below extend the quick start; registration alternatives replace the original registration, and DTO declarations belong after top-level statements.
+
+## Conversation history
+
+Use chronological completed turns supplied by the host:
+
+```csharp
+var followUp = await runner.RunAsync(request with
+{
+    History = new[] { new AgentConversationTurn(request.Input, response.Output) },
+    Input = "When should I avoid this pattern?"
+});
+Console.WriteLine(followUp.Output);
+```
+
+The host must isolate conversation state by user and session and decide what history to retain.
 
 ## Structured output
 
@@ -74,7 +112,7 @@ Lifecycle logging is disabled by default. Call `.UseLogging()` or set `options.E
 
 ```csharp
 services.AddAgenticAI()
-    .UseOpenAI(apiKey, defaultModel)
+    .UseOpenAI(apiKey, model)
     .UseLogging()
     .UseExecutionBudget();
 ```
@@ -115,7 +153,7 @@ Resolve IMcpToolDiscovery from the consumer scope. The following is an illustrat
 
 ```csharp
 var discovery = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
-var connection = new McpConnectionOptions(trustedEndpoint);
+var connection = new McpConnectionOptions(trustedEndpoint); // Uri supplied by the host
 var metadata = await discovery.DiscoverAsync(connection);
 ```
 
@@ -135,6 +173,46 @@ services.AddAgenticAI(options => options
 ```
 
 Use this registration instead of the earlier quick-start registration. The default run timeout is two minutes. The tool budget counts invocation attempts, not tokens, and a request override replaces rather than caps the configured limit. Cancellation is cooperative.
+
+## Cancellation and error handling
+
+Pass the host cancellation token to the runner. For example:
+
+```csharp
+using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+try
+{
+    var result = await runner.RunAsync(request, cancellation.Token);
+    Console.WriteLine(result.Output);
+}
+catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+{
+    Console.WriteLine("The caller cancelled the run.");
+}
+```
+
+Handle other runtime and provider failures at the host boundary. Do not expose raw exception details or credentials to end users. Cancellation is cooperative and does not undo tool side effects. Avoid automatic retries of non-idempotent operations.
+
+## ASP.NET Core integration
+
+In an existing ASP.NET Core host, register the SDK before building the application:
+
+```csharp
+builder.Services.AddAgenticAI(options => options.UseOpenAI(apiKey, model));
+```
+
+Resolve IAgentRunner through request-scoped dependency injection and pass the request cancellation token to RunAsync. The host must authenticate callers, authorize agent and tool access, validate inputs and manage conversation state. Do not create a second root service provider.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Package not found | Confirm preview.3 is published, the source is enabled and the version is exact. |
+| Missing DI container APIs | Install Microsoft.Extensions.DependencyInjection in a standalone console host. |
+| Provider authentication failure | Check secret configuration and model access without logging credentials. |
+| No tool invocation | Check tool descriptions, authorization and model capabilities; invocation is model-directed. |
+| MCP connection failure | Check trusted HTTPS endpoint, credentials, network access and outbound restrictions. |
+| Structured output failure | Check model support and DTO compatibility. |
 
 ## Conversation state and limitations
 
