@@ -1,4 +1,4 @@
-# Connected Team Agents — Product Concept
+# YuMes — Product Concept
 
 **Status:** Proposed for discussion and future validation (2026-12-16). This is a product concept, not an approved implementation specification or a claim of existing functionality.
 
