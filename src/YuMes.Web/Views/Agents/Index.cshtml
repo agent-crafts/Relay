@@ -4,18 +4,7 @@
 @{
     ViewData["Title"] = "Agents";
     var activeCount = Model.Count(agent => agent.Status == AgentStatus.Active);
-    static string RoleLabel(AgentRole role) => role switch
-    {
-        AgentRole.Qa => "QA",
-        AgentRole.Docs => "Documentation",
-        AgentRole.ProductManager => "Product Manager",
-        AgentRole.Designer => "UX/UI Designer",
-        AgentRole.SoftwareEngineer => "Software Engineer",
-        AgentRole.QaEngineer => "QA Engineer",
-        AgentRole.DevOpsEngineer => "DevOps Engineer",
-        AgentRole.SecurityAnalyst => "Security Analyst",
-        _ => role.ToString()
-    };
+    static string RoleLabel(AgentRole role) => role.GetDisplayName();
     static string RoleIcon(AgentRole role) => role switch
     {
         AgentRole.Planner => "agent-planner",
