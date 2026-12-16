@@ -16,7 +16,7 @@ cd Agentic.Playground
 
 ## Installation
 
-Install the single SDK package after preview.3 is published:
+Install YuMes.Agentic and the DI container for the console application after preview.3 is published:
 
 ```sh
 dotnet add package YuMes.Agentic --version 0.1.0-preview.3
@@ -37,9 +37,9 @@ dotnet add package YuMes.Agentic --version 0.1.0-local
 dotnet add package Microsoft.Extensions.DependencyInjection --version 10.0.15
 ```
 
-Ensure nuget.org is enabled for external dependencies. Both SDK assemblies are included in the single package. Use a fresh local version when repacking to avoid cached package contents.
+Ensure nuget.org is enabled for external dependencies. A single NuGet package delivers the complete agent execution SDK, including the runtime and public APIs. Use a fresh local version when repacking to avoid cached package contents.
 
-Verify the dependency graph with `dotnet list package --include-transitive`. YuMes.Agentic.Abstractions should not appear as a separate package.
+Verify the installed SDK and its dependencies with `dotnet list package --include-transitive`. No additional YuMes packages are required.
 
 Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secret configuration. Never commit credentials.
 
