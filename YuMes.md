@@ -84,6 +84,61 @@ flowchart TD
 
 This illustrates the desired collaboration experience, not a prescribed technical topology or protocol.
 
+### How a team request flows
+
+```mermaid
+flowchart LR
+    subgraph PEOPLE["People"]
+        direction TB
+        DEV["Developer"]:::person
+        QA["QA engineer"]:::person
+        LEAD["Team lead"]:::person
+    end
+
+    subgraph AGENTS["Personal agents"]
+        direction TB
+        DA(("Developer agent")):::agent
+        QAa(("QA agent")):::agent
+        LA(("Lead agent")):::agent
+    end
+
+    subgraph WORK["Shared work context"]
+        direction TB
+        SRC["Approved work sources"]:::source
+        KNOW["Decisions · updates · commitments"]:::knowledge
+        PERM["Access checks + source attribution"]:::guard
+        SRC --> KNOW
+        KNOW --> PERM
+    end
+
+    ASK["Question or task"]:::request --> DA
+    DEV <--> DA
+    QA <--> QAa
+    LEAD <--> LA
+
+    DA <-->|Permitted context request| QAa
+    DA <-->|Permitted context request| LA
+    DA -->|Retrieve and summarize| PERM
+    QAa --> PERM
+    LA --> PERM
+    PERM --> ANSWER["Grounded answer with sources and gaps"]:::result
+    ANSWER --> NEXT["Person confirms, acts, or follows up"]:::person
+
+    classDef person fill:#EEF4FF,stroke:#5478B8,color:#16345C,stroke-width:2px
+    classDef agent fill:#E4FAF6,stroke:#16A394,color:#07584F,stroke-width:2px
+    classDef source fill:#F8FAFC,stroke:#94A3B8,color:#243447
+    classDef knowledge fill:#183B56,stroke:#183B56,color:#FFFFFF,stroke-width:2px
+    classDef guard fill:#FFF7E8,stroke:#E5A93D,color:#593B0A
+    classDef request fill:#F5F3FF,stroke:#8B78C6,color:#34265C
+    classDef result fill:#EAF7EE,stroke:#5AA36B,color:#173C22,stroke-width:2px
+
+    style PEOPLE fill:#F8FAFC,stroke:#CBD5E1
+    style AGENTS fill:#F0FDFA,stroke:#7DD3C7
+    style WORK fill:#F8FAFC,stroke:#CBD5E1
+```
+
+The flow shows the intended product experience: a person asks their agent, it gathers context the requester is allowed to see, and returns a grounded answer for the person to verify or act on. The diagram is conceptual; it does not prescribe an implementation or protocol.
+
 ### Core responsibilities
 
 | Responsibility | Intended value |
