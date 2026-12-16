@@ -1,5 +1,5 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp.Authentication;
+using YuMes.Agentic.Mcp;
 using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Entities;
 

@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>Represents an API key sent in a configured HTTP header.</summary>
 /// <param name="headerName">The HTTP header name.</param>

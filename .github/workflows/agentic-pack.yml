@@ -70,8 +70,11 @@ jobs:
           cat > Program.cs <<'CS'
           using Microsoft.Extensions.DependencyInjection;
           using YuMes.Agentic;
-          using YuMes.Agentic.Abstractions.Core;
-          using YuMes.Agentic.Abstractions.Mcp;
+          using YuMes.Agentic.Core;
+          using YuMes.Agentic.Mcp;
+          using YuMes.Agentic.Mcp.Authentication;
+          using YuMes.Agentic.Middleware;
+          using YuMes.Agentic.Tools;
 
           var services = new ServiceCollection();
           services.AddAgenticAI(options => options.UseOpenAI("smoke-test-key", "smoke-test-model"));
@@ -79,6 +82,18 @@ jobs:
           await using var scope = provider.CreateAsyncScope();
           _ = scope.ServiceProvider.GetRequiredService<IAgentRunner>();
           _ = scope.ServiceProvider.GetRequiredService<IMcpToolDiscovery>();
+          _ = scope.ServiceProvider.GetRequiredService<IToolSchemaProvider<FunctionDefinition>>();
+          _ = scope.ServiceProvider.GetRequiredService<IToolMiddleware>();
+          _ = typeof(IMcpCredentialProvider);
+          var expectedContractNamespaces = new[]
+          {
+              "YuMes.Agentic.Core", "YuMes.Agentic.Tools", "YuMes.Agentic.Mcp",
+              "YuMes.Agentic.Mcp.Authentication", "YuMes.Agentic.Middleware"
+          };
+          var actualContractNamespaces = typeof(IAgentRunner).Assembly.GetExportedTypes()
+              .Select(t => t.Namespace ?? "").Distinct().Order().ToArray();
+          if (!actualContractNamespaces.SequenceEqual(expectedContractNamespaces.Order()))
+              throw new InvalidOperationException("Unexpected contract namespaces: " + string.Join(", ", actualContractNamespaces));
           var expected = new[] { "AgentOptions", "DependencyInjection", "MiddlewareExtensions", "ToolInvocationBudgetExtensions", "ToolInvocationBudgetOptions", "OpenAIExtensions" };
           var actual = typeof(AgentOptions).Assembly.GetExportedTypes().Select(t => t.Name).Order().ToArray();
           if (!actual.SequenceEqual(expected.Order()))

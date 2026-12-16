@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Provides an application function tool definition.</summary>
 public interface IFunctionProvider

@@ -84,7 +84,7 @@ Started means recorded K or E progress; Remaining means mastery is not verified.
 
 | ID | Module | Learning topics | K | E | M | Evidence |
 |---|---|---|:---:|:---:|:---:|---|
-| 2.1 | Harness Architecture | Model-runtime separation, control plane, contracts | S | S | U | GH-600 Day 2; #18 partial runtime foundation |
+| 2.1 | Harness Architecture | Model-runtime separation, control plane, contracts | S | S | U | GH-600 Day 2; #18 partial runtime foundation; capability-oriented public SDK namespaces authored while preserving the contracts assembly boundary; CI verification pending |
 | 2.2 | Agent Execution Loop | Reasoning, action, observation, iteration, termination | S | S | U | Day 1 execution loop theory; README reports model execution |
 | 2.3 | Runtime Lifecycle | Initialization, execution, suspension, completion, cancellation | U | U | U | — |
 | 2.4 | Middleware | Pre/post hooks, model and tool middleware | S | U | U | Day 4 middleware theory |
@@ -268,6 +268,8 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 At session start, read the latest version and verify relevant GitHub state. After meaningful progress, update the affected module row, evidence, next actions and current status. Keep Knowledge, Engineering and Mastery separate. Add relevant new industry capabilities under the appropriate level; do not adopt technology solely because it trends. Record significant changes in the short log below. Use a focused branch and PR for repository updates; never push to main without explicit permission. Do not claim tests, merges or mastery without evidence. This file is the consolidated mastery progress record, not a new dashboard or reporting system. The existing GH-600 tracker remains the detailed lesson and assessment record; reference it rather than duplicating its history.
 
 ## 8. Change log
+
+- 2026-12-16: Simplified public SDK namespaces under `YuMes.Agentic` while retaining the framework-independent contracts assembly and single NuGet package. Updated consumers, samples, tests and guides; extended package smoke test. Build/test verification pending CI; knowledge and mastery unchanged.
 
 - 2026-12-15: Separated MCP credential types into individual files and documented secret handling in PR #37. Public API and redaction behavior unchanged by design; verification pending.
 

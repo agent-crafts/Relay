@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
 namespace YuMes.Agentic.Mcp.Authentication;
 

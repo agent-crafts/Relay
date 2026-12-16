@@ -1,6 +1,6 @@
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 
-namespace YuMes.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Describes a single agent execution.</summary>
 public sealed record AgentRunRequest

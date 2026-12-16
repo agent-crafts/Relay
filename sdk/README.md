@@ -4,7 +4,7 @@ A reusable .NET 10 agent execution library built on Microsoft Agent Framework (M
 
 ## Package
 
-`YuMes.Agentic` includes the runtime and framework-independent contracts in two assemblies. Concrete runtime types are internal.
+`YuMes.Agentic` includes the runtime and public contracts in a single NuGet package. Import `YuMes.Agentic.Core`, `YuMes.Agentic.Tools` or `YuMes.Agentic.Mcp` according to the capability you need. Concrete runtime types are internal.
 
 ## Capabilities
 

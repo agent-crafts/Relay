@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Represents a completed user and assistant conversation turn.</summary>
 /// <param name="User">Previous user message.</param>

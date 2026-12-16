@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Tools;
+namespace YuMes.Agentic.Tools;
 
 /// <summary>Common metadata for a capability supplied to an agent run.</summary>
 /// <param name="Name">Model-facing tool identifier, up to 64 ASCII letters, digits, underscores or hyphens.</param>

@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>Represents credentials for HTTP Basic authentication.</summary>
 /// <param name="username">The authentication username.</param>

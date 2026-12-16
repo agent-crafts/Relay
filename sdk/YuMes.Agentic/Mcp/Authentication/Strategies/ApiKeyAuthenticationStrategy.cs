@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 
 namespace YuMes.Agentic.Mcp.Authentication.Strategies;
 

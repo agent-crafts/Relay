@@ -1,8 +1,7 @@
 using YuMes.Agentic.Mcp.Clients;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
-using YuMes.Agentic.Abstractions.Mcp;
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Mcp;
 using YuMes.Agentic.Tools;
 
 namespace YuMes.Agentic.Mcp.Tools;

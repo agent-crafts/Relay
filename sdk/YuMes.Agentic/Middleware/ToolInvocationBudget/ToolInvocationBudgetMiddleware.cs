@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Middleware;
 
 namespace YuMes.Agentic.Middleware.ToolInvocationBudget;
 

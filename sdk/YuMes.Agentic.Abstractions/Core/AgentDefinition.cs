@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Defines the model configuration and instructions for an agent.</summary>
 /// <param name="Name">Nonblank agent name.</param>

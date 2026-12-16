@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Executes agents without exposing the underlying AI framework.</summary>
 public interface IAgentRunner

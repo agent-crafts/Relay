@@ -1,6 +1,6 @@
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 using YuMes.Agentic.Providers;
 
 namespace YuMes.Agentic.Tests.Runtime;

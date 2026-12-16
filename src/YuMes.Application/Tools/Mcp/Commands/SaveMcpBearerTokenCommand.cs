@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using Mediator;
 using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Enums;

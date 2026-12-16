@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
-using YuMes.Agentic.Abstractions.Core;
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Core;
+using YuMes.Agentic.Tools;
 using YuMes.Application.Agents.Commands;
 using YuMes.Application.Agents.Enums;
 using YuMes.Application.Agents.Queries;

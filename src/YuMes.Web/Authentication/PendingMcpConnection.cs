@@ -1,5 +1,5 @@
 using YuMes.Domain.Enums;
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 
 namespace YuMes.Web.Authentication;
 

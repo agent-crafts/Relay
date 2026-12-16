@@ -5,8 +5,6 @@ using YuMes.Agentic.Mcp.Transport;
 using Microsoft.Extensions.DependencyInjection;
 using YuMes.Agentic.Mcp;
 using System.Net;
-using YuMes.Agentic.Abstractions.Mcp;
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
 
 namespace YuMes.Agentic.Tests;
 

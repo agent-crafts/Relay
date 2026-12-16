@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Mcp;
+namespace YuMes.Agentic.Mcp;
 
 /// <summary>Represents metadata advertised by a remote MCP server.</summary>
 /// <param name="Name">Exact remote tool name.</param>

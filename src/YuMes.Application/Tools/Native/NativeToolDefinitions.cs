@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 
 namespace YuMes.Application.Tools.Native;
 

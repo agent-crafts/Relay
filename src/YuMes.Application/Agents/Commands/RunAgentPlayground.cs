@@ -1,6 +1,6 @@
 using YuMes.Application.Agents.Enums;
 using YuMes.Application.Agents.Playground;
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 using YuMes.Application.Tools;
 using YuMes.Application.Agents.Queries;
 using YuMes.Domain.Enums;
