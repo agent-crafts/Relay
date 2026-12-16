@@ -4,40 +4,29 @@ namespace YuMes.Domain.Enums;
 
 public enum AgentRole
 {
-    Architect = 0,
-    Coder = 1,
-    Qa = 2,
-    Reviewer = 3,
-    Researcher = 4,
-    Docs = 5,
-    DevOps = 6,
-    Planner = 7,
-
     [Display(Name = "Product Manager")]
-    ProductManager = 8,
+    ProductManager = 0,
 
     [Display(Name = "UX/UI Designer")]
-    Designer = 9,
+    Designer = 1,
 
     [Display(Name = "Software Engineer")]
-    SoftwareEngineer = 10,
+    SoftwareEngineer = 2,
 
     [Display(Name = "QA Engineer")]
-    QaEngineer = 11,
+    QaEngineer = 3,
 
     [Display(Name = "DevOps Engineer")]
-    DevOpsEngineer = 12,
+    DevOpsEngineer = 4,
 
     [Display(Name = "Security Analyst")]
-    SecurityAnalyst = 13
+    SecurityAnalyst = 5
 }
 
 public static class AgentRoleExtensions
 {
     public static string GetDisplayName(this AgentRole role) => role switch
     {
-        AgentRole.Qa => "QA",
-        AgentRole.Docs => "Documentation",
         AgentRole.ProductManager => "Product Manager",
         AgentRole.Designer => "UX/UI Designer",
         AgentRole.SoftwareEngineer => "Software Engineer",
@@ -46,12 +35,12 @@ public static class AgentRoleExtensions
         AgentRole.SecurityAnalyst => "Security Analyst",
         _ => role.ToString()
     };
-}
+
     public static string GetIconName(this AgentRole role) => role switch
     {
-        AgentRole.Planner => "agent-planner",
-        AgentRole.Architect => "office",
-        AgentRole.Coder or AgentRole.SoftwareEngineer => "agent-coder",
-        AgentRole.Reviewer => "agent-reviewer",
+        AgentRole.ProductManager => "agent-planner",
+        AgentRole.SoftwareEngineer => "agent-coder",
+        AgentRole.SecurityAnalyst => "agent-reviewer",
         _ => "agents"
     };
+}
