@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 
 namespace YuMes.Agentic.Tests;
 

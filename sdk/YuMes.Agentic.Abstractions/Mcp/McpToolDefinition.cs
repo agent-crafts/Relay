@@ -1,6 +1,6 @@
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 
-namespace YuMes.Agentic.Abstractions.Mcp;
+namespace YuMes.Agentic.Mcp;
 
 /// <summary>Defines a remote MCP tool that an agent can invoke. An authorization callback is required.</summary>
 /// <param name="Name">Model-facing tool identifier; runtime may disambiguate collisions.</param>

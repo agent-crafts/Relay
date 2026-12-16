@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 using YuMes.Application.Agents.Queries;
 
 namespace YuMes.Application.Tools.Native.AgentManagement;

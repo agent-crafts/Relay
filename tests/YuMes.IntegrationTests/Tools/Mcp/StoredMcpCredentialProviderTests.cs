@@ -1,7 +1,7 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Application;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Repositories;

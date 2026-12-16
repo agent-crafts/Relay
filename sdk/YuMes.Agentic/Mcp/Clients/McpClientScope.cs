@@ -1,6 +1,6 @@
 using ModelContextProtocol.Client;
-using YuMes.Agentic.Abstractions.Mcp;
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp;
+using YuMes.Agentic.Mcp.Authentication;
 
 namespace YuMes.Agentic.Mcp.Clients;
 

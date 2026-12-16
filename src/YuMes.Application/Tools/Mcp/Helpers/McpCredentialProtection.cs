@@ -1,5 +1,5 @@
 using System.Text.Json;
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Services;
 

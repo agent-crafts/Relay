@@ -1,6 +1,6 @@
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 
-namespace YuMes.Agentic.Abstractions.Middleware;
+namespace YuMes.Agentic.Middleware;
 
 /// <summary>Provides tool invocation metadata and a callback to abort the enclosing agent run.</summary>
 /// <param name="Request">Request for the enclosing agent run.</param>

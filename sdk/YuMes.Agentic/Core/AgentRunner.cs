@@ -4,10 +4,8 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using YuMes.Agentic.Abstractions.Core;
-using YuMes.Agentic.Abstractions.Middleware;
-using YuMes.Agentic.Providers;
 using YuMes.Agentic.Middleware;
+using YuMes.Agentic.Providers;
 using YuMes.Agentic.Tools;
 
 namespace YuMes.Agentic.Core;

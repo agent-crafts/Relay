@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Core;
+namespace YuMes.Agentic.Core;
 
 /// <summary>Contains the output of a completed agent run.</summary>
 /// <param name="Output">Text returned by the agent.</param>

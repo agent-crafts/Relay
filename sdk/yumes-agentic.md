@@ -24,7 +24,7 @@ flowchart TD
 | AgentRunResponse | Text output |
 | AgentConversationTurn | Completed user and assistant message pair |
 
-All five contracts use the namespace `YuMes.Agentic.Abstractions.Core`.
+All five contracts use the namespace `YuMes.Agentic.Core`.
 
 ```mermaid
 sequenceDiagram
@@ -42,7 +42,7 @@ The runtime creates a fresh agent per run. The host supplies conversation histor
 
 Tools, middleware and MCP contracts are organized in dedicated folders. The runtime uses MAF for agent execution and adapts YuMes tool definitions and middleware to framework types.
 
-See [getting started](getting-started.md) for usage and [the foundation guide](../../docs/agentic-foundation.md) for implementation details.
+See [getting started](getting-started.md) for usage and [the foundation guide](../docs/agentic-foundation.md) for implementation details.
 
 ## Structured output
 
@@ -50,7 +50,7 @@ See [getting started](getting-started.md) for usage and [the foundation guide](.
 
 ## Abstractions folder layout
 
-The physical layout is now Core, Tools, Middleware and Mcp (with Authentication). Public configuration extensions remain in YuMes.Agentic; internal MCP namespaces follow their folders.
+The framework-independent contracts remain in the `YuMes.Agentic.Abstractions` assembly, included in the single `YuMes.Agentic` NuGet package. Consumers import namespaces by capability: `YuMes.Agentic.Core`, `YuMes.Agentic.Tools`, `YuMes.Agentic.Mcp`, `YuMes.Agentic.Mcp.Authentication` and `YuMes.Agentic.Middleware`. Public configuration extensions remain in `YuMes.Agentic`; the assembly boundary is unchanged.
 
 ## Tool contracts
 
@@ -58,7 +58,7 @@ The physical layout is now Core, Tools, Middleware and Mcp (with Authentication)
 
 Schema generation uses `IToolSchemaProvider<TDefinition>` constrained to `ToolDefinition`. The registered implementation handles `FunctionDefinition` only; MCP schemas remain part of discovery.
 
-Middleware contracts reside in `YuMes.Agentic.Abstractions.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
+Middleware contracts reside in `YuMes.Agentic.Middleware`. The invocation context contains the run request, tool name, arguments and run-abort callback; it does not carry the agent name.
 
 ## Dependency injection and resource ownership
 

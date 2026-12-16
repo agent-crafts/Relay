@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Repositories;
 using YuMes.IntegrationTests.Repositories;

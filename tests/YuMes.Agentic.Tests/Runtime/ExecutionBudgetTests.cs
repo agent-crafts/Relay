@@ -1,8 +1,8 @@
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 using YuMes.Agentic.Middleware.ToolInvocationBudget;
-using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Middleware;
 using Microsoft.Extensions.DependencyInjection;
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 
 namespace YuMes.Agentic.Tests.Runtime;
 

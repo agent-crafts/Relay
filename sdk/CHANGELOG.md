@@ -6,7 +6,7 @@ All notable changes to the YuMes.Agentic SDK are documented here.
 
 - Distribute both SDK assemblies in one YuMes.Agentic package; no separate abstractions package dependency.
 - Validate runtime exported types and clean consumer DI registration in packaging CI.
-- Preserve namespaces and internal runtime implementation.
+- **Breaking:** Move public contracts from the `YuMes.Agentic.Abstractions.*` namespaces into `YuMes.Agentic.Core`, `YuMes.Agentic.Tools`, `YuMes.Agentic.Mcp`, `YuMes.Agentic.Mcp.Authentication` and `YuMes.Agentic.Middleware`. Update imports and rebuild existing consumers. Assembly names, the single-package layout and internal runtime implementation remain unchanged.
 
 ## [0.1.0-preview.1]
 

@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;

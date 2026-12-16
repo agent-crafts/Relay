@@ -2,7 +2,7 @@ using Markdig;
 using Ganss.Xss;
 using YuMes.Application.Agents.Enums;
 using YuMes.Domain.Services;
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YuMes.Application.Agents.Commands;

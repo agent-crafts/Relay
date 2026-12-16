@@ -1,5 +1,5 @@
 using System.Globalization;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 

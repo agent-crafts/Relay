@@ -1,12 +1,12 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using YuMes.Application.Tools;
 using YuMes.Application.Tools.Mcp;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Application.Tools.Native.AgentManagement;
 using Microsoft.Extensions.DependencyInjection;
 using YuMes.Domain.Services;
 using YuMes.Application.Services;
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 using YuMes.Application.Tools.Native;
 using YuMes.Application.Tools.Native.Commands;
 using YuMes.Application.Tools.Native.Queries;

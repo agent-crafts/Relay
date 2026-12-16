@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using YuMes.Agentic.Abstractions.Middleware;
+using YuMes.Agentic.Middleware;
 
 namespace YuMes.Agentic;
 

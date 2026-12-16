@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Middleware;
+namespace YuMes.Agentic.Middleware;
 
 /// <summary>Intercepts tool invocations to apply cross-cutting behavior.</summary>
 public interface IToolMiddleware

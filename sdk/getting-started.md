@@ -7,7 +7,7 @@
 
 ## Installation
 
-Install the single SDK package after preview.2 is published:
+Install the single SDK package after preview.3 is published:
 
 ```sh
 dotnet add package YuMes.Agentic --version 0.1.0-preview.3
@@ -29,7 +29,7 @@ Set OPENAI_API_KEY and OPENAI_MODEL environment variables using your local secre
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 using YuMes.Agentic;
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 
 var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
     ?? throw new InvalidOperationException("OPENAI_API_KEY is required.");
@@ -88,7 +88,7 @@ Set `MaxToolInvocations` on the request to override the configured budget for th
 Add these imports to the quick-start example:
 
 ```csharp
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Tools;
 ```
 
 ```csharp
@@ -108,7 +108,7 @@ The delegate signature supplies the input schema. Tool invocation is model-direc
 ## MCP discovery and execution
 
 ```csharp
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 ```
 
 Resolve IMcpToolDiscovery from the consumer scope. The following is an illustrative method for a trusted, configured public HTTPS MCP endpoint, not a live server example.
@@ -121,11 +121,11 @@ var metadata = await discovery.DiscoverAsync(connection);
 
 Choose a permitted remote tool from the returned metadata. Construct a McpToolDefinition with a model-facing name, exact remote name, description and connection. Set its required Authorize callback to the host's real access policy; optionally set AuthorizeArguments to enforce argument-level rules. Include that definition in AgentRunRequest.Tools. Discovery does not grant permission to execute tools.
 
-For authenticated servers, provide a credential reference in McpConnectionOptions and register a host implementation of IMcpCredentialProvider before building the service provider. It returns BearerCredential, BasicCredential or ApiKeyCredential. Resolve credentials from secure storage at execution time; never place them in instructions or tool descriptions. Discovery can accept an explicit temporary credential provider. Execution uses the registered provider.
+For authenticated servers, import `YuMes.Agentic.Mcp.Authentication`, provide a credential reference in McpConnectionOptions and register a host implementation of IMcpCredentialProvider before building the service provider. It returns BearerCredential, BasicCredential or ApiKeyCredential. Resolve credentials from secure storage at execution time; never place them in instructions or tool descriptions. Discovery can accept an explicit temporary credential provider. Execution uses the registered provider.
 
 ## Custom middleware and execution policy
 
-Register a class implementing IToolMiddleware with options.UseMiddleware<TMiddleware>(). Middleware is scoped per run and receives ToolInvocationContext, a next delegate and cancellation token. Invoke next at most once, propagate cancellation and avoid logging sensitive arguments. AbortRun requests cancellation of the entire execution.
+Import `YuMes.Agentic.Middleware` and register a class implementing IToolMiddleware with options.UseMiddleware<TMiddleware>(). Middleware is scoped per run and receives ToolInvocationContext, a next delegate and cancellation token. Invoke next at most once, propagate cancellation and avoid logging sensitive arguments. AbortRun requests cancellation of the entire execution.
 
 ```csharp
 services.AddAgenticAI(options => options

@@ -1,4 +1,4 @@
-namespace YuMes.Agentic.Abstractions.Mcp.Authentication;
+namespace YuMes.Agentic.Mcp.Authentication;
 
 /// <summary>Resolves credentials for trusted MCP connections.</summary>
 public interface IMcpCredentialProvider

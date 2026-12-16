@@ -1,4 +1,4 @@
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 
 namespace YuMes.Agentic.Tests.Runtime;
 

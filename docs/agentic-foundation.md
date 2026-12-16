@@ -5,7 +5,7 @@ YuMes.Application references only YuMes.Agentic.Abstractions for agent execution
 ## Application usage
 
 ```csharp
-using YuMes.Agentic.Abstractions.Core;
+using YuMes.Agentic.Core;
 
 public sealed class TranslateHandler(IAgentRunner runtime)
 {

@@ -1,5 +1,5 @@
-using YuMes.Agentic.Abstractions.Core;
-using YuMes.Agentic.Abstractions.Tools;
+using YuMes.Agentic.Core;
+using YuMes.Agentic.Tools;
 
 namespace YuMes.Agentic.Tests.Runtime;
 

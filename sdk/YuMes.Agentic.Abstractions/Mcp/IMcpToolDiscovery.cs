@@ -1,6 +1,6 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 
-namespace YuMes.Agentic.Abstractions.Mcp;
+namespace YuMes.Agentic.Mcp;
 
 /// <summary>Discovers tools exposed by remote MCP servers.</summary>
 public interface IMcpToolDiscovery

@@ -1,5 +1,5 @@
 using YuMes.Application.Tools.Mcp.Helpers;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;

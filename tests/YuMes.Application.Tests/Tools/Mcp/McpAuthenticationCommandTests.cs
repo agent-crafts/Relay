@@ -1,6 +1,6 @@
-using YuMes.Agentic.Abstractions.Mcp.Authentication;
+using YuMes.Agentic.Mcp.Authentication;
 using System.Linq.Expressions;
-using YuMes.Agentic.Abstractions.Mcp;
+using YuMes.Agentic.Mcp;
 using YuMes.Application.Tools.Mcp.Commands;
 using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Entities;
