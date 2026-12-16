@@ -3,7 +3,7 @@ import {buildSearchIndex} from './search-index.mjs';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync,rmSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {parseAssessment} from './assessment.mjs';
-const source=resolve('../docs/handbook');
+const source=resolve('handbook');
 const outline=readFileSync(join(source,'outline.md'),'utf8');
 const days=[];
 const lessonTarget=resolve('static/lesson-content');rmSync(lessonTarget,{recursive:true,force:true});mkdirSync(lessonTarget,{recursive:true});

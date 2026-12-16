@@ -1,6 +1,6 @@
 # Handbook authoring instructions
 
-These instructions apply to all files under docs/handbook and supplement the repository root AGENTS.md.
+These instructions apply to all files under learning-hub/handbook and supplement the repository root AGENTS.md.
 
 ## Audience and purpose
 

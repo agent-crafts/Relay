@@ -1,7 +1,7 @@
 name: Learning Hub
 on:
   pull_request:
-    paths: ['learning-hub/**', 'docs/handbook/**', '.github/workflows/learning-hub.yml']
+    paths: ['learning-hub/**', '.github/workflows/learning-hub.yml']
 permissions:
   contents: read
 jobs:

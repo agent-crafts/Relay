@@ -1,11 +1,11 @@
 # Agentic Mastery Progress
 
-Last reviewed: 2026-12-15 | Baseline v0.2
+Last reviewed: 2026-12-16 | Baseline v0.2
 
 ## 1. Current status
 
 - Goal: independently design, implement, evaluate, secure and operate enterprise agentic solutions using Microsoft Agent Framework (MAF/MAFI).
-- Current learning position: GH-600 Day 4, Part 6 — External systems integration, according to the [existing learning tracker](handbook/outline.md).
+- Current learning position: GH-600 Day 4, Part 6 — External systems integration, according to the [existing learning tracker](../learning-hub/handbook/outline.md).
 - Proposed next focus: L3 Context & Harness Engineering, while closing L1/L2 gaps.
 - Latest engineering milestones reported in commits: Agent Studio tool management (#28), native tools and team planning (#18), December 8, 2026.
 - Main gap: evidence of intelligent, reliable agent execution beyond platform management.
@@ -13,6 +13,8 @@ Last reviewed: 2026-12-15 | Baseline v0.2
 - Assessment boundary: repository README, engineering instructions, learning tracker and recent commit metadata reviewed. Full source, runtime versions, builds and tests not independently verified. No mastery gate certified.
 
 - Engineering update (2026-12-15): YuMes rebranding in PR #42 spans SDK, application, infrastructure, web, tests, documentation, Learning Hub and handbook; All three PR workflows passed and PR #42 was squash merged; repository renamed to YuMes. Five raster branding assets and release verification remain pending. Knowledge position unchanged; mastery remains unassessed.
+
+- Engineering update (2026-12-16): Handbook relocated into `learning-hub/handbook` as the sole authored curriculum source; Learning Hub preparation, static assets, links and CI paths aligned. Validation pending. Knowledge position and mastery status unchanged.
 
 ## 2. Progress legend and roadmap
 
@@ -256,7 +258,7 @@ For every gate: Explain → Reason → Implement → Debug → Design → Operat
 - [#26 Project manager access](https://github.com/agent-crafts/YuMes/pull/26)
 - [#20 Production configuration](https://github.com/agent-crafts/YuMes/pull/20)
 - [#24 Learning Hub](https://github.com/agent-crafts/YuMes/pull/24)
-- [GH-600 learning tracker](handbook/outline.md): theory complete for Days 1–3, three daily assessments totaling 41/42, Day 4 checkpoint 5/6. The tracker reports 59 passing CI tests for the earlier Day 3 lab; these are historical results, not current verification.
+- [GH-600 learning tracker](../learning-hub/handbook/outline.md): theory complete for Days 1–3, three daily assessments totaling 41/42, Day 4 checkpoint 5/6. The tracker reports 59 passing CI tests for the earlier Day 3 lab; these are historical results, not current verification.
 - [YuMes architecture and engineering roadmap](../README.md)
 - Project references: AI_Native_Engineering_Mastery_Framework.md and AI_Engineer_Mastery_Roadmap.md (existing project materials). The framework uses the earlier AgentForge name; YuMes is the current implementation repository per project instructions.
 - Previous session observations: context engineering learning and MCP import/execution debugging; not independently reverified.
