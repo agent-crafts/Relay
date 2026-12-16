@@ -1078,7 +1078,7 @@ html.yumes-loading #yumes-page-loader { display:flex; position:fixed; inset:0; z
 }
 
 /* Keep the loader mark legible over the translucent page overlay. */
-#yumes-page-loader > svg { box-sizing:content-box; flex-shrink:0; padding:12px; background:#13231d; border-radius:20px; }
+#yumes-page-loader > img { box-sizing:content-box; flex-shrink:0; padding:12px; background:#13231d; border-radius:20px; }
 
 @media (max-width:720px) {
     .mobile-bottom-nav::before { content:""; position:absolute; inset:0; z-index:-1; background:#e6ebe3; mask-image:radial-gradient(circle 34px at 50% 0, transparent 33px, #000 34px); pointer-events:none; }
