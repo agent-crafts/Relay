@@ -47,3 +47,11 @@ public static class AgentRoleExtensions
         _ => role.ToString()
     };
 }
+    public static string GetIconName(this AgentRole role) => role switch
+    {
+        AgentRole.Planner => "agent-planner",
+        AgentRole.Architect => "office",
+        AgentRole.Coder or AgentRole.SoftwareEngineer => "agent-coder",
+        AgentRole.Reviewer => "agent-reviewer",
+        _ => "agents"
+    };
