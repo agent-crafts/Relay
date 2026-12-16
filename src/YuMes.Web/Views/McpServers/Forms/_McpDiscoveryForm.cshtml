@@ -32,7 +32,7 @@ else
             <div class="tool-permission-option tool-discovery-option">
                 <div class="tool-discovery-details">
                     <strong>@(System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(tool.Name.Replace('_', ' ')))</strong>
-                    <partial name="~/Views/Tools/Forms/_DiscoveredToolSchema.cshtml" model="tool" />
+                    <partial name="~/Views/McpServers/Forms/_DiscoveredToolSchema.cshtml" model="tool" />
                     <span class="tool-discovery-description">@tool.Description</span>
                 </div>
                 <input type="checkbox" aria-label="Select @tool.Name" name="selected" value="@tool.Name" />

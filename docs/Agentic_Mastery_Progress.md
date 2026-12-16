@@ -18,6 +18,8 @@ Last reviewed: 2026-12-16 | Baseline v0.2
 
 - Engineering update (2026-12-16): Replaced legacy Agent Studio roles with six department-aligned roles in PR #49; explicit data migration, seed scripts, role display/search and test references updated. A follow-up migration removes the database role check constraint; domain validation remains. CI verification pending; Knowledge and Demonstrated Mastery unchanged.
 
+- Engineering update (2026-12-16): Agent Studio navigation separates registered Tools from Connectors (MCP server management), retaining existing MCP routes, authorization and tool assignments. Connection/import and native registration entry points are separated; verification pending in PR #49. Knowledge and Demonstrated Mastery unchanged.
+
 ## 2. Progress legend and roadmap
 
 K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown (not necessarily absent); S = started; B = baseline implementation reported in commits; V = independently verified; P = planned. M stays U until assessment evidence exists. B is not production readiness. Levels are a proposed consolidation of the existing roadmap, not a replacement for its objectives. Security, evaluation and observability apply from the first implementation.

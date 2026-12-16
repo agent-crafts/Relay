@@ -31,6 +31,9 @@ public class UserAccessTests
     [InlineData("Guest", "/Home/Index", HttpStatusCode.Redirect)]
     [InlineData("Guest", "/studio/agents", HttpStatusCode.Redirect)]
     [InlineData("User", "/studio/agents", HttpStatusCode.Forbidden)]
+    [InlineData("Guest", "/studio/mcp-servers", HttpStatusCode.Redirect)]
+    [InlineData("User", "/studio/mcp-servers", HttpStatusCode.Forbidden)]
+    [InlineData("ProjectManager", "/studio/mcp-servers", HttpStatusCode.Forbidden)]
     [InlineData("Inactive", "/studio/agents", HttpStatusCode.Redirect)]
     [InlineData("User", "/", HttpStatusCode.OK)]
     [InlineData("User", "/TeamDirectory", HttpStatusCode.Forbidden)]
@@ -84,6 +87,8 @@ public class UserAccessTests
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("id=\"agent-studio-heading\""));
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("<span>Agents</span>"));
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("<span>Tools</span>"));
+            Assert.Equal(scenario == "Owner", sidebar[0].Contains("<span>Connectors</span>"));
+            Assert.Equal(scenario == "Owner", sidebar[0].Contains("href=\"/studio/mcp-servers\""));
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("id=\"settings-heading\""));
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("href=\"/settings/users\""));
             Assert.Contains("class=\"avatar user-avatar\"", sidebar[0]);

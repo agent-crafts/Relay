@@ -1,7 +1,7 @@
 @model YuMes.Domain.Entities.McpServer
 @{
     ViewData["Title"] = Model.Name;
-    ViewData["ShowToolsBreadcrumb"] = true;
+    ViewData["ShowConnectorsBreadcrumb"] = true;
     var statusAction = Model.IsEnabled ? "Disable" : "Enable";
     var tabs = new[] { "Overview", "Tools", "Configuration" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
@@ -122,7 +122,7 @@
                                 <div class="tool-permission-option tool-discovery-option">
                                     <div class="tool-discovery-details">
                                         <strong>@(System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(item.Name.Replace('_', ' ')))</strong>
-                                        <partial name="~/Views/Tools/Forms/_DiscoveredToolSchema.cshtml" model="item" />
+                                        <partial name="~/Views/McpServers/Forms/_DiscoveredToolSchema.cshtml" model="item" />
                                         <span class="tool-discovery-description">@item.Description</span>
                                         @if (imported) { <span class="tool-discovery-name">Already imported</span> }
                                     </div>

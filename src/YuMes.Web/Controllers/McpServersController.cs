@@ -16,8 +16,8 @@ public sealed class McpServersController(
     McpRegistrationTicketProtector registrationTickets,
     ILogger<McpServersController> logger) : Controller
 {
-    private const string DiscoveryForm = "~/Views/Tools/Forms/_McpDiscoveryForm.cshtml";
-    private const string ToolForm = "~/Views/Tools/Forms/_McpToolForm.cshtml";
+    private const string DiscoveryForm = "~/Views/McpServers/Forms/_McpDiscoveryForm.cshtml";
+    private const string ToolForm = "~/Views/McpServers/Forms/_McpToolForm.cshtml";
 
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token, bool? enabled = null)

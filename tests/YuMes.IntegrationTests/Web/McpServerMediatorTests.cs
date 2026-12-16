@@ -53,7 +53,23 @@ public sealed class McpServerMediatorTests
             Assert.Contains(server.Name, await client.GetStringAsync($"{catalog}?enabled=false"));
             Assert.DoesNotContain(server.Name, await client.GetStringAsync($"{catalog}?enabled=true"));
 
+            var connectorsHtml = await client.GetStringAsync(catalog);
+            Assert.Contains("id=\"connectors-heading\"", connectorsHtml);
+            Assert.Contains("data-add-tool-panel=\"Mcp\"", connectorsHtml);
+            Assert.DoesNotContain("data-add-tool-panel=\"Native\"", connectorsHtml);
+            Assert.DoesNotContain("tool-catalog-tabs", connectorsHtml);
+            Assert.Matches(@"<a[^>]*href=""/studio/mcp-servers""[^>]*aria-current=""page""|<a[^>]*aria-current=""page""[^>]*href=""/studio/mcp-servers""", connectorsHtml);
+            var nativeToolsHtml = await client.GetStringAsync("/studio/tools");
+            Assert.Contains("id=\"tools-heading\"", nativeToolsHtml);
+            Assert.Contains("data-add-tool-panel=\"Native\"", nativeToolsHtml);
+            Assert.DoesNotContain("data-add-tool-panel=\"Mcp\"", nativeToolsHtml);
+            Assert.DoesNotContain("tool-catalog-tabs", nativeToolsHtml);
+            var mcpToolsHtml = await client.GetStringAsync($"/studio/tools?type=Mcp&serverId={server.Id}");
+            Assert.Contains("aria-label=\"Manage connectors\"", mcpToolsHtml);
+            Assert.DoesNotContain("id=\"add-tool-dialog\"", mcpToolsHtml);
+
             var profileHtml = await client.GetStringAsync(profile);
+            Assert.Contains(">Connectors</a>", profileHtml);
             var antiforgeryToken = Regex.Match(profileHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(antiforgeryToken);
 

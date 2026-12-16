@@ -1,8 +1,8 @@
 @model IReadOnlyList<YuMes.Domain.Entities.McpServer>
-@{ ViewData["Title"] = "Tools"; var enabled = ViewData["EnabledFilter"] as bool?; }
-<section class="agent-studio" aria-labelledby="tools-heading">
-    @await Html.PartialAsync("_ToolCatalogHeader", "McpServers")
-    <partial name="~/Views/Tools/_AddToolDialog.cshtml" />
+@{ ViewData["Title"] = "Connectors"; var enabled = ViewData["EnabledFilter"] as bool?; }
+<section class="agent-studio" aria-labelledby="connectors-heading">
+    @await Html.PartialAsync("_StudioCatalogHeader", "Connectors")
+    @await Html.PartialAsync("_AddToolDialog", true)
     <section class="studio-roster" aria-labelledby="server-list-heading">
         <div class="studio-group-heading">
             <h2 id="server-list-heading">Workspace MCP Servers</h2>

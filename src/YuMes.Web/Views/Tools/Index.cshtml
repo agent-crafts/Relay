@@ -6,8 +6,11 @@
     var selected = ViewData["SelectedServer"] as YuMes.Domain.Entities.McpServer;
 }
 <section class="agent-studio" aria-labelledby="tools-heading">
-    @await Html.PartialAsync("_ToolCatalogHeader", "Tools")
-    <partial name="_AddToolDialog" />
+    @await Html.PartialAsync("_StudioCatalogHeader", "Tools")
+    @if (type == YuMes.Domain.Enums.ToolType.Native)
+    {
+        @await Html.PartialAsync("_AddToolDialog", false)
+    }
     @if (TempData["ToolNotice"] is string notice)
     {
         <partial name="_Toast" model="(notice, false)" />
