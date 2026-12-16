@@ -1,4 +1,21 @@
 @model string
+@* server-cog artwork adapted from https://github.com/lucide-icons/lucide/blob/main/icons/server-cog.svg
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*@
 @{
     var path = Model switch
     {
@@ -10,7 +27,7 @@
         "pen-tool" => "m12 19 7-7 3 3-7 7-4 1 1-4z M18 13l-7-7 3-3 7 7 M4 20l5-5 M3 7l4-4 4 4-4 4z",
         "code-xml" => "m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",
         "bug" => "M8 8 6 6m10 2 2-2M4 13h4m8 0h4M4 18h4m8 0h4M12 8v12m-5-9a5 5 0 0 1 10 0v5a5 5 0 0 1-10 0z M12 3v2",
-        "workflow" => "M6 3v6m0 0 6 3m-6-3 6-3m0 6v6m0-6 6-3m-6 3 6 3M6 3a2 2 0 1 0 0 .01M6 9a2 2 0 1 0 0 .01M12 12a2 2 0 1 0 0 .01M12 18a2 2 0 1 0 0 .01M18 9a2 2 0 1 0 0 .01M18 15a2 2 0 1 0 0 .01",
+        "server-cog" => "M10.852 14.772l-.383.923 M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923 M13.148 9.228l.383-.923 M13.53 15.696l-.382-.924a3 3 0 1 1-2.296-5.544 M14.772 10.852l.923-.383 M14.772 13.148l.923.383 M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5 M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5 M6 18h.01 M6 6h.01 M9.228 10.852l-.923-.383 M9.228 13.148l-.923.383",
         "shield-check" => "M12 2 20 5v6q0 7-8 11-8-4-8-11V5z m-4 10 3 3 6-6",
         "agents" => "M5 7h14v12H5z M12 3v4m-4 5h1m6 0h1m-7 4h6 M2 11v4m20-4v4",
         "agent-planner" => "M2 20 9 6l7 14H2Zm10-7 4-7 6 14h-6",

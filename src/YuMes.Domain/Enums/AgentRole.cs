@@ -42,7 +42,7 @@ public static class AgentRoleExtensions
         AgentRole.Designer => "pen-tool",
         AgentRole.SoftwareEngineer => "code-xml",
         AgentRole.QaEngineer => "bug",
-        AgentRole.DevOpsEngineer => "workflow",
+        AgentRole.DevOpsEngineer => "server-cog",
         AgentRole.SecurityAnalyst => "shield-check",
         _ => "agents"
     };

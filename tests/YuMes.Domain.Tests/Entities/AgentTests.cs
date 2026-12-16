@@ -16,6 +16,8 @@ public class AgentTests
             Assert.NotEqual("agents", role.GetIconName());
         }
 
+        Assert.Equal("server-cog", AgentRole.DevOpsEngineer.GetIconName());
+
         for (var value = 0; value <= 7; value++)
             Assert.Throws<ArgumentOutOfRangeException>(() => Agent.Create("Legacy agent", (AgentRole)value, null));
     }
