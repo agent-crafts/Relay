@@ -31,3 +31,19 @@ public enum AgentRole
     [Display(Name = "Security Analyst")]
     SecurityAnalyst = 13
 }
+
+public static class AgentRoleExtensions
+{
+    public static string GetDisplayName(this AgentRole role) => role switch
+    {
+        AgentRole.Qa => "QA",
+        AgentRole.Docs => "Documentation",
+        AgentRole.ProductManager => "Product Manager",
+        AgentRole.Designer => "UX/UI Designer",
+        AgentRole.SoftwareEngineer => "Software Engineer",
+        AgentRole.QaEngineer => "QA Engineer",
+        AgentRole.DevOpsEngineer => "DevOps Engineer",
+        AgentRole.SecurityAnalyst => "Security Analyst",
+        _ => role.ToString()
+    };
+}
