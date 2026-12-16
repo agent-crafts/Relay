@@ -1,4 +1,5 @@
 @model YuMes.Application.Tools.Queries.ToolSummary
+@using YuMes.Domain.Enums
 @{
     var agents = ViewData["AvailableAgents"] as IReadOnlyList<YuMes.Domain.Repositories.AgentSummary> ?? [];
     var assigned = agents.Where(a => Model.AssignedAgentIds.Contains(a.Id)).ToArray();

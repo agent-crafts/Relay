@@ -38,32 +38,32 @@ CROSS JOIN (SELECT n,id,created_at_utc FROM generate_series(1,15) n JOIN users O
 WHERE mod(u.n+p.n,5) IN (0,1)
 ON CONFLICT DO NOTHING;
 
--- AgentRole: Architect=0, Coder=1, Qa=2, Reviewer=3,
--- Researcher=4, Docs=5, DevOps=6, Planner=7. Active=0.
+-- AgentRole: ProductManager=8, Designer=9, SoftwareEngineer=10,
+-- QaEngineer=11, DevOpsEngineer=12, SecurityAnalyst=13. Active=0.
 INSERT INTO agents (id,name,description,role,status,created_at_utc,updated_at_utc)
 SELECT md5('yumes-workspace-agent-' || n)::uuid,'' || name,description,role,0,
        now() - interval '5 months' + n * interval '3 days',now() - n * interval '1 day'
 FROM (VALUES
-(1,'Engineering Planner','Engineering planning and task decomposition.',7),
-(2,'Backend Engineer','Backend implementation and API development.',1),
-(3,'Code Reviewer','Code quality and maintainability reviews.',3),
-(4,'Test Engineer','Automated testing and regression analysis.',2),
-(5,'Solution Architect','Architecture design and technical decisions.',0),
-(6,'DevOps Engineer','CI/CD and deployment workflows.',6),
-(7,'Security Analyst','Security analysis and risk assessment.',3),
-(8,'Technical Writer','Engineering documentation.',5),
-(9,'Database Engineer','Database design and query optimization.',1),
-(10,'API Engineer','API contracts and integration.',1),
-(11,'Performance Analyst','Performance and scalability analysis.',4),
-(12,'Integration Tester','Integration and contract testing.',2),
-(13,'Cloud Architect','Cloud infrastructure architecture.',0),
-(14,'Release Engineer','Release management and delivery.',6),
-(15,'Dependency Auditor','Dependency and vulnerability reviews.',3),
-(16,'Knowledge Assistant','Engineering knowledge management.',4),
-(17,'Sprint Planner','Sprint planning and prioritization.',7),
-(18,'Refactoring Engineer','Code modernization and refactoring.',1),
-(19,'Quality Reviewer','Engineering quality assessment.',3),
-(20,'Reliability Engineer','Reliability and operational readiness.',6)
+(1,'Engineering Planner','Engineering planning and task decomposition.',8),
+(2,'Backend Engineer','Backend implementation and API development.',10),
+(3,'Code Reviewer','Code quality and maintainability reviews.',13),
+(4,'Test Engineer','Automated testing and regression analysis.',11),
+(5,'Solution Architect','Architecture design and technical decisions.',10),
+(6,'DevOps Engineer','CI/CD and deployment workflows.',12),
+(7,'Security Analyst','Security analysis and risk assessment.',13),
+(8,'Technical Writer','Engineering documentation.',8),
+(9,'Database Engineer','Database design and query optimization.',10),
+(10,'API Engineer','API contracts and integration.',10),
+(11,'Performance Analyst','Performance and scalability analysis.',8),
+(12,'Integration Tester','Integration and contract testing.',11),
+(13,'Cloud Architect','Cloud infrastructure architecture.',10),
+(14,'Release Engineer','Release management and delivery.',12),
+(15,'Dependency Auditor','Dependency and vulnerability reviews.',13),
+(16,'Knowledge Assistant','Engineering knowledge management.',8),
+(17,'Sprint Planner','Sprint planning and prioritization.',8),
+(18,'Refactoring Engineer','Code modernization and refactoring.',10),
+(19,'Quality Reviewer','Engineering quality assessment.',13),
+(20,'Reliability Engineer','Reliability and operational readiness.',12)
 ) data(n,name,description,role)
 ON CONFLICT DO NOTHING;
 

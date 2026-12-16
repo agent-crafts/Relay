@@ -5,22 +5,22 @@ namespace YuMes.Domain.Enums;
 public enum AgentRole
 {
     [Display(Name = "Product Manager")]
-    ProductManager = 0,
+    ProductManager = 8,
 
     [Display(Name = "UX/UI Designer")]
-    Designer = 1,
+    Designer = 9,
 
     [Display(Name = "Software Engineer")]
-    SoftwareEngineer = 2,
+    SoftwareEngineer = 10,
 
     [Display(Name = "QA Engineer")]
-    QaEngineer = 3,
+    QaEngineer = 11,
 
     [Display(Name = "DevOps Engineer")]
-    DevOpsEngineer = 4,
+    DevOpsEngineer = 12,
 
     [Display(Name = "Security Analyst")]
-    SecurityAnalyst = 5
+    SecurityAnalyst = 13
 }
 
 public static class AgentRoleExtensions

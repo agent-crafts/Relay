@@ -27,10 +27,13 @@ dotnet ef database update --project src/YuMes.Infrastructure --startup-project s
 
 For local Users page fixtures, run `scripts/postgresql/seed-users-view.sql` in pgAdmin or psql. It seeds 20 synthetic accounts: 2 active Owners, 14 active Members, and 4 inactive Members. Reruns skip existing subjects. Sign in as an existing real Owner to view them; the fixtures are not Google credentials.
 
-For local **Agent Studio → Agents** fixtures, run `scripts/postgresql/seed-agents-view.sql` in pgAdmin or psql after applying `StoreAgentEnumsAsIntegers`. It adds nine demo agents across all eight roles, including one visible disabled agent, one soft-deleted agent, and draft, active, and archived versions spanning the preceding year. It uses synthetic model identifiers and does not edit existing agents or versions on reruns.
+For local **Agent Studio → Agents** fixtures, run `scripts/postgresql/seed-agents-view.sql` in pgAdmin or psql after applying `ReplaceAgentRolesWithDepartmentRoles`. It adds nine demo agents across all six roles, including one visible disabled agent, one soft-deleted agent, and draft, active, and archived versions spanning the preceding year. It uses synthetic model identifiers and does not edit existing agents or versions on reruns.
 
 This baseline is for fresh databases. If a database already applied the previous migrations, EF will not rerun `InitialUsers` under the same ID. Verify its schema and migration history before deploying; use a fresh database for disposable development data and plan reconciliation separately for data you need to keep.
 `AddDepartmentDescription` adds a nullable `departments.description` column limited to 1000 characters. Existing departments retain their names and have no description until edited. Downgrading removes stored department descriptions.
 
 `RemoveTeamMemberJobTitle` drops `team_members.job_title`. The directory displays the linked agent name instead. Downgrading restores the column with empty values; previously stored titles cannot be recovered without a backup.
 
+
+
+`ReplaceAgentRolesWithDepartmentRoles` retires the eight historical agent role IDs and assigns Product Manager = 8, UX/UI Designer = 9, Software Engineer = 10, QA Engineer = 11, DevOps Engineer = 12, and Security Analyst = 13. Existing Architect/Coder agents become Software Engineer; QA becomes QA Engineer; Reviewer becomes Security Analyst; Researcher/Docs/Planner become Product Manager; DevOps becomes DevOps Engineer. Agent identities, assignments and version history are retained. Review the mapping before running the migration against existing data. Consolidation is irreversible; back up before applying and restore the backup if rollback is required.

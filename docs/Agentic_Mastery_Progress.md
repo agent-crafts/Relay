@@ -16,6 +16,8 @@ Last reviewed: 2026-12-16 | Baseline v0.2
 
 - Engineering update (2026-12-16): Handbook relocated into `learning-hub/handbook` as the sole authored curriculum source; Learning Hub preparation, static assets, links and CI paths aligned. Validation pending. Knowledge position and mastery status unchanged.
 
+- Engineering update (2026-12-16): Replaced legacy Agent Studio roles with six department-aligned roles in PR #49; explicit data migration, seed scripts, role display/search and test references updated. CI verification pending; Knowledge and Demonstrated Mastery unchanged.
+
 ## 2. Progress legend and roadmap
 
 K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown (not necessarily absent); S = started; B = baseline implementation reported in commits; V = independently verified; P = planned. M stays U until assessment evidence exists. B is not production readiness. Levels are a proposed consolidation of the existing roadmap, not a replacement for its objectives. Security, evaluation and observability apply from the first implementation.
