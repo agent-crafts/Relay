@@ -1,0 +1,67 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
+using YuMes.Infrastructure;
+using YuMes.Infrastructure.Migrations;
+using YuMes.Infrastructure.Persistence;
+
+namespace YuMes.IntegrationTests.Repositories;
+
+public class AgentRoleMigrationTests
+{
+    [PostgreSqlFact]
+    public async Task Legacy_roles_are_consolidated_and_retired_values_are_rejected()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:YuMes"] = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES")
+        }).Build();
+        await using var provider = new ServiceCollection().AddInfrastructure(configuration).BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<YuMesDbContext>();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+
+        // A session-local table shadows the real agents table. The actual migration
+        // operations run against legacy fixtures without modifying the workspace data.
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TEMP TABLE agents (
+                id integer PRIMARY KEY,
+                role integer NOT NULL,
+                deleted_at_utc timestamp with time zone,
+                CONSTRAINT ck_agents_role CHECK (role IN (0,1,2,3,4,5,6,7))
+            ) ON COMMIT DROP;
+            INSERT INTO pg_temp.agents (id, role, deleted_at_utc)
+            SELECT n, n, CASE WHEN n = 7 THEN CURRENT_TIMESTAMP ELSE NULL END
+            FROM generate_series(0, 7) AS n;
+            """);
+
+        Assert.True(Assert.Single(await db.Database.SqlQueryRaw<bool>(
+            "SELECT to_regclass('agents') = to_regclass('pg_temp.agents') AS \"Value\"").ToListAsync()));
+
+        var migration = new ReplaceAgentRolesWithDepartmentRoles();
+        var generator = db.GetService<IMigrationsSqlGenerator>();
+        foreach (var command in generator.Generate(migration.UpOperations))
+            await db.Database.ExecuteSqlRawAsync(command.CommandText);
+
+        Assert.Equal(new[] { 10, 10, 11, 13, 8, 8, 12, 8 },
+            await db.Database.SqlQueryRaw<int>(
+                "SELECT role AS \"Value\" FROM pg_temp.agents ORDER BY id").ToListAsync());
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7 },
+            await db.Database.SqlQueryRaw<int>(
+                "SELECT id AS \"Value\" FROM pg_temp.agents ORDER BY id").ToListAsync());
+        Assert.Equal(7, Assert.Single(await db.Database.SqlQueryRaw<int>(
+            "SELECT id AS \"Value\" FROM pg_temp.agents WHERE deleted_at_utc IS NOT NULL").ToListAsync()));
+
+        await db.Database.ExecuteSqlRawAsync(
+            "INSERT INTO pg_temp.agents (id, role) SELECT n, n FROM generate_series(8, 13) AS n");
+        var error = await Assert.ThrowsAsync<PostgresException>(() => db.Database.ExecuteSqlRawAsync(
+            "INSERT INTO pg_temp.agents (id, role) VALUES (100, 7)"));
+        Assert.Equal(PostgresErrorCodes.CheckViolation, error.SqlState);
+        Assert.Equal("ck_agents_role", error.ConstraintName);
+
+        await transaction.RollbackAsync();
+    }
+}
