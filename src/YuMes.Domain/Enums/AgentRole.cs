@@ -38,9 +38,12 @@ public static class AgentRoleExtensions
 
     public static string GetIconName(this AgentRole role) => role switch
     {
-        AgentRole.ProductManager => "agent-planner",
-        AgentRole.SoftwareEngineer => "agent-coder",
-        AgentRole.SecurityAnalyst => "agent-reviewer",
+        AgentRole.ProductManager => "clipboard-list",
+        AgentRole.Designer => "pen-tool",
+        AgentRole.SoftwareEngineer => "code-xml",
+        AgentRole.QaEngineer => "bug",
+        AgentRole.DevOpsEngineer => "workflow",
+        AgentRole.SecurityAnalyst => "shield-check",
         _ => "agents"
     };
 }
