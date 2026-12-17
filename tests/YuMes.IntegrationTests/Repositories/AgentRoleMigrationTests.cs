@@ -40,9 +40,10 @@ public class AgentRoleMigrationTests
         Assert.True(Assert.Single(await db.Database.SqlQueryRaw<bool>(
             "SELECT to_regclass('agents') = to_regclass('pg_temp.agents') AS \"Value\"").ToListAsync()));
 
-        var migration = new ReplaceAgentRolesWithDepartmentRoles();
         var generator = db.GetService<IMigrationsSqlGenerator>();
-        foreach (var command in generator.Generate(migration.UpOperations))
+        var migrationBuilder = new MigrationBuilder(db.Database.ProviderName!);
+        ReplaceAgentRolesWithDepartmentRoles.Up(migrationBuilder);
+        foreach (var command in generator.Generate(migrationBuilder.Operations))
             await db.Database.ExecuteSqlRawAsync(command.CommandText);
 
         Assert.Equal(new[] { 10, 10, 11, 13, 8, 8, 12, 8 },
@@ -56,10 +57,6 @@ public class AgentRoleMigrationTests
 
         await db.Database.ExecuteSqlRawAsync(
             "INSERT INTO pg_temp.agents (id, role) SELECT n, n FROM generate_series(8, 13) AS n");
-        var removeConstraint = new RemoveAgentRoleCheckConstraint();
-        foreach (var command in generator.Generate(removeConstraint.UpOperations))
-            await db.Database.ExecuteSqlRawAsync(command.CommandText);
-
         Assert.False(Assert.Single(await db.Database.SqlQueryRaw<bool>(
             """
             SELECT EXISTS (
