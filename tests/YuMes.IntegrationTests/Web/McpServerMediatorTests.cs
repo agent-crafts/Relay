@@ -49,6 +49,8 @@ public sealed class McpServerMediatorTests
             var integrationsHtml = await client.GetStringAsync(catalog);
             Assert.Contains("name=\"icon\"", integrationsHtml);
             Assert.Contains("data-icon-picker", integrationsHtml);
+            Assert.Contains("popover=\"manual\"", integrationsHtml);
+            Assert.Contains("data-icon-picker-popover", integrationsHtml);
             Assert.Contains("Choose integration icon", integrationsHtml);
             Assert.Contains("Manage credentials, connectivity, and tools in the integration profile.", integrationsHtml);
             Assert.DoesNotContain("name=\"bearerToken\"", integrationsHtml);
