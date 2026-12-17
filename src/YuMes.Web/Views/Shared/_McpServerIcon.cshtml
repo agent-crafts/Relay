@@ -4,7 +4,7 @@
 }
 @if (icon.ImagePath is string path)
 {
-    <img src="@Url.Content(path)" alt="" width="20" height="20" />
+    <img src="@Url.Content(path)" class="integration-brand-icon" alt="" width="20" height="20" asp-append-version="true" />
 }
 else
 {
