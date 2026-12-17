@@ -41,9 +41,18 @@ public class AgentRoleMigrationTests
             "SELECT to_regclass('agents') = to_regclass('pg_temp.agents') AS \"Value\"").ToListAsync()));
 
         var generator = db.GetService<IMigrationsSqlGenerator>();
-        var migrationBuilder = new MigrationBuilder(db.Database.ProviderName!);
-        ReplaceAgentRolesWithDepartmentRoles.Up(migrationBuilder);
-        foreach (var command in generator.Generate(migrationBuilder.Operations))
+        var migrationsAssembly = db.GetService<IMigrationsAssembly>();
+        var migration = migrationsAssembly.CreateMigration(
+            migrationsAssembly.Migrations["20261217150000_initMigrations"],
+            db.Database.ProviderName!);
+        var roleOperations = migration.UpOperations
+            .Where(operation =>
+                operation is DropCheckConstraintOperation constraint && constraint.Name == "ck_agents_role"
+                || operation is SqlOperation sql
+                    && sql.Sql.Contains("SET role = CASE role", StringComparison.Ordinal)
+                    && sql.Sql.Contains("WHERE role BETWEEN 0 AND 7", StringComparison.Ordinal))
+            .ToArray();
+        foreach (var command in generator.Generate(roleOperations))
             await db.Database.ExecuteSqlRawAsync(command.CommandText);
 
         Assert.Equal(new[] { 10, 10, 11, 13, 8, 8, 12, 8 },

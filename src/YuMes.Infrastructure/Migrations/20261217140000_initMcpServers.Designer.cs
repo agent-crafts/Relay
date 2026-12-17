@@ -12,8 +12,8 @@ using YuMes.Infrastructure.Persistence;
 namespace YuMes.Infrastructure.Migrations
 {
     [DbContext(typeof(YuMesDbContext))]
-    [Migration("20261217150000_RestOfApplication")]
-    partial class RestOfApplication
+    [Migration("20261217140000_initMcpServers")]
+    partial class InitMcpServers
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

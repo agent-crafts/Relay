@@ -1,4 +1,4 @@
--- Development fixture. Run in pgAdmin or psql after ReplaceAgentRolesWithDepartmentRoles.
+-- Development fixture. Run in pgAdmin or psql after initMigrations.
 -- Dates span the preceding year. Model identifiers are synthetic; no provider is called.
 -- Reruns skip existing agents and never reset their metadata, version history, or deletion status.
 BEGIN;
