@@ -10,7 +10,7 @@ using YuMes.Infrastructure;
 using YuMes.Infrastructure.Persistence;
 using YuMes.IntegrationTests.Repositories;
 
-namespace YuMes.IntegrationTests.Tools.Mcp;
+namespace YuMes.IntegrationTests.McpServers;
 
 public sealed class StoredMcpCredentialProviderTests
 {

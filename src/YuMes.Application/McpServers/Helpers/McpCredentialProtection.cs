@@ -3,7 +3,7 @@ using YuMes.Agentic.Mcp.Authentication;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Services;
 
-namespace YuMes.Application.Tools.Mcp.Helpers;
+namespace YuMes.Application.McpServers.Helpers;
 
 internal static class McpCredentialProtection
 {

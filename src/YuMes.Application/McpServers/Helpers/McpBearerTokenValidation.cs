@@ -1,4 +1,4 @@
-namespace YuMes.Application.Tools.Mcp.Helpers;
+namespace YuMes.Application.McpServers.Helpers;
 
 internal static class McpBearerTokenValidation
 {

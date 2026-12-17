@@ -1,4 +1,4 @@
-namespace YuMes.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.McpServers.Commands;
 
 public enum McpAuthenticationResult
 {

@@ -1,11 +1,11 @@
 using System.Linq.Expressions;
-using YuMes.Application.Tools.Mcp.Commands;
+using YuMes.Application.McpServers.Commands;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Repositories;
 using YuMes.Domain.Services;
 
-namespace YuMes.Application.Tests.Tools.Mcp;
+namespace YuMes.Application.Tests.McpServers;
 
 public sealed class McpAuthenticationCommandTests
 {

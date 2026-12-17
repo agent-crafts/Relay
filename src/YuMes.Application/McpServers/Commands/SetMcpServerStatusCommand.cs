@@ -2,7 +2,7 @@ using Mediator;
 using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
 
-namespace YuMes.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.McpServers.Commands;
 
 public sealed record SetMcpServerStatusCommand(Guid ServerId, bool Enabled) : ICommand<bool>;
 

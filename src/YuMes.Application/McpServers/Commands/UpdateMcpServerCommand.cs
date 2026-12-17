@@ -6,7 +6,7 @@ using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
 
-namespace YuMes.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.McpServers.Commands;
 
 public sealed record UpdateMcpServerCommand(Guid ServerId, string Name, string Endpoint,
     McpAuthenticationType AuthenticationType, string Icon) : ICommand<UpdateMcpServerResult>;

@@ -1,4 +1,4 @@
-using YuMes.Application.Tools.Mcp.Helpers;
+using YuMes.Application.McpServers.Helpers;
 using Mediator;
 using YuMes.Agentic.Mcp.Authentication;
 using YuMes.Domain.Enums;
@@ -6,7 +6,7 @@ using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
 using YuMes.Domain.Services;
 
-namespace YuMes.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.McpServers.Commands;
 
 public sealed record SaveMcpCredentialCommand(Guid ServerId, McpAuthenticationType AuthenticationType, McpCredential Credential, DateTimeOffset? ExpiresAtUtc) : ICommand<McpAuthenticationResult>
 {

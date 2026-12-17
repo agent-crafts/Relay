@@ -5,7 +5,7 @@ using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
 using YuMes.Domain.Services;
 
-namespace YuMes.Application.Tools.Mcp.Commands;
+namespace YuMes.Application.McpServers.Commands;
 
 public sealed record SaveMcpBearerTokenCommand(Guid ServerId, string? BearerToken, DateTimeOffset? ExpiresAtUtc) : ICommand<McpAuthenticationResult>
 {

@@ -1,7 +1,7 @@
 using YuMes.Agentic.Mcp.Authentication;
 using YuMes.Domain.Enums;
 
-namespace YuMes.Application.Tools.Mcp.Helpers;
+namespace YuMes.Application.McpServers.Helpers;
 
 internal static class McpCredentialValidation
 {

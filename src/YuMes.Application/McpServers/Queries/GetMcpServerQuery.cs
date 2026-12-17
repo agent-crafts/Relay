@@ -2,7 +2,7 @@ using Mediator;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Repositories;
 
-namespace YuMes.Application.Tools.Mcp.Queries;
+namespace YuMes.Application.McpServers.Queries;
 
 public sealed record GetMcpServerQuery(Guid ServerId) : IQuery<McpServer?>;
 

@@ -6,7 +6,7 @@ using YuMes.Domain.Enums;
 using YuMes.Domain.Repositories;
 using YuMes.Domain.Services;
 
-namespace YuMes.Application.Tools.Mcp;
+namespace YuMes.Application.McpServers;
 
 internal sealed class StoredMcpCredentialProvider(
     IMcpServerRepository servers,
