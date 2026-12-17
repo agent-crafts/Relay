@@ -38,6 +38,10 @@
                     <noscript><button class="btn" type="submit">Apply</button></noscript>
                 </form>
             </div>
+            @if (selected is not null)
+            {
+                <a class="btn" asp-controller="McpServers" asp-action="CatalogTools" asp-route-id="@selected.Id">Sync / Add tools</a>
+            }
             <ul id="tool-card-grid" class="studio-card-grid" role="list">
                 @foreach (var tool in Model)
                 {

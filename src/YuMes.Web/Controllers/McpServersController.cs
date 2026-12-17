@@ -196,6 +196,15 @@ public sealed class McpServersController(
         return View(nameof(Profile), server);
     }
 
+    [HttpGet("{id:guid}/tools")]
+    public async Task<IActionResult> CatalogTools(Guid id, CancellationToken token)
+    {
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
+        if (server is null) return NotFound();
+        await PopulateToolCatalogAsync(id, token);
+        return View("CatalogTools", server);
+    }
+
     [HttpPost("{id:guid}/discover-tools"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DiscoverTools(Guid id, CancellationToken token)
     {
@@ -217,7 +226,7 @@ public sealed class McpServersController(
         }
 
         if (IsInlineAction) return PartialView("~/Views/McpServers/_ToolsPanel.cshtml", server);
-        return View(nameof(Profile), server);
+        return View("CatalogTools", server);
     }
 
     [HttpPost("{id:guid}/add-tools"), ValidateAntiForgeryToken]
@@ -249,7 +258,7 @@ public sealed class McpServersController(
             SetToolNotice(false, failureMessage);
         }
 
-        return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
+        return RedirectToAction(nameof(CatalogTools), new { id });
     }
 
     [HttpPost("{id:guid}/remove-tool"), ValidateAntiForgeryToken]
@@ -261,7 +270,7 @@ public sealed class McpServersController(
         var deleted = await sender.Send(new RemoveMcpServerToolCommand(id, toolId, confirmationName), token);
         SetToolNotice(deleted, deleted ? "Tool deleted." : "Unable to delete tool. Check the exact name and try again.");
 
-        return RedirectToAction(nameof(Profile), new { id, tab = "tools" });
+        return RedirectToAction(nameof(CatalogTools), new { id });
     }
 
     [HttpPost("{id:guid}/status"), ValidateAntiForgeryToken]
@@ -331,11 +340,11 @@ public sealed class McpServersController(
             SetToolNotice(false, "Unable to update authentication.");
         }
 
-        return RedirectToAction(nameof(Profile), new { id, tab = "configuration" });
+        return RedirectToAction(nameof(Profile), new { id });
     }
 
     [HttpPost("{id:guid}/test"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Test(Guid id, CancellationToken token)
+    public async Task<IActionResult> Test(Guid id, CancellationToken token, bool temporary = false, string? bearerToken = null, string? username = null, string? password = null, string? apiKeyHeader = null, string? apiKey = null)
     {
         var server = await sender.Send(new GetMcpServerQuery(id), token);
         if (server is null)
@@ -343,7 +352,12 @@ public sealed class McpServersController(
 
         try
         {
-            var discovered = await sender.Send(new DiscoverMcpServerToolsQuery(server), token);
+            var pending = new PendingMcpConnection("", server.Endpoint, server.AuthenticationType, bearerToken, null)
+            { Username = username, Password = password, ApiKeyHeader = apiKeyHeader, ApiKey = apiKey };
+            var discovered = temporary
+                ? await sender.Send(new DiscoverMcpToolsQuery(server.Endpoint, server.AuthenticationType, bearerToken, null)
+                    { Credential = pending.CreateCredential() }, token)
+                : await sender.Send(new DiscoverMcpServerToolsQuery(server), token);
 
             if (IsInlineAction) return Ok(new { success = true, message = $"{discovered.Count} tools discovered." });
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
@@ -353,14 +367,15 @@ public sealed class McpServersController(
         {
             logger.LogWarning("MCP connection test failed: {ErrorType}", ex.GetType().Name);
             var message = ex is UnauthorizedAccessException
-                ? "The stored credential is unavailable, expired or unauthorized. Check Authentication in Configuration."
+                ? "The stored credential is unavailable, expired or unauthorized. Check the authentication settings."
                 : "Check the integration endpoint, authentication settings and connectivity, then try again.";
             if (IsInlineAction) return Ok(new { success = false, message });
             TempData["McpNotice"] = message;
             TempData["McpNoticeSuccess"] = false;
         }
 
-        return RedirectAfterButtonAction(id);
+        TempData[ButtonLoadingReturn] = id.ToString("D");
+        return RedirectToAction(nameof(Profile), new { id, tab = "playground" });
     }
 
     private bool IsInlineAction => Request.Headers["X-Requested-With"] == "XMLHttpRequest";

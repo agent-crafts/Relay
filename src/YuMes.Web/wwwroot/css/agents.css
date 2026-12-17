@@ -757,3 +757,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 #mcp-save-credential-dialog .studio-dialog-heading h2 { font-size: 18px; }
 #mcp-save-credential-dialog .studio-form > p { margin: 0; }
 #mcp-save-credential-dialog .studio-footer { margin-block-start: 8px; padding-block-start: 12px; }
+
+/* Integration profile settings navigation */
+.integration-settings-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
+.integration-settings-nav { display: grid; gap: 4px; padding: 10px; }
+.integration-settings-nav a { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 6px; color: inherit; text-decoration: none; font-weight: 500; }
+.integration-settings-nav a[aria-current="page"] { background: #ccec98; color: #173421; }
+.integration-settings-nav a:hover:not([aria-current="page"]) { background: rgba(100, 120, 100, .08); }
+@media (max-width: 720px) { .integration-settings-layout { grid-template-columns: minmax(0, 1fr); } }

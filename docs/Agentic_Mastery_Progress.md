@@ -26,6 +26,8 @@ Last reviewed: 2026-12-17 | Baseline v0.2
 
 - Engineering update (2026-12-17): Integration profile actions use inline requests for connection testing, status changes, tool discovery and import; server-rendered tools panel refreshes without document navigation. PR #49; CI and browser verification pending. Knowledge and Demonstrated Mastery unchanged.
 
+- Engineering update (2026-12-17): Integration profile separates Overview and temporary credential connection Playground; tool management remains accessible from Tools catalog. PR #49; runtime verification pending. Knowledge and mastery unchanged.
+
 ## 2. Progress legend and roadmap
 
 K = Knowledge; E = Engineering; M = Demonstrated Mastery. U = unassessed/unknown (not necessarily absent); S = started; B = baseline implementation reported in commits; V = independently verified; P = planned. M stays U until assessment evidence exists. B is not production readiness. Levels are a proposed consolidation of the existing roadmap, not a replacement for its objectives. Security, evaluation and observability apply from the first implementation.
