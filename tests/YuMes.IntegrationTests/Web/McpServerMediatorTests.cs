@@ -46,13 +46,13 @@ public sealed class McpServerMediatorTests
         {
             using var client = CreateOwnerClient(factory, owner);
             const string catalog = "/studio/mcp-servers";
-            var connectorsHtml = await client.GetStringAsync(catalog);
-            Assert.Contains("name=\"icon\"", connectorsHtml);
-            Assert.Contains("data-icon-picker", connectorsHtml);
-            Assert.Contains("Choose server icon", connectorsHtml);
-            Assert.Contains("Manage credentials, connectivity, and tools in the server profile.", connectorsHtml);
-            Assert.DoesNotContain("name=\"bearerToken\"", connectorsHtml);
-            var registrationToken = Regex.Match(connectorsHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
+            var integrationsHtml = await client.GetStringAsync(catalog);
+            Assert.Contains("name=\"icon\"", integrationsHtml);
+            Assert.Contains("data-icon-picker", integrationsHtml);
+            Assert.Contains("Choose integration icon", integrationsHtml);
+            Assert.Contains("Manage credentials, connectivity, and tools in the integration profile.", integrationsHtml);
+            Assert.DoesNotContain("name=\"bearerToken\"", integrationsHtml);
+            var registrationToken = Regex.Match(integrationsHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(registrationToken);
             using var registrationForm = new FormUrlEncodedContent(new Dictionary<string, string>
             {
@@ -82,22 +82,29 @@ public sealed class McpServerMediatorTests
 
             Assert.Contains(name, await client.GetStringAsync($"{catalog}?enabled=false"));
             Assert.DoesNotContain(name, await client.GetStringAsync($"{catalog}?enabled=true"));
-            Assert.Contains("id=\"connectors-heading\"", connectorsHtml);
-            Assert.Contains("data-add-tool-panel=\"Mcp\"", connectorsHtml);
-            Assert.DoesNotContain("data-add-tool-panel=\"Native\"", connectorsHtml);
-            Assert.DoesNotContain("tool-catalog-tabs", connectorsHtml);
-            Assert.Matches(@"<a[^>]*href=""/studio/mcp-servers""[^>]*aria-current=""page""|<a[^>]*aria-current=""page""[^>]*href=""/studio/mcp-servers""", connectorsHtml);
+            Assert.Contains("id=\"integrations-heading\"", integrationsHtml);
+            Assert.Contains("Workspace Integrations", integrationsHtml);
+            Assert.Contains("Integration name", integrationsHtml);
+            Assert.Contains("Add integration", integrationsHtml);
+            Assert.DoesNotContain("MCP Server", integrationsHtml);
+            Assert.Contains("data-add-tool-panel=\"Mcp\"", integrationsHtml);
+            Assert.DoesNotContain("data-add-tool-panel=\"Native\"", integrationsHtml);
+            Assert.DoesNotContain("tool-catalog-tabs", integrationsHtml);
+            Assert.Matches(@"<a[^>]*href=""/studio/mcp-servers""[^>]*aria-current=""page""|<a[^>]*aria-current=""page""[^>]*href=""/studio/mcp-servers""", integrationsHtml);
             var nativeToolsHtml = await client.GetStringAsync("/studio/tools");
             Assert.Contains("id=\"tools-heading\"", nativeToolsHtml);
             Assert.Contains("data-add-tool-panel=\"Native\"", nativeToolsHtml);
             Assert.DoesNotContain("data-add-tool-panel=\"Mcp\"", nativeToolsHtml);
             Assert.DoesNotContain("tool-catalog-tabs", nativeToolsHtml);
             var mcpToolsHtml = await client.GetStringAsync($"/studio/tools?type=Mcp&serverId={serverId.Value}");
-            Assert.Contains("aria-label=\"Manage connectors\"", mcpToolsHtml);
+            Assert.Contains("aria-label=\"Manage integrations\"", mcpToolsHtml);
             Assert.DoesNotContain("id=\"add-tool-dialog\"", mcpToolsHtml);
 
             var profileHtml = await client.GetStringAsync(profile);
-            Assert.Contains(">Connectors</a>", profileHtml);
+            Assert.Contains(">Integrations</a>", profileHtml);
+            Assert.Contains("Integration information", profileHtml);
+            Assert.Contains("Manage integration", profileHtml);
+            Assert.DoesNotContain("MCP Server", profileHtml);
             var antiforgeryToken = Regex.Match(profileHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(antiforgeryToken);
 

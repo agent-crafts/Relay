@@ -28,7 +28,7 @@
                     </select>
                     @if (type == YuMes.Domain.Enums.ToolType.Mcp && servers.Count > 0)
                     {
-                        <select name="serverId" class="studio-role-filter" aria-label="Filter MCP tools by server" data-tool-server-filter>
+                        <select name="serverId" class="studio-role-filter" aria-label="Filter MCP tools by integration" data-tool-server-filter>
                             @foreach (var server in servers)
                             {
                                 <option value="@server.Id" selected="@(selected?.Id == server.Id)">@server.Name</option>
@@ -59,7 +59,7 @@
             </ul>
             @if (Model.Count == 0)
             {
-                <div class="panel studio-empty"><p>@(type == YuMes.Domain.Enums.ToolType.Mcp && selected is null ? "No MCP servers registered." : "No tools registered for this selection.")</p></div>
+                <div class="panel studio-empty"><p>@(type == YuMes.Domain.Enums.ToolType.Mcp && selected is null ? "No integrations registered." : "No tools registered for this selection.")</p></div>
             }
         </section>
 </section>

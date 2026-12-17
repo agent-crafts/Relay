@@ -18,9 +18,9 @@ Last reviewed: 2026-12-17 | Baseline v0.2
 
 - Engineering update (2026-12-16): Replaced legacy Agent Studio roles with six department-aligned roles in PR #49; explicit data migration, seed scripts, role display/search and test references updated. A follow-up migration removes the database role check constraint; domain validation remains. CI verification pending; Knowledge and Demonstrated Mastery unchanged.
 
-- Engineering update (2026-12-16): Agent Studio navigation separates registered Tools from Connectors (MCP server management), retaining existing MCP routes, authorization and tool assignments. Connection/import and native registration entry points are separated; verification pending in PR #49. Knowledge and Demonstrated Mastery unchanged.
+- Engineering update (2026-12-16): Agent Studio navigation separates registered Tools from Integrations (MCP server management), retaining existing MCP routes, authorization and tool assignments. Connection/import and native registration entry points are separated; verification pending in PR #49. Knowledge and Demonstrated Mastery unchanged.
 
-- Engineering update (2026-12-17): Connector registration persists server metadata and icon without credentials or network discovery. Credential storage and explicit test/discovery are separate profile actions; new servers remain disabled and existing servers receive the default connector icon through an additive migration. Verification pending in PR #49. Knowledge and Demonstrated Mastery unchanged.
+- Engineering update (2026-12-17): Integration registration persists server metadata and icon without credentials or network discovery. Credential storage and explicit test/discovery are separate profile actions; new servers remain disabled and existing servers receive the default integration icon through an additive migration. Verification pending in PR #49. Knowledge and Demonstrated Mastery unchanged.
 
 ## 2. Progress legend and roadmap
 

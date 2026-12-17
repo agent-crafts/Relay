@@ -9,7 +9,7 @@ public static class McpServerIcons
 
     public static IReadOnlyList<McpServerIconOption> Options { get; } = Array.AsReadOnly(new McpServerIconOption[]
     {
-        new(Default, "Connector"),
+        new(Default, "Integration"),
         new("server-cog", "Server"),
         new("tool-http", "Globe"),
         new("tools", "Tools"),

@@ -1,7 +1,7 @@
 @model YuMes.Domain.Entities.McpServer
 @{
     ViewData["Title"] = Model.Name;
-    ViewData["ShowConnectorsBreadcrumb"] = true;
+    ViewData["ShowIntegrationsBreadcrumb"] = true;
     var statusAction = Model.IsEnabled ? "Disable" : "Enable";
     var tabs = new[] { "Overview", "Tools", "Configuration" };
     var selected = tabs.FirstOrDefault(tab => string.Equals(tab, Context.Request.Query["tab"].ToString(), StringComparison.OrdinalIgnoreCase)) ?? "Overview";
@@ -17,10 +17,10 @@
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
-            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", Model.Icon)</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
+            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", Model.Icon)</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">Integration · Streamable HTTP</p></div></div>
             <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
         </div>
-        <nav class="tool-profile-tabs" aria-label="Server profile sections">
+        <nav class="tool-profile-tabs" aria-label="Integration profile sections">
             @foreach (var tab in tabs)
             {
                 <a asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@tab</a>
@@ -32,7 +32,7 @@
         <div class="studio-profile-grid tool-overview-grid">
             <div class="studio-profile-stack">
                 <section class="panel studio-profile-panel">
-                    <h2>Server information</h2>
+                    <h2>Integration information</h2>
                     <dl class="studio-metadata">
                         <div><dt>Host</dt><dd>@(new Uri(Model.Endpoint).Host)</dd></div>
                         <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
@@ -44,7 +44,7 @@
             <div class="studio-profile-stack">
                 <section class="panel studio-profile-panel">
                     <h2>Connection test</h2>
-                    <p class="studio-profile-description">Discover tools from the remote server to verify connectivity.</p>
+                    <p class="studio-profile-description">Discover tools from the connected service to verify connectivity.</p>
                     @if (TempData["McpNotice"] is string notice)
                     {
                         var success = TempData["McpNoticeSuccess"] is true;
@@ -60,10 +60,10 @@
                     <form class="mcp-test-action" asp-action="Test" asp-route-id="@Model.Id" method="post" data-mcp-submit><button class="btn primary" type="submit">Test connection</button></form>
                 </section>
                 <section class="panel studio-profile-panel">
-                    <h2>Manage server</h2>
+                    <h2>Manage integration</h2>
                     <div class="studio-profile-management"><div>
-                        <p>@(Model.IsEnabled ? "Disabling this server prevents its tools from being available to agents. Assignments and permissions are retained." : "Allow authorized agents to access this server's enabled tools again.")</p>
-                        <button type="button" class="btn" data-mcp-manage-open aria-haspopup="dialog" aria-controls="mcp-manage-dialog">@statusAction server</button>
+                        <p>@(Model.IsEnabled ? "Disabling this integration prevents its tools from being available to agents. Assignments and permissions are retained." : "Allow authorized agents to access this integration's enabled tools again.")</p>
+                        <button type="button" class="btn" data-mcp-manage-open aria-haspopup="dialog" aria-controls="mcp-manage-dialog">@statusAction integration</button>
                     </div></div>
                 </section>
             </div>
@@ -73,14 +73,14 @@
                 <input type="hidden" name="enabled" value="@((!Model.IsEnabled).ToString().ToLowerInvariant())" />
                 <div class="studio-dialog-heading"><h2 id="mcp-manage-title">@statusAction @Model.Name?</h2></div>
                 <div class="@(Model.IsEnabled ? "studio-delete-message" : "studio-enable-message")">
-                    <p>@(Model.IsEnabled ? "This server's tools will no longer be available to agents. Assignments and permissions are retained." : "Existing assignments and permissions will apply again to enabled tools.")</p>
+                    <p>@(Model.IsEnabled ? "This integration's tools will no longer be available to agents. Assignments and permissions are retained." : "Existing assignments and permissions will apply again to enabled tools.")</p>
                     <dl class="studio-metadata studio-confirmation-details">
                         <div><dt>Name</dt><dd>@Model.Name</dd></div>
                         <div><dt>Host</dt><dd>@(new Uri(Model.Endpoint).Host)</dd></div>
                     </dl>
                 </div>
                 <div class="studio-field studio-confirmation-field">
-                    <label for="mcp-confirmation-name">Type the server’s exact name to confirm</label>
+                    <label for="mcp-confirmation-name">Type the integration’s exact name to confirm</label>
                     <input id="mcp-confirmation-name" name="confirmationName" maxlength="@YuMes.Domain.Entities.McpServer.NameLimit" required autocomplete="off" spellcheck="false" data-expected-name="@Model.Name" autofocus />
                 </div>
                 <div class="studio-footer">

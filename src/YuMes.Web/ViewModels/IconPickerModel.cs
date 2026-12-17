@@ -21,7 +21,7 @@ public sealed record IconPickerModel(
         selected, "users");
 
     public static IconPickerModel ForMcpServer(string? selected) => new(
-        "icon", "Choose server icon", "Choose icon",
+        "icon", "Choose integration icon", "Choose icon",
         McpServerIcons.Options.Select(ToConnectorOption).ToArray(),
         McpServerIcons.ForDisplay(selected), McpServerIcons.Default, CompactImages: true);
 

@@ -53,7 +53,7 @@ public sealed class McpServersController(
                 return Ok(new { redirect = Url.Action(nameof(Profile), new { id = serverId }) });
         }
 
-        ViewData["Error"] = "Unable to add server. Check the name, HTTPS endpoint on port 443, authentication type and icon. The endpoint may already be registered.";
+        ViewData["Error"] = "Unable to add integration. Check the name, HTTPS endpoint on port 443, authentication type and icon. The endpoint may already be registered.";
         return PartialView("~/Views/McpServers/Forms/_McpRegistrationForm.cshtml");
     }
 
@@ -95,7 +95,7 @@ public sealed class McpServersController(
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP discovery failed: {ErrorType}", ex.GetType().Name);
-            ViewData["Error"] = "Discovery failed. Check that the server is reachable over public HTTPS (port 443) and supports Streamable HTTP.";
+            ViewData["Error"] = "Discovery failed. Check that the integration endpoint is reachable over public HTTPS (port 443) and supports Streamable HTTP.";
 
             return PartialView(ToolForm);
         }
@@ -145,7 +145,7 @@ public sealed class McpServersController(
 
         ViewData["Name"] = name;
         ViewData["Endpoint"] = endpoint;
-        ViewData["Error"] = "Import failed. Discover again and check for duplicate servers or invalid metadata.";
+        ViewData["Error"] = "Import failed. Discover again and check for duplicate integrations or invalid metadata.";
 
         return PartialView(ToolForm);
     }
@@ -306,7 +306,7 @@ public sealed class McpServersController(
             logger.LogWarning("MCP connection test failed: {ErrorType}", ex.GetType().Name);
             TempData["McpNotice"] = ex is UnauthorizedAccessException
                 ? "The stored credential is unavailable, expired or unauthorized. Check Authentication in Configuration."
-                : "Check the server endpoint, authentication settings and connectivity, then try again.";
+                : "Check the integration endpoint, authentication settings and connectivity, then try again.";
             TempData["McpNoticeSuccess"] = false;
         }
 
