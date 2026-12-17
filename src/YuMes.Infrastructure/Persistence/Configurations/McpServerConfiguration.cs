@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using YuMes.Domain.Catalogs;
 using YuMes.Domain.Entities;
 
 namespace YuMes.Infrastructure.Persistence.Configurations;

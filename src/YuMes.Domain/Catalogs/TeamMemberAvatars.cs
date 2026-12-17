@@ -1,4 +1,4 @@
-namespace YuMes.Domain.Entities;
+namespace YuMes.Domain.Catalogs;
 
 public static class TeamMemberAvatars
 {

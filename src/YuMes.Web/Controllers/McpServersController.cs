@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YuMes.Application.Tools.Mcp.Commands;
 using YuMes.Application.Tools.Mcp.Queries;
+using YuMes.Domain.Catalogs;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Web.Authentication;

@@ -1,3 +1,4 @@
+using YuMes.Domain.Catalogs;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using Xunit;

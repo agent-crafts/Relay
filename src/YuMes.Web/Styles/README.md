@@ -14,4 +14,4 @@ Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Ca
 
 ## Icon palettes
 
-Use the shared `_IconPicker.cshtml` partial with `IconPickerModel` for selectable avatar and connector icons. Common styling lives in `site.css`, and delegated interactions in `icon-picker.js` support dynamically loaded forms. Maintain allowed member avatars in `TeamMemberAvatars` and connector icon IDs and labels in `McpServerIcons`; do not introduce separate per-page lists or picker scripts.
+Use the shared `_IconPicker.cshtml` partial with `IconPickerModel` for selectable avatar and connector icons. Common styling lives in `site.css`, and delegated interactions in `icon-picker.js` support dynamically loaded forms. Maintain member avatars and connector icon IDs and labels in the `YuMes.Domain/Catalogs` folder (`TeamMemberAvatars` and `McpServerIcons`); do not introduce separate per-page lists or picker scripts.

@@ -1,4 +1,4 @@
-using YuMes.Domain.Entities;
+using YuMes.Domain.Catalogs;
 
 namespace YuMes.Web.ViewModels;
 
