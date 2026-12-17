@@ -54,13 +54,17 @@ public class AgentRoleMigrationTests
         var migration = migrationsAssembly.CreateMigration(
             migrationsAssembly.Migrations["20261217150000_initMigrations"],
             db.Database.ProviderName!);
-        var roleOperations = migration.UpOperations
-            .Where(operation =>
-                operation is DropCheckConstraintOperation constraint && constraint.Name == "ck_agents_role"
-                || operation is SqlOperation sql
-                    && sql.Sql.Contains("SET role = CASE role", StringComparison.Ordinal)
-                    && sql.Sql.Contains("WHERE role BETWEEN 0 AND 7", StringComparison.Ordinal))
-            .ToArray();
+        var roleOperations = new MigrationOperation[]
+        {
+            migration.UpOperations
+                .OfType<DropCheckConstraintOperation>()
+                .Last(operation => operation.Name == "ck_agents_role"),
+            migration.UpOperations
+                .OfType<SqlOperation>()
+                .Single(operation =>
+                    operation.Sql.Contains("SET role = CASE role", StringComparison.Ordinal)
+                    && operation.Sql.Contains("WHERE role BETWEEN 0 AND 7", StringComparison.Ordinal))
+        };
         foreach (var command in generator.Generate(roleOperations))
             await db.Database.ExecuteSqlRawAsync(command.CommandText);
 
