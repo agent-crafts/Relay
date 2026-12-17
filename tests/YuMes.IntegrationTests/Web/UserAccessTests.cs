@@ -100,7 +100,7 @@ public class UserAccessTests
             var expectedLabels = scenario == "Owner"
                 ? new[] { "HQ", "My agent", "Work Queue", "Approvals", "Conversations", "Projects", "Teams",
                     "Agents", "Skills", "Tools", "Workflows", "Knowledge", "Users", "Departments",
-                    "Roles &amp; Permissions", "Audit Logs", "Models", "Integrations", "General" }
+                    "Roles &amp; Permissions", "Audit Logs", "Models", "Integrations" }
                 : new[] { "HQ", "My agent", "Work Queue", "Approvals", "Conversations" };
             Assert.Equal(expectedLabels, labels);
             var headings = System.Text.RegularExpressions.Regex.Matches(navigation, @"class=""navlabel"">([^<]+)</div>")
@@ -109,7 +109,7 @@ public class UserAccessTests
                 ? new[] { "WORKSPACE", "PROJECT MANAGEMENT", "AGENT STUDIO", "ADMINISTRATION", "SETTINGS" }
                 : new[] { "WORKSPACE" }, headings);
             var unavailable = System.Text.RegularExpressions.Regex.Matches(navigation, "aria-disabled=\"true\"").Count;
-            Assert.Equal(scenario == "Owner" ? 11 : 4, unavailable);
+            Assert.Equal(scenario == "Owner" ? 10 : 4, unavailable);
             Assert.Equal(scenario == "Owner", sidebar[0].Contains("href=\"/settings/users\""));
             Assert.Contains("class=\"avatar user-avatar\"", sidebar[0]);
             Assert.Contains("<strong>YuMes tester</strong>", sidebar[0]);
