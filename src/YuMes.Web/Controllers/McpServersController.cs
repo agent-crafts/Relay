@@ -268,7 +268,9 @@ public sealed class McpServersController(
 
         var updated = await sender.Send(new SetMcpServerStatusCommand(id, enabled), token);
 
-        return updated ? RedirectAfterButtonAction(id) : BadRequest();
+        if (!updated) return BadRequest();
+        if (IsInlineAction) return Ok(new { enabled });
+        return RedirectAfterButtonAction(id);
     }
 
     [HttpPost("{id:guid}/authentication"), ValidateAntiForgeryToken]
@@ -332,20 +334,25 @@ public sealed class McpServersController(
         {
             var discovered = await sender.Send(new DiscoverMcpServerToolsQuery(server), token);
 
+            if (IsInlineAction) return Ok(new { success = true, message = $"{discovered.Count} tools discovered." });
             TempData["McpNotice"] = $"{discovered.Count} tools discovered.";
             TempData["McpNoticeSuccess"] = true;
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP connection test failed: {ErrorType}", ex.GetType().Name);
-            TempData["McpNotice"] = ex is UnauthorizedAccessException
+            var message = ex is UnauthorizedAccessException
                 ? "The stored credential is unavailable, expired or unauthorized. Check Authentication in Configuration."
                 : "Check the integration endpoint, authentication settings and connectivity, then try again.";
+            if (IsInlineAction) return Ok(new { success = false, message });
+            TempData["McpNotice"] = message;
             TempData["McpNoticeSuccess"] = false;
         }
 
         return RedirectAfterButtonAction(id);
     }
+
+    private bool IsInlineAction => Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
     private IActionResult RedirectAfterButtonAction(Guid id)
     {

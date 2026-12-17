@@ -71,20 +71,22 @@
     }
     document.querySelectorAll('[data-mcp-submit]').forEach(form => {
         const button = form.querySelector('button[type="submit"]');
-        const loadingLabel = form.dataset.mcpButtonLoading;
+        let loadingLabel = form.dataset.mcpButtonLoading;
         const label = button.querySelector('[data-mcp-button-label]');
         const spinner = button.querySelector('.save-spinner');
-        const originalLabel = label?.textContent;
+        let originalLabel = label?.textContent;
         const confirmation = form.querySelector('input[data-expected-name]');
         const cancel = form.querySelector('[data-mcp-manage-close]');
 
-        form.addEventListener('submit', event => {
+        form.addEventListener('submit', async event => {
             if (event.defaultPrevented) return;
             if (form.getAttribute('aria-busy') === 'true') {
                 event.preventDefault();
                 return;
             }
 
+            const inline = form.dataset.mcpInline;
+            if (inline) event.preventDefault();
             button.disabled = true;
             form.setAttribute('aria-busy', 'true');
             if (!loadingLabel || !label || !spinner) {
@@ -96,6 +98,81 @@
             spinner.hidden = false;
             if (confirmation) confirmation.readOnly = true;
             if (cancel) cancel.disabled = true;
+            if (!inline) return;
+
+            const output = document.querySelector('[data-mcp-test-output]');
+            const error = form.querySelector('[data-mcp-status-error]');
+            if (error) error.hidden = true;
+            const showTest = (success, message) => {
+                const result = document.createElement('div');
+                result.className = 'mcp-test-result ' + (success ? 'mcp-test-success' : 'mcp-test-failure');
+                result.setAttribute('role', success ? 'status' : 'alert');
+                const body = document.createElement('div');
+                const heading = document.createElement('strong');
+                heading.textContent = success ? 'Connection succeeded' : 'Connection failed';
+                const detail = document.createElement('p');
+                detail.textContent = message;
+                body.append(heading, detail);
+                result.append(body);
+                output.replaceChildren(result);
+            };
+            let closeDialog = false;
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                    credentials: 'same-origin',
+                    redirect: 'error'
+                });
+                if (!response.ok) throw new Error('Request failed');
+                const result = await response.json();
+                if (inline === 'test') {
+                    if (typeof result.success !== 'boolean' || typeof result.message !== 'string') throw new Error('Invalid response');
+                    showTest(result.success, result.message);
+                } else {
+                    if (typeof result.enabled !== 'boolean') throw new Error('Invalid response');
+                    const enabled = result.enabled;
+                    const action = enabled ? 'Disable' : 'Enable';
+                    const pill = document.querySelector('[data-mcp-status-pill]');
+                    pill.dataset.status = enabled ? 'Active' : 'Disabled';
+                    pill.textContent = enabled ? 'Enabled' : 'Disabled';
+                    document.querySelector('[data-mcp-manage-open]').textContent = action + ' integration';
+                    document.querySelector('[data-mcp-management-description]').textContent = enabled
+                        ? 'Disabling this integration prevents its tools from being available to agents. Assignments and permissions are retained.'
+                        : "Allow authorized agents to access this integration's enabled tools again.";
+                    form.querySelector('input[name="enabled"]').value = String(!enabled);
+                    document.getElementById('mcp-manage-title').textContent = action + ' ' + confirmation.dataset.expectedName + '?';
+                    form.querySelector('[data-mcp-confirmation-message]').className = enabled ? 'studio-delete-message' : 'studio-enable-message';
+                    form.querySelector('[data-mcp-confirmation-description]').textContent = enabled
+                        ? "This integration's tools will no longer be available to agents. Assignments and permissions are retained."
+                        : 'Existing assignments and permissions will apply again to enabled tools.';
+                    button.classList.toggle('studio-danger', enabled);
+                    button.classList.toggle('primary', !enabled);
+                    originalLabel = 'Confirm ' + action.toLowerCase();
+                    loadingLabel = enabled ? 'Disabling…' : 'Enabling…';
+                    form.dataset.mcpButtonLoading = loadingLabel;
+                    closeDialog = true;
+                }
+            } catch {
+                const message = 'Unable to confirm the result. Check your connection and try again.';
+                if (inline === 'test') showTest(false, message);
+                else { error.textContent = message; error.hidden = false; }
+            } finally {
+                form.removeAttribute('aria-busy');
+                label.textContent = originalLabel;
+                spinner.hidden = true;
+                button.disabled = false;
+                if (confirmation) {
+                    confirmation.readOnly = false;
+                    confirmation.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                if (cancel) cancel.disabled = false;
+                if (closeDialog) {
+                    manageDialog.close();
+                    document.querySelector('[data-mcp-manage-open]').focus();
+                }
+            }
         });
 
         // Back/forward cache may restore the submitting document instead of reloading it.

@@ -195,6 +195,31 @@ public sealed class McpServerMediatorTests
             Assert.DoesNotContain("data-skip-initial-loader=\"true\"", await client.GetStringAsync(profile));
             Assert.Equal(1, discovery.Calls);
 
+            client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+            using var inlineTest = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = antiforgeryToken
+            });
+            using var inlineTestResponse = await client.PostAsync($"{profile}/test", inlineTest);
+            Assert.Equal(HttpStatusCode.OK, inlineTestResponse.StatusCode);
+            using var inlineResult = JsonDocument.Parse(await inlineTestResponse.Content.ReadAsStringAsync());
+            Assert.True(inlineResult.RootElement.GetProperty("success").GetBoolean());
+            Assert.Equal(2, discovery.Calls);
+            foreach (var enabled in new[] { false, true })
+            {
+                using var inlineStatus = new FormUrlEncodedContent(new Dictionary<string, string>
+                {
+                    ["__RequestVerificationToken"] = antiforgeryToken,
+                    ["confirmationName"] = name,
+                    ["enabled"] = enabled.ToString()
+                });
+                using var inlineStatusResponse = await client.PostAsync($"{profile}/status", inlineStatus);
+                Assert.Equal(HttpStatusCode.OK, inlineStatusResponse.StatusCode);
+                using var statusResult = JsonDocument.Parse(await inlineStatusResponse.Content.ReadAsStringAsync());
+                Assert.Equal(enabled, statusResult.RootElement.GetProperty("enabled").GetBoolean());
+            }
+            client.DefaultRequestHeaders.Remove("X-Requested-With");
+
             var editedName = name + " edited";
             using var renameForm = EditForm(antiforgeryToken, editedName, endpoint, "BearerToken", "github");
             using var renameResponse = await client.PostAsync($"{profile}/edit", renameForm);
@@ -231,7 +256,7 @@ public sealed class McpServerMediatorTests
                 Assert.Null(saved.ExpiresAtUtc);
                 Assert.False(saved.IsEnabled);
             }
-            Assert.Equal(1, discovery.Calls);
+            Assert.Equal(2, discovery.Calls);
 
             await using (var scope = factory.Services.CreateAsyncScope())
             {
