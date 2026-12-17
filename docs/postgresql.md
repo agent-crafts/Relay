@@ -15,7 +15,7 @@ dotnet ef migrations script --idempotent --project src/YuMes.Infrastructure --st
 dotnet ef database update --project src/YuMes.Infrastructure --startup-project src/YuMes.Web
 ```
 
-The fresh-database migration sequence contains exactly three migrations: `initUsers`, `initMcpServers`, and `initMigrations`. `initUsers` creates the user schema and related role/profile/audit columns. `initMcpServers` creates the shared tool catalog foundation and MCP server/tool schema. `initMigrations` creates agents, teams, projects, departments, and the rest of the application schema. The shared `tools` catalog is created with the MCP group because MCP server tools depend on it; agent-to-tool links remain in the final group because they depend on agents.
+The fresh-database migration sequence is `initUsers`, `initTools`, `initMcpServers`, and `initMigrations`. `initUsers` creates the user schema and related role/profile/audit columns. `initTools` creates the shared tool catalog. `initMcpServers` extends that catalog with MCP support and creates MCP server/tool schema. `initMigrations` creates agents, teams, projects, departments, and the rest of the application schema, including agent-to-tool links that depend on agents.
 
 `initUsers` creates `users` with an application-generated UUID, a case-sensitive unique Google subject, profile fields, role, duty-independent account activation, and UTC timestamps. Email is not the identity key. This migration does not seed users, configure Google login, or create PostgreSQL credentials.
 

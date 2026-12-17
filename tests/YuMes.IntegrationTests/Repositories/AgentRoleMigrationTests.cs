@@ -47,6 +47,7 @@ public class AgentRoleMigrationTests
             new[]
             {
                 "20261217130000_initUsers",
+                "20261217135000_initTools",
                 "20261217140000_initMcpServers",
                 "20261217150000_initMigrations"
             },
