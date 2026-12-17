@@ -42,6 +42,14 @@ public class AgentRoleMigrationTests
 
         var generator = db.GetService<IMigrationsSqlGenerator>();
         var migrationsAssembly = db.GetService<IMigrationsAssembly>();
+        Assert.Equal(
+            new[]
+            {
+                "20261217130000_initUsers",
+                "20261217140000_initMcpServers",
+                "20261217150000_initMigrations"
+            },
+            migrationsAssembly.Migrations.Keys.OrderBy(id => id, StringComparer.Ordinal));
         var migration = migrationsAssembly.CreateMigration(
             migrationsAssembly.Migrations["20261217150000_initMigrations"],
             db.Database.ProviderName!);
