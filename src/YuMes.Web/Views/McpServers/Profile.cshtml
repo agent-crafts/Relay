@@ -64,7 +64,9 @@
                     <h2>Manage integration</h2>
                     <div class="studio-profile-management"><div>
                         <p data-mcp-management-description>@(Model.IsEnabled ? "Disabling this integration prevents its tools from being available to agents. Assignments and permissions are retained." : "Allow authorized agents to access this integration's enabled tools again.")</p>
-                        <button type="button" class="btn" data-mcp-manage-open aria-haspopup="dialog" aria-controls="mcp-manage-dialog">@statusAction integration</button>
+                        <div class="studio-footer">
+                            <button type="button" class="btn" data-mcp-manage-open aria-haspopup="dialog" aria-controls="mcp-manage-dialog">@statusAction integration</button>
+                        </div>
                     </div></div>
                 </section>
 
@@ -120,7 +122,9 @@
                     { <div class="studio-field"><label for="test-header">Header name</label><input id="test-header" name="apiKeyHeader" required maxlength="128" placeholder="X-API-Key" /></div><div class="studio-field"><label for="test-key">API key</label><input id="test-key" name="apiKey" type="password" required maxlength="8192" autocomplete="new-password" /></div> }
                     <p class="studio-profile-description">Credentials are used for this test only and are not saved.</p>
                     <input type="hidden" name="temporary" value="true" />
-<button class="btn primary" type="submit"><span class="save-spinner" aria-hidden="true" hidden></span><span data-mcp-button-label>Test connection</span></button>
+                        <div class="studio-footer">
+                            <button class="btn primary" type="submit"><span class="save-spinner" aria-hidden="true" hidden></span><span data-mcp-button-label>Test connection</span></button>
+                        </div>
                     </form>
                 </section>
 
