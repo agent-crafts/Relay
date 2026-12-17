@@ -662,7 +662,7 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 .mcp-test-success { background: #eef8ef; border-color: #bfdcc9; color: #245b3d; }
 .mcp-test-failure { background: #fdf1ef; border-color: #efcbc6; color: #813027; }
 
-.mcp-test-action { margin-block-start: 16px; }
+.studio-form.mcp-test-action { margin-block-start: 16px; padding: 0; }
 
 .mcp-tool-list { display: grid; gap: 0; list-style: none; padding: 0; margin: 8px 0 0; }
 .mcp-tool-list > .mcp-tool-row { margin: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; transition: background-color 150ms ease; }
