@@ -13,7 +13,8 @@ public sealed class IconPickerModelTests
         Assert.All(picker.Options, option =>
         {
             Assert.True(McpServerIcons.IsBrand(option.Id));
-            Assert.NotNull(option.ImagePath);
+            Assert.Equal(option.Id, option.BrandSymbol);
+            Assert.Null(option.ImagePath);
             Assert.Null(option.SvgIcon);
         });
         Assert.Null(picker.Selected);
@@ -33,7 +34,9 @@ public sealed class IconPickerModelTests
         var option = IconPickerModel.ForMcpServerIcon(id);
         Assert.True(McpServerIcons.IsValid(id));
         Assert.Equal(label, option.Label);
-        Assert.Equal($"~/images/connectors/{id}.svg", option.ImagePath);
+        Assert.Equal(id, option.BrandSymbol);
+        Assert.Equal("~/images/connectors/brands.svg", IconPickerModel.BrandSpritePath);
+        Assert.Null(option.ImagePath);
         Assert.Null(option.SvgIcon);
         Assert.Equal(option, IconPickerModel.ForMcpServer(id).Selected);
     }
@@ -44,7 +47,7 @@ public sealed class IconPickerModelTests
         Assert.Equal(McpServerIcons.All.Count, McpServerIcons.All.Distinct(StringComparer.Ordinal).Count());
         Assert.All(McpServerIcons.All, id => Assert.InRange(id.Length, 1, McpServerIcons.MaxLength));
         Assert.Equal(McpServerIcons.Default, IconPickerModel.ForMcpServerIcon("../untrusted").SvgIcon);
-        Assert.Null(IconPickerModel.ForMcpServerIcon(null).ImagePath);
+        Assert.Null(IconPickerModel.ForMcpServerIcon(null).BrandSymbol);
     }
 
     [Fact]

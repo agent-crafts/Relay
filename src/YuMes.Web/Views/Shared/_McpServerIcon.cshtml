@@ -2,9 +2,9 @@
 @{
     var icon = YuMes.Web.ViewModels.IconPickerModel.ForMcpServerIcon(Model);
 }
-@if (icon.ImagePath is string path)
+@if (icon.BrandSymbol is string symbol)
 {
-    <img src="@Url.Content(path)" class="integration-brand-icon" alt="" width="20" height="20" asp-append-version="true" />
+    @await Html.PartialAsync("_BrandIcon", symbol)
 }
 else
 {

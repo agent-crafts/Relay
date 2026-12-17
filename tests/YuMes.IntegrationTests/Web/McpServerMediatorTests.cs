@@ -3,6 +3,8 @@ using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using System.Text.Json;
+using System.Xml.Linq;
+using YuMes.Domain.Catalogs;
 using YuMes.Domain.Enums;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -49,6 +51,23 @@ public sealed class McpServerMediatorTests
             var integrationsHtml = await client.GetStringAsync(catalog);
             Assert.Contains("name=\"icon\"", integrationsHtml);
             Assert.Contains("value=\"github\"", integrationsHtml);
+            var spriteLinks = Regex.Matches(integrationsHtml, @"href=""(?<url>[^""]*/images/connectors/brands\.svg\?v=[^#""&]+)#(?<id>[^""]+)""")
+                .Select(match => (Url: match.Groups["url"].Value, Id: match.Groups["id"].Value)).ToArray();
+            var spriteUrl = Assert.Single(spriteLinks.Select(link => link.Url).Distinct());
+            Assert.Equal(McpServerIcons.BrandOptions.Select(icon => icon.Id).OrderBy(id => id),
+                spriteLinks.Select(link => link.Id).Distinct().OrderBy(id => id));
+            Assert.DoesNotContain("/images/connectors/github.svg", integrationsHtml);
+            using var spriteResponse = await client.GetAsync(spriteUrl);
+            Assert.Equal(HttpStatusCode.OK, spriteResponse.StatusCode);
+            Assert.Equal("image/svg+xml", spriteResponse.Content.Headers.ContentType?.MediaType);
+            var sprite = XDocument.Parse(await spriteResponse.Content.ReadAsStringAsync());
+            XNamespace svg = "http://www.w3.org/2000/svg";
+            var symbols = sprite.Root!.Elements(svg + "symbol").ToArray();
+            Assert.Equal(McpServerIcons.BrandOptions.Select(icon => icon.Id).OrderBy(id => id),
+                symbols.Select(symbol => (string)symbol.Attribute("id")!).OrderBy(id => id));
+            Assert.All(symbols, symbol => Assert.NotNull(symbol.Attribute("viewBox")));
+            var allIds = sprite.Descendants().Attributes("id").Select(id => id.Value).ToArray();
+            Assert.Equal(allIds.Length, allIds.Distinct(StringComparer.Ordinal).Count());
             Assert.DoesNotContain("name=\"icon\" value=\"server-cog\"", integrationsHtml);
             Assert.DoesNotContain("name=\"icon\" value=\"tool-mcp\"", integrationsHtml);
             Assert.Contains("data-icon-picker", integrationsHtml);
@@ -120,6 +139,8 @@ public sealed class McpServerMediatorTests
 
             var profileHtml = await client.GetStringAsync(profile);
             Assert.Contains(">Integrations</a>", profileHtml);
+            Assert.Contains($"href=\"{spriteUrl}#github\"", profileHtml);
+            Assert.DoesNotContain("/images/connectors/github.svg", profileHtml);
             Assert.Contains("Integration information", profileHtml);
             Assert.Contains("Manage integration", profileHtml);
             Assert.DoesNotContain("MCP Server", profileHtml);

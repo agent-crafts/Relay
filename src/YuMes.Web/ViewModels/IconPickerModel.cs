@@ -2,7 +2,7 @@ using YuMes.Domain.Catalogs;
 
 namespace YuMes.Web.ViewModels;
 
-public sealed record IconPickerOption(string Id, string Label, string? ImagePath = null, string? SvgIcon = null);
+public sealed record IconPickerOption(string Id, string Label, string? ImagePath = null, string? SvgIcon = null, string? BrandSymbol = null);
 
 public sealed record IconPickerModel(
     string FieldName,
@@ -13,6 +13,8 @@ public sealed record IconPickerModel(
     string FallbackIcon,
     bool CompactImages = false)
 {
+    public const string BrandSpritePath = "~/images/connectors/brands.svg";
+
     public IconPickerOption? Selected => Options.FirstOrDefault(option => option.Id == SelectedId);
 
     public static IconPickerModel ForTeamMember(string? selected) => new(
@@ -29,6 +31,6 @@ public sealed record IconPickerModel(
         ToConnectorOption(McpServerIcons.Options.First(icon => icon.Id == McpServerIcons.ForDisplay(selected)));
 
     private static IconPickerOption ToConnectorOption(McpServerIconOption icon) => icon.IsBrandIcon
-        ? new(icon.Id, icon.Label, ImagePath: $"~/images/connectors/{icon.Id}.svg")
+        ? new(icon.Id, icon.Label, BrandSymbol: icon.Id)
         : new(icon.Id, icon.Label, SvgIcon: icon.Id);
 }

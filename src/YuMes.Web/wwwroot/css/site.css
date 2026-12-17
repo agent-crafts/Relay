@@ -1158,6 +1158,6 @@ input[type="checkbox"]:disabled { cursor: not-allowed; }
 .icon-picker-tile svg { width: 24px; height: 24px; }
 .icon-picker-compact-images .icon-picker-preview img { width: 22px; height: 22px; border-radius: 0; }
 .icon-picker-compact-images .icon-picker-tile img { width: 24px; height: 24px; }
-.integration-brand-icon { object-fit: contain; }
+.studio-icon svg.integration-brand-icon, .studio-agent-card .studio-icon svg.integration-brand-icon { width: 20px; height: 20px; }
 .icon-picker-option input:checked + .icon-picker-tile { border-color: #41694c; background: #e5efdf; }
 .icon-picker-option input:focus-visible + .icon-picker-tile { outline: 2px solid #dfab36; outline-offset: 1px; }
