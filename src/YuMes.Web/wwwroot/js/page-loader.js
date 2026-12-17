@@ -19,7 +19,8 @@
         // Recover if navigation is canceled or the server returns a download.
         recovery = setTimeout(hide, 30000);
     };
-    show();
+    // A completed inline button action already showed its progress on the previous page.
+    if (root.dataset.skipInitialLoader !== 'true') show();
     // Keep a shown overlay until the browser replaces the document.
     // Cancel a pending reveal as soon as the incoming document has loaded.
     const ready = () => {

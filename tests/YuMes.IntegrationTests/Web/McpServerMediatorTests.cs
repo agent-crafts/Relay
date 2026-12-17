@@ -144,6 +144,9 @@ public sealed class McpServerMediatorTests
             Assert.DoesNotContain("/images/connectors/github.svg", profileHtml);
             Assert.Contains("Integration information", profileHtml);
             Assert.Contains("Manage integration", profileHtml);
+            Assert.Contains("data-mcp-button-loading=\"Testing…\"", profileHtml);
+            Assert.Contains("data-mcp-button-label", profileHtml);
+            Assert.DoesNotContain("data-skip-initial-loader=\"true\"", profileHtml);
             Assert.Contains("aria-controls=\"mcp-edit-dialog\"", profileHtml);
             Assert.Contains("id=\"edit-mcp-name\"", profileHtml);
             Assert.Contains("id=\"edit-mcp-endpoint\"", profileHtml);
@@ -161,6 +164,9 @@ public sealed class McpServerMediatorTests
 
             Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
             Assert.Equal(profile, response.Headers.Location?.OriginalString);
+            var enabledProfile = await client.GetStringAsync(profile);
+            Assert.Contains("data-skip-initial-loader=\"true\"", enabledProfile);
+            Assert.DoesNotContain("data-skip-initial-loader=\"true\"", await client.GetStringAsync(profile));
             Assert.Contains(name, await client.GetStringAsync($"{catalog}?enabled=true"));
             Assert.DoesNotContain(name, await client.GetStringAsync($"{catalog}?enabled=false"));
 
@@ -183,7 +189,10 @@ public sealed class McpServerMediatorTests
             using var testResponse = await client.PostAsync($"{profile}/test", testForm);
 
             Assert.Equal(HttpStatusCode.Redirect, testResponse.StatusCode);
-            Assert.Contains("1 tools discovered.", await client.GetStringAsync(profile));
+            var testedProfile = await client.GetStringAsync(profile);
+            Assert.Contains("1 tools discovered.", testedProfile);
+            Assert.Contains("data-skip-initial-loader=\"true\"", testedProfile);
+            Assert.DoesNotContain("data-skip-initial-loader=\"true\"", await client.GetStringAsync(profile));
             Assert.Equal(1, discovery.Calls);
 
             var editedName = name + " edited";
@@ -228,7 +237,7 @@ public sealed class McpServerMediatorTests
             {
                 var services = scope.ServiceProvider;
                 var server = await services.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
-                var tool = Tool.Create("test_linked_tool", "Linked test tool", "Test", ToolType.Mcp, "{}");
+                var tool = Tool.Create("test_linked_tool", "Linked test tool", "Test", ToolType.Mcp, """{"type":"object"}""");
                 services.GetRequiredService<IToolRepository>().Add(tool);
                 services.GetRequiredService<IMcpToolRepository>().Add(McpTool.Create(tool, server!, tool.Name));
                 await services.GetRequiredService<IUnitOfWork>().SaveChangesAsync();

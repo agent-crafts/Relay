@@ -44,7 +44,12 @@
     credentialDialog?.addEventListener('close', () => credentialDialog.querySelector('form')?.reset());
     const manageDialog = document.querySelector('#mcp-manage-dialog');
     document.querySelector('[data-mcp-manage-open]')?.addEventListener('click', () => manageDialog?.showModal());
-    manageDialog?.querySelector('[data-mcp-manage-close]')?.addEventListener('click', () => manageDialog.close());
+    manageDialog?.querySelector('[data-mcp-manage-close]')?.addEventListener('click', () => {
+        if (!manageDialog.querySelector('form[aria-busy="true"]')) manageDialog.close();
+    });
+    manageDialog?.addEventListener('cancel', event => {
+        if (manageDialog.querySelector('form[aria-busy="true"]')) event.preventDefault();
+    });
     const filter = document.querySelector('[data-mcp-filter-form]');
     filter?.querySelector('[data-mcp-status-filter]')?.addEventListener('change', () => filter.requestSubmit());
     const form = document.querySelector('[data-mcp-import]');
@@ -65,11 +70,48 @@
         update();
     }
     document.querySelectorAll('[data-mcp-submit]').forEach(form => {
-        form.addEventListener('submit', () => {
-            const button = form.querySelector('button[type="submit"]');
+        const button = form.querySelector('button[type="submit"]');
+        const loadingLabel = form.dataset.mcpButtonLoading;
+        const label = button.querySelector('[data-mcp-button-label]');
+        const spinner = button.querySelector('.save-spinner');
+        const originalLabel = label?.textContent;
+        const confirmation = form.querySelector('input[data-expected-name]');
+        const cancel = form.querySelector('[data-mcp-manage-close]');
+
+        form.addEventListener('submit', event => {
+            if (event.defaultPrevented) return;
+            if (form.getAttribute('aria-busy') === 'true') {
+                event.preventDefault();
+                return;
+            }
+
             button.disabled = true;
-            button.textContent = 'Working…';
             form.setAttribute('aria-busy', 'true');
+            if (!loadingLabel || !label || !spinner) {
+                button.textContent = 'Working…';
+                return;
+            }
+
+            label.textContent = loadingLabel;
+            spinner.hidden = false;
+            if (confirmation) confirmation.readOnly = true;
+            if (cancel) cancel.disabled = true;
         });
+
+        // Back/forward cache may restore the submitting document instead of reloading it.
+        if (loadingLabel && label && spinner) {
+            window.addEventListener('pageshow', event => {
+                if (!event.persisted || form.getAttribute('aria-busy') !== 'true') return;
+                form.removeAttribute('aria-busy');
+                label.textContent = originalLabel;
+                spinner.hidden = true;
+                button.disabled = false;
+                if (confirmation) {
+                    confirmation.readOnly = false;
+                    confirmation.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                if (cancel) cancel.disabled = false;
+            });
+        }
     });
 })();

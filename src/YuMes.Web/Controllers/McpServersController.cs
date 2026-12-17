@@ -20,6 +20,7 @@ public sealed class McpServersController(
 {
     private const string DiscoveryForm = "~/Views/McpServers/Forms/_McpDiscoveryForm.cshtml";
     private const string ToolForm = "~/Views/McpServers/Forms/_McpToolForm.cshtml";
+    private const string ButtonLoadingReturn = "McpButtonLoadingReturn";
 
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken token, bool? enabled = null)
@@ -159,6 +160,8 @@ public sealed class McpServersController(
             return NotFound();
 
         await PopulateToolCatalogAsync(id, token);
+        ViewData["SkipInitialPageLoader"] = TempData[ButtonLoadingReturn] is string target &&
+            target == id.ToString("D");
 
         return View(server);
     }
@@ -265,7 +268,7 @@ public sealed class McpServersController(
 
         var updated = await sender.Send(new SetMcpServerStatusCommand(id, enabled), token);
 
-        return updated ? RedirectToAction(nameof(Profile), new { id }) : BadRequest();
+        return updated ? RedirectAfterButtonAction(id) : BadRequest();
     }
 
     [HttpPost("{id:guid}/authentication"), ValidateAntiForgeryToken]
@@ -341,6 +344,12 @@ public sealed class McpServersController(
             TempData["McpNoticeSuccess"] = false;
         }
 
+        return RedirectAfterButtonAction(id);
+    }
+
+    private IActionResult RedirectAfterButtonAction(Guid id)
+    {
+        TempData[ButtonLoadingReturn] = id.ToString("D");
         return RedirectToAction(nameof(Profile), new { id });
     }
 

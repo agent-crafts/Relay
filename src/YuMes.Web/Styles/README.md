@@ -8,6 +8,10 @@ From this web project directory, run `npm ci` and then `npm run css:watch` while
 
 Use the shared native `dialog` styles and `--modal-*` tokens in `site.css` for form and confirmation dialogs. Default width is 460px, padding 16px, controls 34px (44px for coarse pointers), and gap 8px. Keep wide draft editors and the Playground workspace at their existing specialized dimensions. Avoid duplicating control sizing in individual features; keep feature CSS for layout and behavior only.
 
+## Button loading
+
+For same-profile integration connection tests and status confirmations, show progress inside the submitting button and prevent repeated submissions. The controller marks the corresponding redirect once through TempData; the shared layout and page-loader script skip only the initial overlay on that response. Ordinary navigation retains the delayed workspace loader.
+
 ## Compact cards
 
 Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Card padding is 10px, grid gap 8px, icons 30px, and action controls 30px (44px on coarse pointers). The grid displays two columns at container widths of 600px or more and one column below 600px. Profile panels reuse the shared padding token. Specialized Office and organization chart layouts retain their own sizing.
