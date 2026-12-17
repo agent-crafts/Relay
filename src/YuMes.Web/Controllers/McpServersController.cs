@@ -7,6 +7,7 @@ using YuMes.Domain.Catalogs;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Web.Authentication;
+using YuMes.Web.ViewModels;
 
 namespace YuMes.Web.Controllers;
 
@@ -160,6 +161,36 @@ public sealed class McpServersController(
         await PopulateToolCatalogAsync(id, token);
 
         return View(server);
+    }
+
+    [HttpPost("{id:guid}/edit"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(Guid id, string name, string endpoint,
+        McpAuthenticationType authenticationType, string icon, CancellationToken token)
+    {
+        var result = ModelState.IsValid
+            ? await sender.Send(new UpdateMcpServerCommand(id, name, endpoint, authenticationType, icon), token)
+            : UpdateMcpServerResult.InvalidSettings;
+
+        if (result == UpdateMcpServerResult.Success)
+        {
+            SetToolNotice(true, "Integration updated.");
+            return RedirectToAction(nameof(Profile), new { id });
+        }
+
+        var server = await sender.Send(new GetMcpServerQuery(id), token);
+        if (server is null)
+            return NotFound();
+
+        ViewData["EditFields"] = new McpIntegrationFieldsModel("edit-mcp", name, endpoint, authenticationType, icon);
+        ViewData["EditError"] = result switch
+        {
+            UpdateMcpServerResult.EndpointInUse => "Remove imported tools before changing the endpoint.",
+            UpdateMcpServerResult.DuplicateEndpoint => "This endpoint is already registered.",
+            UpdateMcpServerResult.PersistenceConflict => "Integration changed concurrently. Review the settings and try again.",
+            _ => "Check the name, HTTPS endpoint on port 443, authentication type and brand icon."
+        };
+        await PopulateToolCatalogAsync(id, token);
+        return View(nameof(Profile), server);
     }
 
     [HttpPost("{id:guid}/discover-tools"), ValidateAntiForgeryToken]

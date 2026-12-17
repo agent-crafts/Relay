@@ -508,9 +508,11 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 #add-tool-dialog [data-add-tool-panel] .studio-form > .studio-field + .studio-field {
     margin-block-start: 10px;
 }
-#add-tool-dialog [data-add-tool-panel="Mcp"] .studio-form > :is(.icon-picker-row, .studio-field) + .studio-field {
-    margin-block-start: var(--modal-gap, 8px);
+.mcp-integration-fields {
+    display: grid;
+    gap: var(--modal-gap, 8px);
 }
+#mcp-edit-dialog .studio-profile-description { margin-block: var(--modal-gap, 8px) 0; }
 #add-tool-dialog [data-add-tool-panel] .studio-profile-description {
     margin-block: 8px 0;
 }

@@ -30,6 +30,7 @@ public sealed class McpServerMediatorTests
         var name = $"MCP test {Guid.NewGuid():N}";
         var endpoint = $"https://example.org/mcp/{Guid.NewGuid():N}";
         Guid? serverId = null;
+        Guid? linkedToolId = null;
         var connectionString = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES");
 
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
@@ -143,6 +144,9 @@ public sealed class McpServerMediatorTests
             Assert.DoesNotContain("/images/connectors/github.svg", profileHtml);
             Assert.Contains("Integration information", profileHtml);
             Assert.Contains("Manage integration", profileHtml);
+            Assert.Contains("aria-controls=\"mcp-edit-dialog\"", profileHtml);
+            Assert.Contains("id=\"edit-mcp-name\"", profileHtml);
+            Assert.Contains("id=\"edit-mcp-endpoint\"", profileHtml);
             Assert.DoesNotContain("MCP Server", profileHtml);
             var antiforgeryToken = Regex.Match(profileHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(antiforgeryToken);
@@ -181,11 +185,78 @@ public sealed class McpServerMediatorTests
             Assert.Equal(HttpStatusCode.Redirect, testResponse.StatusCode);
             Assert.Contains("1 tools discovered.", await client.GetStringAsync(profile));
             Assert.Equal(1, discovery.Calls);
+
+            var editedName = name + " edited";
+            using var renameForm = EditForm(antiforgeryToken, editedName, endpoint, "BearerToken", "github");
+            using var renameResponse = await client.PostAsync($"{profile}/edit", renameForm);
+            Assert.Equal(HttpStatusCode.Redirect, renameResponse.StatusCode);
+            Assert.Contains(editedName, await client.GetStringAsync(profile));
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var saved = await scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
+                Assert.NotNull(saved);
+                Assert.Equal(editedName, saved.Name);
+                Assert.NotNull(saved.ProtectedCredential);
+                Assert.True(saved.IsEnabled);
+            }
+
+            using var invalidForm = EditForm(antiforgeryToken, editedName, "http://example.org/mcp", "BearerToken", "github");
+            using var invalidResponse = await client.PostAsync($"{profile}/edit", invalidForm);
+            Assert.Equal(HttpStatusCode.OK, invalidResponse.StatusCode);
+            var invalidHtml = await invalidResponse.Content.ReadAsStringAsync();
+            Assert.Contains("data-mcp-edit-error=\"true\"", invalidHtml);
+            Assert.Contains("Check the name, HTTPS endpoint", invalidHtml);
+            Assert.Contains("http://example.org/mcp", invalidHtml);
+
+            var newEndpoint = endpoint + "/updated";
+            using var connectionEditForm = EditForm(antiforgeryToken, editedName, newEndpoint, "Basic", "github");
+            using var connectionEditResponse = await client.PostAsync($"{profile}/edit", connectionEditForm);
+            Assert.Equal(HttpStatusCode.Redirect, connectionEditResponse.StatusCode);
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var saved = await scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
+                Assert.NotNull(saved);
+                Assert.Equal(newEndpoint, saved.Endpoint);
+                Assert.Equal(McpAuthenticationType.Basic, saved.AuthenticationType);
+                Assert.Null(saved.ProtectedCredential);
+                Assert.Null(saved.ExpiresAtUtc);
+                Assert.False(saved.IsEnabled);
+            }
+            Assert.Equal(1, discovery.Calls);
+
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var services = scope.ServiceProvider;
+                var server = await services.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
+                var tool = Tool.Create("test_linked_tool", "Linked test tool", "Test", ToolType.Mcp, "{}");
+                services.GetRequiredService<IToolRepository>().Add(tool);
+                services.GetRequiredService<IMcpToolRepository>().Add(McpTool.Create(tool, server!, tool.Name));
+                await services.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+                linkedToolId = tool.Id;
+            }
+            using var blockedForm = EditForm(antiforgeryToken, editedName, newEndpoint + "/different", "Basic", "github");
+            using var blockedResponse = await client.PostAsync($"{profile}/edit", blockedForm);
+            Assert.Equal(HttpStatusCode.OK, blockedResponse.StatusCode);
+            Assert.Contains("Remove imported tools before changing the endpoint.", await blockedResponse.Content.ReadAsStringAsync());
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var saved = await scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
+                Assert.Equal(newEndpoint, saved!.Endpoint);
+            }
         }
         finally
         {
             await using var scope = factory.Services.CreateAsyncScope();
             var servers = scope.ServiceProvider.GetRequiredService<IMcpServerRepository>();
+
+            if (linkedToolId is { } toolId)
+            {
+                var remoteTools = scope.ServiceProvider.GetRequiredService<IMcpToolRepository>();
+                var tools = scope.ServiceProvider.GetRequiredService<IToolRepository>();
+                if (await remoteTools.GetByToolIdAsync(toolId) is { } remote) remoteTools.Remove(remote);
+                if (await tools.GetByIdAsync(toolId) is { } tool) tools.Remove(tool);
+                await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
+            }
 
             if (serverId is { } id && await servers.GetByIdAsync(id) is { } saved)
             {
@@ -194,6 +265,16 @@ public sealed class McpServerMediatorTests
             }
         }
     }
+
+    private static FormUrlEncodedContent EditForm(string token, string name, string endpoint, string authenticationType, string icon) =>
+        new(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = token,
+            ["name"] = name,
+            ["endpoint"] = endpoint,
+            ["authenticationType"] = authenticationType,
+            ["icon"] = icon
+        });
 
     private sealed class TestDiscovery : IMcpToolDiscovery
     {

@@ -18,7 +18,10 @@
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
             <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", Model.Icon)</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">Integration · Streamable HTTP</p></div></div>
-            <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
+            <div class="studio-card-actions">
+                <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
+                <button type="button" class="btn" data-mcp-dialog-open aria-controls="mcp-edit-dialog" aria-haspopup="dialog">Edit</button>
+            </div>
         </div>
         <nav class="tool-profile-tabs" aria-label="Integration profile sections">
             @foreach (var tab in tabs)
@@ -27,6 +30,7 @@
             }
         </nav>
     </div>
+    <partial name="~/Views/McpServers/Forms/_McpEditDialog.cshtml" model="Model" />
     @if (selected == "Overview")
     {
         <div class="studio-profile-grid tool-overview-grid">
