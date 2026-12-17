@@ -216,6 +216,7 @@ public sealed class McpServersController(
             ViewData["DiscoveryError"] = "Discovery failed. Check connectivity and try again.";
         }
 
+        if (IsInlineAction) return PartialView("~/Views/McpServers/_ToolsPanel.cshtml", server);
         return View(nameof(Profile), server);
     }
 
@@ -230,11 +231,21 @@ public sealed class McpServersController(
         try
         {
             var imported = await sender.Send(new AddMcpServerToolsCommand(id, selected ?? []), token);
+            if (IsInlineAction)
+            {
+                if (!imported) return BadRequest();
+                var server = await sender.Send(new GetMcpServerQuery(id), token);
+                if (server is null) return NotFound();
+                await PopulateToolCatalogAsync(id, token);
+                ViewData["ImportNotice"] = "Tools imported.";
+                return PartialView("~/Views/McpServers/_ToolsPanel.cshtml", server);
+            }
             SetToolNotice(imported, imported ? "Tools imported." : failureMessage);
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {
             logger.LogWarning("MCP tool import failed: {ErrorType}", ex.GetType().Name);
+            if (IsInlineAction) return BadRequest();
             SetToolNotice(false, failureMessage);
         }
 

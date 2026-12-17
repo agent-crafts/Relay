@@ -1,4 +1,5 @@
 (() => {
+    const initializeDiscovery = () => {
     const discoveryDialog = document.querySelector('[data-mcp-discovery-dialog]');
     if (discoveryDialog) {
         const selection = discoveryDialog.querySelector('[data-mcp-discovery-selection]');
@@ -33,11 +34,14 @@
         });
         discoveryDialog.showModal();
     }
-    document.querySelectorAll('[data-mcp-dialog-open]').forEach(button => {
+    };
+    const initializeDialogs = root => root.querySelectorAll('[data-mcp-dialog-open]').forEach(button => {
         const dialog = document.getElementById(button.getAttribute('aria-controls'));
         button.addEventListener('click', () => dialog?.showModal());
         dialog?.querySelector('[data-mcp-dialog-close]')?.addEventListener('click', () => dialog.close());
     });
+    initializeDialogs(document);
+    initializeDiscovery();
     const editDialog = document.querySelector('#mcp-edit-dialog[data-mcp-edit-error="true"]');
     editDialog?.showModal();
     const credentialDialog = document.querySelector('#mcp-save-credential-dialog');
@@ -69,14 +73,14 @@
         boxes.forEach(box => box.addEventListener('change', update));
         update();
     }
-    document.querySelectorAll('[data-mcp-submit]').forEach(form => {
+    const initializeForms = root => root.querySelectorAll('[data-mcp-submit]').forEach(form => {
         const button = form.querySelector('button[type="submit"]');
         let loadingLabel = form.dataset.mcpButtonLoading;
         const label = button.querySelector('[data-mcp-button-label]');
         const spinner = button.querySelector('.save-spinner');
         let originalLabel = label?.textContent;
         const confirmation = form.querySelector('input[data-expected-name]');
-        const cancel = form.querySelector('[data-mcp-manage-close]');
+        const cancel = form.querySelector('[data-mcp-manage-close], [data-mcp-discovery-close]');
 
         form.addEventListener('submit', async event => {
             if (event.defaultPrevented) return;
@@ -101,7 +105,7 @@
             if (!inline) return;
 
             const output = document.querySelector('[data-mcp-test-output]');
-            const error = form.querySelector('[data-mcp-status-error]');
+            const error = form.querySelector('[data-mcp-status-error]') || form.closest('[data-mcp-tools-panel]')?.querySelector('[data-mcp-tools-error]');
             if (error) error.hidden = true;
             const showTest = (success, message) => {
                 const result = document.createElement('div');
@@ -121,11 +125,25 @@
                 const response = await fetch(form.action, {
                     method: 'POST',
                     body: new FormData(form),
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': ['discover', 'import'].includes(inline) ? 'text/html' : 'application/json' },
                     credentials: 'same-origin',
                     redirect: 'error'
                 });
                 if (!response.ok) throw new Error('Request failed');
+                if (inline === 'discover' || inline === 'import') {
+                    const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    const panel = parsed.querySelector('[data-mcp-tools-panel]');
+                    if (!panel) throw new Error('Invalid tools response');
+                    const oldPanel = form.closest('[data-mcp-tools-panel]');
+                    oldPanel.querySelector('dialog[open]')?.close();
+                    oldPanel.replaceWith(panel);
+                    initializeDialogs(panel);
+                    initializeForms(panel);
+                    document.dispatchEvent(new CustomEvent('mcp-tools-updated', { detail: panel }));
+                    initializeDiscovery();
+                    if (!panel.querySelector('dialog[open]')) panel.querySelector('[data-mcp-discover-trigger] button').focus();
+                    return;
+                }
                 const result = await response.json();
                 if (inline === 'test') {
                     if (typeof result.success !== 'boolean' || typeof result.message !== 'string') throw new Error('Invalid response');
@@ -162,7 +180,7 @@
                 form.removeAttribute('aria-busy');
                 label.textContent = originalLabel;
                 spinner.hidden = true;
-                button.disabled = false;
+                button.disabled = inline === 'import' && !form.querySelector('input[name="selected"]:checked:not(:disabled)');
                 if (confirmation) {
                     confirmation.readOnly = false;
                     confirmation.dispatchEvent(new Event('input', { bubbles: true }));
@@ -191,4 +209,5 @@
             });
         }
     });
+    initializeForms(document);
 })();

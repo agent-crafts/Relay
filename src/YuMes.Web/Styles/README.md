@@ -10,7 +10,7 @@ Use the shared native `dialog` styles and `--modal-*` tokens in `site.css` for f
 
 ## Button loading
 
-For same-profile integration connection tests and status confirmations, show progress inside the submitting button and prevent repeated submissions. JavaScript submits these forms using fetch with the existing antiforgery field, receives JSON, and updates the current profile without document navigation. Non-JavaScript submissions retain the existing redirect fallback. Ordinary navigation retains the delayed workspace loader.
+For same-profile integration connection tests and status confirmations, show progress inside the submitting button and prevent repeated submissions. JavaScript submits these forms using fetch with the existing antiforgery field, receives JSON, and updates the current profile without document navigation. Sync / Add tools and Import also use fetch, returning the shared server-rendered tools panel to preserve schema details, selection rules and delete dialogs. Non-JavaScript submissions retain the existing full-page fallback. Ordinary navigation retains the delayed workspace loader.
 
 ## Compact cards
 
