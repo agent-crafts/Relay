@@ -31,12 +31,11 @@
         <nav class="panel integration-settings-nav" aria-label="Integration profile sections">
             @foreach (var tab in tabs)
             {
-                <a asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", tab == "Overview" ? "overview" : "flask-conical")<span>@(tab == "Overview" ? "Overview" : "Connection Test")</span></a>
+                <a asp-action="Profile" asp-route-id="@Model.Id" asp-route-tab="@tab.ToLowerInvariant()" data-mcp-profile-tab="@tab.ToLowerInvariant()" aria-current="@(selected == tab ? "page" : null)">@await Html.PartialAsync("_SidebarIcon", tab == "Overview" ? "overview" : "flask-conical")<span>@(tab == "Overview" ? "Overview" : "Connection Test")</span></a>
             }
         </nav>
-        <div class="studio-profile-stack">
-            @if (selected == "Overview")
-            {
+        <div>
+            <div class="studio-profile-stack" data-mcp-profile-panel="overview" hidden="@(selected != "Overview")">
             <section class="panel studio-profile-panel" aria-labelledby="connection-heading">
                 <h2 id="connection-heading">Integration information</h2>
                 <dl class="studio-metadata">
@@ -92,9 +91,8 @@
                 </div>
             </form>
         </dialog>
-            }
-            else
-            {
+            </div>
+            <div class="studio-profile-stack" data-mcp-profile-panel="playground" hidden="@(selected != "Playground")">
                 <section class="panel studio-profile-panel">
                     <h2>Connection settings</h2>
                     <p class="studio-profile-description">Discover tools from the connected service to verify connectivity.</p>
@@ -127,8 +125,7 @@
                         </div>
                     </form>
                 </section>
-
-            }
+            </div>
         </div>
     </div>
 </section>

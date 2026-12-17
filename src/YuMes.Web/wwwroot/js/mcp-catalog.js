@@ -1,4 +1,27 @@
 (() => {
+    const profileTabs = [...document.querySelectorAll('[data-mcp-profile-tab]')];
+    const profilePanels = [...document.querySelectorAll('[data-mcp-profile-panel]')];
+    if (profileTabs.length && profilePanels.length) {
+        const selectTab = tab => {
+            const selected = profileTabs.find(link => link.dataset.mcpProfileTab === tab) || profileTabs[0];
+            profileTabs.forEach(link => {
+                if (link === selected) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            });
+            profilePanels.forEach(panel => {
+                panel.hidden = panel.dataset.mcpProfilePanel !== selected.dataset.mcpProfileTab;
+            });
+        };
+        profileTabs.forEach(link => link.addEventListener('click', event => {
+            if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (link.getAttribute('aria-current') === 'page') return;
+            history.pushState(null, '', link.href);
+            selectTab(link.dataset.mcpProfileTab);
+        }));
+        window.addEventListener('popstate', () => selectTab(new URLSearchParams(location.search).get('tab')?.toLowerCase()));
+    }
+
     const initializeDiscovery = () => {
     const discoveryDialog = document.querySelector('[data-mcp-discovery-dialog]');
     if (discoveryDialog) {
