@@ -6,13 +6,22 @@ namespace YuMes.IntegrationTests.Web;
 public sealed class IconPickerModelTests
 {
     [Fact]
-    public void Connector_palette_uses_the_domain_catalog_and_a_safe_default()
+    public void Connector_palette_offers_only_brand_icons_and_requires_an_explicit_selection()
     {
         var picker = IconPickerModel.ForMcpServer("server-cog");
-        Assert.Equal(McpServerIcons.All, picker.Options.Select(option => option.Id));
-        Assert.Equal("server-cog", picker.Selected?.SvgIcon);
-        Assert.Equal("Server", picker.Selected?.Label);
-        Assert.Equal(McpServerIcons.Default, IconPickerModel.ForMcpServer("unknown").Selected?.Id);
+        Assert.Equal(McpServerIcons.BrandOptions.Select(option => option.Id), picker.Options.Select(option => option.Id));
+        Assert.All(picker.Options, option =>
+        {
+            Assert.True(McpServerIcons.IsBrand(option.Id));
+            Assert.NotNull(option.ImagePath);
+            Assert.Null(option.SvgIcon);
+        });
+        Assert.Null(picker.Selected);
+        Assert.Null(IconPickerModel.ForMcpServer("unknown").Selected);
+        Assert.Null(IconPickerModel.ForMcpServer(null).Selected);
+        Assert.True(McpServerIcons.IsValid("server-cog"));
+        Assert.False(McpServerIcons.IsBrand("server-cog"));
+        Assert.Equal("server-cog", IconPickerModel.ForMcpServerIcon("server-cog").SvgIcon);
     }
 
     [Theory]

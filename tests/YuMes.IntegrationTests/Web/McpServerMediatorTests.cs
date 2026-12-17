@@ -48,6 +48,9 @@ public sealed class McpServerMediatorTests
             const string catalog = "/studio/mcp-servers";
             var integrationsHtml = await client.GetStringAsync(catalog);
             Assert.Contains("name=\"icon\"", integrationsHtml);
+            Assert.Contains("value=\"github\"", integrationsHtml);
+            Assert.DoesNotContain("name=\"icon\" value=\"server-cog\"", integrationsHtml);
+            Assert.DoesNotContain("name=\"icon\" value=\"tool-mcp\"", integrationsHtml);
             Assert.Contains("data-icon-picker", integrationsHtml);
             Assert.Contains("popover=\"manual\"", integrationsHtml);
             Assert.Contains("data-icon-picker-popover", integrationsHtml);
@@ -56,13 +59,26 @@ public sealed class McpServerMediatorTests
             Assert.DoesNotContain("name=\"bearerToken\"", integrationsHtml);
             var registrationToken = Regex.Match(integrationsHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(registrationToken);
-            using var registrationForm = new FormUrlEncodedContent(new Dictionary<string, string>
+            using var rejectedForm = new FormUrlEncodedContent(new Dictionary<string, string>
             {
                 ["__RequestVerificationToken"] = registrationToken,
                 ["name"] = name,
                 ["endpoint"] = endpoint,
                 ["authenticationType"] = "BearerToken",
                 ["icon"] = "server-cog"
+            });
+            using var rejectedResponse = await client.PostAsync($"{catalog}/register", rejectedForm);
+            Assert.Equal(HttpStatusCode.OK, rejectedResponse.StatusCode);
+            Assert.Contains("choose a brand icon", await rejectedResponse.Content.ReadAsStringAsync());
+            Assert.DoesNotContain(name, await client.GetStringAsync(catalog));
+
+            using var registrationForm = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = registrationToken,
+                ["name"] = name,
+                ["endpoint"] = endpoint,
+                ["authenticationType"] = "BearerToken",
+                ["icon"] = "github"
             });
             using var registrationResponse = await client.PostAsync($"{catalog}/register", registrationForm);
             Assert.Equal(HttpStatusCode.OK, registrationResponse.StatusCode);
@@ -77,7 +93,7 @@ public sealed class McpServerMediatorTests
                 var saved = await scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
                 Assert.NotNull(saved);
                 Assert.Equal(McpAuthenticationType.BearerToken, saved.AuthenticationType);
-                Assert.Equal("server-cog", saved.Icon);
+                Assert.Equal("github", saved.Icon);
                 Assert.Null(saved.ProtectedCredential);
                 Assert.False(saved.IsEnabled);
             }

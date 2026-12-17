@@ -1,5 +1,6 @@
 using Mediator;
 using YuMes.Agentic.Mcp;
+using YuMes.Domain.Catalogs;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;
@@ -15,7 +16,7 @@ public sealed class RegisterMcpServerHandler(IMcpServerRepository servers, IUnit
 {
     public async ValueTask<Guid?> Handle(RegisterMcpServerCommand command, CancellationToken token)
     {
-        if (string.IsNullOrWhiteSpace(command.Endpoint) || command.Endpoint.Length > McpServer.EndpointLimit ||
+        if (!McpServerIcons.IsBrand(command.Icon) || string.IsNullOrWhiteSpace(command.Endpoint) || command.Endpoint.Length > McpServer.EndpointLimit ||
             !Uri.TryCreate(command.Endpoint, UriKind.Absolute, out var endpoint))
             return null;
 

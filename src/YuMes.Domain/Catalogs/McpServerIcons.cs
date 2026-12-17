@@ -62,6 +62,12 @@ public static class McpServerIcons
         new("supabase", "Supabase", IsBrandIcon: true)
     });
 
+    // Legacy generic IDs remain valid for existing records and older import flows.
+    public static IReadOnlyList<McpServerIconOption> BrandOptions { get; } =
+        Array.AsReadOnly(Options.Where(option => option.IsBrandIcon).ToArray());
+
+    public static bool IsBrand(string? icon) => BrandOptions.Any(option => string.Equals(option.Id, icon, StringComparison.Ordinal));
+
     public static IReadOnlyList<string> All { get; } = Array.AsReadOnly(Options.Select(option => option.Id).ToArray());
 
     public static bool IsValid(string? icon) => icon is not null && All.Contains(icon, StringComparer.Ordinal);
