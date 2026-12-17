@@ -48,6 +48,9 @@ public sealed class McpServerMediatorTests
             const string catalog = "/studio/mcp-servers";
             var connectorsHtml = await client.GetStringAsync(catalog);
             Assert.Contains("name=\"icon\"", connectorsHtml);
+            Assert.Contains("data-icon-picker", connectorsHtml);
+            Assert.Contains("Choose server icon", connectorsHtml);
+            Assert.Contains("Manage credentials, connectivity, and tools in the server profile.", connectorsHtml);
             Assert.DoesNotContain("name=\"bearerToken\"", connectorsHtml);
             var registrationToken = Regex.Match(connectorsHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
             Assert.NotEmpty(registrationToken);

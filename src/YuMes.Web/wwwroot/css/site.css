@@ -1133,3 +1133,24 @@ html.yumes-loading #yumes-page-loader { display:flex; position:fixed; inset:0; z
 /* Shared checkbox interaction states. */
 input[type="checkbox"]:enabled { cursor: pointer; }
 input[type="checkbox"]:disabled { cursor: not-allowed; }
+
+/* Shared palette for member avatars and connector icons. */
+.icon-picker-row { display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+.icon-picker-name { flex: 1; min-width: 0; }
+.icon-picker-name input { width: 100%; }
+.icon-picker { position: relative; flex: none; }
+.icon-picker-trigger { display: grid; place-items: center; width: var(--modal-control-height, 42px); height: var(--modal-control-height, 42px); box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; list-style: none; color: var(--green); background: #fff; }
+.icon-picker-trigger::-webkit-details-marker { display: none; }
+.icon-picker-trigger:focus-visible { outline: 2px solid #dfab36; outline-offset: 2px; }
+.icon-picker-preview { display: grid; place-items: center; }
+.icon-picker-preview img { width: calc(var(--modal-control-height, 42px) - 8px); height: calc(var(--modal-control-height, 42px) - 8px); object-fit: contain; border-radius: 6px; }
+.icon-picker-preview svg { width: 22px; height: 22px; }
+.icon-picker-popover { position: absolute; z-index: 5; inset-inline-end: 0; top: calc(100% + 6px); width: min(320px, calc(100vw - 80px)); padding: 12px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #0002; box-sizing: border-box; }
+.icon-picker-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 8px; margin-top: 8px; max-height: 230px; overflow-y: auto; padding: 3px; }
+.icon-picker-option { position: relative; display: grid; place-items: center; cursor: pointer; margin: 0; }
+.icon-picker-option input[type=radio] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
+.icon-picker-option .icon-picker-tile { display: grid; place-items: center; width: 100%; min-height: 44px; border: 2px solid transparent; border-radius: 8px; padding: 2px; color: var(--green); background: #f5f7f2; }
+.icon-picker-tile img { width: 40px; height: 40px; object-fit: contain; }
+.icon-picker-tile svg { width: 24px; height: 24px; }
+.icon-picker-option input:checked + .icon-picker-tile { border-color: #41694c; background: #e5efdf; }
+.icon-picker-option input:focus-visible + .icon-picker-tile { outline: 2px solid #dfab36; outline-offset: 1px; }

@@ -11,3 +11,7 @@ Use the shared native `dialog` styles and `--modal-*` tokens in `site.css` for f
 ## Compact cards
 
 Use the shared `studio-card-grid` and `studio-agent-card` catalog components. Card padding is 10px, grid gap 8px, icons 30px, and action controls 30px (44px on coarse pointers). The grid displays two columns at container widths of 600px or more and one column below 600px. Profile panels reuse the shared padding token. Specialized Office and organization chart layouts retain their own sizing.
+
+## Icon palettes
+
+Use the shared `_IconPicker.cshtml` partial with `IconPickerModel` for selectable avatar and connector icons. Common styling lives in `site.css`, and delegated interactions in `icon-picker.js` support dynamically loaded forms. Maintain allowed member avatars in `TeamMemberAvatars` and connector icon IDs and labels in `McpServerIcons`; do not introduce separate per-page lists or picker scripts.
