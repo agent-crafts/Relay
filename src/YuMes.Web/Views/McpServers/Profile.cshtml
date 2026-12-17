@@ -17,7 +17,7 @@
             <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", Model.Icon)</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">Integration · Streamable HTTP</p></div></div>
             <div class="studio-card-actions">
                 <span data-mcp-status-pill class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
-                <button type="button" class="btn" data-mcp-dialog-open aria-controls="mcp-edit-dialog" aria-haspopup="dialog">Edit</button>
+                <button type="button" class="btn studio-icon-button" data-mcp-dialog-open aria-controls="mcp-edit-dialog" aria-haspopup="dialog" aria-label="Edit integration" title="Edit integration">@await Html.PartialAsync("_SidebarIcon", "edit")</button>
             </div>
         </div>
     </div>
