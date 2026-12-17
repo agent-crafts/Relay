@@ -17,7 +17,7 @@
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
-            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", YuMes.Domain.Catalogs.McpServerIcons.ForDisplay(Model.Icon))</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
+            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", Model.Icon)</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
             <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
         </div>
         <nav class="tool-profile-tabs" aria-label="Server profile sections">

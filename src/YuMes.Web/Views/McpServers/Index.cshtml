@@ -23,7 +23,7 @@
                 {
                     <li class="panel studio-agent-card mcp-server-card">
                         <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", YuMes.Domain.Catalogs.McpServerIcons.ForDisplay(server.Icon))</span>
+                            <span class="studio-icon">@await Html.PartialAsync("_McpServerIcon", server.Icon)</span>
                             <div class="mcp-server-identity">
                                 <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
                                 <p class="studio-card-role">@(new Uri(server.Endpoint).Host)</p>

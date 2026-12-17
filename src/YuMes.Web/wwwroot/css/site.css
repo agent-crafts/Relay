@@ -1152,5 +1152,7 @@ input[type="checkbox"]:disabled { cursor: not-allowed; }
 .icon-picker-option .icon-picker-tile { display: grid; place-items: center; width: 100%; min-height: 44px; border: 2px solid transparent; border-radius: 8px; padding: 2px; color: var(--green); background: #f5f7f2; }
 .icon-picker-tile img { width: 40px; height: 40px; object-fit: contain; }
 .icon-picker-tile svg { width: 24px; height: 24px; }
+.icon-picker-compact-images .icon-picker-preview img { width: 22px; height: 22px; border-radius: 0; }
+.icon-picker-compact-images .icon-picker-tile img { width: 24px; height: 24px; }
 .icon-picker-option input:checked + .icon-picker-tile { border-color: #41694c; background: #e5efdf; }
 .icon-picker-option input:focus-visible + .icon-picker-tile { outline: 2px solid #dfab36; outline-offset: 1px; }

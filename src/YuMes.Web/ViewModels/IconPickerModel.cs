@@ -10,7 +10,8 @@ public sealed record IconPickerModel(
     string PaletteLabel,
     IReadOnlyList<IconPickerOption> Options,
     string? SelectedId,
-    string FallbackIcon)
+    string FallbackIcon,
+    bool CompactImages = false)
 {
     public IconPickerOption? Selected => Options.FirstOrDefault(option => option.Id == SelectedId);
 
@@ -21,6 +22,13 @@ public sealed record IconPickerModel(
 
     public static IconPickerModel ForMcpServer(string? selected) => new(
         "icon", "Choose server icon", "Choose icon",
-        McpServerIcons.Options.Select(icon => new IconPickerOption(icon.Id, icon.Label, SvgIcon: icon.Id)).ToArray(),
-        McpServerIcons.ForDisplay(selected), McpServerIcons.Default);
+        McpServerIcons.Options.Select(ToConnectorOption).ToArray(),
+        McpServerIcons.ForDisplay(selected), McpServerIcons.Default, CompactImages: true);
+
+    public static IconPickerOption ForMcpServerIcon(string? selected) =>
+        ToConnectorOption(McpServerIcons.Options.First(icon => icon.Id == McpServerIcons.ForDisplay(selected)));
+
+    private static IconPickerOption ToConnectorOption(McpServerIconOption icon) => icon.IsBrandIcon
+        ? new(icon.Id, icon.Label, ImagePath: $"~/images/connectors/{icon.Id}.svg")
+        : new(icon.Id, icon.Label, SvgIcon: icon.Id);
 }

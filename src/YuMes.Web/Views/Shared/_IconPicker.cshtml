@@ -3,7 +3,7 @@
     var selected = Model.Selected;
     var triggerLabel = selected is null ? Model.TriggerLabel : $"{Model.TriggerLabel}: {selected.Label}";
 }
-<details class="icon-picker" data-icon-picker>
+<details class="icon-picker @(Model.CompactImages ? "icon-picker-compact-images" : "")" data-icon-picker>
     <summary class="icon-picker-trigger" aria-label="@triggerLabel" title="@triggerLabel" data-icon-picker-label="@Model.TriggerLabel">
         <span class="icon-picker-preview" data-icon-picker-preview aria-hidden="true">
             @if (selected?.ImagePath is string path)

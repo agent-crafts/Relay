@@ -1,0 +1,12 @@
+@model string
+@{
+    var icon = YuMes.Web.ViewModels.IconPickerModel.ForMcpServerIcon(Model);
+}
+@if (icon.ImagePath is string path)
+{
+    <img src="@Url.Content(path)" alt="" width="20" height="20" />
+}
+else
+{
+    @await Html.PartialAsync("_SidebarIcon", icon.SvgIcon ?? YuMes.Domain.Catalogs.McpServerIcons.Default)
+}
