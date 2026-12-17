@@ -752,3 +752,13 @@ dialog:not(.studio-playground) .studio-fieldset legend { font-size: 13px; margin
 #mcp-save-credential-dialog .studio-dialog-heading h2 { font-size: 18px; }
 #mcp-save-credential-dialog .studio-form > p { margin: 0; }
 #mcp-save-credential-dialog .studio-footer { margin-block-start: 8px; padding-block-start: 12px; }
+
+/* MCP registration icon choices. */
+.mcp-icon-picker { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mcp-icon-picker legend { margin-bottom: 8px; font-weight: 600; }
+.mcp-icon-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 8px; }
+.mcp-icon-option { position: relative; cursor: pointer; }
+.mcp-icon-option input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mcp-icon-option span { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.mcp-icon-option input:checked + span { border: 2px solid var(--green); color: var(--green); background: #eaf2e6; }
+.mcp-icon-option input:focus-visible + span { outline: 2px solid #dfab36; outline-offset: 2px; }

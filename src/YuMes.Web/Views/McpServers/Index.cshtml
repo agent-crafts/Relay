@@ -23,7 +23,7 @@
                 {
                     <li class="panel studio-agent-card mcp-server-card">
                         <div class="studio-person">
-                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span>
+                            <span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", YuMes.Domain.Entities.McpServerIcons.ForDisplay(server.Icon))</span>
                             <div class="mcp-server-identity">
                                 <h3><a asp-action="Profile" asp-route-id="@server.Id">@server.Name</a></h3>
                                 <p class="studio-card-role">@(new Uri(server.Endpoint).Host)</p>
@@ -51,8 +51,8 @@
                 }
                 else
                 {
-                    <p>Connect a server to discover and import its tools.</p>
-                    <button type="button" class="btn primary" data-add-tool aria-haspopup="dialog" aria-controls="add-tool-dialog">Connect MCP server</button>
+                    <p>Add a server, then configure its connection and tools.</p>
+                    <button type="button" class="btn primary" data-add-tool aria-haspopup="dialog" aria-controls="add-tool-dialog">Add MCP server</button>
                 }
             </div>
         }

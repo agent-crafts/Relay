@@ -33,6 +33,29 @@ public sealed class McpServersController(
     [HttpGet("connect")]
     public IActionResult Connect() => RedirectToAction(nameof(Index));
 
+    [HttpPost("register"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> Register(string name, string endpoint,
+        McpAuthenticationType authenticationType, string icon, CancellationToken token)
+    {
+        ViewData["Name"] = name;
+        ViewData["Endpoint"] = endpoint;
+        ViewData["AuthenticationType"] = authenticationType;
+        ViewData["Icon"] = icon;
+
+        if (ModelState.IsValid &&
+            !string.IsNullOrWhiteSpace(name) && name.Length <= McpServer.NameLimit &&
+            !string.IsNullOrWhiteSpace(endpoint) && endpoint.Length <= McpServer.EndpointLimit &&
+            Enum.IsDefined(authenticationType) && McpServerIcons.IsValid(icon))
+        {
+            var id = await sender.Send(new RegisterMcpServerCommand(name, endpoint, authenticationType, icon), token);
+            if (id is { } serverId)
+                return Ok(new { redirect = Url.Action(nameof(Profile), new { id = serverId }) });
+        }
+
+        ViewData["Error"] = "Unable to add server. Check the name, HTTPS endpoint on port 443, authentication type and icon. The endpoint may already be registered.";
+        return PartialView("~/Views/McpServers/Forms/_McpRegistrationForm.cshtml");
+    }
+
     [HttpPost("discover"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Discover(
         string name,

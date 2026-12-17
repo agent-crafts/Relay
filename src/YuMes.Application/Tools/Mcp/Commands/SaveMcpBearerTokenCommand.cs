@@ -1,6 +1,5 @@
 using YuMes.Agentic.Mcp.Authentication;
 using Mediator;
-using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
@@ -16,11 +15,10 @@ public sealed record SaveMcpBearerTokenCommand(Guid ServerId, string? BearerToke
 public sealed class SaveMcpBearerTokenHandler(
     IMcpServerRepository servers,
     ISecretProtector protector,
-    IUnitOfWork unitOfWork,
-    DiscoverMcpToolsHandler discovery) : ICommandHandler<SaveMcpBearerTokenCommand, McpAuthenticationResult>
+    IUnitOfWork unitOfWork) : ICommandHandler<SaveMcpBearerTokenCommand, McpAuthenticationResult>
 {
     public ValueTask<McpAuthenticationResult> Handle(SaveMcpBearerTokenCommand command, CancellationToken token) =>
-        new SaveMcpCredentialHandler(servers, protector, unitOfWork, discovery).Handle(
+        new SaveMcpCredentialHandler(servers, protector, unitOfWork).Handle(
             new SaveMcpCredentialCommand(command.ServerId, McpAuthenticationType.BearerToken,
                 new BearerCredential(command.BearerToken ?? string.Empty), command.ExpiresAtUtc), token);
 }

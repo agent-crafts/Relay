@@ -2,6 +2,8 @@ using YuMes.Agentic.Mcp.Authentication;
 using System.Net;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
+using System.Text.Json;
+using YuMes.Domain.Enums;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -20,10 +22,12 @@ public sealed class McpServerMediatorTests
     private const string TestToken = "test-token";
 
     [PostgreSqlFact]
-    public async Task Owner_can_enable_a_server_and_test_it_with_saved_authentication()
+    public async Task Owner_can_register_a_server_without_connecting_then_save_credentials_and_test_it()
     {
         var owner = User.CreateOwner("mcp-test-owner", "mcp-owner@example.org");
-        var server = McpServer.Create($"MCP test {Guid.NewGuid():N}", "https://example.org/mcp");
+        var name = $"MCP test {Guid.NewGuid():N}";
+        var endpoint = $"https://example.org/mcp/{Guid.NewGuid():N}";
+        Guid? serverId = null;
         var connectionString = Environment.GetEnvironmentVariable("YUMES_TEST_POSTGRES");
 
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
@@ -38,22 +42,43 @@ public sealed class McpServerMediatorTests
             });
         });
 
-        await using (var scope = factory.Services.CreateAsyncScope())
-        {
-            scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().Add(server);
-            await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
-        }
-
         try
         {
             using var client = CreateOwnerClient(factory, owner);
             const string catalog = "/studio/mcp-servers";
-            var profile = $"{catalog}/{server.Id}";
-
-            Assert.Contains(server.Name, await client.GetStringAsync($"{catalog}?enabled=false"));
-            Assert.DoesNotContain(server.Name, await client.GetStringAsync($"{catalog}?enabled=true"));
-
             var connectorsHtml = await client.GetStringAsync(catalog);
+            Assert.Contains("name=\"icon\"", connectorsHtml);
+            Assert.DoesNotContain("name=\"bearerToken\"", connectorsHtml);
+            var registrationToken = Regex.Match(connectorsHtml, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"").Groups[1].Value;
+            Assert.NotEmpty(registrationToken);
+            using var registrationForm = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = registrationToken,
+                ["name"] = name,
+                ["endpoint"] = endpoint,
+                ["authenticationType"] = "BearerToken",
+                ["icon"] = "server-cog"
+            });
+            using var registrationResponse = await client.PostAsync($"{catalog}/register", registrationForm);
+            Assert.Equal(HttpStatusCode.OK, registrationResponse.StatusCode);
+            using var registrationResult = JsonDocument.Parse(await registrationResponse.Content.ReadAsStringAsync());
+            var profile = registrationResult.RootElement.GetProperty("redirect").GetString()!;
+            serverId = Guid.Parse(profile.Split('/').Last());
+
+            var discovery = (TestDiscovery)factory.Services.GetRequiredService<IMcpToolDiscovery>();
+            Assert.Equal(0, discovery.Calls);
+            await using (var scope = factory.Services.CreateAsyncScope())
+            {
+                var saved = await scope.ServiceProvider.GetRequiredService<IMcpServerRepository>().GetByIdAsync(serverId.Value);
+                Assert.NotNull(saved);
+                Assert.Equal(McpAuthenticationType.BearerToken, saved.AuthenticationType);
+                Assert.Equal("server-cog", saved.Icon);
+                Assert.Null(saved.ProtectedCredential);
+                Assert.False(saved.IsEnabled);
+            }
+
+            Assert.Contains(name, await client.GetStringAsync($"{catalog}?enabled=false"));
+            Assert.DoesNotContain(name, await client.GetStringAsync($"{catalog}?enabled=true"));
             Assert.Contains("id=\"connectors-heading\"", connectorsHtml);
             Assert.Contains("data-add-tool-panel=\"Mcp\"", connectorsHtml);
             Assert.DoesNotContain("data-add-tool-panel=\"Native\"", connectorsHtml);
@@ -64,7 +89,7 @@ public sealed class McpServerMediatorTests
             Assert.Contains("data-add-tool-panel=\"Native\"", nativeToolsHtml);
             Assert.DoesNotContain("data-add-tool-panel=\"Mcp\"", nativeToolsHtml);
             Assert.DoesNotContain("tool-catalog-tabs", nativeToolsHtml);
-            var mcpToolsHtml = await client.GetStringAsync($"/studio/tools?type=Mcp&serverId={server.Id}");
+            var mcpToolsHtml = await client.GetStringAsync($"/studio/tools?type=Mcp&serverId={serverId.Value}");
             Assert.Contains("aria-label=\"Manage connectors\"", mcpToolsHtml);
             Assert.DoesNotContain("id=\"add-tool-dialog\"", mcpToolsHtml);
 
@@ -76,15 +101,15 @@ public sealed class McpServerMediatorTests
             using var form = new FormUrlEncodedContent(new Dictionary<string, string>
             {
                 ["__RequestVerificationToken"] = antiforgeryToken,
-                ["confirmationName"] = server.Name,
+                ["confirmationName"] = name,
                 ["enabled"] = "true"
             });
             using var response = await client.PostAsync($"{profile}/status", form);
 
             Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
             Assert.Equal(profile, response.Headers.Location?.OriginalString);
-            Assert.Contains(server.Name, await client.GetStringAsync($"{catalog}?enabled=true"));
-            Assert.DoesNotContain(server.Name, await client.GetStringAsync($"{catalog}?enabled=false"));
+            Assert.Contains(name, await client.GetStringAsync($"{catalog}?enabled=true"));
+            Assert.DoesNotContain(name, await client.GetStringAsync($"{catalog}?enabled=false"));
 
             using var authenticationForm = new FormUrlEncodedContent(new Dictionary<string, string>
             {
@@ -96,6 +121,7 @@ public sealed class McpServerMediatorTests
 
             Assert.Equal(HttpStatusCode.Redirect, authenticationResponse.StatusCode);
             Assert.Contains("Authentication updated.", await client.GetStringAsync(authenticationResponse.Headers.Location));
+            Assert.Equal(0, discovery.Calls);
 
             using var testForm = new FormUrlEncodedContent(new Dictionary<string, string>
             {
@@ -105,13 +131,14 @@ public sealed class McpServerMediatorTests
 
             Assert.Equal(HttpStatusCode.Redirect, testResponse.StatusCode);
             Assert.Contains("1 tools discovered.", await client.GetStringAsync(profile));
+            Assert.Equal(1, discovery.Calls);
         }
         finally
         {
             await using var scope = factory.Services.CreateAsyncScope();
             var servers = scope.ServiceProvider.GetRequiredService<IMcpServerRepository>();
 
-            if (await servers.GetByIdAsync(server.Id) is { } saved)
+            if (serverId is { } id && await servers.GetByIdAsync(id) is { } saved)
             {
                 servers.Remove(saved);
                 await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
@@ -121,11 +148,14 @@ public sealed class McpServerMediatorTests
 
     private sealed class TestDiscovery : IMcpToolDiscovery
     {
+        private int calls;
+        public int Calls => Volatile.Read(ref calls);
         public async Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
             McpConnectionOptions connection,
             IMcpCredentialProvider? credentialProvider = null,
             CancellationToken cancellationToken = default)
         {
+            Interlocked.Increment(ref calls);
             Assert.True(connection.RequiresAuthentication);
             Assert.NotNull(credentialProvider);
             Assert.Equal(TestToken, Assert.IsType<BearerCredential>(await credentialProvider.GetCredentialAsync(connection, cancellationToken)).Token);

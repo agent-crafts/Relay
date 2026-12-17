@@ -1,0 +1,40 @@
+@using YuMes.Domain.Entities
+@using YuMes.Domain.Enums
+@{
+    var authenticationType = ViewData["AuthenticationType"] is McpAuthenticationType selectedType ? selectedType : McpAuthenticationType.None;
+    var selectedIcon = McpServerIcons.ForDisplay(ViewData["Icon"] as string);
+}
+@if (ViewData["Error"] is string error) { <p class="studio-error-message" role="alert">@error</p> }
+<form class="studio-form" asp-controller="McpServers" asp-action="Register" method="post" data-add-tool-submit>
+    <div class="studio-field"><label for="add-mcp-name">Server name</label><input id="add-mcp-name" name="name" required maxlength="@McpServer.NameLimit" value="@ViewData["Name"]" /></div>
+    <div class="studio-field"><label for="add-mcp-endpoint">Server endpoint</label><input id="add-mcp-endpoint" name="endpoint" type="url" required maxlength="@McpServer.EndpointLimit" placeholder="https://example.com/mcp" value="@ViewData["Endpoint"]" /></div>
+    <div class="studio-field">
+        <label for="add-mcp-auth">Authentication type</label>
+        <select id="add-mcp-auth" name="authenticationType">
+            <option value="None" selected="@(authenticationType == McpAuthenticationType.None)">Anonymous</option>
+            <option value="BearerToken" selected="@(authenticationType == McpAuthenticationType.BearerToken)">Bearer token</option>
+            <option value="Basic" selected="@(authenticationType == McpAuthenticationType.Basic)">Basic authentication</option>
+            <option value="ApiKey" selected="@(authenticationType == McpAuthenticationType.ApiKey)">API key</option>
+        </select>
+    </div>
+    <fieldset class="mcp-icon-picker">
+        <legend>Icon</legend>
+        <div class="mcp-icon-options">
+            @foreach (var icon in McpServerIcons.All)
+            {
+                var label = icon switch
+                {
+                    "tool-mcp" => "Connector", "server-cog" => "Server", "tool-http" => "Globe",
+                    "tools" => "Tools", "code-xml" => "Code", "shield-check" => "Security",
+                    _ => icon
+                };
+                <label class="mcp-icon-option" title="@label">
+                    <input type="radio" name="icon" value="@icon" checked="@(selectedIcon == icon)" aria-label="@label" required />
+                    <span aria-hidden="true">@await Html.PartialAsync("_SidebarIcon", icon)</span>
+                </label>
+            }
+        </div>
+    </fieldset>
+    <p class="studio-profile-description">Save the server now. Add credentials, test connectivity, and import tools when ready from its profile.</p>
+    <div class="studio-footer"><button type="button" class="btn" data-close-add-tool>Cancel</button><button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" />Save</button></div>
+</form>

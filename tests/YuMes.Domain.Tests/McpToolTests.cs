@@ -18,6 +18,29 @@ public class McpToolTests
     }
 
     [Theory]
+    [InlineData(McpAuthenticationType.None)]
+    [InlineData(McpAuthenticationType.BearerToken)]
+    [InlineData(McpAuthenticationType.Basic)]
+    [InlineData(McpAuthenticationType.ApiKey)]
+    public void Server_can_be_registered_without_a_credential(McpAuthenticationType type)
+    {
+        var server = McpServer.Create("Demo", "https://example.com/mcp", type, "server-cog");
+        Assert.Equal(type, server.AuthenticationType);
+        Assert.Equal("server-cog", server.Icon);
+        Assert.Null(server.ProtectedCredential);
+        Assert.Null(server.ExpiresAtUtc);
+        Assert.False(server.IsEnabled);
+    }
+
+    [Fact]
+    public void Server_rejects_unknown_authentication_types_and_icons()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => McpServer.Create("Demo", "https://example.com/mcp", (McpAuthenticationType)99));
+        Assert.Throws<ArgumentException>(() => McpServer.Create("Demo", "https://example.com/mcp", icon: "https://example.com/icon"));
+        Assert.Equal(McpServerIcons.Default, McpServer.Create("Demo", "https://example.com/mcp").Icon);
+    }
+
+    [Theory]
     [InlineData("http://example.com/mcp")]
     [InlineData("relative")]
     [InlineData("https://user:secret@example.com/mcp")]

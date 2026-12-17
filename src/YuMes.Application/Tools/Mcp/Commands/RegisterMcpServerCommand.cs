@@ -1,56 +1,42 @@
-using YuMes.Application.Tools.Mcp.Helpers;
+using Mediator;
 using YuMes.Agentic.Mcp;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
-using YuMes.Domain.Services;
 
 namespace YuMes.Application.Tools.Mcp.Commands;
 
-public sealed class RegisterMcpServerHandler(
-    IMcpServerRepository servers,
-    ISecretProtector protector,
-    IUnitOfWork unitOfWork)
-{
-    public Task<Guid?> HandleAsync(
-        string name,
-        string endpoint,
-        McpAuthenticationType authenticationType,
-        string? bearerToken,
-        DateTimeOffset? expiresAtUtc,
-        CancellationToken token)
-    {
-        var server = McpServer.Create(name, endpoint);
-        var connection = new McpConnectionOptions(new Uri(server.Endpoint));
+public sealed record RegisterMcpServerCommand(
+    string Name, string Endpoint, McpAuthenticationType AuthenticationType, string Icon) : ICommand<Guid?>;
 
-        return unitOfWork.ExecuteAsync<Guid?>(async ct =>
+public sealed class RegisterMcpServerHandler(IMcpServerRepository servers, IUnitOfWork unitOfWork)
+    : ICommandHandler<RegisterMcpServerCommand, Guid?>
+{
+    public async ValueTask<Guid?> Handle(RegisterMcpServerCommand command, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(command.Endpoint) || command.Endpoint.Length > McpServer.EndpointLimit ||
+            !Uri.TryCreate(command.Endpoint, UriKind.Absolute, out var endpoint))
+            return null;
+
+        McpServer server;
+        try
+        {
+            // Validate connection options without opening a connection or resolving DNS.
+            var connection = new McpConnectionOptions(endpoint);
+            server = McpServer.Create(command.Name, connection.Endpoint.AbsoluteUri, command.AuthenticationType, command.Icon);
+        }
+        catch (ArgumentException)
+        {
+            return null;
+        }
+
+        return await unitOfWork.ExecuteAsync<Guid?>(async ct =>
         {
             if (await servers.SingleOrDefaultAsync(candidate => candidate.Endpoint == server.Endpoint, ct) is not null)
                 return null;
 
-            switch (authenticationType)
-            {
-                case McpAuthenticationType.None:
-                    if (!string.IsNullOrEmpty(bearerToken) || expiresAtUtc is not null)
-                        return null;
-                    break;
-
-                case McpAuthenticationType.BearerToken:
-                    if (!McpBearerTokenValidation.IsValid(bearerToken, expiresAtUtc))
-                        return null;
-
-                    var protectedToken = protector.Protect(bearerToken!, $"mcp:{server.Id:D}:{connection.Endpoint.AbsoluteUri}");
-                    server.ConfigureBearerAuthentication(protectedToken, expiresAtUtc);
-                    break;
-
-                default:
-                    return null;
-            }
-
-            server.Enable();
             servers.Add(server);
-
             return server.Id;
         }, server.Id, _ => null, token);
     }

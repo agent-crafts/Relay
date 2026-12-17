@@ -1,8 +1,5 @@
-using YuMes.Agentic.Mcp.Authentication;
 using System.Linq.Expressions;
-using YuMes.Agentic.Mcp;
 using YuMes.Application.Tools.Mcp.Commands;
-using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Entities;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Repositories;
@@ -12,24 +9,35 @@ namespace YuMes.Application.Tests.Tools.Mcp;
 
 public sealed class McpAuthenticationCommandTests
 {
-    [Theory]
-    [InlineData(false, McpAuthenticationResult.Success, 1)]
-    [InlineData(true, McpAuthenticationResult.ConnectionFailed, 0)]
-    public async Task Saving_a_credential_validates_the_connection_before_starting_the_transaction(
-        bool connectionFails, McpAuthenticationResult expected, int expectedSaves)
+    [Fact]
+    public async Task Saving_a_credential_does_not_require_a_connection_test()
     {
-        var server = McpServer.Create("Test server", "https://example.org/mcp");
+        var server = McpServer.Create("Test server", "https://example.org/mcp", McpAuthenticationType.BearerToken);
         var store = new TestStore(server);
-        var discovery = new DiscoverMcpToolsHandler(new TestDiscovery(store, connectionFails));
-        var command = new SaveMcpBearerTokenHandler(store, new TestProtector(), store, discovery);
+        var command = new SaveMcpBearerTokenHandler(store, new TestProtector(), store);
 
         var result = await command.Handle(new SaveMcpBearerTokenCommand(server.Id, "test-token", null), CancellationToken.None);
 
-        Assert.Equal(expected, result);
-        Assert.Equal(expectedSaves, store.Transactions);
-        Assert.Equal(expectedSaves, store.Saves);
-        Assert.Equal(connectionFails ? McpAuthenticationType.None : McpAuthenticationType.BearerToken, server.AuthenticationType);
-        Assert.Equal(connectionFails ? null : TestProtector.ProtectedCredential, server.ProtectedCredential);
+        Assert.Equal(McpAuthenticationResult.Success, result);
+        Assert.Equal(1, store.Transactions);
+        Assert.Equal(1, store.Saves);
+        Assert.Equal(McpAuthenticationType.BearerToken, server.AuthenticationType);
+        Assert.Equal(TestProtector.ProtectedCredential, server.ProtectedCredential);
+        Assert.False(server.IsEnabled);
+    }
+
+    [Fact]
+    public async Task Invalid_credential_is_not_saved()
+    {
+        var server = McpServer.Create("Test server", "https://example.org/mcp", McpAuthenticationType.BearerToken);
+        var store = new TestStore(server);
+        var command = new SaveMcpBearerTokenHandler(store, new TestProtector(), store);
+
+        var result = await command.Handle(new SaveMcpBearerTokenCommand(server.Id, "", null), CancellationToken.None);
+
+        Assert.Equal(McpAuthenticationResult.InvalidSettings, result);
+        Assert.Equal(0, store.Saves);
+        Assert.Null(server.ProtectedCredential);
     }
 
     [Fact]
@@ -44,24 +52,6 @@ public sealed class McpAuthenticationCommandTests
         Assert.Equal(McpAuthenticationResult.InvalidSettings, result);
         Assert.Equal(1, store.Transactions);
         Assert.Equal(0, store.Saves);
-    }
-
-    private sealed class TestDiscovery(TestStore store, bool connectionFails) : IMcpToolDiscovery
-    {
-        public Task<IReadOnlyList<McpToolMetadata>> DiscoverAsync(
-            McpConnectionOptions connection,
-            IMcpCredentialProvider? credentialProvider = null,
-            CancellationToken cancellationToken = default)
-        {
-            Assert.True(connection.RequiresAuthentication);
-            Assert.NotNull(credentialProvider);
-            Assert.False(store.InTransaction);
-
-            if (connectionFails)
-                throw new HttpRequestException("Test connection failure.");
-
-            return Task.FromResult<IReadOnlyList<McpToolMetadata>>([]);
-        }
     }
 
     private sealed class TestProtector : ISecretProtector

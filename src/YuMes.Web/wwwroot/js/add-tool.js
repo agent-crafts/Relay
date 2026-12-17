@@ -116,7 +116,7 @@
             }
             form.closest('[data-add-tool-panel]').innerHTML = await response.text();
         } catch {
-            error.textContent = 'Request failed. Check whether the tools are already registered and try again.';
+            error.textContent = 'Request failed. Check your settings and try again.';
             error.hidden = false;
         } finally {
             busy = false;

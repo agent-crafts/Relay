@@ -17,7 +17,7 @@
     }
     <div class="panel">
         <div class="panelhead studio-profile-hero flex-wrap border-0">
-            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", "tool-mcp")</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
+            <div class="studio-person"><span class="studio-icon">@await Html.PartialAsync("_SidebarIcon", YuMes.Domain.Entities.McpServerIcons.ForDisplay(Model.Icon))</span><div><h1 id="server-heading">@Model.Name</h1><p class="studio-card-role">MCP Server · Streamable HTTP</p></div></div>
             <span class="studio-pill" data-status="@(Model.IsEnabled ? "Active" : "Disabled")">@(Model.IsEnabled ? "Enabled" : "Disabled")</span>
         </div>
         <nav class="tool-profile-tabs" aria-label="Server profile sections">
@@ -195,6 +195,10 @@
                 <dl class="studio-metadata">
                     <div><dt>Endpoint</dt><dd style="overflow-wrap:anywhere">@Model.Endpoint</dd></div>
                     <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
+                    @if (Model.AuthenticationType == YuMes.Domain.Enums.McpAuthenticationType.None)
+                    {
+                        <div><dt>Authentication</dt><dd>Anonymous</dd></div>
+                    }
                 </dl>
             </section>
             @if (Model.AuthenticationType is YuMes.Domain.Enums.McpAuthenticationType.BearerToken or YuMes.Domain.Enums.McpAuthenticationType.Basic or YuMes.Domain.Enums.McpAuthenticationType.ApiKey)
@@ -236,6 +240,7 @@
                                 <label for="mcp-expiration">Expiration (optional, UTC)</label>
                                 <input id="mcp-expiration" name="expirationDate" type="date" min="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
                             </div>
+                            <p class="studio-profile-description">Saving stores the credential securely without testing the connection. Use Test connection in Overview when ready.</p>
                             <div class="studio-footer">
                                 <button type="button" class="btn" data-mcp-dialog-close>Cancel</button>
                                 <button class="btn primary" type="submit"><partial name="_SaveButtonIndicator" /> Save credential</button>

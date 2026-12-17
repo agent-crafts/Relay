@@ -21,6 +21,7 @@ public sealed class McpServer : Base
     public string Name { get; private set; }
     public string Endpoint { get; private set; }
     public bool IsEnabled { get; private set; }
+    public string Icon { get; private set; } = McpServerIcons.Default;
 
     public McpAuthenticationType AuthenticationType { get; private set; }
     public string? ProtectedCredential { get; private set; }
@@ -55,7 +56,17 @@ public sealed class McpServer : Base
         RemoveCredential();
     }
 
-    public static McpServer Create(string name, string endpoint) => new(name, endpoint);
+    public static McpServer Create(string name, string endpoint,
+        McpAuthenticationType authenticationType = McpAuthenticationType.None,
+        string icon = McpServerIcons.Default)
+    {
+        if (!Enum.IsDefined(authenticationType))
+            throw new ArgumentOutOfRangeException(nameof(authenticationType));
+        if (!McpServerIcons.IsValid(icon))
+            throw new ArgumentException("Unknown MCP server icon.", nameof(icon));
+
+        return new McpServer(name, endpoint) { AuthenticationType = authenticationType, Icon = icon };
+    }
 
     public void Enable() => SetEnabled(true);
     public void Disable() => SetEnabled(false);

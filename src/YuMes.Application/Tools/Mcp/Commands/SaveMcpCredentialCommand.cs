@@ -1,7 +1,6 @@
 using YuMes.Application.Tools.Mcp.Helpers;
 using Mediator;
 using YuMes.Agentic.Mcp.Authentication;
-using YuMes.Application.Tools.Mcp.Queries;
 using YuMes.Domain.Enums;
 using YuMes.Domain.Extensions;
 using YuMes.Domain.Repositories;
@@ -17,8 +16,7 @@ public sealed record SaveMcpCredentialCommand(Guid ServerId, McpAuthenticationTy
 public sealed class SaveMcpCredentialHandler(
     IMcpServerRepository servers,
     ISecretProtector protector,
-    IUnitOfWork unitOfWork,
-    DiscoverMcpToolsHandler discovery) : ICommandHandler<SaveMcpCredentialCommand, McpAuthenticationResult>
+    IUnitOfWork unitOfWork) : ICommandHandler<SaveMcpCredentialCommand, McpAuthenticationResult>
 {
     public async ValueTask<McpAuthenticationResult> Handle(SaveMcpCredentialCommand command, CancellationToken token)
     {
@@ -33,16 +31,6 @@ public sealed class SaveMcpCredentialHandler(
         var endpoint = new Uri(serverEndpoint);
         if (endpoint.Port != 443 || endpoint.IsLoopback)
             return McpAuthenticationResult.InvalidSettings;
-
-        try
-        {
-            await discovery.Handle(
-                new DiscoverMcpToolsQuery(serverEndpoint, authenticationType, null, expiresAtUtc) { Credential = credential }, token);
-        }
-        catch (Exception) when (!token.IsCancellationRequested)
-        {
-            return McpAuthenticationResult.ConnectionFailed;
-        }
 
         return await unitOfWork.ExecuteAsync(async ct =>
         {
