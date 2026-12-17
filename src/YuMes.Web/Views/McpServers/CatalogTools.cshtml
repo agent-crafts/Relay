@@ -7,7 +7,8 @@
     </div>
     @if (TempData["McpToolsNotice"] is string notice)
     {
-        <partial name="_Toast" model="(notice, TempData["McpToolsNoticeError"] is true)" />
+        var error = TempData["McpToolsNoticeError"] is true;
+        <partial name="_Toast" model="(notice, error)" />
     }
     <partial name="~/Views/McpServers/_ToolsPanel.cshtml" model="Model" />
 </section>
